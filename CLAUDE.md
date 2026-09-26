@@ -48,7 +48,7 @@ src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState
                             FormField, TextInput, PasswordInput, Alert (error/warning/info/success)
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); PlaceholderPage cho màn hình chưa làm
 ```
 
 Thêm bảng mock mới thì thêm vào initialData, không sửa cấu trúc bảng cũ khi chưa hỏi.
@@ -138,7 +138,7 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 
 - [x] GĐ1: Project, layout, routing, mock data gốc, component chung.
 - [x] GĐ2: Đăng nhập, Đăng ký, Quên mật khẩu (OTP SĐT), Đăng xuất; đã xóa ô "Tài khoản demo" và nút đặt lại dữ liệu.
-- [ ] GĐ3: Thông tin cá nhân, Đổi mật khẩu.
+- [x] GĐ3: Thông tin cá nhân, Đổi mật khẩu (cả người dùng thường và Admin).
 - [ ] GĐ4: Dashboard (Trang chủ gộp + Admin).
 - [ ] GĐ5a: Admin quản lý tài khoản.
 - [ ] GĐ5b: Lớp học, hồ sơ học sinh, lời mời, xác nhận liên kết.

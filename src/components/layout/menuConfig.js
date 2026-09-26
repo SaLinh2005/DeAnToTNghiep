@@ -63,8 +63,8 @@ export const userMenu = [
     relation: null,
     items: [
       { path: '/loi-moi', label: 'Lời mời liên kết', icon: Mail, phase: '5b', showInviteCount: true },
-      { path: '/tai-khoan', label: 'Thông tin cá nhân', icon: User, phase: '3' },
-      { path: '/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound, phase: '3' },
+      { path: '/tai-khoan', label: 'Thông tin cá nhân', icon: User },
+      { path: '/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
     ],
   },
 ]
@@ -77,6 +77,15 @@ export const adminMenu = [
     items: [
       { path: '/admin', label: 'Tổng quan', icon: LayoutDashboard, end: true },
       { path: '/admin/tai-khoan', label: 'Quản lý tài khoản', icon: UserCog, phase: '5a' },
+    ],
+  },
+  {
+    key: 'account',
+    title: 'Tài khoản',
+    relation: null,
+    items: [
+      { path: '/admin/tai-khoan-ca-nhan', label: 'Thông tin cá nhân', icon: User },
+      { path: '/admin/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
     ],
   },
 ]

@@ -12,6 +12,8 @@ import AdminHomePage from './pages/admin/AdminHomePage'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
+import ProfilePage from './pages/account/ProfilePage'
+import ChangePasswordPage from './pages/account/ChangePasswordPage'
 
 // Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
 function placeholderRoutes(menu) {
@@ -57,6 +59,8 @@ export default function App() {
         }
       >
         <Route path="/admin" element={<AdminHomePage />} />
+        <Route path="/admin/tai-khoan-ca-nhan" element={<ProfilePage />} />
+        <Route path="/admin/doi-mat-khau" element={<ChangePasswordPage />} />
         {placeholderRoutes(adminMenu)}
       </Route>
 
@@ -70,6 +74,8 @@ export default function App() {
       >
         <Route path="/" element={<HomePage />} />
         <Route path="/tao-lop" element={<PlaceholderPage title="Tạo lớp" phase="5b" />} />
+        <Route path="/tai-khoan" element={<ProfilePage />} />
+        <Route path="/doi-mat-khau" element={<ChangePasswordPage />} />
         {placeholderRoutes(userMenu)}
       </Route>
 

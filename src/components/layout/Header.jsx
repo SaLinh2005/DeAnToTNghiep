@@ -33,9 +33,12 @@ export default function Header({ onOpenMenu, inviteCount = 0 }) {
 
   if (!currentUser) return null
 
-  // Các link trong menu tài khoản
+  // Các link trong menu tài khoản (Admin có đường dẫn riêng)
   const accountLinks = currentUser.isAdmin
-    ? []
+    ? [
+        { to: '/admin/tai-khoan-ca-nhan', label: 'Thông tin cá nhân', icon: User },
+        { to: '/admin/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
+      ]
     : [
         { to: '/tai-khoan', label: 'Thông tin cá nhân', icon: User },
         { to: '/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },

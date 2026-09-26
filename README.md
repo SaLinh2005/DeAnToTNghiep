@@ -29,17 +29,31 @@ src/
   App.jsx                   Khai báo đường dẫn
 ```
 
-## Tài khoản mẫu (Giai đoạn 1 chọn nhanh trên header)
+## Cách thử
 
-| Tài khoản | Quan hệ |
-|---|---|
-| Quản trị viên | Admin |
-| Nguyễn Thị Lan | Dạy |
-| Trần Văn Minh | Dạy + Phụ huynh |
-| Lê Hoàng Nam | Dạy + Học + Phụ huynh |
-| Trần Gia Bảo | Học (không có SĐT) |
-| Phạm Thu Hà | Phụ huynh 2 con |
-| Đỗ Anh Quân | Chưa có quan hệ, có 1 lời mời |
-| Võ Thanh Tùng | Đã bị khóa |
+Mở http://localhost:5173 → hệ thống tự chuyển về trang **Đăng nhập**. Đăng nhập bằng **tên đăng nhập hoặc số điện thoại** + mật khẩu.
 
-Mật khẩu: `matkhau123` (Admin: `admin123`) – dùng từ Giai đoạn 2.
+- Mật khẩu mọi tài khoản mẫu: `matkhau123`
+- Admin: `admin` / `admin123`
+- Mã OTP demo (Quên mật khẩu): `123456` – mã KHÔNG hiện trên giao diện.
+
+| Tên đăng nhập | SĐT | Họ tên | Quan hệ / tình huống thử |
+|---|---|---|---|
+| admin | – | Quản trị viên | Admin (mật khẩu `admin123`) |
+| lan.nguyen | 0905123456 | Nguyễn Thị Lan | Dạy |
+| minh.tran | 0935222333 | Trần Văn Minh | Dạy + Phụ huynh |
+| nam.le | 0914555666 | Lê Hoàng Nam | Dạy + Học + Phụ huynh |
+| giabao2011 | – | Trần Gia Bảo | Học, không có SĐT → Quên mật khẩu gửi mã tới phụ huynh (0935***333) |
+| thuha.pham | 0987111222 | Phạm Thu Hà | Phụ huynh 2 con |
+| anhquan | 0903777888 | Đỗ Anh Quân | Chưa có quan hệ, có 1 lời mời |
+| tung.vo | 0911000111 | Võ Thanh Tùng | Đã bị khóa → không đăng nhập được |
+
+Gợi ý thử:
+
+1. **Đăng nhập** sai mật khẩu, đăng nhập `tung.vo` (bị khóa), đăng nhập bằng SĐT `0905123456`.
+2. **Đăng ký** tài khoản mới (thử bỏ trống SĐT để thấy cảnh báo vàng, thử trùng `lan.nguyen`) → tự về Đăng nhập, điền sẵn tên đăng nhập.
+3. **Quên mật khẩu** với `lan.nguyen` (gửi SĐT của chính tài khoản) hoặc `giabao2011` (gửi SĐT phụ huynh), nhập mã `123456`, đặt mật khẩu mới.
+4. **Đăng xuất**: bấm avatar góc trên bên phải → Đăng xuất.
+5. **Thông tin cá nhân / Đổi mật khẩu**: menu bên trái mục "Tài khoản" hoặc menu avatar (Admin cũng có).
+
+Muốn đưa dữ liệu về ban đầu: mở DevTools (F12) → Application → Local Storage → xóa khóa `sogiasu_db` → tải lại trang.
