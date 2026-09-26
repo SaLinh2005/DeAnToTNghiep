@@ -6,6 +6,9 @@
 // Người thử hệ thống xem mã trong README (mục "Cách thử").
 export const DEMO_OTP = '123456'
 
+// Thông báo khi tài khoản bị khóa (dùng ở Đăng nhập và Quên mật khẩu)
+export const LOCKED_MESSAGE = 'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn.'
+
 // Giả lập thời gian chờ như khi gọi máy chủ (để hiện trạng thái loading)
 export function wait(ms = 500) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -29,7 +32,7 @@ export function checkLogin(users, identifier, password) {
     return { error: 'Tên đăng nhập/SĐT hoặc mật khẩu không đúng.' }
   }
   if (user.status === 'locked') {
-    return { error: 'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.' }
+    return { error: LOCKED_MESSAGE }
   }
   return { user }
 }

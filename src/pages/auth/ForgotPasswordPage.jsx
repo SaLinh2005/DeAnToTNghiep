@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { useData } from '../../context/DataContext'
-import { DEMO_OTP, findUserByLogin, findRecoveryPhone, maskPhone, wait } from '../../utils/auth'
+import { DEMO_OTP, LOCKED_MESSAGE, findUserByLogin, findRecoveryPhone, maskPhone, wait } from '../../utils/auth'
 import { validatePassword, validateConfirmPassword, hasErrors } from '../../utils/validation'
 import FormField from '../../components/common/FormField'
 import TextInput from '../../components/common/TextInput'
@@ -78,7 +78,7 @@ export default function ForgotPasswordPage() {
       return
     }
     if (found.status === 'locked') {
-      setFormError('Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.')
+      setFormError(LOCKED_MESSAGE)
       return
     }
     const phoneInfo = findRecoveryPhone(db, found)

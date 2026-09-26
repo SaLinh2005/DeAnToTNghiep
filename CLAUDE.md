@@ -14,6 +14,9 @@ Luôn trả lời người dùng bằng tiếng Việt, ngắn gọn, trực ti�
 - Kiểm tra nhất quán: Actor → Use Case → Business Rule → UI Flow → Chức năng.
 - Làm chức năng mới theo thứ tự: nghiệp vụ → luồng thao tác → UI → mock data → tương tác → kiểm tra quyền.
 - Làm từng giai đoạn một, không xây cả hệ thống cùng lúc.
+- Mỗi giai đoạn PHẢI cập nhật docs/business-rules.md theo đúng format hiện có:
+  bảng BR 4 cột (Mã | Use Case | Quy tắc | Màn hình áp dụng), bảng MSG 4 cột (Mã | Loại | Nội dung | Khi nào hiển thị),
+  mục "Trường dữ liệu các form" (Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra). Nội dung MSG khớp CHÍNH XÁC chữ trên giao diện.
 
 ## Công nghệ và cấu trúc
 
@@ -37,6 +40,21 @@ docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG
 ```
 
 Thêm bảng mock mới thì thêm vào initialData, không sửa cấu trúc bảng cũ khi chưa hỏi.
+
+## Use Case
+
+Tên UC dùng trong docs/business-rules.md (cột Use Case):
+- UC1 Quản lý tài khoản cá nhân (đăng nhập, đăng ký, quên mật khẩu, đăng xuất, thông tin cá nhân, đổi mật khẩu)
+- UC2 Xác nhận liên kết
+- UC3 Quản lý tài khoản người dùng (3.1 Khóa, 3.2 Mở khóa, 3.3 Tìm, 3.4 Xem tài khoản)
+- UC4 Quản lý lớp học (4.1 Tạo, 4.2 Xem, 4.3 Cập nhật, 4.4 Gỡ học sinh, 4.5 Thêm học sinh vào lớp, 4.6 Kết thúc lớp)
+- UC5 Quản lý thông tin học sinh (5.1 Thêm hồ sơ, 5.2 Xem hồ sơ, 5.3 Cập nhật hồ sơ, 5.4 Tạo lời mời liên kết)
+- UC6 (6.1 Xem lịch dạy, 6.2 Dời buổi, 6.3 Hủy lịch, 6.4 Thêm buổi học) – CHƯA CÓ TÊN UC
+- UC7 (7.1 Xem chi tiết buổi, 7.2 Cập nhật nội dung buổi, 7.3 Đăng tài liệu, 7.4 Xóa tài liệu) – CHƯA CÓ TÊN UC
+- UC8 (8.1 Điểm danh, 8.2 Cập nhật điểm danh) – CHƯA CÓ TÊN UC
+- UC9 (9.1 Tạo, 9.2 Đề xuất bằng AI, 9.3 Xem danh sách, 9.4 Cập nhật, 9.5 Xóa, 9.6 Giao, 9.7 Theo dõi nộp, 9.8 Chấm và nhận xét bài tập) – CHƯA CÓ TÊN UC
+- UC16 Gửi thông báo qua Zalo
+- UC10–UC15, UC17: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
 
 ## Actor
 
