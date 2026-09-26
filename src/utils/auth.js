@@ -73,7 +73,6 @@ export function createUser(form) {
     fullName: form.fullName.trim(),
     username: form.username.trim(),
     phone: form.phone.trim() || null,
-    email: form.email.trim() || null,
     password: form.password,
     isAdmin: false,
     status: 'active',

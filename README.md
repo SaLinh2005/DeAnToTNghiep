@@ -64,7 +64,6 @@ Gợi ý thử:
 | `/lien-ket/k7m2q9ta` | Link lớp Toán 9 (cô Lan) | `anhquan` | Xác nhận → tạo hồ sơ mới với cô Lan, vào lớp |
 | `/lien-ket/ph3dag5z` | Link phụ huynh của Nguyễn Hải Đăng | `thuha.pham` | Xác nhận → thêm 1 con |
 | `/lien-ket/k7m2q9ta` | Link lớp Toán 9 | `lan.nguyen` / `giabao2011` / `admin` | Bị chặn: gia sư của lớp / đã là học sinh / Admin |
-| `/lien-ket/oldc1abc` | Link cũ đã thay | bất kỳ | "Link không hợp lệ hoặc đã hết hiệu lực." |
 | `/lien-ket/z2n7c5mf` | Link lớp đã kết thúc | bất kỳ | "Link không hợp lệ hoặc đã hết hiệu lực." |
 
 Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link tham gia lớp"), tab Học sinh ("Link liên kết tài khoản") và trang chi tiết hồ sơ ("Link cho phụ huynh"). Dữ liệu lưu trong trình duyệt nên link chỉ mở được trên cùng máy, cùng trình duyệt.

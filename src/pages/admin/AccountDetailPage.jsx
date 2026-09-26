@@ -74,7 +74,6 @@ export default function AccountDetailPage() {
           <InfoRow label="Họ tên">{user.fullName}</InfoRow>
           <InfoRow label="Tên đăng nhập">{user.username}</InfoRow>
           <InfoRow label="Số điện thoại"><OrEmpty value={user.phone} /></InfoRow>
-          <InfoRow label="Email"><OrEmpty value={user.email} /></InfoRow>
           <InfoRow label="Ngày tạo">{formatDate(user.createdAt)}</InfoRow>
           <InfoRow label="Trạng thái"><AccountStatusBadge status={user.status} /></InfoRow>
         </dl>

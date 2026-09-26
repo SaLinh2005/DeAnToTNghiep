@@ -128,6 +128,18 @@ export default function ClassDetailPage() {
           <InfoRow label="Ngày bắt đầu" value={formatDate(classItem.startDate)} />
           <InfoRow label="Kết thúc dự kiến" value={classItem.expectedEndDate ? formatDate(classItem.expectedEndDate) : null} />
           {!isActive && <InfoRow label="Ngày kết thúc" value={formatDate(classItem.endDate)} />}
+          <InfoRow label="Link học online">
+            {classItem.onlineLink ? (
+              <a
+                href={classItem.onlineLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="break-all text-brand-700 hover:underline"
+              >
+                {classItem.onlineLink}
+              </a>
+            ) : null}
+          </InfoRow>
           <InfoRow label="Ghi chú" value={classItem.note} />
         </dl>
       </Card>

@@ -29,9 +29,9 @@ src/utils/storage.js        LocalStorage
 src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent }; getChildren(db, parentUserId) -> danh sách con
 src/utils/format.js         formatDate, todayISO, normalizeText, formatMoney, formatFee, dayLabel, formatSchedule
 src/utils/classes.js        Kiểm tra lịch cố định, trùng lịch, trạng thái học sinh trong lớp
-src/utils/inviteLinks.js    Link liên kết: tạo mã, tạo link mới, kiểm tra link, xác nhận link, nội dung tin nhắn
+src/utils/inviteLinks.js    Link liên kết: tạo mã, tạo link (1 lần), kiểm tra link, xác nhận link, nội dung tin nhắn
 src/utils/zalo.js           createZaloMessage (bản ghi bảng zaloMessages)
-src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, email)
+src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
 src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, Badge, Card, PageHeader,
@@ -77,7 +77,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 
 ## Tài khoản
 
-- Đăng ký: bắt buộc Họ tên, Tên đăng nhập (duy nhất), Mật khẩu (≥ 8 ký tự, có chữ và số). SĐT và Email KHÔNG bắt buộc (nếu nhập phải đúng định dạng; SĐT 10 số, bắt đầu bằng 0).
+- Đăng ký: bắt buộc Họ tên, Tên đăng nhập (duy nhất), Mật khẩu (≥ 8 ký tự, có chữ và số). SĐT KHÔNG bắt buộc (nếu nhập: 10 số, bắt đầu bằng 0, không trùng). Tài khoản KHÔNG có Email.
 - Không nhập SĐT → nhắc: sau này chỉ khôi phục mật khẩu qua phụ huynh đã liên kết.
 - Đăng nhập: tên đăng nhập HOẶC SĐT + mật khẩu. Tài khoản bị khóa không đăng nhập được.
 - Quên mật khẩu: OTP mô phỏng gửi về SĐT của tài khoản; không có SĐT → gửi SĐT phụ huynh đã liên kết; không có cả hai → báo không thể khôi phục. KHÔNG hiện mã OTP trên giao diện (chỉ hiện SĐT đã che, vd 0935***333); mã demo cố định 123456 = DEMO_OTP trong utils/auth.js, ghi trong README.
@@ -91,7 +91,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
   + Link lớp: mỗi lớp 1 link chung cho học sinh mới. Bấm Xác nhận → dùng lại hồ sơ của tài khoản với gia sư đó (nếu có), chưa có thì tạo hồ sơ mới từ tài khoản; vào lớp ngay.
   + Link hồ sơ: mỗi hồ sơ chưa liên kết tài khoản có 1 link riêng, để gắn tài khoản vào đúng hồ sơ cũ. Tài khoản xem được mọi lớp đang học của hồ sơ.
   + Link phụ huynh: mỗi hồ sơ có 1 link cho phụ huynh. Một phụ huynh liên kết được nhiều con; một hồ sơ có nhiều phụ huynh.
-  + Link dùng nhiều lần, không hết hạn. Gia sư bấm "Tạo link mới" thì link cũ mất hiệu lực. Link lớp của lớp đã kết thúc không dùng được.
+  + Mỗi lớp / hồ sơ chỉ có 1 link, dùng nhiều lần, không hết hạn, KHÔNG có chức năng tạo lại link. Link lớp của lớp đã kết thúc không dùng được.
   + Người mở link phải đăng nhập (hoặc đăng ký rồi đăng nhập) và bấm Xác nhận. Admin không dùng được link.
 - Học sinh đã liên kết (hồ sơ có userId) → xem được dữ liệu các lớp đang học của hồ sơ đó. Phụ huynh đã liên kết → xem được dữ liệu của con.
 - "Con của tôi": các hồ sơ gắn cùng 1 tài khoản học sinh gộp thành 1 con; hồ sơ chưa có tài khoản thì mỗi hồ sơ là 1 con.
@@ -103,6 +103,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - KHÔNG có chức năng xóa lớp và xóa hồ sơ học sinh.
 - Form lớp: tên, môn, hình thức học phí, mức phí, quy tắc tính phí, ngày bắt đầu, ngày kết thúc dự kiến, LỊCH CỐ ĐỊNH (chọn thứ + giờ cụ thể).
   KHÔNG có loại lớp 1-1/ghép: lớp thêm bao nhiêu học sinh cũng được.
+- Link học online (không bắt buộc): gia sư dán link Google Meet/Zoom... khi tạo/sửa lớp, cho học sinh học online. Học sinh/phụ huynh xem link này ở màn hình lớp của mình (GĐ5c).
 - Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ → không cho lưu (kiểm tra cả khi mở lại lớp).
 - Màn hình Lịch: dời, hủy, thêm buổi học bù, xem lịch dạy tổng hợp các lớp. (Không thiết lập lịch cố định ở đây.)
 - Học sinh/Phụ huynh chỉ xem lịch trong phạm vi của mình (có buổi dời/hủy/bù).

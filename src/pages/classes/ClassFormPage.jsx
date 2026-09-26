@@ -6,7 +6,7 @@ import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
-import { hasErrors } from '../../utils/validation'
+import { hasErrors, validateOnlineLink } from '../../utils/validation'
 import { formatNumber, formatMoney, FEE_TYPES, WEEK_DAYS, dayLabel, sortSchedule, todayISO } from '../../utils/format'
 import {
   CLASS_NAME_MAX, ABSENCE_MODES, DEFAULT_FEE_RULES, validateScheduleRows, findScheduleConflict,
@@ -37,6 +37,7 @@ function formFromClass(classItem) {
       feeAmount: '',
       startDate: todayISO(),
       expectedEndDate: '',
+      onlineLink: '',
       note: '',
       schedule: [{ ...emptyRow }],
       excusedMode: DEFAULT_FEE_RULES.excused.mode,
@@ -53,6 +54,7 @@ function formFromClass(classItem) {
     feeAmount: String(classItem.feeAmount),
     startDate: classItem.startDate,
     expectedEndDate: classItem.expectedEndDate || '',
+    onlineLink: classItem.onlineLink || '',
     note: classItem.note || '',
     schedule: sortSchedule(classItem.schedule).map((s) => ({ day: String(s.day), start: s.start, end: s.end })),
     excusedMode: rules.excused.mode,
@@ -183,6 +185,7 @@ export default function ClassFormPage() {
         form.expectedEndDate && form.startDate && form.expectedEndDate < form.startDate
           ? 'Ngày kết thúc dự kiến phải từ ngày bắt đầu trở đi.'
           : '',
+      onlineLink: validateOnlineLink(form.onlineLink),
       schedule: form.schedule.length === 0 ? 'Vui lòng thêm ít nhất 1 buổi trong lịch cố định.' : '',
       excusedLimit: form.feeType === 'per_session' ? validateLimit(form.excusedMode, form.excusedLimit) : '',
       unexcusedLimit: form.feeType === 'per_session' ? validateLimit(form.unexcusedMode, form.unexcusedLimit) : '',
@@ -222,6 +225,7 @@ export default function ClassFormPage() {
       schedule,
       startDate: form.startDate,
       expectedEndDate: form.expectedEndDate || null,
+      onlineLink: form.onlineLink.trim() || null,
       note: form.note.trim() || null,
     }
 
@@ -292,6 +296,22 @@ export default function ClassFormPage() {
                 />
               </FormField>
             </div>
+            <FormField
+              label="Link học online"
+              htmlFor="onlineLink"
+              error={errors.onlineLink}
+              hint="Dành cho học sinh học online (Google Meet, Zoom...). Bỏ trống nếu chỉ học trực tiếp."
+            >
+              <TextInput
+                id="onlineLink"
+                name="onlineLink"
+                type="url"
+                value={form.onlineLink}
+                onChange={handleChange}
+                error={errors.onlineLink}
+                placeholder="vd: https://meet.google.com/abc-defg-hij"
+              />
+            </FormField>
             <FormField label="Ghi chú" htmlFor="note">
               <TextArea id="note" name="note" value={form.note} onChange={handleChange} placeholder="vd: Học tại nhà cô Lan" />
             </FormField>

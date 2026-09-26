@@ -1,5 +1,5 @@
 // UC3 – Quản lý tài khoản người dùng (chỉ Admin): Danh sách tài khoản
-// - Tìm kiếm theo họ tên, tên đăng nhập, SĐT, email (không phân biệt hoa thường, bỏ dấu)
+// - Tìm kiếm theo họ tên, tên đăng nhập, SĐT (không phân biệt hoa thường, bỏ dấu)
 // - Lọc trạng thái (đọc từ đường dẫn ?status=active|locked để trang Tổng quan mở sẵn bộ lọc)
 // - Phân trang 10 tài khoản/trang
 // - Máy tính: dạng bảng. Điện thoại (< 768px): dạng thẻ.
@@ -30,7 +30,7 @@ function OrEmpty({ value }) {
 // Kiểm tra 1 tài khoản có khớp từ khóa tìm kiếm không
 function matchKeyword(user, keyword) {
   if (!keyword) return true
-  const fields = [user.fullName, user.username, user.phone, user.email]
+  const fields = [user.fullName, user.username, user.phone]
   return fields.some((field) => normalizeText(field).includes(keyword))
 }
 
@@ -102,7 +102,7 @@ export default function AccountListPage() {
           <TextInput
             value={search}
             onChange={handleSearchChange}
-            placeholder="Tìm họ tên, tên đăng nhập, SĐT, email"
+            placeholder="Tìm họ tên, tên đăng nhập, SĐT"
             className="pl-9"
             aria-label="Tìm kiếm tài khoản"
           />
@@ -141,7 +141,6 @@ export default function AccountListPage() {
                   <th className="px-4 py-3">Họ tên</th>
                   <th className="px-4 py-3">Tên đăng nhập</th>
                   <th className="px-4 py-3">SĐT</th>
-                  <th className="px-4 py-3">Email</th>
                   <th className="px-4 py-3">Ngày tạo</th>
                   <th className="px-4 py-3">Trạng thái</th>
                   <th className="px-4 py-3 text-right">Thao tác</th>
@@ -153,7 +152,6 @@ export default function AccountListPage() {
                     <td className="px-4 py-3 font-medium">{u.fullName}</td>
                     <td className="px-4 py-3 text-slate-600">{u.username}</td>
                     <td className="px-4 py-3"><OrEmpty value={u.phone} /></td>
-                    <td className="px-4 py-3"><OrEmpty value={u.email} /></td>
                     <td className="px-4 py-3 whitespace-nowrap">{formatDate(u.createdAt)}</td>
                     <td className="px-4 py-3"><AccountStatusBadge status={u.status} /></td>
                     <td className="px-4 py-3">
@@ -187,8 +185,6 @@ export default function AccountListPage() {
                 <dl className="mt-3 grid grid-cols-[5rem_1fr] gap-x-2 gap-y-1 text-sm">
                   <dt className="text-slate-500">SĐT</dt>
                   <dd className="truncate"><OrEmpty value={u.phone} /></dd>
-                  <dt className="text-slate-500">Email</dt>
-                  <dd className="truncate"><OrEmpty value={u.email} /></dd>
                   <dt className="text-slate-500">Ngày tạo</dt>
                   <dd>{formatDate(u.createdAt)}</dd>
                 </dl>

@@ -1,7 +1,7 @@
 // Trang Thông tin cá nhân – dùng chung cho người dùng thường (/tai-khoan)
 // và Admin (/admin/tai-khoan-ca-nhan).
-// - Chế độ xem: hiện Họ tên, Tên đăng nhập, SĐT, Email, Ngày tạo tài khoản
-// - Bấm "Chỉnh sửa": sửa Họ tên, SĐT, Email (Tên đăng nhập KHÔNG được sửa)
+// - Chế độ xem: hiện Họ tên, Tên đăng nhập, SĐT, Ngày tạo tài khoản
+// - Bấm "Chỉnh sửa": sửa Họ tên, SĐT (Tên đăng nhập KHÔNG được sửa)
 import { useState } from 'react'
 import { Pencil } from 'lucide-react'
 import { useData } from '../../context/DataContext'
@@ -10,7 +10,7 @@ import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
 import { formatDate } from '../../utils/format'
 import {
-  validateFullName, validatePhone, validateEmail, hasErrors, FULL_NAME_MAX,
+  validateFullName, validatePhone, hasErrors, FULL_NAME_MAX,
 } from '../../utils/validation'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
@@ -24,7 +24,6 @@ function formFromUser(user) {
   return {
     fullName: user.fullName,
     phone: user.phone || '',
-    email: user.email || '',
   }
 }
 
@@ -77,7 +76,6 @@ export default function ProfilePage() {
     const newErrors = {
       fullName: validateFullName(form.fullName),
       phone: validatePhone(form.phone, db.users, currentUser.id),
-      email: validateEmail(form.email, db.users, currentUser.id),
     }
     setErrors(newErrors)
     if (hasErrors(newErrors)) return
@@ -92,7 +90,6 @@ export default function ProfilePage() {
               ...u,
               fullName: form.fullName.trim(),
               phone: form.phone.trim() || null, // đổi SĐT không cần OTP
-              email: form.email.trim() || null,
             }
           : u
       ),
@@ -123,7 +120,6 @@ export default function ProfilePage() {
             <InfoRow label="Họ tên" value={currentUser.fullName} />
             <InfoRow label="Tên đăng nhập" value={currentUser.username} note="Tên đăng nhập không thể thay đổi." />
             <InfoRow label="Số điện thoại" value={currentUser.phone} />
-            <InfoRow label="Email" value={currentUser.email} />
             <InfoRow label="Ngày tạo tài khoản" value={formatDate(currentUser.createdAt)} />
           </dl>
         ) : (
@@ -145,32 +141,19 @@ export default function ProfilePage() {
               <TextInput id="username" value={currentUser.username} disabled />
             </FormField>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <FormField label="Số điện thoại" htmlFor="phone" error={errors.phone}>
-                <TextInput
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  inputMode="numeric"
-                  value={form.phone}
-                  onChange={handleChange}
-                  error={errors.phone}
-                  maxLength={10}
-                  placeholder="vd: 0905123456"
-                />
-              </FormField>
-              <FormField label="Email" htmlFor="email" error={errors.email}>
-                <TextInput
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  error={errors.email}
-                  placeholder="vd: an@gmail.com"
-                />
-              </FormField>
-            </div>
+            <FormField label="Số điện thoại" htmlFor="phone" error={errors.phone}>
+              <TextInput
+                id="phone"
+                name="phone"
+                type="tel"
+                inputMode="numeric"
+                value={form.phone}
+                onChange={handleChange}
+                error={errors.phone}
+                maxLength={10}
+                placeholder="vd: 0905123456"
+              />
+            </FormField>
 
             {!form.phone.trim() && (
               <Alert type="warning">

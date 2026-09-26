@@ -5,7 +5,7 @@ import { useData } from '../../context/DataContext'
 import { createUser, wait } from '../../utils/auth'
 import {
   validateFullName, validateUsername, validatePassword, validateConfirmPassword,
-  validatePhone, validateEmail, hasErrors, FULL_NAME_MAX,
+  validatePhone, hasErrors, FULL_NAME_MAX,
 } from '../../utils/validation'
 import FormField from '../../components/common/FormField'
 import TextInput from '../../components/common/TextInput'
@@ -17,7 +17,6 @@ const emptyForm = {
   fullName: '',
   username: '',
   phone: '',
-  email: '',
   password: '',
   confirmPassword: '',
 }
@@ -48,7 +47,6 @@ export default function RegisterPage() {
       fullName: validateFullName(form.fullName),
       username: validateUsername(form.username, db.users),
       phone: validatePhone(form.phone, db.users),
-      email: validateEmail(form.email, db.users),
       password: validatePassword(form.password),
       confirmPassword: validateConfirmPassword(form.password, form.confirmPassword),
     }
@@ -113,35 +111,20 @@ export default function RegisterPage() {
           />
         </FormField>
 
-        {/* SĐT và Email không bắt buộc: xếp 2 cột trên màn hình rộng */}
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Số điện thoại" htmlFor="phone" error={errors.phone}>
-            <TextInput
-              id="phone"
-              name="phone"
-              type="tel"
-              inputMode="numeric"
-              value={form.phone}
-              onChange={handleChange}
-              error={errors.phone}
-              maxLength={10}
-              placeholder="vd: 0905123456"
-              autoComplete="tel"
-            />
-          </FormField>
-          <FormField label="Email" htmlFor="email" error={errors.email}>
-            <TextInput
-              id="email"
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={handleChange}
-              error={errors.email}
-              placeholder="vd: an@gmail.com"
-              autoComplete="email"
-            />
-          </FormField>
-        </div>
+        <FormField label="Số điện thoại" htmlFor="phone" error={errors.phone}>
+          <TextInput
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="numeric"
+            value={form.phone}
+            onChange={handleChange}
+            error={errors.phone}
+            maxLength={10}
+            placeholder="vd: 0905123456"
+            autoComplete="tel"
+          />
+        </FormField>
 
         {!form.phone.trim() && (
           <Alert type="warning">

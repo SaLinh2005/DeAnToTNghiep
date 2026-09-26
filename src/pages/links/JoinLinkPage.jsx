@@ -38,7 +38,7 @@ export default function JoinLinkPage() {
         <Link2Off size={40} className="mx-auto text-slate-400" />
         <h1 className="mt-4 text-xl font-semibold">Không mở được link</h1>
         <Alert type="error" className="mt-4 text-left">{info.error}</Alert>
-        <p className="mt-3 text-sm text-slate-500">Vui lòng liên hệ gia sư để nhận link mới.</p>
+        <p className="mt-3 text-sm text-slate-500">Vui lòng liên hệ gia sư để được gửi lại link đúng.</p>
         <Button className="mt-6" onClick={() => navigate(homePath)}>Về trang chủ</Button>
       </div>
     )

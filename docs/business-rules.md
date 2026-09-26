@@ -31,9 +31,9 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-CHUNG-03 | Tất cả | Vào trang của nhóm menu mà tài khoản không có quan hệ tương ứng (Dạy học / Học tập / Con của tôi) → hiện trang 403 (MSG-CHUNG-01). Người dùng thường vào trang Admin → trang 403. | Trang 403 |
 | BR-CHUNG-04 | Tất cả | Admin có giao diện riêng (`/admin/...`), chỉ có menu quản trị và tài khoản cá nhân; không có nút "Tạo lớp". Admin vào trang của người dùng thường → tự chuyển về `/admin`. | Toàn bộ khu vực `/admin` |
 | BR-CHUNG-05 | Tất cả | Trường không bắt buộc bỏ trống → lưu `null` và hiển thị "Chưa cập nhật". | Thông tin cá nhân, Quản lý tài khoản (danh sách, chi tiết), Chi tiết lớp, Danh sách / Chi tiết hồ sơ học sinh |
-| BR-CHUNG-06 | Tất cả | Trường không bắt buộc nếu có nhập vẫn phải đúng định dạng (vd SĐT, Email). | Mọi form có trường không bắt buộc |
+| BR-CHUNG-06 | Tất cả | Trường không bắt buộc nếu có nhập vẫn phải đúng định dạng (vd SĐT, Năm sinh, Link học online). | Mọi form có trường không bắt buộc |
 | BR-CHUNG-07 | Tất cả | Đường dẫn không tồn tại → trang không tìm thấy (MSG-CHUNG-02). | Trang 404 |
-| BR-CHUNG-08 | Tất cả | Không có chức năng xóa lớp, xóa hồ sơ học sinh. "Gỡ" / "Kết thúc" chỉ đổi trạng thái, không xóa dữ liệu. Muốn vô hiệu link thì "Tạo link mới". | Lớp học, Hồ sơ học sinh, Link liên kết |
+| BR-CHUNG-08 | Tất cả | Không có chức năng xóa lớp, xóa hồ sơ học sinh. "Gỡ" / "Kết thúc" chỉ đổi trạng thái, không xóa dữ liệu. | Lớp học, Hồ sơ học sinh, Link liên kết |
 | BR-CHUNG-09 | Tất cả | Truy cập bản ghi (lớp, hồ sơ học sinh) của người khác qua đường dẫn → hiện "không tìm thấy" ngay trong giao diện (không lộ dữ liệu). | Chi tiết / Sửa lớp, Chi tiết / Sửa hồ sơ học sinh |
 
 ### 1.2. BR-TK – Tài khoản
@@ -44,13 +44,13 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-TK-02 | UC1 Quản lý tài khoản cá nhân | Tên đăng nhập bắt buộc, 4–30 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm, gạch dưới; không trùng. Không được sửa sau khi tạo. | Đăng ký, Thông tin cá nhân (chỉ hiển thị) |
 | BR-TK-03 | UC1 Quản lý tài khoản cá nhân | Mật khẩu ≥ 8 ký tự, có cả chữ và số. Nhập lại mật khẩu phải khớp. | Đăng ký, Quên mật khẩu (bước 3), Đổi mật khẩu |
 | BR-TK-04 | UC1 Quản lý tài khoản cá nhân | SĐT không bắt buộc; nếu nhập: 10 số, bắt đầu bằng 0, không trùng tài khoản khác. | Đăng ký, Thông tin cá nhân |
-| BR-TK-05 | UC1 Quản lý tài khoản cá nhân | Email không bắt buộc; nếu nhập: đúng định dạng, không trùng tài khoản khác (không phân biệt hoa thường). | Đăng ký, Thông tin cá nhân |
+| BR-TK-05 | UC1 Quản lý tài khoản cá nhân | Tài khoản KHÔNG có Email (đã bỏ). Thông tin tài khoản gồm: Họ tên, Tên đăng nhập, SĐT, Mật khẩu. | Đăng ký, Thông tin cá nhân, Quản lý tài khoản (Admin) |
 | BR-TK-06 | UC1 Quản lý tài khoản cá nhân | Bỏ trống SĐT → hiện cảnh báo vàng MSG-TK-06. | Đăng ký, Thông tin cá nhân (chế độ sửa) |
 | BR-TK-07 | UC1 Quản lý tài khoản cá nhân | Đăng nhập bằng tên đăng nhập HOẶC SĐT + mật khẩu. Đang mở link liên kết `/lien-ket/<mã>` → đăng nhập (hoặc đăng ký rồi đăng nhập) xong quay lại ĐÚNG link đó (mọi tài khoản). Đang mở 1 trang bên trong khác → quay lại trang đó nếu thuộc đúng khu vực của tài khoản. Còn lại: Admin vào `/admin`, người dùng thường vào `/`. | Đăng nhập (`/dang-nhap`), Đăng ký (`/dang-ky`) |
 | BR-TK-08 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa không đăng nhập được và không khôi phục mật khẩu được (MSG-TK-02). | Đăng nhập, Quên mật khẩu |
 | BR-TK-09 | UC1 Quản lý tài khoản cá nhân | Quên mật khẩu: mã gửi về SĐT tài khoản; không có → SĐT phụ huynh đã liên kết; không có cả hai → không thể khôi phục (MSG-TK-10). | Quên mật khẩu (`/quen-mat-khau`) |
 | BR-TK-10 | UC1 Quản lý tài khoản cá nhân | Mã OTP mô phỏng KHÔNG hiện trên giao diện; chỉ hiện SĐT đã che (vd `0935***333`). Mã demo cố định `123456`. "Gửi lại mã" chỉ hiện thông báo. | Quên mật khẩu (bước 2) |
-| BR-TK-11 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Sửa Họ tên, SĐT, Email theo BR-TK-01, 04, 05; kiểm tra trùng bỏ qua chính tài khoản đang sửa. Đổi SĐT không cần OTP. "Hủy" trả lại giá trị cũ. | Thông tin cá nhân: `/tai-khoan` (người dùng thường), `/admin/tai-khoan-ca-nhan` (Admin) |
+| BR-TK-11 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Sửa Họ tên, SĐT theo BR-TK-01, 04; kiểm tra trùng bỏ qua chính tài khoản đang sửa. Đổi SĐT không cần OTP. "Hủy" trả lại giá trị cũ. | Thông tin cá nhân: `/tai-khoan` (người dùng thường), `/admin/tai-khoan-ca-nhan` (Admin) |
 | BR-TK-12 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Mật khẩu hiện tại phải đúng; mật khẩu mới theo BR-TK-03 và khác mật khẩu hiện tại. Đổi xong vẫn giữ đăng nhập, xóa trắng form. | Đổi mật khẩu: `/doi-mat-khau` (người dùng thường), `/admin/doi-mat-khau` (Admin) |
 | BR-TK-13 | UC1 Quản lý tài khoản cá nhân | Chưa đăng nhập → không vào được trang bên trong (chuyển về `/dang-nhap`, hiện MSG-TK-32 và ghi nhớ trang đang mở – BR-TK-07). Đã đăng nhập → không vào lại trang Đăng nhập/Đăng ký/Quên mật khẩu (chuyển vào trong). | Mọi trang |
 | BR-TK-14 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa trong lúc đang đăng nhập → coi như đã đăng xuất (kể cả ở tab trình duyệt khác). | Mọi trang bên trong |
@@ -61,10 +61,10 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | Mã | Use Case | Quy tắc | Màn hình áp dụng |
 |---|---|---|---|
 | BR-QT-01 | UC3 Quản lý tài khoản người dùng | Chỉ Admin truy cập được. Tài khoản Admin do hệ thống tạo sẵn, không đăng ký được. | Khu vực `/admin` |
-| BR-QT-02 | UC3 Quản lý tài khoản người dùng | Danh sách hiện mọi tài khoản trừ Admin, mới tạo xếp trước. Cột: Họ tên, Tên đăng nhập, SĐT, Email, Ngày tạo, Trạng thái, Thao tác. SĐT/Email trống hiện "Chưa cập nhật". Máy tính: bảng; điện thoại (< 768px): thẻ. | Quản lý tài khoản (`/admin/tai-khoan`) |
-| BR-QT-03 | UC3 Quản lý tài khoản người dùng | Tìm kiếm theo họ tên, tên đăng nhập, SĐT, email; không phân biệt hoa thường, bỏ dấu tiếng Việt khi so sánh. | Quản lý tài khoản |
+| BR-QT-02 | UC3 Quản lý tài khoản người dùng | Danh sách hiện mọi tài khoản trừ Admin, mới tạo xếp trước. Cột: Họ tên, Tên đăng nhập, SĐT, Ngày tạo, Trạng thái, Thao tác. SĐT trống hiện "Chưa cập nhật". Máy tính: bảng; điện thoại (< 768px): thẻ. | Quản lý tài khoản (`/admin/tai-khoan`) |
+| BR-QT-03 | UC3 Quản lý tài khoản người dùng | Tìm kiếm theo họ tên, tên đăng nhập, SĐT; không phân biệt hoa thường, bỏ dấu tiếng Việt khi so sánh. | Quản lý tài khoản |
 | BR-QT-04 | UC3 Quản lý tài khoản người dùng | Lọc trạng thái: Tất cả / Đang hoạt động / Đã khóa. Phân trang 10 tài khoản/trang. | Quản lý tài khoản |
-| BR-QT-05 | UC3 Quản lý tài khoản người dùng | Chi tiết chỉ hiện thông tin tài khoản (Họ tên, Tên đăng nhập, SĐT, Email, Ngày tạo, Trạng thái). Admin KHÔNG xem dữ liệu nghiệp vụ (lớp học, học sinh, học phí...). | Chi tiết tài khoản (`/admin/tai-khoan/:id`) |
+| BR-QT-05 | UC3 Quản lý tài khoản người dùng | Chi tiết chỉ hiện thông tin tài khoản (Họ tên, Tên đăng nhập, SĐT, Ngày tạo, Trạng thái). Admin KHÔNG xem dữ liệu nghiệp vụ (lớp học, học sinh, học phí...). | Chi tiết tài khoản (`/admin/tai-khoan/:id`) |
 | BR-QT-06 | UC3 Quản lý tài khoản người dùng | Mã tài khoản không tồn tại hoặc là tài khoản Admin → hiện "không tìm thấy" (MSG-QT-06). | Chi tiết tài khoản |
 | BR-QT-07 | UC3 Quản lý tài khoản người dùng | Khóa/Mở khóa phải qua hộp xác nhận. Làm được ở cả danh sách và trang chi tiết. | Quản lý tài khoản, Chi tiết tài khoản |
 | BR-QT-08 | UC3 Quản lý tài khoản người dùng | Khóa là khóa toàn bộ tài khoản (mọi quan hệ dạy/học/phụ huynh). Chỉ đổi trạng thái, KHÔNG xóa dữ liệu lớp học, học sinh... | Quản lý tài khoản, Chi tiết tài khoản |
@@ -78,9 +78,10 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-LH-01 | UC4 Quản lý lớp học | Mọi người dùng thường tạo được lớp (nút "Tạo lớp" luôn hiện). Tạo lớp đầu tiên → menu "Dạy học" tự hiện. Tạo lớp xong tự tạo "Link tham gia lớp". | Tạo lớp (`/tao-lop`) |
 | BR-LH-02 | UC4 Quản lý lớp học | Gia sư chỉ xem/sửa lớp do mình tạo. Lớp của gia sư khác → "không tìm thấy" (MSG-LH-12). | Danh sách, Chi tiết, Sửa lớp |
 | BR-LH-03 | UC4 Quản lý lớp học | KHÔNG có loại lớp 1-1 / lớp ghép; lớp thêm bao nhiêu học sinh cũng được. | Tạo / Sửa lớp |
-| BR-LH-04 | UC4 Quản lý lớp học | Bắt buộc: Tên lớp (tối đa 100 ký tự), Môn, Hình thức học phí, Mức phí, Ngày bắt đầu, Lịch cố định. Không bắt buộc: Ngày kết thúc dự kiến, Ghi chú. | Tạo / Sửa lớp |
+| BR-LH-04 | UC4 Quản lý lớp học | Bắt buộc: Tên lớp (tối đa 100 ký tự), Môn, Hình thức học phí, Mức phí, Ngày bắt đầu, Lịch cố định. Không bắt buộc: Ngày kết thúc dự kiến, Link học online, Ghi chú. | Tạo / Sửa lớp |
 | BR-LH-05 | UC4 Quản lý lớp học | Hình thức học phí: Theo buổi / Theo tháng / Theo khóa. Mức phí là số nguyên ≥ 0, hiển thị dạng `150.000đ`. | Tạo / Sửa lớp, Danh sách lớp, Chi tiết lớp |
 | BR-LH-06 | UC4 Quản lý lớp học | Ngày kết thúc dự kiến (nếu nhập) phải ≥ ngày bắt đầu. | Tạo / Sửa lớp |
+| BR-LH-17 | UC4 Quản lý lớp học | Link học online (Google Meet, Zoom...) dành cho học sinh học online: không bắt buộc, chỉ cần dán đường link; nếu nhập phải bắt đầu bằng `http://` hoặc `https://`, không có khoảng trắng. Hiện ở chi tiết lớp dạng link bấm được (mở tab mới). | Tạo / Sửa lớp, Chi tiết lớp |
 | BR-LH-07 | UC4 Quản lý lớp học | Lịch cố định: ít nhất 1 dòng; mỗi dòng gồm Thứ (Thứ 2 … Chủ nhật) + Giờ bắt đầu + Giờ kết thúc; giờ kết thúc phải sau giờ bắt đầu; các dòng trong cùng lớp không trùng giờ. | Tạo / Sửa lớp |
 | BR-LH-08 | UC4 Quản lý lớp học | Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ (cùng thứ và khoảng giờ giao nhau; giờ kết thúc lớp này = giờ bắt đầu lớp kia thì không tính là trùng). Trùng → báo lỗi MSG-LH-09, không lưu. | Tạo / Sửa lớp, Mở lại lớp |
 | BR-LH-09 | UC4 Quản lý lớp học | Quy tắc tính phí khi vắng CHỈ hiện và CHỈ lưu khi hình thức là "Theo buổi". Vắng có phép và Vắng không phép, mỗi loại chọn: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N nguyên 1–31, ô N chỉ hiện khi chọn lựa chọn này). Mặc định: Vắng có phép = Không tính, Vắng không phép = Luôn tính. | Tạo / Sửa lớp, Chi tiết lớp |
@@ -111,12 +112,12 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 |---|---|---|---|
 | BR-LK-01 | UC5 Quản lý thông tin học sinh | Liên kết CHỈ bằng link. KHÔNG có mời bằng tên đăng nhập/SĐT, KHÔNG có mục "Lời mời liên kết", KHÔNG có icon thư trên header. | Toàn hệ thống |
 | BR-LK-02 | UC5 Quản lý thông tin học sinh | Có 3 loại link: Link lớp (mỗi lớp 1 link chung cho học sinh mới), Link hồ sơ (mỗi hồ sơ chưa liên kết tài khoản 1 link riêng), Link phụ huynh (mỗi hồ sơ 1 link cho phụ huynh). Đường dẫn dạng `/lien-ket/<mã 8 ký tự>`. | Chi tiết lớp, Tab Học sinh, Chi tiết hồ sơ |
-| BR-LK-03 | UC5 Quản lý thông tin học sinh | Link dùng nhiều lần, không hết hạn. "Tạo link mới" phải qua hộp xác nhận → link cũ mất hiệu lực ngay. | Khu vực link (lớp, hồ sơ, phụ huynh) |
-| BR-LK-04 | UC5 Quản lý thông tin học sinh | Mỗi khu vực link có: ô hiện link, nút "Sao chép link", "Gửi qua Zalo" (BR-ZL), "Tạo link mới". Chưa có link thì có nút "Tạo link". | Khu vực link |
+| BR-LK-03 | UC5 Quản lý thông tin học sinh | Mỗi lớp / hồ sơ chỉ có 1 link, dùng nhiều lần, không hết hạn, KHÔNG có chức năng tạo lại link. Link được tự tạo khi tạo lớp / tạo hồ sơ (dữ liệu cũ chưa có link thì có nút "Tạo link" để tạo 1 lần). Link hồ sơ tự hết tác dụng sau khi hồ sơ đã gắn tài khoản. | Khu vực link (lớp, hồ sơ, phụ huynh) |
+| BR-LK-04 | UC5 Quản lý thông tin học sinh | Mỗi khu vực link có: ô hiện link, nút "Sao chép link", "Gửi qua Zalo" (BR-ZL). | Khu vực link |
 | BR-LK-05 | UC2 Xác nhận liên kết | Link lớp: hiện "`<Gia sư>` mời bạn tham gia lớp `<tên lớp>`" + môn, lịch. Chặn khi: chính gia sư của lớp mở; tài khoản đã là học sinh đang học lớp này. Xác nhận → dùng lại hồ sơ của tài khoản với gia sư này (nếu có), chưa có thì tạo hồ sơ mới từ tài khoản (họ tên, SĐT); đang bị gỡ khỏi lớp thì thêm lại; chưa ở trong lớp thì thêm vào. Chuyển tới "Lớp tôi học"; menu "Học tập" tự hiện. | Mở link (`/lien-ket/:code`) |
 | BR-LK-06 | UC2 Xác nhận liên kết | Link hồ sơ: hiện "`<Gia sư>` mời bạn liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>`" + các lớp đang học của hồ sơ. Chặn khi: chính gia sư mở; hồ sơ đã liên kết (với tài khoản này hoặc tài khoản khác); tài khoản đã có hồ sơ khác với gia sư này. Xác nhận → gắn tài khoản vào hồ sơ, link hồ sơ tự hết hiệu lực; tài khoản xem được mọi lớp đang học của hồ sơ. | Mở link |
 | BR-LK-07 | UC2 Xác nhận liên kết | Link phụ huynh: hiện "Liên kết để theo dõi việc học của `<tên học sinh>` (gia sư `<tên>`)". Chặn khi: tài khoản chính là học sinh của hồ sơ; đã liên kết với hồ sơ này rồi. Xác nhận → thêm liên kết phụ huynh – học sinh; menu "Con của tôi" tự hiện. | Mở link |
-| BR-LK-08 | UC2 Xác nhận liên kết | Link không tồn tại / đã bị thay bằng link mới / link lớp của lớp đã kết thúc → MSG-LK-01. Tài khoản Admin mở link → MSG-LK-02 (không dùng được). | Mở link |
+| BR-LK-08 | UC2 Xác nhận liên kết | Link không tồn tại / link hồ sơ đã dùng xong / link lớp của lớp đã kết thúc → MSG-LK-01. Tài khoản Admin mở link → MSG-LK-02 (không dùng được). | Mở link |
 | BR-LK-09 | UC2 Xác nhận liên kết | Người mở link phải đăng nhập; chưa đăng nhập → chuyển tới Đăng nhập, đăng nhập (hoặc đăng ký rồi đăng nhập) xong quay lại đúng link (BR-TK-07). Trang có "Không phải bạn?" để đăng xuất và đăng nhập tài khoản khác. Phải bấm Xác nhận mới liên kết; "Hủy" về Trang chủ, không thay đổi gì. | Mở link, Đăng nhập, Đăng ký |
 | BR-LK-10 | UC2 Xác nhận liên kết | Link không cấp quyền gì cho tới khi người dùng đăng nhập và bấm Xác nhận. (Prototype lưu dữ liệu trong trình duyệt nên link chỉ mở được trên cùng máy, cùng trình duyệt.) | Mở link |
 
@@ -148,7 +149,6 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-TK-02 | Lỗi | Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn. | Đăng nhập đúng mật khẩu nhưng tài khoản bị khóa; Quên mật khẩu (bước 1) với tài khoản bị khóa |
 | MSG-TK-03 | Lỗi | Tên đăng nhập đã được sử dụng. | Đăng ký: tên đăng nhập trùng |
 | MSG-TK-04 | Lỗi | Số điện thoại đã được sử dụng bởi tài khoản khác. | Đăng ký / Thông tin cá nhân: SĐT trùng |
-| MSG-TK-05 | Lỗi | Email đã được sử dụng bởi tài khoản khác. | Đăng ký / Thông tin cá nhân: Email trùng |
 | MSG-TK-06 | Cảnh báo | Nếu không nhập số điện thoại, sau này bạn chỉ khôi phục được mật khẩu qua số điện thoại của phụ huynh đã liên kết. | Đăng ký / Thông tin cá nhân (chế độ sửa): ô SĐT đang trống |
 | MSG-TK-07 | Thành công | Đăng ký thành công! Vui lòng đăng nhập để bắt đầu sử dụng. | Trang Đăng nhập, ngay sau khi đăng ký xong |
 | MSG-TK-08 | Thông tin | Mã xác thực đã được gửi tới số `<SĐT che>`. / Mã xác thực đã được gửi tới số `<SĐT che>` (số của phụ huynh `<tên>`). | Quên mật khẩu bước 2 (câu thứ hai khi gửi tới SĐT phụ huynh) |
@@ -168,7 +168,6 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-TK-22 | Lỗi | Vui lòng nhập lại mật khẩu. | Bỏ trống ô Nhập lại mật khẩu |
 | MSG-TK-23 | Lỗi | Mật khẩu nhập lại không khớp. | Nhập lại mật khẩu khác mật khẩu (mới) |
 | MSG-TK-24 | Lỗi | Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0. | SĐT sai định dạng |
-| MSG-TK-25 | Lỗi | Email không đúng định dạng. | Email sai định dạng |
 | MSG-TK-26 | Lỗi | Vui lòng nhập tên đăng nhập hoặc số điện thoại. | Đăng nhập / Quên mật khẩu bước 1: bỏ trống ô tài khoản |
 | MSG-TK-27 | Lỗi | Không tìm thấy tài khoản với tên đăng nhập/SĐT này. | Quên mật khẩu bước 1: không có tài khoản khớp |
 | MSG-TK-28 | Lỗi | Vui lòng nhập đủ 6 chữ số. | Quên mật khẩu bước 2: mã chưa đủ 6 số |
@@ -202,6 +201,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-LH-08 | Lỗi | Dòng `<số>`: Vui lòng chọn giờ bắt đầu và giờ kết thúc. / Dòng `<số>`: Giờ kết thúc phải sau giờ bắt đầu. / Dòng `<số>`: Trùng giờ với dòng `<số>`. | Dòng lịch thiếu giờ / giờ kết thúc không sau giờ bắt đầu / trùng giờ với dòng khác của cùng lớp |
 | MSG-LH-09 | Lỗi | Trùng lịch với lớp `<tên lớp>` (`<thứ>`, `<giờ bắt đầu>`-`<giờ kết thúc>`). | Lưu lớp có lịch trùng lớp đang dạy khác của mình |
 | MSG-LH-10 | Lỗi | Số buổi N phải là số nguyên từ 1 đến 31. | Chọn "Chỉ tính khi vượt N buổi trong tháng" nhưng N sai |
+| MSG-LH-30 | Lỗi | Link học online phải bắt đầu bằng http:// hoặc https:// và không có khoảng trắng. | Link học online sai định dạng |
 | MSG-LH-11 | Toast | Đã tạo lớp `<tên lớp>` / Đã lưu thay đổi lớp `<tên lớp>` | Tạo lớp / Sửa lớp thành công |
 | MSG-LH-12 | Trống | Không tìm thấy lớp học (mô tả: Lớp không tồn tại hoặc không thuộc về bạn.) | Mở chi tiết / sửa lớp không tồn tại hoặc của gia sư khác |
 | MSG-LH-13 | Trống | Lớp đã kết thúc (mô tả: Lớp đã kết thúc chỉ xem được. Mở lại lớp nếu muốn sửa.) | Vào trang Sửa của lớp đã kết thúc |
@@ -240,7 +240,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 
 | Mã | Loại | Nội dung | Khi nào hiển thị |
 |---|---|---|---|
-| MSG-LK-01 | Lỗi | Link không hợp lệ hoặc đã hết hiệu lực. (kèm: Vui lòng liên hệ gia sư để nhận link mới.) | Mở link sai mã / đã bị thay / link lớp của lớp đã kết thúc |
+| MSG-LK-01 | Lỗi | Link không hợp lệ hoặc đã hết hiệu lực. (kèm: Vui lòng liên hệ gia sư để được gửi lại link đúng.) | Mở link sai mã / link lớp của lớp đã kết thúc |
 | MSG-LK-02 | Cảnh báo | Tài khoản quản trị viên không dùng được link liên kết. | Admin mở link |
 | MSG-LK-03 | Cảnh báo | Bạn là gia sư của lớp này nên không thể tham gia bằng link. | Gia sư mở link lớp của chính mình |
 | MSG-LK-04 | Cảnh báo | Bạn đã là học sinh của lớp này. | Mở link lớp khi đang học lớp đó |
@@ -254,8 +254,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-LK-12 | Thông tin | Sau khi liên kết, bạn xem được lịch học, bài tập, học phí của học sinh này. | Trang mở link phụ huynh |
 | MSG-LK-13 | Thông tin | Bạn đang đăng nhập bằng tài khoản @`<tên đăng nhập>`. Không phải bạn? | Trang mở link (hợp lệ) |
 | MSG-LK-14 | Toast | Đã tham gia lớp `<tên lớp>` / Đã liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>` / Đã liên kết với học sinh `<tên học sinh>` | Xác nhận link lớp / link hồ sơ / link phụ huynh |
-| MSG-LK-15 | Xác nhận | Tạo link mới? Link cũ sẽ không dùng được nữa (ai đã có link cũ sẽ không mở được). | Bấm "Tạo link mới" |
-| MSG-LK-16 | Toast | Đã tạo link mới. Link cũ không dùng được nữa. / Đã tạo link | Tạo link mới / tạo link khi chưa có |
+| MSG-LK-16 | Toast | Đã tạo link | Bấm "Tạo link" (chỉ có khi lớp / hồ sơ chưa có link) |
 | MSG-LK-17 | Thông tin | Chưa có link. | Khu vực link khi chưa có link đang dùng được |
 | MSG-LK-18 | Toast | Đã sao chép link | Bấm "Sao chép link" thành công |
 | MSG-LK-19 | Toast lỗi | Không sao chép được. Vui lòng thử lại. | Trình duyệt không cho sao chép |
@@ -287,7 +286,6 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | Họ tên | Có | Chữ, tối đa 50 ký tự | BR-TK-01 |
 | Tên đăng nhập | Có | 4–30 ký tự `a-z 0-9 . _` | BR-TK-02 |
 | Số điện thoại | Không | 10 chữ số, bắt đầu bằng 0 | BR-TK-04, BR-TK-06, BR-CHUNG-05, BR-CHUNG-06 |
-| Email | Không | ten@tenmien.duoi | BR-TK-05, BR-CHUNG-05, BR-CHUNG-06 |
 | Mật khẩu | Có | ≥ 8 ký tự, có chữ và số | BR-TK-03 |
 | Nhập lại mật khẩu | Có | Giống Mật khẩu | BR-TK-03 |
 
@@ -307,7 +305,6 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | Họ tên | Có | Chữ, tối đa 50 ký tự | BR-TK-01, BR-TK-11 |
 | Tên đăng nhập | – (chỉ hiển thị) | – | Không được sửa – BR-TK-02 |
 | Số điện thoại | Không | 10 chữ số, bắt đầu bằng 0 | BR-TK-04, BR-TK-06, BR-TK-11, BR-CHUNG-05, BR-CHUNG-06 |
-| Email | Không | ten@tenmien.duoi | BR-TK-05, BR-TK-11, BR-CHUNG-05, BR-CHUNG-06 |
 | Ngày tạo tài khoản | – (chỉ hiển thị) | dd/mm/yyyy | – |
 
 ### 3.5. Đổi mật khẩu (`/doi-mat-khau`, `/admin/doi-mat-khau`)
@@ -326,6 +323,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | Môn học | Có | Chữ (có gợi ý: Toán, Ngữ văn, Tiếng Anh...) | BR-LH-04 |
 | Ngày bắt đầu | Có | Ngày (mặc định hôm nay) | BR-LH-04 |
 | Ngày kết thúc dự kiến | Không | Ngày | ≥ Ngày bắt đầu – BR-LH-06, BR-CHUNG-05 |
+| Link học online | Không | Địa chỉ web `http(s)://...` | BR-LH-17, BR-CHUNG-05, BR-CHUNG-06 |
 | Ghi chú | Không | Chữ nhiều dòng | BR-CHUNG-05 |
 | Lịch cố định (danh sách dòng) | Có (≥ 1 dòng) | Mỗi dòng: Thứ + Giờ bắt đầu + Giờ kết thúc | BR-LH-07, BR-LH-08 |
 | Hình thức học phí | Có | Chọn: Theo buổi / Theo tháng / Theo khóa (mặc định Theo buổi) | BR-LH-05 |

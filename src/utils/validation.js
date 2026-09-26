@@ -1,7 +1,7 @@
 // =====================================================================
 // CÁC QUY TẮC KIỂM TRA DỮ LIỆU DÙNG CHUNG
 // Mỗi hàm trả về: chuỗi rỗng '' nếu hợp lệ, hoặc câu báo lỗi nếu sai.
-// Dùng cho: Đăng ký, Quên mật khẩu, Thông tin cá nhân, Đổi mật khẩu.
+// Dùng cho: Đăng ký, Quên mật khẩu, Thông tin cá nhân, Đổi mật khẩu, Lớp học, Hồ sơ học sinh.
 // =====================================================================
 
 // Tên đăng nhập: 4-30 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm, gạch dưới
@@ -9,9 +9,6 @@ export const USERNAME_REGEX = /^[a-z0-9._]{4,30}$/
 
 // Số điện thoại: đúng 10 chữ số, bắt đầu bằng số 0
 export const PHONE_REGEX = /^0\d{9}$/
-
-// Email: dạng ten@tenmien.duoi
-export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export const FULL_NAME_MAX = 50
 export const PASSWORD_MIN = 8
@@ -63,17 +60,6 @@ export function validatePhone(value, users, excludeUserId = null) {
   return ''
 }
 
-// ----- Email (không bắt buộc) -----
-export function validateEmail(value, users, excludeUserId = null) {
-  const email = value.trim().toLowerCase()
-  if (!email) return '' // Bỏ trống thì hợp lệ
-  if (!EMAIL_REGEX.test(email)) return 'Email không đúng định dạng.'
-  if (users.some((u) => u.id !== excludeUserId && u.email && u.email.toLowerCase() === email)) {
-    return 'Email đã được sử dụng bởi tài khoản khác.'
-  }
-  return ''
-}
-
 // Kiểm tra xem object lỗi còn lỗi nào không
 export function hasErrors(errors) {
   return Object.values(errors).some((message) => message)
@@ -97,5 +83,14 @@ export function validateBirthYear(value) {
   if (!/^\d{4}$/.test(text) || year < BIRTH_YEAR_MIN || year > currentYear) {
     return `Năm sinh phải từ ${BIRTH_YEAR_MIN} đến ${currentYear}.`
   }
+  return ''
+}
+
+// ----- Link học online (không bắt buộc): phải là địa chỉ web bắt đầu bằng http:// hoặc https:// -----
+export const URL_REGEX = /^https?:\/\/\S+$/
+export function validateOnlineLink(value) {
+  const link = value.trim()
+  if (!link) return ''
+  if (!URL_REGEX.test(link)) return 'Link học online phải bắt đầu bằng http:// hoặc https:// và không có khoảng trắng.'
   return ''
 }

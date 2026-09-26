@@ -4,7 +4,7 @@
 //   'class'   : link lớp – dùng chung cho học sinh mới vào lớp
 //   'profile' : link hồ sơ – gắn tài khoản vào đúng 1 hồ sơ chưa liên kết
 //   'parent'  : link phụ huynh – liên kết phụ huynh với 1 hồ sơ
-// Link dùng nhiều lần, không hết hạn. "Tạo link mới" -> link cũ mất hiệu lực.
+// Mỗi lớp / hồ sơ chỉ có 1 link, dùng nhiều lần, không hết hạn, KHÔNG tạo lại.
 // =====================================================================
 import { todayISO, formatSchedule } from './format'
 
@@ -35,11 +35,9 @@ export function getActiveLink(db, type, targetId) {
   )
 }
 
-// Tạo link mới (link cũ cùng loại, cùng lớp/hồ sơ bị tắt). Trả về db mới.
+// Tạo link cho 1 lớp / 1 hồ sơ (gọi khi tạo lớp, tạo hồ sơ). Trả về db mới.
 let counter = 0
 export function createLink(db, { type, tutorId, classId = null, studentId = null }) {
-  const isSameTarget = (l) =>
-    l.type === type && (type === 'class' ? l.classId === classId : l.studentId === studentId)
   counter += 1
   const newLink = {
     id: `k${Date.now()}_${counter}`,
@@ -53,7 +51,7 @@ export function createLink(db, { type, tutorId, classId = null, studentId = null
   }
   return {
     ...db,
-    inviteLinks: [...db.inviteLinks.map((l) => (isSameTarget(l) ? { ...l, active: false } : l)), newLink],
+    inviteLinks: [...db.inviteLinks, newLink],
   }
 }
 
