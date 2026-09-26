@@ -76,7 +76,7 @@ export const adminMenu = [
     relation: null,
     items: [
       { path: '/admin', label: 'Tổng quan', icon: LayoutDashboard, end: true },
-      { path: '/admin/tai-khoan', label: 'Quản lý tài khoản', icon: UserCog, phase: '5a' },
+      { path: '/admin/tai-khoan', label: 'Quản lý tài khoản', icon: UserCog },
     ],
   },
   {

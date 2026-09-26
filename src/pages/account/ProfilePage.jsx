@@ -8,6 +8,7 @@ import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
+import { formatDate } from '../../utils/format'
 import {
   validateFullName, validatePhone, validateEmail, hasErrors, FULL_NAME_MAX,
 } from '../../utils/validation'
@@ -17,13 +18,6 @@ import Button from '../../components/common/Button'
 import FormField from '../../components/common/FormField'
 import TextInput from '../../components/common/TextInput'
 import Alert from '../../components/common/Alert'
-
-// Đổi ngày '2026-05-10' -> '10/05/2026'
-function formatDate(isoDate) {
-  if (!isoDate) return '—'
-  const [year, month, day] = isoDate.split('-')
-  return `${day}/${month}/${year}`
-}
 
 // Lấy giá trị ban đầu của form từ tài khoản
 function formFromUser(user) {

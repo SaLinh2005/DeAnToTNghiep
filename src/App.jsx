@@ -9,6 +9,8 @@ import HomePage from './pages/HomePage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import NotFoundPage from './pages/NotFoundPage'
 import AdminHomePage from './pages/admin/AdminHomePage'
+import AccountListPage from './pages/admin/AccountListPage'
+import AccountDetailPage from './pages/admin/AccountDetailPage'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
@@ -59,6 +61,8 @@ export default function App() {
         }
       >
         <Route path="/admin" element={<AdminHomePage />} />
+        <Route path="/admin/tai-khoan" element={<AccountListPage />} />
+        <Route path="/admin/tai-khoan/:id" element={<AccountDetailPage />} />
         <Route path="/admin/tai-khoan-ca-nhan" element={<ProfilePage />} />
         <Route path="/admin/doi-mat-khau" element={<ChangePasswordPage />} />
         {placeholderRoutes(adminMenu)}

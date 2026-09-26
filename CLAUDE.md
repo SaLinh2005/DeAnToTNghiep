@@ -1,20 +1,3 @@
-1. TÀI LIỆU BUSINESS RULE
-- Tạo file docs/business-rules.md, cập nhật sau MỖI giai đoạn.
-- Phần 1 - Business Rule: bảng gồm Mã BR | Use Case | Quy tắc | Màn hình áp dụng.
-  Mã theo nhóm: BR-TK (tài khoản), BR-LK (liên kết), BR-QT (quản trị), BR-LH (lớp học), BR-HS (học sinh), BR-LI (lịch), BR-BH (buổi học), BR-DD (điểm danh), BR-BT (bài tập), BR-HP (học phí), BR-NX (nhận xét), BR-ZL (Zalo), BR-BC (báo cáo).
-  Use Case dùng đúng tên UC1-UC17 trong CLAUDE.md.
-- Phần 2 - Danh sách thông báo: bảng gồm Mã MSG | Loại (Lỗi/Cảnh báo/Thành công/Xác nhận) | Nội dung | Khi nào hiển thị.
-  Nội dung phải khớp chính xác chữ hiển thị trên giao diện.
-- Ghi ngay các quy tắc và thông báo của Giai đoạn 2 và 3 (đăng nhập, đăng ký, quên mật khẩu, OTP demo 123456, khóa tài khoản, thông tin cá nhân, đổi mật khẩu).
-- Chỉ ghi quy tắc đã có trong CLAUDE.md hoặc đã được code. Không tự nghĩ thêm nghiệp vụ.
-
-2. TRƯỜNG BẮT BUỘC / KHÔNG BẮT BUỘC
-- Mọi form: chỉ trường thiết yếu mới bắt buộc (có dấu * đỏ). Trường phụ được bỏ trống, không báo lỗi.
-- Trường bỏ trống lưu là null. Khi hiển thị, giá trị null hiện "Chưa cập nhật" (chữ xám). Tạo 1 hàm dùng chung cho việc này.
-- Trường không bắt buộc nhưng có nhập thì vẫn phải đúng định dạng.
-- Khi làm form mới, liệt kê trường bắt buộc / không bắt buộc trong docs/business-rules.md.
-
-Làm xong: commit "Thêm business rules", liệt kê file đã tạo/sửa.
 # CLAUDE.md – Sổ Gia Sư (Front-end prototype)
 
 Đồ án tốt nghiệp: "Phân tích và thiết kế hệ thống hỗ trợ quản lý công việc cho gia sư tự do".
@@ -41,6 +24,7 @@ Màu: brand-* (xanh bảng đen), chalk-* (vàng phấn), ink, paper – khai b�
 src/data/mockData.js        Mock data gốc (tăng DATA_VERSION khi đổi cấu trúc)
 src/utils/storage.js        LocalStorage
 src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent }
+src/utils/format.js         formatDate, normalizeText (bỏ dấu tiếng Việt để tìm kiếm)
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, email)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
@@ -49,6 +33,7 @@ src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
 src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); PlaceholderPage cho màn hình chưa làm
+docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
 Thêm bảng mock mới thì thêm vào initialData, không sửa cấu trúc bảng cũ khi chưa hỏi.
@@ -134,13 +119,14 @@ Hiện đại, sạch, responsive (≥ 360px, điện thoại và máy tính). F
 
 ## Tiến độ
 
+Thứ tự làm: 1 → 2 → 3 → 5a → 5b → 5c → 5d → 5e → 5f → 5g → 5h → 4 → 6.
+
 Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực chất chỉ chứa code GĐ1. Code GĐ2 thật nằm ở commit "Giai đoạn 2" kế tiếp.
 
 - [x] GĐ1: Project, layout, routing, mock data gốc, component chung.
 - [x] GĐ2: Đăng nhập, Đăng ký, Quên mật khẩu (OTP SĐT), Đăng xuất; đã xóa ô "Tài khoản demo" và nút đặt lại dữ liệu.
 - [x] GĐ3: Thông tin cá nhân, Đổi mật khẩu (cả người dùng thường và Admin).
-- [ ] GĐ4: Dashboard (Trang chủ gộp + Admin).
-- [ ] GĐ5a: Admin quản lý tài khoản.
+- [x] GĐ5a: Admin quản lý tài khoản (UC3): danh sách, tìm kiếm, lọc, phân trang, chi tiết, khóa/mở khóa.
 - [ ] GĐ5b: Lớp học, hồ sơ học sinh, lời mời, xác nhận liên kết.
 - [ ] GĐ5c: Lịch, buổi học, điểm danh, nhận xét buổi; lịch và quá trình học của HS/PH.
 - [ ] GĐ5d: Bài tập 4 dạng, làm bài, chấm.
@@ -148,4 +134,5 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [ ] GĐ5f: Học phí.
 - [ ] GĐ5g: Nhận xét giai đoạn, Gửi Zalo.
 - [ ] GĐ5h: Báo cáo thống kê.
+- [ ] GĐ4: Dashboard (Trang chủ gộp + Admin). Làm SAU các GĐ5 vì Trang chủ cần dữ liệu của GĐ5.
 - [ ] GĐ6: Rà soát validation, trạng thái giao diện, responsive, quyền.
