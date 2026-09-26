@@ -17,7 +17,8 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  // Trang Đăng ký / Quên mật khẩu chuyển sang đây sẽ gửi kèm tên đăng nhập + lời nhắn
+  // Trang Đăng ký / Quên mật khẩu chuyển sang đây sẽ gửi kèm tên đăng nhập + lời nhắn.
+  // fromState.from: trang người dùng đang mở trước khi bị chuyển về Đăng nhập (vd /loi-moi).
   const fromState = location.state || {}
 
   const [identifier, setIdentifier] = useState(fromState.username || '')
@@ -49,9 +50,14 @@ export default function LoginPage() {
       return
     }
 
-    // 3. Đăng nhập thành công -> Admin vào /admin, người dùng thường vào /
+    // 3. Đăng nhập thành công -> quay lại trang đang mở nếu đúng khu vực của tài khoản,
+    //    không thì Admin vào /admin, người dùng thường vào /
     login(result.user.id)
-    navigate(result.user.isAdmin ? '/admin' : '/', { replace: true })
+    const from = fromState.from || ''
+    const isAdminPage = from.startsWith('/admin')
+    let target = result.user.isAdmin ? '/admin' : '/'
+    if (from && isAdminPage === result.user.isAdmin) target = from
+    navigate(target, { replace: true })
   }
 
   return (
@@ -59,6 +65,9 @@ export default function LoginPage() {
       <h1 className="text-2xl font-semibold tracking-tight">Đăng nhập</h1>
       <p className="mt-1 text-sm text-slate-500">Chào mừng bạn quay lại Sổ Gia Sư.</p>
 
+      {fromState.from && !fromState.message && !loginError && (
+        <Alert type="info" className="mt-6">Vui lòng đăng nhập để tiếp tục.</Alert>
+      )}
       {fromState.message && !loginError && (
         <Alert type="success" className="mt-6">{fromState.message}</Alert>
       )}

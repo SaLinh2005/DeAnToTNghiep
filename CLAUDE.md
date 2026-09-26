@@ -35,7 +35,7 @@ src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
 src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, Badge, Card, PageHeader,
-                            FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, ZaloButton
+                            FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, ZaloButton, CopyMessageButton
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
 src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/invitations/ (GĐ5b); PlaceholderPage cho màn hình chưa làm
@@ -131,6 +131,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 ## Gửi Zalo và báo cáo
 
 - Sau mỗi sự kiện (lời mời, dời/hủy/bù, giao bài, nhắc nộp, nhắc học phí, nhận xét) hiện nút "Gửi qua Zalo" để gia sư bấm thủ công. Có thêm màn hình gửi chủ động: chọn người nhận → chọn mẫu → xem trước → Gửi (mô phỏng). Người nhận không có SĐT → báo lỗi. HS không có SĐT → gửi SĐT phụ huynh đã liên kết.
+- Không có Zalo: sau khi gửi lời mời luôn có nút "Sao chép lời nhắn" (chép lời nhắn + link /loi-moi) để gia sư tự gửi qua Messenger, SMS... Link không cấp quyền, người nhận vẫn phải đăng nhập đúng tài khoản. Đăng nhập xong quay lại trang đang mở trước đó.
 - Báo cáo: chuyên cần, học phí, kết quả học tập; lọc theo lớp, học sinh, khoảng thời gian.
 
 ## Ngoài phạm vi (không làm)

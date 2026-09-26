@@ -153,3 +153,12 @@ export function buildInvitationZaloContent({ type, tutorName, className, student
   }
   return `[Sổ Gia Sư] Gia sư ${tutorName} mời bạn liên kết phụ huynh với học sinh ${studentName}. Vui lòng đăng nhập Sổ Gia Sư, vào mục "Lời mời liên kết" để xác nhận.`
 }
+
+// Lời nhắn để gia sư sao chép, gửi qua Messenger / SMS... (khi không dùng Zalo)
+// link: đường dẫn tới trang "Lời mời liên kết", vd http://localhost:5173/loi-moi
+export function buildInvitationCopyText({ type, tutorName, className, studentName, link }) {
+  if (type === 'join_class') {
+    return `[Sổ Gia Sư] Gia sư ${tutorName} mời bạn tham gia lớp "${className}". Đăng nhập tại: ${link} để xác nhận.`
+  }
+  return `[Sổ Gia Sư] Gia sư ${tutorName} mời bạn liên kết phụ huynh với học sinh ${studentName}. Đăng nhập tại: ${link} để xác nhận.`
+}

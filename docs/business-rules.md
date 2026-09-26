@@ -45,13 +45,13 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-TK-04 | UC1 Quản lý tài khoản cá nhân | SĐT không bắt buộc; nếu nhập: 10 số, bắt đầu bằng 0, không trùng tài khoản khác. | Đăng ký, Thông tin cá nhân |
 | BR-TK-05 | UC1 Quản lý tài khoản cá nhân | Email không bắt buộc; nếu nhập: đúng định dạng, không trùng tài khoản khác (không phân biệt hoa thường). | Đăng ký, Thông tin cá nhân |
 | BR-TK-06 | UC1 Quản lý tài khoản cá nhân | Bỏ trống SĐT → hiện cảnh báo vàng MSG-TK-06. | Đăng ký, Thông tin cá nhân (chế độ sửa) |
-| BR-TK-07 | UC1 Quản lý tài khoản cá nhân | Đăng nhập bằng tên đăng nhập HOẶC SĐT + mật khẩu. Admin vào `/admin`, người dùng thường vào `/`. | Đăng nhập (`/dang-nhap`) |
+| BR-TK-07 | UC1 Quản lý tài khoản cá nhân | Đăng nhập bằng tên đăng nhập HOẶC SĐT + mật khẩu. Nếu trước đó đang mở 1 trang bên trong (vd bấm link `/loi-moi` trong lời nhắn) → đăng nhập xong quay lại đúng trang đó (khi trang thuộc đúng khu vực của tài khoản). Còn lại: Admin vào `/admin`, người dùng thường vào `/`. | Đăng nhập (`/dang-nhap`) |
 | BR-TK-08 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa không đăng nhập được và không khôi phục mật khẩu được (MSG-TK-02). | Đăng nhập, Quên mật khẩu |
 | BR-TK-09 | UC1 Quản lý tài khoản cá nhân | Quên mật khẩu: mã gửi về SĐT tài khoản; không có → SĐT phụ huynh đã liên kết; không có cả hai → không thể khôi phục (MSG-TK-10). | Quên mật khẩu (`/quen-mat-khau`) |
 | BR-TK-10 | UC1 Quản lý tài khoản cá nhân | Mã OTP mô phỏng KHÔNG hiện trên giao diện; chỉ hiện SĐT đã che (vd `0935***333`). Mã demo cố định `123456`. "Gửi lại mã" chỉ hiện thông báo. | Quên mật khẩu (bước 2) |
 | BR-TK-11 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Sửa Họ tên, SĐT, Email theo BR-TK-01, 04, 05; kiểm tra trùng bỏ qua chính tài khoản đang sửa. Đổi SĐT không cần OTP. "Hủy" trả lại giá trị cũ. | Thông tin cá nhân: `/tai-khoan` (người dùng thường), `/admin/tai-khoan-ca-nhan` (Admin) |
 | BR-TK-12 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Mật khẩu hiện tại phải đúng; mật khẩu mới theo BR-TK-03 và khác mật khẩu hiện tại. Đổi xong vẫn giữ đăng nhập, xóa trắng form. | Đổi mật khẩu: `/doi-mat-khau` (người dùng thường), `/admin/doi-mat-khau` (Admin) |
-| BR-TK-13 | UC1 Quản lý tài khoản cá nhân | Chưa đăng nhập → không vào được trang bên trong (chuyển về `/dang-nhap`). Đã đăng nhập → không vào lại trang Đăng nhập/Đăng ký/Quên mật khẩu (chuyển vào trong). | Mọi trang |
+| BR-TK-13 | UC1 Quản lý tài khoản cá nhân | Chưa đăng nhập → không vào được trang bên trong (chuyển về `/dang-nhap`, hiện MSG-TK-32 và ghi nhớ trang đang mở – BR-TK-07). Đã đăng nhập → không vào lại trang Đăng nhập/Đăng ký/Quên mật khẩu (chuyển vào trong). | Mọi trang |
 | BR-TK-14 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa trong lúc đang đăng nhập → coi như đã đăng xuất (kể cả ở tab trình duyệt khác). | Mọi trang bên trong |
 | BR-TK-15 | UC1 Quản lý tài khoản cá nhân | Đăng xuất nằm trong menu khi bấm avatar trên header. | Header |
 
@@ -118,6 +118,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-LK-09 | UC2 Xác nhận liên kết | Xác nhận lời mời phụ huynh: thêm liên kết phụ huynh – học sinh → được xem dữ liệu của con, menu "Con của tôi" tự hiện. | Lời mời liên kết |
 | BR-LK-10 | UC2 Xác nhận liên kết | Lời mời không còn xác nhận được khi: học sinh đã bị gỡ khỏi lớp, hồ sơ đã liên kết với tài khoản khác, hoặc tài khoản đã liên kết với hồ sơ khác của cùng gia sư → báo MSG-LK-15; người nhận vẫn Từ chối được. | Lời mời liên kết |
 | BR-LK-11 | UC2 Xác nhận liên kết | Từ chối phải qua hộp xác nhận → trạng thái "Đã từ chối". Gia sư có thể gửi lời mời mới sau đó. | Lời mời liên kết |
+| BR-LK-12 | UC5 Quản lý thông tin học sinh | Gửi lời mời xong LUÔN hiện nút "Sao chép lời nhắn" (kể cả khi người nhận không có SĐT): chép sẵn lời nhắn kèm link trang "Lời mời liên kết" (MSG-LK-21) để gia sư tự gửi qua Messenger, SMS... Link KHÔNG cấp quyền: người nhận vẫn phải đăng nhập đúng tài khoản được mời mới xác nhận được. (Prototype lưu dữ liệu trong trình duyệt nên link chỉ dùng được trên cùng máy.) | Hộp thoại Gửi lời mời (bước đã gửi) |
 
 ---
 
@@ -165,6 +166,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-TK-29 | Thành công | Đã gửi lại mã xác thực tới số `<SĐT che>`. | Quên mật khẩu bước 2: bấm "Gửi lại mã" |
 | MSG-TK-30 | Lỗi | Vui lòng nhập mật khẩu hiện tại. | Đổi mật khẩu: bỏ trống mật khẩu hiện tại |
 | MSG-TK-31 | Toast | Bạn đã đăng xuất | Bấm Đăng xuất trong menu avatar |
+| MSG-TK-32 | Thông tin | Vui lòng đăng nhập để tiếp tục. | Trang Đăng nhập, khi bị chuyển tới từ 1 trang bên trong (khác Trang chủ) lúc chưa đăng nhập |
 
 ### 2.3. MSG-QT – Quản trị
 
@@ -247,6 +249,9 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-LK-15 | Toast lỗi | Lời mời không còn hiệu lực. Vui lòng liên hệ gia sư. | Xác nhận lời mời không còn hợp lệ (BR-LK-10) |
 | MSG-LK-16 | Xác nhận | Từ chối lời mời này? Gia sư có thể gửi lời mời mới cho bạn sau. | Bấm "Từ chối" |
 | MSG-LK-17 | Toast | Đã từ chối lời mời | Xác nhận từ chối |
+| MSG-LK-19 | Toast | Đã sao chép lời nhắn. Bạn có thể dán vào Messenger, SMS... | Bấm "Sao chép lời nhắn" thành công |
+| MSG-LK-20 | Toast lỗi | Không sao chép được. Vui lòng thử lại. | Trình duyệt không cho sao chép |
+| MSG-LK-21 | Nội dung sao chép | [Sổ Gia Sư] Gia sư `<tên gia sư>` mời bạn tham gia lớp "`<tên lớp>`". Đăng nhập tại: `<link>` để xác nhận. / [Sổ Gia Sư] Gia sư `<tên gia sư>` mời bạn liên kết phụ huynh với học sinh `<tên học sinh>`. Đăng nhập tại: `<link>` để xác nhận. | Nội dung được chép khi bấm "Sao chép lời nhắn" (lời mời vào lớp / lời mời phụ huynh); `<link>` = địa chỉ web + `/loi-moi` |
 | MSG-LK-18 | Trống | Không có lời mời đang chờ (mô tả: Khi gia sư mời bạn vào lớp hoặc liên kết phụ huynh, lời mời sẽ hiện ở đây.) / Chưa có lời mời đã xử lý | Trang Lời mời liên kết: tab trống |
 
 ---

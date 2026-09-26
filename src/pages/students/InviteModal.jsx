@@ -5,11 +5,12 @@
 // Bước 2: báo đã gửi + nút "Gửi qua Zalo" (chỉ hiện khi người nhận có SĐT).
 // Truyền sentTo = tài khoản đã được gửi lời mời để mở thẳng Bước 2
 // (dùng cho nút "Gửi lời mời vào lớp" – gửi thẳng, không cần nhập).
+// Bước 2 luôn có nút "Sao chép lời nhắn" để gửi qua Messenger, SMS... khi không dùng Zalo.
 import { useState } from 'react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import {
-  checkInvitationInput, createInvitation, buildInvitationZaloContent,
+  checkInvitationInput, createInvitation, buildInvitationZaloContent, buildInvitationCopyText,
 } from '../../utils/invitations'
 import { wait } from '../../utils/auth'
 import Modal from '../../components/common/Modal'
@@ -18,6 +19,7 @@ import FormField from '../../components/common/FormField'
 import TextInput from '../../components/common/TextInput'
 import Alert from '../../components/common/Alert'
 import ZaloButton from '../../components/common/ZaloButton'
+import CopyMessageButton from '../../components/common/CopyMessageButton'
 
 export default function InviteModal({ type, profile, classItem = null, sentTo = null, onClose }) {
   const { db, setDb } = useData()
@@ -74,6 +76,15 @@ export default function InviteModal({ type, profile, classItem = null, sentTo = 
         onClose={onClose}
         footer={
           <>
+            <CopyMessageButton
+              text={buildInvitationCopyText({
+                type,
+                tutorName: currentUser.fullName,
+                className: classItem?.name,
+                studentName: profile.fullName,
+                link: `${window.location.origin}/loi-moi`,
+              })}
+            />
             <ZaloButton
               toUser={target}
               type="invitation"

@@ -1,5 +1,5 @@
 // Các "cổng" kiểm tra quyền trước khi vào trang
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { getRelations } from '../utils/relations'
@@ -14,10 +14,16 @@ export function GuestOnly({ children }) {
 }
 
 // Trang của người dùng thường.
-// Chưa đăng nhập -> về trang Đăng nhập. Admin vào đây -> chuyển về trang Admin.
+// Chưa đăng nhập -> về trang Đăng nhập (ghi nhớ trang đang mở để đăng nhập xong quay lại,
+// vd bấm link /loi-moi trong lời nhắn gia sư gửi). Admin vào đây -> chuyển về trang Admin.
 export function RequireUser({ children }) {
   const { currentUser } = useAuth()
-  if (!currentUser) return <Navigate to="/dang-nhap" replace />
+  const location = useLocation()
+  if (!currentUser) {
+    // Trang chủ "/" là trang mặc định nên không cần ghi nhớ
+    const from = location.pathname === '/' ? undefined : location.pathname
+    return <Navigate to="/dang-nhap" replace state={from ? { from } : undefined} />
+  }
   if (currentUser.isAdmin) return <Navigate to="/admin" replace />
   return children
 }
@@ -26,7 +32,8 @@ export function RequireUser({ children }) {
 // Chưa đăng nhập -> về trang Đăng nhập. Người dùng thường -> trang 403.
 export function RequireAdmin({ children }) {
   const { currentUser } = useAuth()
-  if (!currentUser) return <Navigate to="/dang-nhap" replace />
+  const location = useLocation()
+  if (!currentUser) return <Navigate to="/dang-nhap" replace state={{ from: location.pathname }} />
   if (!currentUser.isAdmin) return <ForbiddenPage standalone />
   return children
 }
