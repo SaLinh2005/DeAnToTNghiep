@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Bảng màu và font dùng chung cho toàn bộ website */
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* Xanh bảng đen – màu chính */
+  --color-brand-50: #eef6f3;
+  --color-brand-100: #d6ebe3;
+  --color-brand-200: #aed6c8;
+  --color-brand-500: #2a8a6e;
+  --color-brand-600: #1f6f58;
+  --color-brand-700: #185846;
+
+  /* Vàng phấn – màu nhấn (thông báo, lời mời) */
+  --color-chalk-100: #fdf2d6;
+  --color-chalk-500: #d99a1e;
+
+  /* Chữ và nền */
+  --color-ink: #1d2b36;
+  --color-paper: #f6f7f5;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}

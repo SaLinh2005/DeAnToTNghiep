@@ -1,0 +1,63 @@
+// Khai báo toàn bộ đường dẫn (route) của website
+import { Routes, Route } from 'react-router-dom'
+import { userMenu, adminMenu } from './components/layout/menuConfig'
+import UserLayout from './components/layout/UserLayout'
+import AdminLayout from './components/layout/AdminLayout'
+import { RequireUser, RequireAdmin, RequireRelation } from './routes/guards'
+import HomePage from './pages/HomePage'
+import PlaceholderPage from './pages/PlaceholderPage'
+import NotFoundPage from './pages/NotFoundPage'
+import AdminHomePage from './pages/admin/AdminHomePage'
+
+// Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
+function placeholderRoutes(menu) {
+  return menu.flatMap((group) =>
+    group.items
+      .filter((item) => item.phase)
+      .map((item) => (
+        <Route
+          key={item.path}
+          path={item.path}
+          element={
+            <RequireRelation relation={group.relation}>
+              <PlaceholderPage title={item.label} phase={item.phase} />
+            </RequireRelation>
+          }
+        />
+      ))
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      {/* ----- Khu vực Admin ----- */}
+      <Route
+        element={
+          <RequireAdmin>
+            <AdminLayout />
+          </RequireAdmin>
+        }
+      >
+        <Route path="/admin" element={<AdminHomePage />} />
+        {placeholderRoutes(adminMenu)}
+      </Route>
+
+      {/* ----- Khu vực người dùng thường ----- */}
+      <Route
+        element={
+          <RequireUser>
+            <UserLayout />
+          </RequireUser>
+        }
+      >
+        <Route path="/" element={<HomePage />} />
+        <Route path="/tao-lop" element={<PlaceholderPage title="Tạo lớp" phase="5b" />} />
+        {placeholderRoutes(userMenu)}
+      </Route>
+
+      {/* ----- Không tìm thấy trang ----- */}
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  )
+}
