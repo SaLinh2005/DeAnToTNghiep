@@ -17,6 +17,10 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | HS | Hồ sơ học sinh của gia sư | GĐ5b |
 | LK | Liên kết bằng link: link lớp, link hồ sơ, link phụ huynh; mở link và xác nhận | GĐ5b |
 | ZL | Gửi qua Zalo (mô phỏng, một chiều) | GĐ5b |
+| LD | Lịch dạy: xem lịch tổng hợp, dời, hủy, thêm buổi học bù | GĐ5c |
+| BH | Buổi học: chi tiết buổi, nội dung đã dạy, tài liệu, nhận xét theo buổi | GĐ5c |
+| DD | Điểm danh | GĐ5c |
+| HT | Học tập (học sinh) và Con của tôi (phụ huynh): lớp, lịch, quá trình học – chỉ xem | GĐ5c |
 
 ---
 
@@ -129,6 +133,51 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-ZL-02 | UC16 Gửi thông báo qua Zalo | Nhập SĐT người nhận (bắt buộc, 10 số bắt đầu bằng 0). Gợi ý sẵn SĐT học sinh / SĐT phụ huynh ghi trong hồ sơ (nếu có) để bấm chọn nhanh; link phụ huynh ưu tiên SĐT phụ huynh. | Hộp thoại Gửi qua Zalo (link hồ sơ, link phụ huynh) |
 | BR-ZL-03 | UC16 Gửi thông báo qua Zalo | Hiện xem trước nội dung tin nhắn có kèm link (MSG-ZL-04). | Hộp thoại Gửi qua Zalo |
 | BR-ZL-04 | UC16 Gửi thông báo qua Zalo | Bấm Gửi → lưu bảng `zaloMessages` {id, tutorId, toPhone, toName, type, content, sentAt} (toName lấy theo gợi ý nếu SĐT trùng, không thì trống) và báo MSG-ZL-03. | Hộp thoại Gửi qua Zalo |
+
+### 1.8. BR-LD – Lịch dạy (buổi học theo lịch, dời, hủy, học bù)
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-LD-01 | UC6 (6.1 Xem lịch dạy) | Buổi học theo lịch cố định được TỰ SUY RA từ lịch cố định của lớp: từ ngày bắt đầu lớp; lớp đã kết thúc thì tới ngày kết thúc. Không thiết lập lịch cố định ở màn hình Lịch (chỉ ở form Lớp học). | Lịch dạy (`/day-hoc/lich`), Tab Buổi học của lớp |
+| BR-LD-02 | UC6 (6.1 Xem lịch dạy) | Lịch dạy tổng hợp mọi lớp của gia sư theo tuần (Thứ 2 – Chủ nhật), lọc theo lớp; hiện buổi thường, buổi "Đã dời", "Đã hủy", "Học bù". Bấm buổi → chi tiết buổi. Tab "Buổi học" của lớp xem theo tháng, kèm số có mặt / tổng số đã điểm danh, "Chưa điểm danh" (đã tới ngày) hoặc "Sắp tới". | Lịch dạy, Chi tiết lớp – tab Buổi học |
+| BR-LD-03 | UC6 (6.2 Dời buổi học) | Chỉ dời được buổi chưa hủy, chưa điểm danh, của lớp đang dạy. Nhập ngày mới, giờ bắt đầu, giờ kết thúc (bắt buộc), lý do (không bắt buộc). Thời gian mới phải khác thời gian hiện tại. Buổi đã dời hiện "Dời từ `<ngày giờ gốc>`". | Chi tiết buổi (`/day-hoc/buoi/:id`) |
+| BR-LD-04 | UC6 (6.3 Hủy lịch học) | Chỉ hủy được buổi chưa hủy, chưa điểm danh, của lớp đang dạy; phải qua hộp xác nhận, lý do không bắt buộc. Buổi đã hủy: không điểm danh, không tính học phí, không hoàn tác. | Chi tiết buổi |
+| BR-LD-05 | UC6 (6.4 Thêm buổi học) | Thêm buổi học bù cho lớp đang dạy: chọn lớp (ở Lịch dạy), ngày, giờ bắt đầu, giờ kết thúc (bắt buộc), ghi chú (không bắt buộc). Buổi bù tính học phí theo điểm danh như buổi thường. | Lịch dạy, Chi tiết lớp – tab Buổi học |
+| BR-LD-06 | UC6 (6.2, 6.4) | Ngày học (dời / bù) không được trước ngày bắt đầu lớp; giờ kết thúc phải sau giờ bắt đầu; không được trùng giờ với buổi học chưa hủy khác của cùng gia sư trong ngày đó (MSG-LD-05). | Hộp thoại Dời buổi / Thêm buổi học bù |
+| BR-LD-07 | UC16 Gửi thông báo qua Zalo | Sau khi dời / hủy / thêm buổi bù: hiện hộp "Gửi qua Zalo" với nội dung soạn sẵn (có link học online nếu lớp có) và gợi ý SĐT học sinh, phụ huynh của lớp; gia sư có thể "Không gửi". | Hộp thoại sau khi dời / hủy / thêm buổi bù |
+| BR-LD-08 | UC6 (6.1 Xem lịch dạy) | Lịch học của học sinh / phụ huynh chỉ gồm các lớp trong phạm vi của mình, có hiện buổi dời / hủy / học bù (BR-HT). | Lịch học, Lịch học của con |
+
+### 1.9. BR-BH – Buổi học (chi tiết buổi, nội dung, tài liệu, nhận xét)
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-BH-01 | UC7 (7.1 Xem chi tiết buổi học) | Chi tiết buổi gồm: thời gian, trạng thái (đã dời / đã hủy / học bù), link học online, điểm danh, nội dung đã dạy, tài liệu, nhận xét theo buổi, bài tập gắn buổi (GĐ5d). Gia sư chỉ xem được buổi của lớp mình; buổi không tồn tại / của gia sư khác → "không tìm thấy". | Chi tiết buổi (`/day-hoc/buoi/:id`) |
+| BR-BH-02 | UC7 (7.1) | Lớp đã kết thúc hoặc buổi đã hủy → chỉ xem. Buổi chưa tới ngày học → chưa được điểm danh, ghi nội dung, nhận xét (vẫn tải tài liệu lên trước được). | Chi tiết buổi |
+| BR-BH-03 | UC7 (7.2 Cập nhật nội dung buổi học) | Ghi / sửa "Nội dung đã dạy" (không bắt buộc, tối đa 2000 ký tự). | Chi tiết buổi |
+| BR-BH-04 | UC7 (7.3 Đăng tài liệu) | Tải lên tài liệu cho buổi, mỗi lần 1 tệp, tối đa 1 MB (bản demo lưu trong trình duyệt). Mọi người xem được buổi đều tải xuống được. | Chi tiết buổi, Xem buổi học (HS/PH) |
+| BR-BH-05 | UC7 (7.4 Xóa tài liệu) | Xóa tài liệu phải qua hộp xác nhận. | Chi tiết buổi |
+| BR-BH-06 | UC7 (7.1) | Nhận xét theo buổi: mỗi học sinh 1 nhận xét / buổi (tối đa 1000 ký tự); để trống = không có nhận xét. Nhận xét đã lưu gửi được qua Zalo (gợi ý SĐT học sinh / phụ huynh của học sinh đó) hoặc tải về máy (tệp .txt gồm nhận xét cả buổi). | Chi tiết buổi – Nhận xét theo buổi |
+| BR-BH-07 | UC7 (7.1) | Học sinh / phụ huynh chỉ thấy nhận xét và điểm danh của CHÍNH học sinh đó, không thấy của bạn khác. | Xem buổi học (HS/PH) |
+
+### 1.10. BR-DD – Điểm danh
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-DD-01 | UC8 (8.1 Điểm danh học sinh) | 3 trạng thái: Có mặt / Vắng có phép / Vắng không phép. Chỉ gia sư điểm danh; học sinh, phụ huynh chỉ xem. | Chi tiết buổi – Điểm danh |
+| BR-DD-02 | UC8 (8.1) | Chỉ điểm danh buổi chưa hủy, đã tới ngày học, của lớp đang dạy. Phải điểm danh đủ mọi học sinh mới lưu (có nút "Tất cả có mặt"). | Chi tiết buổi – Điểm danh |
+| BR-DD-03 | UC8 (8.1) | Danh sách điểm danh: học sinh đang trong lớp + học sinh đã được điểm danh ở buổi đó (vẫn giữ khi sau này bị gỡ khỏi lớp). Hồ sơ chưa liên kết tài khoản vẫn điểm danh được. | Chi tiết buổi – Điểm danh |
+| BR-DD-04 | UC8 (8.2 Cập nhật điểm danh) | Gia sư sửa được điểm danh đã lưu (khi lớp còn đang dạy). Buổi đã điểm danh không dời / hủy được nữa. | Chi tiết buổi – Điểm danh |
+
+### 1.11. BR-HT – Học tập và Con của tôi (chỉ xem)
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-HT-01 | UC6 (6.1), UC7 (7.1) | "Lớp tôi học": các lớp mà hồ sơ đã gắn với tài khoản đang học (chưa bị gỡ), gồm cả lớp đã kết thúc để xem lại. Mỗi lớp hiện gia sư, môn, lịch cố định, nút "Vào học online" (khi lớp đang dạy và có link học online). | Lớp tôi học (`/hoc-tap/lop`) |
+| BR-HT-02 | UC7 (7.1) | Chi tiết lớp tôi học: các buổi theo tháng, điểm danh của mình từng buổi, dấu "Có nhận xét", tổng số Có mặt / Vắng có phép / Vắng không phép trong tháng. Lớp không thuộc phạm vi → "không tìm thấy". | Chi tiết lớp tôi học (`/hoc-tap/lop/:id`) |
+| BR-HT-03 | UC6 (6.1) | "Lịch học" / "Lịch học của con": lịch theo tuần các lớp trong phạm vi, có buổi dời / hủy / bù và trạng thái điểm danh. | Lịch học (`/hoc-tap/lich`), Lịch học của con (`/con/lich`) |
+| BR-HT-04 | UC7 (7.1) | Xem buổi học (HS/PH): điểm danh, nhận xét của gia sư (của chính học sinh đó), nội dung đã dạy, tài liệu (tải xuống), link học online. Buổi không thuộc phạm vi → "không tìm thấy". | Xem buổi (`/hoc-tap/buoi/:id`, `/con/buoi/:id`) |
+| BR-HT-05 | UC2 Xác nhận liên kết | "Con của tôi" có bộ chọn con (BR-HS-08); con đang chọn giữ trên đường dẫn (`?con=`). Phụ huynh chỉ thấy lớp của con đã liên kết. | Lịch học của con, Quá trình học tập (`/con/qua-trinh`) |
+| BR-HT-06 | UC7 (7.1) | "Quá trình học tập": chọn con → chọn lớp (nếu con học nhiều lớp) → thông tin lớp + các buổi theo tháng như BR-HT-02. | Quá trình học tập |
 
 ---
 
@@ -268,6 +317,70 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-ZL-03 | Toast | Đã gửi qua Zalo tới `<SĐT che, vd 0935***333>` | Gửi thành công |
 | MSG-ZL-04 | Nội dung tin | [Sổ Gia Sư] Gia sư `<tên gia sư>` mời bạn tham gia lớp "`<tên lớp>`" (`<môn>`, `<lịch cố định>`). Bấm link để đăng nhập và xác nhận: `<link>` / [Sổ Gia Sư] Gia sư `<tên gia sư>` mời bạn liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>`. Bấm link để đăng nhập và xác nhận: `<link>` / [Sổ Gia Sư] Gia sư `<tên gia sư>` mời phụ huynh liên kết để theo dõi việc học của `<tên học sinh>`. Bấm link để đăng nhập và xác nhận: `<link>` | Xem trước và nội dung lưu vào `zaloMessages` (link lớp / link hồ sơ / link phụ huynh) |
 
+### 2.8. MSG-LD – Lịch dạy
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-LD-01 | Lỗi | Vui lòng chọn ngày học. | Dời buổi / Thêm buổi bù: bỏ trống ngày |
+| MSG-LD-02 | Lỗi | Ngày học không được trước ngày bắt đầu lớp (`<dd/mm/yyyy>`). | Ngày học < ngày bắt đầu lớp |
+| MSG-LD-03 | Lỗi | Vui lòng chọn giờ bắt đầu và giờ kết thúc. / Giờ kết thúc phải sau giờ bắt đầu. | Thiếu giờ / giờ kết thúc không sau giờ bắt đầu |
+| MSG-LD-04 | Lỗi | Thời gian mới đang trùng với thời gian hiện tại của buổi học. | Dời buổi mà không đổi ngày giờ |
+| MSG-LD-05 | Lỗi | Trùng giờ với buổi học lớp `<tên lớp>` (`<thứ>`, `<dd/mm/yyyy>`, `<giờ bắt đầu>`-`<giờ kết thúc>`). | Ngày giờ mới trùng buổi khác của gia sư |
+| MSG-LD-06 | Toast | Đã dời buổi học / Đã hủy buổi học / Đã thêm buổi học bù | Dời / hủy / thêm buổi bù thành công |
+| MSG-LD-07 | Xác nhận | Hủy buổi học `<thời gian buổi>` của lớp `<tên lớp>`? Buổi đã hủy không tính học phí và không điểm danh được. Thao tác này không hoàn tác được. | Bấm "Hủy buổi" |
+| MSG-LD-08 | Thành công | Đã dời buổi học. / Đã hủy buổi học. / Đã thêm buổi học bù. + Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo. | Hộp Gửi qua Zalo mở ngay sau khi dời / hủy / thêm buổi bù |
+| MSG-LD-09 | Nội dung Zalo | [Sổ Gia Sư] Lớp "`<tên lớp>`": buổi học `<thời gian cũ>` được dời sang `<thời gian mới>`. Lý do: `<lý do>`. Link học online: `<link>` | Gửi Zalo sau khi dời (phần Lý do / Link chỉ có khi có dữ liệu) |
+| MSG-LD-10 | Nội dung Zalo | [Sổ Gia Sư] Lớp "`<tên lớp>`": buổi học `<thời gian>` đã được hủy. Lý do: `<lý do>`. | Gửi Zalo sau khi hủy |
+| MSG-LD-11 | Nội dung Zalo | [Sổ Gia Sư] Lớp "`<tên lớp>`": thêm buổi học bù vào `<thời gian>`. Ghi chú: `<ghi chú>`. Link học online: `<link>` | Gửi Zalo sau khi thêm buổi bù |
+| MSG-LD-12 | Trống | Tuần này không có buổi dạy nào. | Lịch dạy: tuần không có buổi |
+| MSG-LD-13 | Trống | Tháng này lớp không có buổi học nào. | Tab Buổi học của lớp: tháng không có buổi |
+| MSG-LD-14 | Thông tin | Có mặt `<số>`/`<tổng>` / Chưa điểm danh / Sắp tới | Tab Buổi học của lớp: trạng thái từng buổi |
+
+`<thời gian>` có dạng `Thứ 3, 29/09/2026 · 18:00-19:30`.
+
+### 2.9. MSG-BH – Buổi học
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-BH-01 | Trống | Không tìm thấy buổi học (mô tả: Buổi học không tồn tại hoặc không thuộc lớp của bạn.) | Gia sư mở buổi không tồn tại / của gia sư khác |
+| MSG-BH-02 | Thông tin | Lớp đã kết thúc nên buổi học chỉ xem được. | Chi tiết buổi của lớp đã kết thúc |
+| MSG-BH-03 | Cảnh báo | Buổi học đã hủy – lý do: `<lý do>`. Buổi đã hủy không tính học phí. (không có lý do: Buổi học đã hủy. Buổi đã hủy không tính học phí.) | Chi tiết buổi đã hủy (gia sư) |
+| MSG-BH-04 | Thông tin | Buổi học chưa diễn ra. Điểm danh, ghi nội dung và nhận xét được từ ngày học trở đi. | Chi tiết buổi chưa tới ngày học |
+| MSG-BH-05 | Thông tin | Buổi học đã điểm danh nên không dời / hủy được nữa. | Chi tiết buổi đã điểm danh |
+| MSG-BH-06 | Toast | Đã lưu nội dung buổi học | Lưu nội dung đã dạy |
+| MSG-BH-07 | Thông tin | Chưa ghi nội dung. / Chưa có nội dung. | Buổi chưa có nội dung đã dạy (gia sư / HS-PH) |
+| MSG-BH-08 | Thông tin | Chưa có tài liệu. | Buổi chưa có tài liệu |
+| MSG-BH-09 | Toast lỗi | Tệp quá lớn. Bản demo chỉ tải lên được tệp tối đa 1 MB. | Tải lên tệp > 1 MB |
+| MSG-BH-10 | Toast lỗi | Không đọc được tệp. Vui lòng thử lại. | Lỗi khi đọc tệp tải lên |
+| MSG-BH-11 | Toast | Đã tải lên tài liệu / Đã xóa tài liệu | Tải lên / xóa tài liệu thành công |
+| MSG-BH-12 | Xác nhận | Xóa tài liệu "`<tên tệp>`"? Học sinh và phụ huynh sẽ không tải được tài liệu này nữa. | Bấm "Xóa" tài liệu |
+| MSG-BH-13 | Toast | Đã lưu nhận xét | Lưu nhận xét theo buổi |
+| MSG-BH-14 | Thông tin | Chưa có nhận xét. | Buổi chưa có nhận xét (xem) |
+| MSG-BH-15 | Nội dung Zalo | [Sổ Gia Sư] Nhận xét buổi học `<thời gian>` – lớp "`<tên lớp>`" – học sinh `<tên>`: `<nhận xét>` | Gửi nhận xét qua Zalo |
+| MSG-BH-16 | Nội dung tệp | NHẬN XÉT BUỔI HỌC – Lớp `<tên lớp>` / `<thời gian>` / - `<tên học sinh>`: `<nhận xét>` (mỗi học sinh 1 dòng) | Tệp .txt khi bấm "Tải nhận xét (.txt)" |
+| MSG-BH-17 | Thông tin | Sẽ làm ở giai đoạn 5d. | Mục Bài tập gắn buổi |
+
+### 2.10. MSG-DD – Điểm danh
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-DD-01 | Lỗi | Vui lòng điểm danh đủ tất cả học sinh. | Lưu điểm danh khi còn học sinh chưa chọn trạng thái |
+| MSG-DD-02 | Toast | Đã lưu điểm danh / Đã cập nhật điểm danh | Lưu lần đầu / sửa điểm danh |
+| MSG-DD-03 | Thông tin | Chưa điểm danh. | Buổi chưa có điểm danh |
+| MSG-DD-04 | Thông tin | Lớp chưa có học sinh để điểm danh. | Lớp không có học sinh |
+
+### 2.11. MSG-HT – Học tập và Con của tôi
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-HT-01 | Trống | Bạn chưa học lớp nào (mô tả: Mở link liên kết gia sư gửi để tham gia lớp.) | Lớp tôi học: không có lớp |
+| MSG-HT-02 | Trống | Không tìm thấy lớp học (mô tả: Lớp không tồn tại hoặc bạn không học lớp này.) | Mở chi tiết lớp không thuộc phạm vi |
+| MSG-HT-03 | Trống | Không tìm thấy buổi học (mô tả: Buổi học không tồn tại hoặc không thuộc lớp trong phạm vi của bạn.) | Mở buổi không thuộc phạm vi |
+| MSG-HT-04 | Trống | Tuần này không có buổi học nào. / Tháng này không có buổi học nào. | Lịch học / quá trình học: không có buổi |
+| MSG-HT-05 | Trống | Con chưa học lớp nào | Con của tôi: con chưa có lớp |
+| MSG-HT-06 | Cảnh báo | Buổi học đã hủy – lý do: `<lý do>`. | Xem buổi đã hủy (HS/PH) |
+| MSG-HT-07 | Thông tin | Chưa điểm danh / Sắp tới | Trạng thái điểm danh của buổi chưa điểm danh (đã tới ngày / chưa tới ngày) |
+
 ---
 
 ## 3. Trường dữ liệu các form
@@ -367,3 +480,28 @@ Cách "Chọn hồ sơ có sẵn": chọn ≥ 1 hồ sơ (ô đánh dấu, chọ
 ### 3.10. Mở link liên kết (`/lien-ket/:code`)
 
 Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác nhận" (link hồ sơ, link phụ huynh) và "Hủy" – BR-LK-05 đến BR-LK-09.
+
+### 3.11. Dời buổi học / Thêm buổi học bù (hộp thoại)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Lớp | Có (chỉ khi thêm buổi bù ở Lịch dạy) | Chọn trong các lớp đang dạy | BR-LD-05 |
+| Ngày học / Ngày học mới | Có | Ngày (thêm buổi bù: mặc định hôm nay) | BR-LD-06 |
+| Giờ bắt đầu | Có | Giờ | BR-LD-06 |
+| Giờ kết thúc | Có | Giờ, sau giờ bắt đầu | BR-LD-06 |
+| Lý do dời / Ghi chú | Không | Chữ, tối đa 200 ký tự | BR-LD-03, BR-LD-05, BR-CHUNG-05 |
+
+### 3.12. Hủy buổi học (hộp thoại)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Lý do hủy | Không | Chữ, tối đa 200 ký tự | BR-LD-04, BR-CHUNG-05 |
+
+### 3.13. Chi tiết buổi học – các ô nhập của gia sư
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Điểm danh từng học sinh | Có (đủ mọi học sinh) | Chọn: Có mặt / Vắng có phép / Vắng không phép | BR-DD-01, BR-DD-02 |
+| Nội dung đã dạy | Không | Chữ nhiều dòng, tối đa 2000 ký tự | BR-BH-03, BR-BH-02 |
+| Tài liệu | Không | 1 tệp mỗi lần, tối đa 1 MB | BR-BH-04 |
+| Nhận xét từng học sinh | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-BH-06, BR-BH-02 |

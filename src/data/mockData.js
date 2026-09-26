@@ -5,12 +5,12 @@
 // Muốn quay về dữ liệu ban đầu: xóa khóa "sogiasu_db" trong LocalStorage
 // (DevTools > Application > Local Storage) rồi tải lại trang.
 //
-// Các giai đoạn sau sẽ bổ sung thêm: buổi học, điểm danh, bài tập,
-// học phí, nhận xét... (thêm bảng mới, không sửa cấu trúc bảng cũ).
+// Các giai đoạn sau sẽ bổ sung thêm: bài tập, học phí, nhận xét giai đoạn...
+// (thêm bảng mới, không sửa cấu trúc bảng cũ).
 // =====================================================================
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 4
+export const DATA_VERSION = 5
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -195,6 +195,130 @@ const inviteLinks = [
 // ---------------------------------------------------------------------
 const zaloMessages = []
 
+// ---------------------------------------------------------------------
+// 8. BUỔI HỌC (chỉ lưu buổi CÓ THAY ĐỔI; buổi theo lịch cố định được tự suy ra – xem utils/sessions.js)
+// - type: 'regular' (theo lịch cố định) | 'makeup' (học bù)
+// - status: 'scheduled' | 'cancelled' (đã hủy)
+// - originalDate/Start/End: ngày giờ gốc theo lịch cố định (buổi 'regular'); khác date/start/end = đã dời
+// - note: lý do dời / hủy, hoặc ghi chú buổi học bù
+// - content: nội dung đã dạy
+// Hôm nay trong dữ liệu mẫu: 26/09/2026.
+// ---------------------------------------------------------------------
+
+// Tạo nhanh 1 buổi theo lịch cố định (không dời)
+function regular(id, classId, date, start, end, content, extra = {}) {
+  return {
+    id, classId, date, start, end, type: 'regular', status: 'scheduled',
+    originalDate: date, originalStart: start, originalEnd: end,
+    note: null, content, createdAt: date, ...extra,
+  }
+}
+
+const sessions = [
+  // Lớp c1 – Toán 9 (Thứ 3, Thứ 5, 18:00-19:30)
+  regular('s1', 'c1', '2026-09-01', '18:00', '19:30', 'Ôn tập căn bậc hai, hằng đẳng thức căn A bình phương.'),
+  regular('s2', 'c1', '2026-09-03', '18:00', '19:30', 'Biến đổi đơn giản biểu thức chứa căn bậc hai.'),
+  regular('s3', 'c1', '2026-09-08', '18:00', '19:30', 'Hàm số bậc nhất, đồ thị hàm số y = ax + b.'),
+  regular('s4', 'c1', '2026-09-10', '18:00', '19:30', null, { status: 'cancelled', note: 'Cô Lan bận việc gia đình' }),
+  {
+    id: 's5', classId: 'c1', date: '2026-09-12', start: '14:00', end: '15:30', type: 'makeup', status: 'scheduled',
+    originalDate: null, originalStart: null, originalEnd: null,
+    note: 'Học bù buổi 10/09', content: 'Hệ hai phương trình bậc nhất hai ẩn, giải bằng phương pháp thế.', createdAt: '2026-09-10',
+  },
+  regular('s6', 'c1', '2026-09-15', '18:00', '19:30', 'Giải hệ phương trình bằng phương pháp cộng đại số.'),
+  regular('s7', 'c1', '2026-09-17', '18:00', '19:30', 'Giải bài toán bằng cách lập hệ phương trình (dạng chuyển động).'),
+  regular('s8', 'c1', '2026-09-22', '18:00', '19:30', 'Giải bài toán bằng cách lập hệ phương trình (dạng năng suất).'),
+  regular('s9', 'c1', '2026-09-24', '18:00', '19:30', 'Luyện đề tổng hợp chương hệ phương trình.'),
+  // Buổi 29/09 được dời sang Thứ 4 30/09
+  {
+    id: 's10', classId: 'c1', date: '2026-09-30', start: '18:00', end: '19:30', type: 'regular', status: 'scheduled',
+    originalDate: '2026-09-29', originalStart: '18:00', originalEnd: '19:30',
+    note: 'Trùng lịch họp phụ huynh ở trường', content: null, createdAt: '2026-09-25',
+  },
+
+  // Lớp c2 – Toán 6 kèm 1-1 (Thứ 7, 09:00-10:30)
+  regular('s11', 'c2', '2026-09-05', '09:00', '10:30', 'Tập hợp, phần tử của tập hợp.'),
+  regular('s12', 'c2', '2026-09-12', '09:00', '10:30', 'Thứ tự thực hiện phép tính.'),
+  regular('s13', 'c2', '2026-09-19', '09:00', '10:30', null),
+
+  // Lớp c3 – IELTS (Thứ 2, Thứ 4, 19:30-21:00)
+  regular('s14', 'c3', '2026-09-07', '19:30', '21:00', 'Giới thiệu khóa học, kiểm tra đầu vào.'),
+  regular('s15', 'c3', '2026-09-09', '19:30', '21:00', 'Listening Section 1 – điền form.'),
+  regular('s16', 'c3', '2026-09-14', '19:30', '21:00', 'Reading – True/False/Not Given.'),
+  regular('s17', 'c3', '2026-09-16', '19:30', '21:00', 'Speaking Part 1 – chủ đề quen thuộc.'),
+  regular('s18', 'c3', '2026-09-21', '19:30', '21:00', 'Writing Task 1 – biểu đồ đường.'),
+  regular('s19', 'c3', '2026-09-23', '19:30', '21:00', 'Writing Task 2 – dạng Opinion.'),
+
+  // Lớp c4 – Hóa 10 (Chủ nhật, 14:00-15:30)
+  regular('s20', 'c4', '2026-09-06', '14:00', '15:30', 'Thành phần nguyên tử.'),
+  regular('s21', 'c4', '2026-09-13', '14:00', '15:30', 'Nguyên tố hóa học, đồng vị.'),
+  regular('s22', 'c4', '2026-09-20', '14:00', '15:30', 'Cấu hình electron nguyên tử.'),
+]
+
+// ---------------------------------------------------------------------
+// 9. ĐIỂM DANH – status: 'present' (Có mặt) | 'excused' (Vắng có phép) | 'unexcused' (Vắng không phép)
+// ---------------------------------------------------------------------
+let attendanceCount = 0
+// Tạo điểm danh của 1 buổi: attend('s1', { p1: 'present', p2: 'excused' })
+function attend(sessionId, statusMap) {
+  return Object.entries(statusMap).map(([studentId, status]) => {
+    attendanceCount += 1
+    return { id: `a${attendanceCount}`, sessionId, studentId, status }
+  })
+}
+const P = 'present'
+const E = 'excused'
+const U = 'unexcused'
+
+const attendance = [
+  ...attend('s1', { p1: P, p2: P }), // Đăng (p3) vào lớp từ 03/09
+  ...attend('s2', { p1: P, p2: E, p3: P }),
+  ...attend('s3', { p1: P, p2: P, p3: U }),
+  ...attend('s5', { p1: P, p2: P, p3: P }),
+  ...attend('s6', { p1: P, p2: P, p3: E }),
+  ...attend('s7', { p1: E, p2: P, p3: P }),
+  ...attend('s8', { p1: P, p2: P, p3: U }),
+  ...attend('s9', { p1: P, p2: U, p3: P }),
+  ...attend('s11', { p4: P }),
+  ...attend('s12', { p4: P }),
+  ...attend('s13', { p4: E }),
+  ...attend('s14', { p5: P, p6: P }),
+  ...attend('s15', { p5: P, p6: E }),
+  ...attend('s16', { p5: P, p6: P }),
+  ...attend('s17', { p5: U, p6: P }),
+  ...attend('s18', { p5: P, p6: P }),
+  ...attend('s19', { p5: P, p6: P }), // Quân (p7) vào lớp từ 24/09
+  ...attend('s20', { p8: P, p9: P }),
+  ...attend('s21', { p8: P, p9: U }),
+  ...attend('s22', { p8: P, p9: P }),
+]
+
+// ---------------------------------------------------------------------
+// 10. NHẬN XÉT THEO BUỔI (mỗi học sinh 1 nhận xét / buổi)
+// ---------------------------------------------------------------------
+const sessionComments = [
+  { id: 'n1', sessionId: 's9', studentId: 'p1', content: 'Làm đề tốt, 8/10 câu đúng. Cần trình bày lời giải gọn hơn.', createdAt: '2026-09-24', updatedAt: '2026-09-24' },
+  { id: 'n2', sessionId: 's9', studentId: 'p2', content: 'Vắng không phép, cần tự làm lại đề luyện tập và nộp vào buổi sau.', createdAt: '2026-09-24', updatedAt: '2026-09-24' },
+  { id: 'n3', sessionId: 's9', studentId: 'p3', content: 'Tiến bộ ở dạng toán chuyển động, còn nhầm dấu khi chuyển vế.', createdAt: '2026-09-24', updatedAt: '2026-09-24' },
+  { id: 'n4', sessionId: 's8', studentId: 'p1', content: 'Hiểu bài nhanh, chủ động hỏi bài.', createdAt: '2026-09-22', updatedAt: '2026-09-22' },
+  { id: 'n5', sessionId: 's12', studentId: 'p4', content: 'Na làm bài cẩn thận, cần luyện thêm tính nhẩm.', createdAt: '2026-09-12', updatedAt: '2026-09-12' },
+  { id: 'n6', sessionId: 's19', studentId: 'p5', content: 'Bài viết có ý tốt, cần đa dạng cấu trúc câu hơn.', createdAt: '2026-09-23', updatedAt: '2026-09-23' },
+  { id: 'n7', sessionId: 's19', studentId: 'p6', content: 'Cần luyện thêm cách viết mở bài cho Task 2.', createdAt: '2026-09-23', updatedAt: '2026-09-23' },
+]
+
+// ---------------------------------------------------------------------
+// 11. TÀI LIỆU CỦA BUỔI (mô phỏng: nội dung tệp lưu dạng dataUrl trong trình duyệt, tối đa 1 MB/tệp)
+// ---------------------------------------------------------------------
+function textFile(text) {
+  return `data:text/plain;charset=utf-8,${encodeURIComponent(text)}`
+}
+const doc1 = 'ĐỀ ÔN TẬP HỆ PHƯƠNG TRÌNH\n1) Giải hệ: x + y = 5; 2x - y = 1\n2) Giải hệ: 3x + 2y = 12; x - y = -1\n3) Một ô tô đi từ A đến B...'
+const doc2 = 'IELTS WRITING TASK 2 – SAMPLE ESSAYS\nTopic: Some people think that university students should study whatever they like...'
+const sessionDocuments = [
+  { id: 'd1', sessionId: 's9', name: 'De-on-tap-he-phuong-trinh.txt', size: new Blob([doc1]).size, mimeType: 'text/plain', dataUrl: textFile(doc1), uploadedAt: '2026-09-24' },
+  { id: 'd2', sessionId: 's19', name: 'IELTS-Writing-Task2-samples.txt', size: new Blob([doc2]).size, mimeType: 'text/plain', dataUrl: textFile(doc2), uploadedAt: '2026-09-23' },
+]
+
 export const initialData = {
   version: DATA_VERSION,
   users,
@@ -204,4 +328,8 @@ export const initialData = {
   parentLinks,
   inviteLinks,
   zaloMessages,
+  sessions,
+  attendance,
+  sessionComments,
+  sessionDocuments,
 }

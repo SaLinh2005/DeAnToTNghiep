@@ -48,3 +48,23 @@ export function getChildren(db, parentUserId) {
   })
   return children
 }
+
+// Các lớp mà 1 nhóm hồ sơ đang học (học sinh chưa bị gỡ khỏi lớp).
+// Kết quả: [{ classItem, profile }] – dùng cho "Học tập" (hồ sơ của chính mình) và "Con của tôi" (hồ sơ của con)
+export function getMembershipsOfProfiles(db, profiles) {
+  const result = []
+  profiles.forEach((profile) => {
+    db.classMembers
+      .filter((m) => m.studentId === profile.id && m.status === 'active')
+      .forEach((m) => {
+        const classItem = db.classes.find((c) => c.id === m.classId)
+        if (classItem) result.push({ classItem, profile })
+      })
+  })
+  return result
+}
+
+// Các lớp đang học của tài khoản học sinh
+export function getMyMemberships(db, userId) {
+  return getMembershipsOfProfiles(db, db.studentProfiles.filter((p) => p.userId === userId))
+}

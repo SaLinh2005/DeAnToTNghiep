@@ -2,6 +2,7 @@
 // - Nhập SĐT người nhận (bắt buộc, đúng định dạng). Có gợi ý sẵn SĐT (vd SĐT học sinh / phụ huynh trong hồ sơ).
 // - Xem trước nội dung tin nhắn.
 // - Bấm Gửi -> lưu vào bảng zaloMessages + toast "Đã gửi qua Zalo tới 0935***333".
+// intro: lời dẫn phía trên (vd "Đã dời buổi học. Gửi thông báo cho học sinh / phụ huynh?")
 // Cách dùng:
 //   <ZaloSendModal
 //     type="class_link" content="..." onClose={...}
@@ -19,8 +20,9 @@ import Modal from './Modal'
 import Button from './Button'
 import FormField from './FormField'
 import TextInput from './TextInput'
+import Alert from './Alert'
 
-export default function ZaloSendModal({ type, content, suggestions = [], onClose }) {
+export default function ZaloSendModal({ type, content, suggestions = [], intro, onClose }) {
   const { setDb } = useData()
   const { currentUser } = useAuth()
   const { showToast } = useToast()
@@ -68,7 +70,7 @@ export default function ZaloSendModal({ type, content, suggestions = [], onClose
       onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={sending}>Hủy</Button>
+          <Button variant="secondary" onClick={onClose} disabled={sending}>{intro ? 'Không gửi' : 'Hủy'}</Button>
           <Button type="submit" form="zalo-form" loading={sending}>
             <Send size={16} /> Gửi
           </Button>
@@ -76,6 +78,7 @@ export default function ZaloSendModal({ type, content, suggestions = [], onClose
       }
     >
       <form id="zalo-form" onSubmit={handleSend} noValidate className="space-y-4">
+        {intro && <Alert type="success">{intro}</Alert>}
         <FormField label="SĐT người nhận" htmlFor="zalo-phone" required error={error}>
           <TextInput
             id="zalo-phone"

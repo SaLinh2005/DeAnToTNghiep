@@ -19,11 +19,11 @@ import Tabs from '../../components/common/Tabs'
 import InfoRow from '../../components/common/InfoRow'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
 import ClassStudentsTab from './ClassStudentsTab'
+import ClassSessionsTab from './ClassSessionsTab'
 import InviteLinkBox from '../links/InviteLinkBox'
 
 // Các tab chưa làm: hiện thông báo giai đoạn sẽ làm
 const LATER_TABS = {
-  sessions: { label: 'Buổi học', phase: '5c' },
   homework: { label: 'Bài tập', phase: '5d' },
   fees: { label: 'Học phí', phase: '5f' },
 }
@@ -162,11 +162,14 @@ export default function ClassDetailPage() {
         onChange={setTab}
         tabs={[
           { value: 'students', label: 'Học sinh' },
+          { value: 'sessions', label: 'Buổi học' },
           ...Object.entries(LATER_TABS).map(([value, t]) => ({ value, label: t.label })),
         ]}
       />
       {tab === 'students' ? (
         <ClassStudentsTab classItem={classItem} />
+      ) : tab === 'sessions' ? (
+        <ClassSessionsTab classItem={classItem} />
       ) : (
         <EmptyState
           icon={Hammer}

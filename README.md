@@ -68,4 +68,11 @@ Gợi ý thử:
 
 Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link tham gia lớp"), tab Học sinh ("Link liên kết tài khoản") và trang chi tiết hồ sơ ("Link cho phụ huynh"). Dữ liệu lưu trong trình duyệt nên link chỉ mở được trên cùng máy, cùng trình duyệt.
 
-Muốn đưa dữ liệu về ban đầu: mở DevTools (F12) → Application → Local Storage → xóa khóa `sogiasu_db` → tải lại trang.
+8. **Lịch, buổi học, điểm danh** (GĐ5c) – dữ liệu mẫu lấy "hôm nay" là 26/09/2026:
+   - `lan.nguyen` → **Lịch dạy**: tuần 21/09 – 27/09; bấm "Tuần sau" thấy buổi 29/09 đã dời sang 30/09.
+   - Lớp Toán 9 → tab **Buổi học**: tháng 9 có buổi hủy 10/09, buổi bù 12/09, buổi 24/09 có điểm danh, nhận xét, tài liệu.
+   - Buổi Toán 6 sáng 26/09 (hôm nay) chưa điểm danh → mở ra điểm danh, ghi nội dung, nhận xét, tải tài liệu.
+   - Buổi sắp tới (vd 01/10) → **Dời buổi** / **Hủy buổi** → hộp Gửi qua Zalo hiện ra.
+   - `giabao2011` → **Lớp tôi học**, **Lịch học** (chỉ thấy điểm danh / nhận xét của mình).
+   - `thuha.pham` → **Lịch học của con**, **Quá trình học tập** (bộ chọn 2 con: Khang, Vy).
+   - `minh.tran` → lớp IELTS có **Link học online** (nút "Vào học online" ở phía học sinh `nam.le`).

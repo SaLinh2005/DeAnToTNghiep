@@ -30,7 +30,10 @@ src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent
 src/utils/format.js         formatDate, todayISO, normalizeText, formatMoney, formatFee, dayLabel, formatSchedule
 src/utils/classes.js        Kiểm tra lịch cố định, trùng lịch, trạng thái học sinh trong lớp
 src/utils/inviteLinks.js    Link liên kết: tạo mã, tạo link (1 lần), kiểm tra link, xác nhận link, nội dung tin nhắn
-src/utils/zalo.js           createZaloMessage (bản ghi bảng zaloMessages)
+src/utils/zalo.js           createZaloMessage, phoneSuggestionsForProfiles (gợi ý SĐT HS/PH)
+src/utils/dates.js          Ngày 'YYYY-MM-DD': addDays, startOfWeek, monthRange, formatDayDate...
+src/utils/sessions.js       Buổi học: suy ra buổi theo lịch, dời/hủy/bù, điểm danh, nhận xét, tài liệu, nội dung Zalo
+src/utils/download.js       downloadText (tải tệp .txt về máy)
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
@@ -38,7 +41,7 @@ src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState
                             FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton, ZaloSendModal
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -107,11 +110,18 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ → không cho lưu (kiểm tra cả khi mở lại lớp).
 - Màn hình Lịch: dời, hủy, thêm buổi học bù, xem lịch dạy tổng hợp các lớp. (Không thiết lập lịch cố định ở đây.)
 - Học sinh/Phụ huynh chỉ xem lịch trong phạm vi của mình (có buổi dời/hủy/bù).
+- Cách lưu buổi học: buổi theo lịch cố định được TỰ SUY RA (buổi "ảo", id 'v~<lớp>~<ngày>~<giờ>'); chỉ lưu vào bảng sessions khi có thay đổi
+  (dời, hủy, điểm danh, nội dung, tài liệu, nhận xét). Buổi học bù luôn lưu (type 'makeup'). Xem utils/sessions.js.
+- Dời / hủy: chỉ buổi chưa hủy, chưa điểm danh, lớp đang dạy. Dời / bù không được trùng giờ với buổi khác của gia sư.
+  Hủy không hoàn tác. Sau dời / hủy / bù hiện hộp Gửi qua Zalo (có thể "Không gửi").
 
 ## Buổi học, điểm danh, nhận xét
 
 - Chi tiết buổi: ghi nội dung đã dạy, tải lên/tải xuống/xóa tài liệu, điểm danh, nhận xét theo buổi, bài tập gắn buổi.
 - Điểm danh 3 trạng thái: Có mặt / Vắng có phép / Vắng không phép. Gia sư sửa được; HS/PH chỉ xem.
+  Chỉ điểm danh / ghi nội dung / nhận xét khi đã tới ngày học; phải điểm danh đủ mọi học sinh mới lưu.
+- Tài liệu buổi học: lưu dạng dataUrl trong trình duyệt, tối đa 1 MB/tệp (mô phỏng).
+- HS/PH chỉ thấy điểm danh và nhận xét của CHÍNH học sinh đó.
 - Nhận xét theo buổi và tổng kết theo giai đoạn; gửi qua Zalo hoặc tải về máy.
 
 ## Bài tập
@@ -160,7 +170,7 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ3: Thông tin cá nhân, Đổi mật khẩu (cả người dùng thường và Admin).
 - [x] GĐ5a: Admin quản lý tài khoản (UC3): danh sách, tìm kiếm, lọc, phân trang, chi tiết, khóa/mở khóa.
 - [x] GĐ5b: Lớp học (UC4), hồ sơ học sinh (UC5), liên kết bằng link (UC2). Bảng inviteLinks thay invitations, zaloMessages, bỏ type lớp và confirmed của classMembers.
-- [ ] GĐ5c: Lịch, buổi học, điểm danh, nhận xét buổi; lịch và quá trình học của HS/PH.
+- [x] GĐ5c: Lịch dạy (UC6), buổi học (UC7), điểm danh (UC8), nhận xét buổi; Lớp tôi học, Lịch học, Lịch học của con, Quá trình học tập. Bảng sessions, attendance, sessionComments, sessionDocuments (DATA_VERSION 5).
 - [ ] GĐ5d: Bài tập 4 dạng, làm bài, chấm.
 - [ ] GĐ5e: AI đề xuất bài tập.
 - [ ] GĐ5f: Học phí.

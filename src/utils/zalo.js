@@ -16,3 +16,26 @@ export function createZaloMessage({ tutorId, toPhone, toName = null, type, conte
     sentAt: new Date().toISOString(),
   }
 }
+
+// Gợi ý SĐT nhận Zalo cho 1 hoặc nhiều hồ sơ học sinh (dùng cho dời/hủy/bù buổi, nhận xét):
+//   - SĐT học sinh: SĐT ghi trong hồ sơ, không có thì SĐT của tài khoản học sinh đã liên kết
+//   - SĐT phụ huynh: SĐT phụ huynh ghi trong hồ sơ + SĐT các tài khoản phụ huynh đã liên kết
+// Kết quả: [{ label, name, phone }] (không trùng SĐT)
+export function phoneSuggestionsForProfiles(db, profiles) {
+  const list = []
+  const add = (label, name, phone) => {
+    if (phone && !list.some((s) => s.phone === phone)) list.push({ label, name, phone })
+  }
+  profiles.forEach((profile) => {
+    const studentUser = db.users.find((u) => u.id === profile.userId)
+    add('Học sinh', profile.fullName, profile.phone || studentUser?.phone)
+    add('Phụ huynh', profile.parentName || `PH ${profile.fullName}`, profile.parentPhone)
+    db.parentLinks
+      .filter((l) => l.studentId === profile.id)
+      .forEach((l) => {
+        const parent = db.users.find((u) => u.id === l.parentUserId)
+        if (parent) add('Phụ huynh', parent.fullName, parent.phone)
+      })
+  })
+  return list
+}
