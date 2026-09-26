@@ -6,7 +6,7 @@ import { MessageSquareText } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { todayISO } from '../../utils/format'
 import { monthRange, addMonths, formatMonth } from '../../utils/dates'
-import { listClassSessions, getAttendanceMap, getComment, attendanceOption, ATTENDANCE_OPTIONS } from '../../utils/sessions'
+import { listClassSessions, getAttendanceMap, getComment, attendanceOption, ATTENDANCE_OPTIONS, getSessionNumbers } from '../../utils/sessions'
 import Badge from '../../components/common/Badge'
 import PeriodNav from '../sessions/PeriodNav'
 import SessionList from '../sessions/SessionList'
@@ -30,7 +30,8 @@ export default function ClassHistory({ classItem, profile, sessionLink }) {
   const { db } = useData()
   const [month, setMonth] = useState(() => monthRange(todayISO()).from)
   const { from, to } = monthRange(month)
-  const sessions = listClassSessions(db, classItem, from, to)
+  const sessions = listClassSessions(db, classItem, from, to).reverse() // mới nhất lên trước
+  const numbers = getSessionNumbers(db, classItem, to)
 
   // Tổng hợp điểm danh trong tháng
   const counts = ATTENDANCE_OPTIONS.map((o) => ({
@@ -59,6 +60,7 @@ export default function ClassHistory({ classItem, profile, sessionLink }) {
         sessions={sessions}
         classes={[classItem]}
         showClass={false}
+        numbers={numbers}
         linkTo={sessionLink}
         emptyText="Tháng này không có buổi học nào."
         renderExtra={(session) => (

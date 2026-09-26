@@ -1,11 +1,12 @@
 // Tab "Buổi học" trong trang chi tiết lớp: các buổi của lớp theo tháng
 // (buổi theo lịch cố định, đã dời, đã hủy, học bù) + số lượng điểm danh của từng buổi.
+// Mỗi buổi ghi "Buổi số mấy"; sắp xếp thời gian GIẢM DẦN (buổi mới nhất lên trước).
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { todayISO } from '../../utils/format'
 import { monthRange, addMonths, formatMonth } from '../../utils/dates'
-import { listClassSessions, getAttendanceMap } from '../../utils/sessions'
+import { listClassSessions, getAttendanceMap, getSessionNumbers } from '../../utils/sessions'
 import Button from '../../components/common/Button'
 import PeriodNav from '../sessions/PeriodNav'
 import SessionList from '../sessions/SessionList'
@@ -17,7 +18,8 @@ export default function ClassSessionsTab({ classItem }) {
   const [makeupOpen, setMakeupOpen] = useState(false)
 
   const { from, to } = monthRange(month)
-  const sessions = listClassSessions(db, classItem, from, to)
+  const sessions = listClassSessions(db, classItem, from, to).reverse() // mới nhất lên trước
+  const numbers = getSessionNumbers(db, classItem, to)
   const today = todayISO()
 
   // Bên phải mỗi buổi: đã điểm danh bao nhiêu học sinh có mặt
@@ -56,6 +58,7 @@ export default function ClassSessionsTab({ classItem }) {
         sessions={sessions}
         classes={[classItem]}
         showClass={false}
+        numbers={numbers}
         linkTo={(s) => `/day-hoc/buoi/${s.id}`}
         renderExtra={renderExtra}
         emptyText="Tháng này lớp không có buổi học nào."

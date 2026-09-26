@@ -109,6 +109,8 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Link học online (không bắt buộc): gia sư dán link Google Meet/Zoom... khi tạo/sửa lớp, cho học sinh học online. Học sinh/phụ huynh xem link này ở màn hình lớp của mình (GĐ5c).
 - Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ → không cho lưu (kiểm tra cả khi mở lại lớp).
 - Màn hình Lịch: dời, hủy, thêm buổi học bù, xem lịch dạy tổng hợp các lớp. (Không thiết lập lịch cố định ở đây.)
+  Lịch dạy trên máy tính dạng lưới tuần giống Google Calendar (điện thoại: danh sách). Buổi ghi "Buổi số mấy" (không đánh số buổi hủy).
+  Tab Buổi học của lớp và quá trình học sắp xếp thời gian giảm dần.
 - Học sinh/Phụ huynh chỉ xem lịch trong phạm vi của mình (có buổi dời/hủy/bù).
 - Cách lưu buổi học: buổi theo lịch cố định được TỰ SUY RA (buổi "ảo", id 'v~<lớp>~<ngày>~<giờ>'); chỉ lưu vào bảng sessions khi có thay đổi
   (dời, hủy, điểm danh, nội dung, tài liệu, nhận xét). Buổi học bù luôn lưu (type 'makeup'). Xem utils/sessions.js.

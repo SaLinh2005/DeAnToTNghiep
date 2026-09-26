@@ -7,7 +7,7 @@ import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { formatDayDate } from '../../utils/dates'
 import { getMyMemberships } from '../../utils/relations'
-import { findSession, sessionBadges, isMoved, getComment } from '../../utils/sessions'
+import { findSession, sessionBadges, isMoved, getComment, getSessionNumbers } from '../../utils/sessions'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
 import Badge from '../../components/common/Badge'
@@ -47,6 +47,7 @@ export default function SessionViewPage({ mode }) {
   const { classItem, profile } = membership
   const cancelled = session.status === 'cancelled'
   const comment = getComment(db, session.id, profile.id)
+  const sessionNumber = getSessionNumbers(db, classItem, session.date)[session.id]
 
   return (
     <>
@@ -56,7 +57,7 @@ export default function SessionViewPage({ mode }) {
       </button>
       <PageHeader
         title={`${formatDayDate(session.date)} · ${session.start}-${session.end}`}
-        description={`${classItem.name} – ${classItem.subject}${isParent ? ` · Học sinh: ${profile.fullName}` : ''}`}
+        description={`${sessionNumber ? `Buổi ${sessionNumber} · ` : ''}${classItem.name} – ${classItem.subject}${isParent ? ` · Học sinh: ${profile.fullName}` : ''}`}
         actions={!cancelled && <OnlineLinkButton classItem={classItem} />}
       />
 

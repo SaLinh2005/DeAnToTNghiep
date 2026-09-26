@@ -87,6 +87,20 @@ export function listClassSessions(db, classItem, from, to) {
   return sortSessions(result)
 }
 
+// Đánh số buổi của 1 lớp: "Buổi 1, Buổi 2..." theo thứ tự thời gian từ ngày bắt đầu lớp tới ngày upTo.
+// Buổi đã hủy KHÔNG được đánh số; buổi học bù có đánh số như buổi thường.
+// Kết quả: { [sessionId]: số buổi }
+export function getSessionNumbers(db, classItem, upTo) {
+  const numbers = {}
+  let count = 0
+  listClassSessions(db, classItem, classItem.startDate, upTo).forEach((s) => {
+    if (s.status === 'cancelled') return
+    count += 1
+    numbers[s.id] = count
+  })
+  return numbers
+}
+
 // Các buổi của nhiều lớp trong khoảng ngày
 export function listSessionsForClasses(db, classes, from, to) {
   return sortSessions(classes.flatMap((c) => listClassSessions(db, c, from, to)))

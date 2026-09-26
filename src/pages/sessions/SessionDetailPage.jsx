@@ -16,7 +16,7 @@ import { todayISO } from '../../utils/format'
 import { formatDayDate } from '../../utils/dates'
 import { wait } from '../../utils/auth'
 import {
-  findSession, sessionBadges, isMoved, canMoveOrCancel, updateSession, CONTENT_MAX,
+  findSession, sessionBadges, isMoved, canMoveOrCancel, updateSession, getSessionNumbers, CONTENT_MAX,
 } from '../../utils/sessions'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
@@ -91,6 +91,7 @@ export default function SessionDetailPage() {
     )
   }
 
+  const sessionNumber = getSessionNumbers(db, classItem, session.date)[session.id] // buổi đã hủy không có số
   const classActive = classItem.status === 'active'
   const cancelled = session.status === 'cancelled'
   const started = session.date <= todayISO() // đã tới ngày học
@@ -112,7 +113,7 @@ export default function SessionDetailPage() {
 
       <PageHeader
         title={`${formatDayDate(session.date)} · ${session.start}-${session.end}`}
-        description={`${classItem.name} – ${classItem.subject}`}
+        description={`${sessionNumber ? `Buổi ${sessionNumber} · ` : ''}${classItem.name} – ${classItem.subject}`}
         actions={
           canChangeTime && (
             <>

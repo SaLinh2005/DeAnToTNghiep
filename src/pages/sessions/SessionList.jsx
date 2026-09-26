@@ -5,6 +5,7 @@
 //   linkTo     : hàm (session) => đường dẫn trang chi tiết buổi
 //   showClass  : có hiện tên lớp không (lịch tổng hợp nhiều lớp)
 //   renderExtra: hàm (session) => nội dung thêm bên phải (vd trạng thái điểm danh)
+//   numbers    : { [sessionId]: số buổi } để hiện "Buổi 5" (không bắt buộc)
 //   emptyText  : câu hiện khi không có buổi nào
 import { Link } from 'react-router-dom'
 import { CalendarX2 } from 'lucide-react'
@@ -14,7 +15,7 @@ import { sessionBadges } from '../../utils/sessions'
 import Badge from '../../components/common/Badge'
 import EmptyState from '../../components/common/EmptyState'
 
-export default function SessionList({ sessions, classes, linkTo, showClass = true, renderExtra, emptyText = 'Không có buổi học nào.' }) {
+export default function SessionList({ sessions, classes, linkTo, showClass = true, renderExtra, numbers = {}, emptyText = 'Không có buổi học nào.' }) {
   if (sessions.length === 0) {
     return <EmptyState icon={CalendarX2} title={emptyText} />
   }
@@ -51,8 +52,12 @@ export default function SessionList({ sessions, classes, linkTo, showClass = tru
                         {session.start}-{session.end}
                       </span>
                       <div className="min-w-0">
-                        {showClass && (
-                          <p className={`truncate text-sm font-medium ${cancelled ? 'text-slate-400' : ''}`}>{classItem?.name}</p>
+                        {(showClass || numbers[session.id]) && (
+                          <p className={`truncate text-sm font-medium ${cancelled ? 'text-slate-400' : ''}`}>
+                            {[showClass ? classItem?.name : null, numbers[session.id] ? `Buổi ${numbers[session.id]}` : null]
+                              .filter(Boolean)
+                              .join(' · ')}
+                          </p>
                         )}
                         <div className="mt-0.5 flex flex-wrap gap-1">
                           {sessionBadges(session).map((b) => (
