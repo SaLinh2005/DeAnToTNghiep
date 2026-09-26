@@ -1,25 +1,25 @@
 // UC5 – Chi tiết hồ sơ học sinh (/day-hoc/hoc-sinh/:id)
-// Gồm: thông tin hồ sơ, các lớp (đang học / đã gỡ), tài khoản học sinh, phụ huynh đã liên kết.
+// Gồm: thông tin hồ sơ, các lớp (đang học / đã gỡ), tài khoản học sinh (+ link liên kết tài khoản),
+// phụ huynh đã liên kết, "Link cho phụ huynh".
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Pencil, UserPlus, SearchX } from 'lucide-react'
+import { ArrowLeft, Pencil, SearchX, Link2 } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
-import { formatDate } from '../../utils/format'
-import { findPendingJoinInvitation } from '../../utils/classes'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
 import Button, { LinkButton } from '../../components/common/Button'
 import EmptyState from '../../components/common/EmptyState'
 import Badge from '../../components/common/Badge'
 import InfoRow from '../../components/common/InfoRow'
-import InviteModal from './InviteModal'
+import Modal from '../../components/common/Modal'
+import InviteLinkBox, { suggestionsFromProfile } from '../links/InviteLinkBox'
 
 export default function StudentDetailPage() {
   const { id } = useParams()
   const { db } = useData()
   const { currentUser } = useAuth()
-  const [inviteOpen, setInviteOpen] = useState(false)
+  const [accountLinkOpen, setAccountLinkOpen] = useState(false)
 
   // Gia sư chỉ xem được hồ sơ của mình
   const profile = db.studentProfiles.find((p) => p.id === id && p.tutorId === currentUser.id)
@@ -45,15 +45,12 @@ export default function StudentDetailPage() {
   const activeMemberships = memberships.filter((x) => x.member.status === 'active')
   const removedMemberships = memberships.filter((x) => x.member.status === 'removed')
 
-  // Tài khoản học sinh
   const studentUser = profile.userId ? findUser(profile.userId) : null
-  const pendingJoin = findPendingJoinInvitation(db, profile.id)
-
-  // Phụ huynh
   const parentLinks = db.parentLinks.filter((l) => l.studentId === profile.id)
-  const pendingParentInvites = db.invitations.filter(
-    (i) => i.type === 'link_parent' && i.status === 'pending' && i.studentId === profile.id
-  )
+
+  // Gợi ý SĐT Zalo: link phụ huynh ưu tiên SĐT phụ huynh
+  const profileSuggestions = suggestionsFromProfile(profile)
+  const parentSuggestions = [...profileSuggestions].reverse()
 
   return (
     <>
@@ -64,14 +61,9 @@ export default function StudentDetailPage() {
         title={profile.fullName}
         description={profile.grade || 'Hồ sơ học sinh'}
         actions={
-          <>
-            <LinkButton to={`/day-hoc/hoc-sinh/${profile.id}/sua`} variant="secondary">
-              <Pencil size={16} /> Sửa
-            </LinkButton>
-            <Button onClick={() => setInviteOpen(true)}>
-              <UserPlus size={16} /> Mời phụ huynh liên kết
-            </Button>
-          </>
+          <LinkButton to={`/day-hoc/hoc-sinh/${profile.id}/sua`} variant="secondary">
+            <Pencil size={16} /> Sửa hồ sơ
+          </LinkButton>
         }
       />
 
@@ -93,28 +85,25 @@ export default function StudentDetailPage() {
         {/* ----- Tài khoản học sinh ----- */}
         <Card title="Tài khoản học sinh">
           {studentUser ? (
-            <p className="text-sm">
+            <p className="flex flex-wrap items-center gap-2 text-sm">
               <Badge color="green">Đã liên kết</Badge>
-              <span className="ml-2 font-medium">@{studentUser.username}</span>
-              <span className="text-slate-500"> – {studentUser.fullName}</span>
+              <span className="font-medium">@{studentUser.username}</span>
+              <span className="text-slate-500">– {studentUser.fullName}</span>
             </p>
           ) : (
-            <div className="space-y-2 text-sm">
+            <div className="space-y-3 text-sm">
               <Badge color="gray">Chưa liên kết</Badge>
-              {pendingJoin ? (
-                <p className="text-slate-600">
-                  Lời mời đang chờ: @{findUser(pendingJoin.toUserId)?.username} (gửi {formatDate(pendingJoin.createdAt)}).
-                </p>
-              ) : (
-                <p className="text-slate-500">Mời liên kết tài khoản học sinh từ trang chi tiết lớp, tab Học sinh.</p>
-              )}
+              <p className="text-slate-500">Gửi link cho học sinh để gắn tài khoản vào đúng hồ sơ này.</p>
+              <Button variant="secondary" onClick={() => setAccountLinkOpen(true)}>
+                <Link2 size={16} /> Xem link liên kết tài khoản
+              </Button>
             </div>
           )}
         </Card>
 
         {/* ----- Phụ huynh ----- */}
         <Card title="Phụ huynh đã liên kết">
-          {parentLinks.length === 0 && pendingParentInvites.length === 0 ? (
+          {parentLinks.length === 0 ? (
             <p className="text-sm text-slate-500">Chưa có phụ huynh nào liên kết.</p>
           ) : (
             <ul className="space-y-2 text-sm">
@@ -124,17 +113,6 @@ export default function StudentDetailPage() {
                   <li key={l.id} className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{parent?.fullName}</span>
                     <span className="text-slate-500">@{parent?.username}</span>
-                    <Badge color="green">Đã liên kết</Badge>
-                  </li>
-                )
-              })}
-              {pendingParentInvites.map((i) => {
-                const parent = findUser(i.toUserId)
-                return (
-                  <li key={i.id} className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium">{parent?.fullName}</span>
-                    <span className="text-slate-500">@{parent?.username}</span>
-                    <Badge color="yellow">Chờ xác nhận</Badge>
                   </li>
                 )
               })}
@@ -142,6 +120,15 @@ export default function StudentDetailPage() {
           )}
         </Card>
       </div>
+
+      {/* ----- Link cho phụ huynh ----- */}
+      <Card title="Link cho phụ huynh" className="mt-4">
+        <p className="mb-3 text-sm text-slate-500">
+          Gửi link này cho phụ huynh. Phụ huynh đăng nhập (hoặc đăng ký) rồi bấm Xác nhận để theo dõi việc học của{' '}
+          {profile.fullName}. Một hồ sơ có thể liên kết nhiều phụ huynh.
+        </p>
+        <InviteLinkBox type="parent" profile={profile} zaloSuggestions={parentSuggestions} />
+      </Card>
 
       {/* ----- Các lớp ----- */}
       <Card title="Lớp học" className="mt-4">
@@ -159,7 +146,6 @@ export default function StudentDetailPage() {
                     <li key={member.id} className="flex flex-wrap items-center gap-2">
                       <Link to={`/day-hoc/lop/${classItem.id}`} className="text-brand-700 hover:underline">{classItem.name}</Link>
                       {classItem.status === 'ended' && <Badge color="gray">Lớp đã kết thúc</Badge>}
-                      {member.confirmed && <Badge color="green">Đã xác nhận</Badge>}
                     </li>
                   ))}
                 </ul>
@@ -181,8 +167,14 @@ export default function StudentDetailPage() {
         )}
       </Card>
 
-      {inviteOpen && (
-        <InviteModal type="link_parent" profile={profile} onClose={() => setInviteOpen(false)} />
+      {accountLinkOpen && (
+        <Modal open title={`Link liên kết tài khoản – ${profile.fullName}`} onClose={() => setAccountLinkOpen(false)} size="lg">
+          <p className="mb-3 text-sm text-slate-600">
+            Gửi link này cho học sinh. Học sinh đăng nhập (hoặc đăng ký) rồi bấm Xác nhận để gắn tài khoản vào đúng hồ sơ
+            này và xem được các lớp đang học.
+          </p>
+          <InviteLinkBox type="profile" profile={profile} zaloSuggestions={profileSuggestions} />
+        </Modal>
       )}
     </>
   )

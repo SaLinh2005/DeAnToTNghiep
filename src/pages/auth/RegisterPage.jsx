@@ -1,6 +1,6 @@
 // Trang Đăng ký tài khoản (tài khoản chung: dạy, học, làm phụ huynh đều dùng được)
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useData } from '../../context/DataContext'
 import { createUser, wait } from '../../utils/auth'
 import {
@@ -25,6 +25,9 @@ const emptyForm = {
 export default function RegisterPage() {
   const { db, setDb } = useData()
   const navigate = useNavigate()
+  const location = useLocation()
+  // Trang đang mở trước đó (vd link liên kết) -> đăng ký, đăng nhập xong quay lại
+  const from = location.state?.from
 
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
@@ -64,6 +67,7 @@ export default function RegisterPage() {
       state: {
         username: newUser.username,
         message: 'Đăng ký thành công! Vui lòng đăng nhập để bắt đầu sử dụng.',
+        from,
       },
     })
   }
@@ -181,7 +185,7 @@ export default function RegisterPage() {
 
       <p className="mt-6 text-center text-sm text-slate-500">
         Đã có tài khoản?{' '}
-        <Link to="/dang-nhap" className="font-medium text-brand-600 hover:underline">
+        <Link to="/dang-nhap" state={from ? { from } : undefined} className="font-medium text-brand-600 hover:underline">
           Đăng nhập
         </Link>
       </p>

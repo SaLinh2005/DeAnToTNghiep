@@ -13,9 +13,18 @@ export function GuestOnly({ children }) {
   return children
 }
 
+// Trang chỉ cần đăng nhập (mọi loại tài khoản, kể cả Admin) – dùng cho trang mở link /lien-ket/:code.
+// Chưa đăng nhập -> về trang Đăng nhập, đăng nhập (hoặc đăng ký) xong quay lại đúng link.
+export function RequireLogin({ children }) {
+  const { currentUser } = useAuth()
+  const location = useLocation()
+  if (!currentUser) return <Navigate to="/dang-nhap" replace state={{ from: location.pathname }} />
+  return children
+}
+
 // Trang của người dùng thường.
 // Chưa đăng nhập -> về trang Đăng nhập (ghi nhớ trang đang mở để đăng nhập xong quay lại,
-// vd bấm link /loi-moi trong lời nhắn gia sư gửi). Admin vào đây -> chuyển về trang Admin.
+// vd bấm link liên kết /lien-ket/<mã> gia sư gửi). Admin vào đây -> chuyển về trang Admin.
 export function RequireUser({ children }) {
   const { currentUser } = useAuth()
   const location = useLocation()

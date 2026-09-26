@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
 import { hasErrors } from '../../utils/validation'
+import { addProfileWithLinks } from '../../utils/inviteLinks'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
 import Button, { LinkButton } from '../../components/common/Button'
@@ -67,7 +68,7 @@ export default function StudentFormPage() {
       navigate(`/day-hoc/hoc-sinh/${profile.id}`)
     } else {
       const newProfile = { id: `p${Date.now()}`, tutorId: currentUser.id, userId: null, ...data }
-      setDb({ ...db, studentProfiles: [...db.studentProfiles, newProfile] })
+      setDb(addProfileWithLinks(db, newProfile).db) // lưu hồ sơ + tạo link hồ sơ, link phụ huynh
       showToast('Đã thêm hồ sơ học sinh')
       navigate(`/day-hoc/hoc-sinh/${newProfile.id}`)
     }

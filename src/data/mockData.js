@@ -10,7 +10,7 @@
 // =====================================================================
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 2
+export const DATA_VERSION = 3
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -47,7 +47,7 @@ const users = [
   // Học sinh không có SĐT
   { id: 'u9', fullName: 'Phạm Thu Vy', username: 'thuvy', phone: null, email: null, password: 'matkhau123', isAdmin: false, status: 'active', createdAt: '2026-09-05' },
 
-  // Tài khoản mới, chưa có quan hệ nào, đang có 1 lời mời vào lớp
+  // Tài khoản mới, chưa có quan hệ nào. Hồ sơ p7 (lớp IELTS) có link hồ sơ chờ Quân xác nhận
   { id: 'u10', fullName: 'Đỗ Anh Quân', username: 'anhquan', phone: '0903777888', email: null, password: 'matkhau123', isAdmin: false, status: 'active', createdAt: '2026-09-23' },
 
   // Tài khoản bị Admin khóa
@@ -116,7 +116,7 @@ const studentProfiles = [
   // Hồ sơ của thầy Minh (u3)
   { id: 'p5', tutorId: 'u3', userId: 'u4', fullName: 'Lê Hoàng Nam', birthYear: 1998, school: null, grade: 'Người đi làm', phone: '0914555666', parentName: null, parentPhone: null, note: 'Mục tiêu IELTS 6.5' },
   { id: 'p6', tutorId: 'u3', userId: 'u9', fullName: 'Phạm Thu Vy', birthYear: 2009, school: 'THPT Phan Châu Trinh', grade: 'Lớp 11', phone: null, parentName: 'Phạm Thu Hà', parentPhone: '0987111222', note: null },
-  { id: 'p7', tutorId: 'u3', userId: null, fullName: 'Đỗ Anh Quân', birthYear: 2008, school: 'THPT Trần Phú', grade: 'Lớp 12', phone: '0903777888', parentName: null, parentPhone: null, note: 'Đã gửi lời mời, chờ xác nhận' },
+  { id: 'p7', tutorId: 'u3', userId: null, fullName: 'Đỗ Anh Quân', birthYear: 2008, school: 'THPT Trần Phú', grade: 'Lớp 12', phone: '0903777888', parentName: null, parentPhone: null, note: 'Đã gửi link liên kết hồ sơ, chờ xác nhận' },
 
   // Hồ sơ của thầy Nam (u4)
   { id: 'p8', tutorId: 'u4', userId: null, fullName: 'Võ Minh Thư', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Võ Văn Hùng', parentPhone: '0909123123', note: null },
@@ -125,21 +125,21 @@ const studentProfiles = [
 
 // ---------------------------------------------------------------------
 // 4. THÀNH VIÊN LỚP (hồ sơ học sinh nào thuộc lớp nào)
-// - confirmed: học sinh đã xác nhận tham gia lớp (để tài khoản HS được xem dữ liệu)
+// - Tài khoản học sinh (hồ sơ có userId) xem được mọi lớp mà hồ sơ đang học (status 'active')
 // - status: 'active' | 'removed' (gỡ khỏi lớp, không xóa cứng)
 // - customFee: mức phí riêng cho học sinh này (null = dùng mức của lớp)
 // ---------------------------------------------------------------------
 const classMembers = [
-  { id: 'm1', classId: 'c1', studentId: 'p1', confirmed: true, status: 'active', customFee: null, joinedAt: '2026-09-01' },
-  { id: 'm2', classId: 'c1', studentId: 'p2', confirmed: true, status: 'active', customFee: 130000, joinedAt: '2026-09-01' },
-  { id: 'm3', classId: 'c1', studentId: 'p3', confirmed: false, status: 'active', customFee: null, joinedAt: '2026-09-03' },
-  { id: 'm4', classId: 'c2', studentId: 'p4', confirmed: true, status: 'active', customFee: null, joinedAt: '2026-08-01' },
-  { id: 'm5', classId: 'c3', studentId: 'p5', confirmed: true, status: 'active', customFee: null, joinedAt: '2026-09-07' },
-  { id: 'm6', classId: 'c3', studentId: 'p6', confirmed: true, status: 'active', customFee: null, joinedAt: '2026-09-07' },
-  { id: 'm7', classId: 'c3', studentId: 'p7', confirmed: false, status: 'active', customFee: null, joinedAt: '2026-09-24' },
-  { id: 'm8', classId: 'c4', studentId: 'p8', confirmed: false, status: 'active', customFee: null, joinedAt: '2026-09-06' },
-  { id: 'm9', classId: 'c4', studentId: 'p9', confirmed: false, status: 'active', customFee: null, joinedAt: '2026-09-06' },
-  { id: 'm10', classId: 'c5', studentId: 'p1', confirmed: true, status: 'active', customFee: null, joinedAt: '2026-06-01' },
+  { id: 'm1', classId: 'c1', studentId: 'p1', status: 'active', customFee: null, joinedAt: '2026-09-01' },
+  { id: 'm2', classId: 'c1', studentId: 'p2', status: 'active', customFee: 130000, joinedAt: '2026-09-01' },
+  { id: 'm3', classId: 'c1', studentId: 'p3', status: 'active', customFee: null, joinedAt: '2026-09-03' },
+  { id: 'm4', classId: 'c2', studentId: 'p4', status: 'active', customFee: null, joinedAt: '2026-08-01' },
+  { id: 'm5', classId: 'c3', studentId: 'p5', status: 'active', customFee: null, joinedAt: '2026-09-07' },
+  { id: 'm6', classId: 'c3', studentId: 'p6', status: 'active', customFee: null, joinedAt: '2026-09-07' },
+  { id: 'm7', classId: 'c3', studentId: 'p7', status: 'active', customFee: null, joinedAt: '2026-09-24' },
+  { id: 'm8', classId: 'c4', studentId: 'p8', status: 'active', customFee: null, joinedAt: '2026-09-06' },
+  { id: 'm9', classId: 'c4', studentId: 'p9', status: 'active', customFee: null, joinedAt: '2026-09-06' },
+  { id: 'm10', classId: 'c5', studentId: 'p1', status: 'active', customFee: null, joinedAt: '2026-06-01' },
 ]
 
 // ---------------------------------------------------------------------
@@ -153,28 +153,45 @@ const parentLinks = [
 ]
 
 // ---------------------------------------------------------------------
-// 6. LỜI MỜI LIÊN KẾT (lịch sử lời mời)
-// - type: 'join_class' (mời HS vào lớp) | 'link_parent' (mời PH liên kết với HS)
-// - status: 'pending' | 'accepted' | 'rejected'
+// 6. LINK LIÊN KẾT (thay cho lời mời bằng tên đăng nhập/SĐT)
+// - type: 'class'   = link lớp, dùng chung cho học sinh mới (classId)
+//         'profile' = link riêng của 1 hồ sơ CHƯA liên kết tài khoản (studentId)
+//         'parent'  = link cho phụ huynh của 1 hồ sơ (studentId)
+// - code: mã trong đường dẫn /lien-ket/<code>
+// - active: false = link cũ đã bị thay bằng "Tạo link mới", không dùng được nữa
+// - Link dùng nhiều lần, không hết hạn.
 // ---------------------------------------------------------------------
-const invitations = [
-  { id: 'i1', type: 'join_class', tutorId: 'u2', studentId: 'p1', classId: 'c1', toUserId: 'u5', status: 'accepted', createdAt: '2026-09-01' },
-  { id: 'i2', type: 'join_class', tutorId: 'u2', studentId: 'p2', classId: 'c1', toUserId: 'u8', status: 'accepted', createdAt: '2026-09-01' },
-  { id: 'i3', type: 'join_class', tutorId: 'u2', studentId: 'p4', classId: 'c2', toUserId: 'u7', status: 'accepted', createdAt: '2026-08-01' },
-  { id: 'i4', type: 'join_class', tutorId: 'u3', studentId: 'p5', classId: 'c3', toUserId: 'u4', status: 'accepted', createdAt: '2026-09-07' },
-  { id: 'i5', type: 'join_class', tutorId: 'u3', studentId: 'p6', classId: 'c3', toUserId: 'u9', status: 'accepted', createdAt: '2026-09-07' },
-  { id: 'i6', type: 'join_class', tutorId: 'u3', studentId: 'p7', classId: 'c3', toUserId: 'u10', status: 'pending', createdAt: '2026-09-24' },
-  { id: 'i7', type: 'join_class', tutorId: 'u2', studentId: 'p1', classId: 'c5', toUserId: 'u5', status: 'accepted', createdAt: '2026-06-01' },
-  { id: 'i8', type: 'link_parent', tutorId: 'u2', studentId: 'p1', classId: null, toUserId: 'u3', status: 'accepted', createdAt: '2026-09-01' },
-  { id: 'i9', type: 'link_parent', tutorId: 'u2', studentId: 'p4', classId: null, toUserId: 'u4', status: 'accepted', createdAt: '2026-08-01' },
-  { id: 'i10', type: 'link_parent', tutorId: 'u2', studentId: 'p2', classId: null, toUserId: 'u6', status: 'accepted', createdAt: '2026-09-01' },
-  { id: 'i11', type: 'link_parent', tutorId: 'u3', studentId: 'p6', classId: null, toUserId: 'u6', status: 'accepted', createdAt: '2026-09-07' },
+const inviteLinks = [
+  // Link lớp
+  { id: 'k1', code: 'k7m2q9ta', type: 'class', tutorId: 'u2', classId: 'c1', studentId: null, active: true, createdAt: '2026-09-01' },
+  { id: 'k2', code: 'p3x8v1nd', type: 'class', tutorId: 'u2', classId: 'c2', studentId: null, active: true, createdAt: '2026-08-01' },
+  { id: 'k3', code: 'r5t2w8ye', type: 'class', tutorId: 'u3', classId: 'c3', studentId: null, active: true, createdAt: '2026-09-07' },
+  { id: 'k4', code: 'h4j9b6uc', type: 'class', tutorId: 'u4', classId: 'c4', studentId: null, active: true, createdAt: '2026-09-06' },
+  { id: 'k5', code: 'z2n7c5mf', type: 'class', tutorId: 'u2', classId: 'c5', studentId: null, active: true, createdAt: '2026-06-01' }, // lớp đã kết thúc -> không dùng được
+  { id: 'k6', code: 'oldc1abc', type: 'class', tutorId: 'u2', classId: 'c1', studentId: null, active: false, createdAt: '2026-08-25' }, // link cũ đã thay
+
+  // Link hồ sơ (chỉ hồ sơ chưa liên kết tài khoản)
+  { id: 'k7', code: 'q8d4s1ga', type: 'profile', tutorId: 'u2', classId: null, studentId: 'p3', active: true, createdAt: '2026-09-03' },
+  { id: 'k8', code: 'w3e6r9tb', type: 'profile', tutorId: 'u3', classId: null, studentId: 'p7', active: true, createdAt: '2026-09-24' },
+  { id: 'k9', code: 'y1u5i2oc', type: 'profile', tutorId: 'u4', classId: null, studentId: 'p8', active: true, createdAt: '2026-09-06' },
+  { id: 'k10', code: 'a6s3d7fh', type: 'profile', tutorId: 'u4', classId: null, studentId: 'p9', active: true, createdAt: '2026-09-06' },
+
+  // Link phụ huynh (mỗi hồ sơ 1 link)
+  { id: 'k11', code: 'ph1bao9x', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p1', active: true, createdAt: '2026-09-01' },
+  { id: 'k12', code: 'ph2khg7y', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p2', active: true, createdAt: '2026-09-01' },
+  { id: 'k13', code: 'ph3dag5z', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p3', active: true, createdAt: '2026-09-03' },
+  { id: 'k14', code: 'ph4nna3w', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p4', active: true, createdAt: '2026-08-01' },
+  { id: 'k15', code: 'ph5nam1v', type: 'parent', tutorId: 'u3', classId: null, studentId: 'p5', active: true, createdAt: '2026-09-07' },
+  { id: 'k16', code: 'ph6vyy8u', type: 'parent', tutorId: 'u3', classId: null, studentId: 'p6', active: true, createdAt: '2026-09-07' },
+  { id: 'k17', code: 'ph7qan6t', type: 'parent', tutorId: 'u3', classId: null, studentId: 'p7', active: true, createdAt: '2026-09-24' },
+  { id: 'k18', code: 'ph8thu4s', type: 'parent', tutorId: 'u4', classId: null, studentId: 'p8', active: true, createdAt: '2026-09-06' },
+  { id: 'k19', code: 'ph9kit2r', type: 'parent', tutorId: 'u4', classId: null, studentId: 'p9', active: true, createdAt: '2026-09-06' },
 ]
 
 // ---------------------------------------------------------------------
-// 7. TIN NHẮN ZALO ĐÃ GỬI (mô phỏng, một chiều)
-// - type: 'invitation' (lời mời) | các loại khác bổ sung ở giai đoạn sau
-// - toPhone: SĐT thực nhận (SĐT người nhận, hoặc SĐT phụ huynh nếu HS không có SĐT)
+// 7. TIN NHẮN ZALO ĐÃ GỬI (mô phỏng, một chiều) – dùng tiếp ở GĐ5g
+// - toPhone: SĐT người nhận (gia sư nhập); toName: tên người nhận nếu biết (có thể null)
+// - type: 'class_link' | 'profile_link' | 'parent_link' | các loại khác bổ sung ở giai đoạn sau
 // ---------------------------------------------------------------------
 const zaloMessages = []
 
@@ -185,6 +202,6 @@ export const initialData = {
   studentProfiles,
   classMembers,
   parentLinks,
-  invitations,
+  inviteLinks,
   zaloMessages,
 }

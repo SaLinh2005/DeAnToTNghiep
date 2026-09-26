@@ -6,7 +6,7 @@ import { Plus, Search, Users, SearchX } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { normalizeText } from '../../utils/format'
-import { getTutorClasses, findPendingJoinInvitation } from '../../utils/classes'
+import { getTutorClasses } from '../../utils/classes'
 import PageHeader from '../../components/common/PageHeader'
 import { LinkButton } from '../../components/common/Button'
 import EmptyState from '../../components/common/EmptyState'
@@ -15,11 +15,10 @@ import Select from '../../components/common/Select'
 import Badge from '../../components/common/Badge'
 import { EmptyText } from '../../components/common/InfoRow'
 
-// Badge tài khoản của hồ sơ
-export function ProfileAccountBadge({ db, profile }) {
+// Badge tài khoản của hồ sơ (dùng cả ở tab Học sinh của lớp)
+export function ProfileAccountBadge({ profile }) {
   if (profile.userId) return <Badge color="green">Đã liên kết</Badge>
-  if (findPendingJoinInvitation(db, profile.id)) return <Badge color="yellow">Đã mời, chờ xác nhận</Badge>
-  return <Badge color="gray">Chưa liên kết</Badge>
+  return <Badge color="gray">Chưa liên kết tài khoản</Badge>
 }
 
 export default function StudentListPage() {
@@ -122,7 +121,7 @@ export default function StudentListPage() {
                         <td className="px-4 py-3">
                           {learningClasses.length > 0 ? learningClasses.map((c) => c.name).join(', ') : <span className="text-slate-400">Không có</span>}
                         </td>
-                        <td className="px-4 py-3"><ProfileAccountBadge db={db} profile={profile} /></td>
+                        <td className="px-4 py-3"><ProfileAccountBadge profile={profile} /></td>
                         <td className="px-4 py-3 text-center">{parentCount}</td>
                       </tr>
                     ))}
@@ -140,7 +139,7 @@ export default function StudentListPage() {
                           <p className="truncate font-semibold">{profile.fullName}</p>
                           <p className="text-sm text-slate-500">{profile.grade || 'Chưa cập nhật lớp/khối'}</p>
                         </div>
-                        <ProfileAccountBadge db={db} profile={profile} />
+                        <ProfileAccountBadge profile={profile} />
                       </div>
                       <p className="mt-2 text-sm">
                         <span className="text-slate-500">Đang học: </span>

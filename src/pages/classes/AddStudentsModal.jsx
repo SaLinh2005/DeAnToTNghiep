@@ -2,8 +2,9 @@
 // 2 cách:
 //   (1) Chọn từ hồ sơ có sẵn của gia sư (ẩn hồ sơ đã có trong lớp), chọn được nhiều
 //   (2) Tạo hồ sơ mới ngay (form rút gọn, chỉ bắt buộc Họ tên)
-// Học sinh vào lớp NGAY (confirmed = false).
-// Hồ sơ đã liên kết tài khoản -> TỰ tạo lời mời vào lớp gửi tới tài khoản đó.
+// Dùng cho học sinh CHƯA có tài khoản (học sinh có tài khoản tự vào bằng link lớp).
+// Học sinh vào lớp NGAY. Hồ sơ đã liên kết tài khoản thì tài khoản đó thấy lớp ngay.
+// Hồ sơ mới được tạo kèm link hồ sơ + link phụ huynh.
 import { useState } from 'react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
@@ -11,8 +12,7 @@ import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
 import { hasErrors } from '../../utils/validation'
 import { todayISO } from '../../utils/format'
-import { findPendingJoinInvitation } from '../../utils/classes'
-import { createInvitation } from '../../utils/invitations'
+import { addProfileWithLinks } from '../../utils/inviteLinks'
 import Modal from '../../components/common/Modal'
 import Button from '../../components/common/Button'
 import Tabs from '../../components/common/Tabs'
@@ -48,56 +48,27 @@ export default function AddStudentsModal({ classItem, onClose }) {
     setErrors({ ...errors, [name]: '' })
   }
 
-  // Thêm các hồ sơ vào lớp + tự tạo lời mời cho hồ sơ đã liên kết tài khoản
+  // Thêm các hồ sơ vào lớp (trả về db mới)
   function addProfilesToClass(baseDb, profiles) {
     const today = todayISO()
     const newMembers = profiles.map((p, index) => ({
       id: `m${Date.now()}_${index}`,
       classId: classItem.id,
       studentId: p.id,
-      confirmed: false,
       status: 'active',
       customFee: null,
       joinedAt: today,
     }))
-    const newInvitations = profiles
-      .filter((p) => {
-        const account = baseDb.users.find((u) => u.id === p.userId)
-        return account && account.status === 'active' && !findPendingJoinInvitation(baseDb, p.id, classItem.id)
-      })
-      .map((p) =>
-        createInvitation({
-          type: 'join_class',
-          tutorId: currentUser.id,
-          studentId: p.id,
-          classId: classItem.id,
-          toUserId: p.userId,
-        })
-      )
-    return {
-      nextDb: {
-        ...baseDb,
-        classMembers: [...baseDb.classMembers, ...newMembers],
-        invitations: [...baseDb.invitations, ...newInvitations],
-      },
-      inviteCount: newInvitations.length,
-    }
-  }
-
-  function toastResult(addedCount, inviteCount) {
-    let message = `Đã thêm ${addedCount} học sinh vào lớp.`
-    if (inviteCount > 0) message += ` Đã gửi lời mời vào lớp tới ${inviteCount} tài khoản đã liên kết.`
-    showToast(message)
+    return { ...baseDb, classMembers: [...baseDb.classMembers, ...newMembers] }
   }
 
   async function handleAddExisting() {
     setSaving(true)
     await wait(400)
     const profiles = availableProfiles.filter((p) => selectedIds.includes(p.id))
-    const { nextDb, inviteCount } = addProfilesToClass(db, profiles)
-    setDb(nextDb)
+    setDb(addProfilesToClass(db, profiles))
     setSaving(false)
-    toastResult(profiles.length, inviteCount)
+    showToast(`Đã thêm ${profiles.length} học sinh vào lớp.`)
     onClose()
   }
 
@@ -110,11 +81,10 @@ export default function AddStudentsModal({ classItem, onClose }) {
     setSaving(true)
     await wait(400)
     const newProfile = { id: `p${Date.now()}`, tutorId: currentUser.id, userId: null, birthYear: null, school: null, note: null, ...profileDataFromForm(form) }
-    const withProfile = { ...db, studentProfiles: [...db.studentProfiles, newProfile] }
-    const { nextDb } = addProfilesToClass(withProfile, [newProfile])
-    setDb(nextDb)
+    const withProfile = addProfileWithLinks(db, newProfile).db // lưu hồ sơ + tạo link hồ sơ, link phụ huynh
+    setDb(addProfilesToClass(withProfile, [newProfile]))
     setSaving(false)
-    toastResult(1, 0)
+    showToast('Đã thêm 1 học sinh vào lớp.')
     onClose()
   }
 
@@ -165,7 +135,7 @@ export default function AddStudentsModal({ classItem, onClose }) {
                     <span className="block truncate text-sm font-medium">{p.fullName}</span>
                     <span className="block text-xs text-slate-500">
                       {p.grade || 'Chưa cập nhật lớp/khối'}
-                      {p.userId ? ' · Đã liên kết tài khoản (sẽ tự gửi lời mời vào lớp)' : ''}
+                      {p.userId ? ' · Đã liên kết tài khoản' : ''}
                     </span>
                   </span>
                 </label>

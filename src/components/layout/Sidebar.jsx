@@ -2,7 +2,7 @@
 import { NavLink, Link } from 'react-router-dom'
 import { Plus, X } from 'lucide-react'
 
-export default function Sidebar({ groups, open, onClose, showCreateClass, inviteCount = 0 }) {
+export default function Sidebar({ groups, open, onClose, showCreateClass }) {
   return (
     <>
       {/* Lớp nền mờ khi mở menu trên điện thoại */}
@@ -58,9 +58,6 @@ export default function Sidebar({ groups, open, onClose, showCreateClass, invite
                   >
                     <Icon size={18} />
                     <span className="flex-1">{item.label}</span>
-                    {item.showInviteCount && inviteCount > 0 && (
-                      <span className="rounded-full bg-chalk-500 px-2 text-xs font-semibold text-white">{inviteCount}</span>
-                    )}
                   </NavLink>
                 )
               })}

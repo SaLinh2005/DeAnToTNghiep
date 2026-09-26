@@ -19,6 +19,7 @@ import Tabs from '../../components/common/Tabs'
 import InfoRow from '../../components/common/InfoRow'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
 import ClassStudentsTab from './ClassStudentsTab'
+import InviteLinkBox from '../links/InviteLinkBox'
 
 // Các tab chưa làm: hiện thông báo giai đoạn sẽ làm
 const LATER_TABS = {
@@ -130,6 +131,17 @@ export default function ClassDetailPage() {
           <InfoRow label="Ghi chú" value={classItem.note} />
         </dl>
       </Card>
+
+      {/* ----- Link tham gia lớp (ẩn khi lớp đã kết thúc) ----- */}
+      {isActive && (
+        <Card title="Link tham gia lớp" className="mt-4">
+          <p className="mb-3 text-sm text-slate-500">
+            Gửi link này cho học sinh đã có tài khoản (hoặc sẽ đăng ký). Học sinh đăng nhập, bấm Xác nhận là vào lớp.
+            Học sinh đã có hồ sơ chưa liên kết thì dùng "Link liên kết tài khoản" trong tab Học sinh.
+          </p>
+          <InviteLinkBox type="class" classItem={classItem} />
+        </Card>
+      )}
 
       {/* ----- Các tab ----- */}
       <Tabs

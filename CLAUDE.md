@@ -26,19 +26,19 @@ Màu: brand-* (xanh bảng đen), chalk-* (vàng phấn), ink, paper – khai b�
 ```
 src/data/mockData.js        Mock data gốc (tăng DATA_VERSION khi đổi cấu trúc)
 src/utils/storage.js        LocalStorage
-src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent }
+src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent }; getChildren(db, parentUserId) -> danh sách con
 src/utils/format.js         formatDate, todayISO, normalizeText, formatMoney, formatFee, dayLabel, formatSchedule
 src/utils/classes.js        Kiểm tra lịch cố định, trùng lịch, trạng thái học sinh trong lớp
-src/utils/invitations.js    Kiểm tra / tạo / xác nhận lời mời, nội dung Zalo lời mời
-src/utils/zalo.js           getZaloPhone (SĐT nhận, không có thì SĐT phụ huynh), createZaloMessage
+src/utils/inviteLinks.js    Link liên kết: tạo mã, tạo link mới, kiểm tra link, xác nhận link, nội dung tin nhắn
+src/utils/zalo.js           createZaloMessage (bản ghi bảng zaloMessages)
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, email)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
 src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, Badge, Card, PageHeader,
-                            FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, ZaloButton, CopyMessageButton
+                            FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton, ZaloSendModal
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/invitations/ (GĐ5b); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -51,7 +51,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - UC2 Xác nhận liên kết
 - UC3 Quản lý tài khoản người dùng (3.1 Khóa, 3.2 Mở khóa, 3.3 Tìm, 3.4 Xem tài khoản)
 - UC4 Quản lý lớp học (4.1 Tạo, 4.2 Xem, 4.3 Cập nhật, 4.4 Gỡ học sinh, 4.5 Thêm học sinh vào lớp, 4.6 Kết thúc lớp)
-- UC5 Quản lý thông tin học sinh (5.1 Thêm hồ sơ, 5.2 Xem hồ sơ, 5.3 Cập nhật hồ sơ, 5.4 Tạo lời mời liên kết)
+- UC5 Quản lý thông tin học sinh (5.1 Thêm hồ sơ, 5.2 Xem hồ sơ, 5.3 Cập nhật hồ sơ, 5.4 Tạo link liên kết)
 - UC6 (6.1 Xem lịch dạy, 6.2 Dời buổi, 6.3 Hủy lịch, 6.4 Thêm buổi học) – CHƯA CÓ TÊN UC
 - UC7 (7.1 Xem chi tiết buổi, 7.2 Cập nhật nội dung buổi, 7.3 Đăng tài liệu, 7.4 Xóa tài liệu) – CHƯA CÓ TÊN UC
 - UC8 (8.1 Điểm danh, 8.2 Cập nhật điểm danh) – CHƯA CÓ TÊN UC
@@ -87,15 +87,20 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 ## Liên kết
 
 - Gia sư tạo hồ sơ học sinh (thuộc riêng gia sư đó). Hồ sơ vào lớp NGAY, vẫn điểm danh và tính học phí được dù chưa có/chưa liên kết tài khoản.
-- Gia sư gửi lời mời bằng tên đăng nhập hoặc SĐT. Lời mời hiện ở mục "Lời mời liên kết" của người nhận. Nút "Gửi qua Zalo" chỉ hiện khi người nhận có SĐT.
-- Học sinh xác nhận tham gia lớp → tài khoản HS mới được xem dữ liệu lớp đó.
-- Phụ huynh xác nhận liên kết với học sinh → mới được xem. Một phụ huynh liên kết được nhiều con.
+- LIÊN KẾT BẰNG LINK. KHÔNG có cách mời bằng tên đăng nhập/SĐT, KHÔNG có mục menu "Lời mời liên kết", KHÔNG có icon thư trên header.
+  + Link lớp: mỗi lớp 1 link chung cho học sinh mới. Bấm Xác nhận → dùng lại hồ sơ của tài khoản với gia sư đó (nếu có), chưa có thì tạo hồ sơ mới từ tài khoản; vào lớp ngay.
+  + Link hồ sơ: mỗi hồ sơ chưa liên kết tài khoản có 1 link riêng, để gắn tài khoản vào đúng hồ sơ cũ. Tài khoản xem được mọi lớp đang học của hồ sơ.
+  + Link phụ huynh: mỗi hồ sơ có 1 link cho phụ huynh. Một phụ huynh liên kết được nhiều con; một hồ sơ có nhiều phụ huynh.
+  + Link dùng nhiều lần, không hết hạn. Gia sư bấm "Tạo link mới" thì link cũ mất hiệu lực. Link lớp của lớp đã kết thúc không dùng được.
+  + Người mở link phải đăng nhập (hoặc đăng ký rồi đăng nhập) và bấm Xác nhận. Admin không dùng được link.
+- Học sinh đã liên kết (hồ sơ có userId) → xem được dữ liệu các lớp đang học của hồ sơ đó. Phụ huynh đã liên kết → xem được dữ liệu của con.
+- "Con của tôi": các hồ sơ gắn cùng 1 tài khoản học sinh gộp thành 1 con; hồ sơ chưa có tài khoản thì mỗi hồ sơ là 1 con.
 - Học sinh nhỏ có thể không cần tài khoản; phụ huynh theo dõi thay.
 
 ## Lớp học và lịch
 
 - Gia sư tạo, xem, sửa, kết thúc lớp, MỞ LẠI lớp đã kết thúc; thêm và gỡ học sinh (gỡ = không xóa cứng).
-- KHÔNG có chức năng xóa lớp và xóa hồ sơ học sinh. KHÔNG có chức năng thu hồi lời mời.
+- KHÔNG có chức năng xóa lớp và xóa hồ sơ học sinh.
 - Form lớp: tên, môn, hình thức học phí, mức phí, quy tắc tính phí, ngày bắt đầu, ngày kết thúc dự kiến, LỊCH CỐ ĐỊNH (chọn thứ + giờ cụ thể).
   KHÔNG có loại lớp 1-1/ghép: lớp thêm bao nhiêu học sinh cũng được.
 - Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ → không cho lưu (kiểm tra cả khi mở lại lớp).
@@ -130,8 +135,9 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 
 ## Gửi Zalo và báo cáo
 
-- Sau mỗi sự kiện (lời mời, dời/hủy/bù, giao bài, nhắc nộp, nhắc học phí, nhận xét) hiện nút "Gửi qua Zalo" để gia sư bấm thủ công. Có thêm màn hình gửi chủ động: chọn người nhận → chọn mẫu → xem trước → Gửi (mô phỏng). Người nhận không có SĐT → báo lỗi. HS không có SĐT → gửi SĐT phụ huynh đã liên kết.
-- Không có Zalo: sau khi gửi lời mời luôn có nút "Sao chép lời nhắn" (chép lời nhắn + link /loi-moi) để gia sư tự gửi qua Messenger, SMS... Link không cấp quyền, người nhận vẫn phải đăng nhập đúng tài khoản. Đăng nhập xong quay lại trang đang mở trước đó.
+- Sau mỗi sự kiện (link liên kết, dời/hủy/bù, giao bài, nhắc nộp, nhắc học phí, nhận xét) hiện nút "Gửi qua Zalo" để gia sư bấm thủ công. Có thêm màn hình gửi chủ động: chọn người nhận → chọn mẫu → xem trước → Gửi (mô phỏng). Người nhận không có SĐT → báo lỗi. HS không có SĐT → gửi SĐT phụ huynh đã liên kết.
+- Gửi link qua Zalo (mô phỏng): Modal nhập SĐT người nhận (bắt buộc, đúng định dạng; gợi ý sẵn SĐT học sinh / phụ huynh trong hồ sơ) → xem trước nội dung có link → Gửi → lưu bảng zaloMessages {id, tutorId, toPhone, toName, type, content, sentAt}.
+- Không có Zalo: nút "Sao chép link" để gia sư tự gửi qua Messenger, SMS... Chưa đăng nhập mà mở link → đăng nhập/đăng ký xong quay lại đúng link.
 - Báo cáo: chuyên cần, học phí, kết quả học tập; lọc theo lớp, học sinh, khoảng thời gian.
 
 ## Ngoài phạm vi (không làm)
@@ -152,7 +158,7 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ2: Đăng nhập, Đăng ký, Quên mật khẩu (OTP SĐT), Đăng xuất; đã xóa ô "Tài khoản demo" và nút đặt lại dữ liệu.
 - [x] GĐ3: Thông tin cá nhân, Đổi mật khẩu (cả người dùng thường và Admin).
 - [x] GĐ5a: Admin quản lý tài khoản (UC3): danh sách, tìm kiếm, lọc, phân trang, chi tiết, khóa/mở khóa.
-- [x] GĐ5b: Lớp học (UC4), hồ sơ học sinh (UC5), lời mời, xác nhận liên kết (UC2). Bỏ trường type của lớp, thêm expectedEndDate, bảng zaloMessages (DATA_VERSION 2).
+- [x] GĐ5b: Lớp học (UC4), hồ sơ học sinh (UC5), liên kết bằng link (UC2). Bảng inviteLinks thay invitations, zaloMessages, bỏ type lớp và confirmed của classMembers.
 - [ ] GĐ5c: Lịch, buổi học, điểm danh, nhận xét buổi; lịch và quá trình học của HS/PH.
 - [ ] GĐ5d: Bài tập 4 dạng, làm bài, chấm.
 - [ ] GĐ5e: AI đề xuất bài tập.

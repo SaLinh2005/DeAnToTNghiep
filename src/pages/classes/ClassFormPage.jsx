@@ -11,6 +11,7 @@ import { formatNumber, formatMoney, FEE_TYPES, WEEK_DAYS, dayLabel, sortSchedule
 import {
   CLASS_NAME_MAX, ABSENCE_MODES, DEFAULT_FEE_RULES, validateScheduleRows, findScheduleConflict,
 } from '../../utils/classes'
+import { createLink } from '../../utils/inviteLinks'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
 import Button, { LinkButton } from '../../components/common/Button'
@@ -230,7 +231,9 @@ export default function ClassFormPage() {
       navigate(`/day-hoc/lop/${classItem.id}`)
     } else {
       const newClass = { id: `c${Date.now()}`, tutorId: currentUser.id, ...data, endDate: null, status: 'active' }
-      setDb({ ...db, classes: [...db.classes, newClass] })
+      // Lưu lớp + tự tạo link tham gia lớp
+      const withClass = { ...db, classes: [...db.classes, newClass] }
+      setDb(createLink(withClass, { type: 'class', tutorId: currentUser.id, classId: newClass.id }))
       showToast(`Đã tạo lớp ${data.name}`)
       navigate(`/day-hoc/lop/${newClass.id}`)
     }

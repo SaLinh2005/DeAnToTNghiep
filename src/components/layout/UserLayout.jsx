@@ -1,7 +1,7 @@
 // Layout cho người dùng thường: menu tự hiện theo mối quan hệ của tài khoản
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
-import { getRelations, countPendingInvitations } from '../../utils/relations'
+import { getRelations } from '../../utils/relations'
 import { userMenu } from './menuConfig'
 import AppLayout from './AppLayout'
 
@@ -17,7 +17,6 @@ export default function UserLayout() {
     <AppLayout
       groups={groups}
       showCreateClass={true}
-      inviteCount={countPendingInvitations(db, currentUser.id)}
     />
   )
 }

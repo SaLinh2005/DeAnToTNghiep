@@ -1,7 +1,7 @@
 // Xác định các mối quan hệ của 1 tài khoản để hiện menu và kiểm tra quyền.
 // Không có "vai trò cố định": quyền được suy ra từ dữ liệu thật.
 //   tutor   = đã tạo ít nhất 1 lớp
-//   student = đã xác nhận tham gia ít nhất 1 lớp
+//   student = có hồ sơ học sinh đã liên kết với tài khoản (userId) và đang ở trong ít nhất 1 lớp
 //   parent  = đã xác nhận liên kết với ít nhất 1 học sinh
 export function getRelations(db, userId) {
   if (!userId) return { tutor: false, student: false, parent: false }
@@ -11,16 +11,40 @@ export function getRelations(db, userId) {
   const myProfileIds = db.studentProfiles
     .filter((p) => p.userId === userId)
     .map((p) => p.id)
-  const student = db.classMembers.some(
-    (m) => myProfileIds.includes(m.studentId) && m.confirmed && m.status === 'active'
-  )
+  const student = db.classMembers.some((m) => myProfileIds.includes(m.studentId) && m.status === 'active')
 
   const parent = db.parentLinks.some((l) => l.parentUserId === userId)
 
   return { tutor, student, parent }
 }
 
-// Đếm số lời mời đang chờ của 1 tài khoản
-export function countPendingInvitations(db, userId) {
-  return db.invitations.filter((i) => i.toUserId === userId && i.status === 'pending').length
+// Danh sách con của 1 phụ huynh (dùng cho "Con của tôi" ở GĐ5c).
+// - Các hồ sơ gắn cùng 1 tài khoản học sinh (userId) gộp thành 1 con
+//   (vd 1 học sinh học 2 gia sư khác nhau -> 2 hồ sơ nhưng chỉ là 1 con).
+// - Hồ sơ chưa có tài khoản thì mỗi hồ sơ là 1 con.
+// Kết quả: [{ key, userId, fullName, profiles: [hồ sơ...] }]
+export function getChildren(db, parentUserId) {
+  const profileIds = db.parentLinks.filter((l) => l.parentUserId === parentUserId).map((l) => l.studentId)
+  const profiles = db.studentProfiles.filter((p) => profileIds.includes(p.id))
+
+  const children = []
+  profiles.forEach((profile) => {
+    if (profile.userId) {
+      const existing = children.find((c) => c.userId === profile.userId)
+      if (existing) {
+        existing.profiles.push(profile)
+        return
+      }
+      const account = db.users.find((u) => u.id === profile.userId)
+      children.push({
+        key: `user-${profile.userId}`,
+        userId: profile.userId,
+        fullName: account ? account.fullName : profile.fullName,
+        profiles: [profile],
+      })
+    } else {
+      children.push({ key: `profile-${profile.id}`, userId: null, fullName: profile.fullName, profiles: [profile] })
+    }
+  })
+  return children
 }

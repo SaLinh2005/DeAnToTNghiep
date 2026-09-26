@@ -1,30 +1,28 @@
-// Tab "Học sinh" trong trang chi tiết lớp (UC4 – 4.4 Gỡ, 4.5 Thêm học sinh; UC5 – 5.4 Tạo lời mời)
-// Lớp đã kết thúc: chỉ xem, ẩn các nút Thêm / Gỡ / Mời / Thêm lại.
+// Tab "Học sinh" trong trang chi tiết lớp (UC4 – 4.4 Gỡ, 4.5 Thêm học sinh; UC5 – 5.4 Link liên kết)
+// - Học sinh CÓ tài khoản tự vào lớp bằng "Link tham gia lớp".
+// - "Thêm học sinh" dùng cho học sinh chưa có tài khoản (chọn hồ sơ có sẵn hoặc tạo hồ sơ mới).
+// - Hồ sơ chưa liên kết tài khoản có nút "Link liên kết tài khoản".
+// Lớp đã kết thúc: chỉ xem, ẩn Thêm / Gỡ / Link / Thêm lại.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { UserPlus, Send, UserMinus, RotateCcw, Users, ChevronDown } from 'lucide-react'
+import { UserPlus, UserMinus, RotateCcw, Users, ChevronDown, Link2 } from 'lucide-react'
 import { useData } from '../../context/DataContext'
-import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
-import {
-  findPendingJoinInvitation, getMemberAccountStatus, MEMBER_STATUS_BADGE,
-} from '../../utils/classes'
-import { checkInvitationTarget, createInvitation } from '../../utils/invitations'
 import Button from '../../components/common/Button'
-import Badge from '../../components/common/Badge'
 import EmptyState from '../../components/common/EmptyState'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
+import Modal from '../../components/common/Modal'
 import AddStudentsModal from './AddStudentsModal'
-import InviteModal from '../students/InviteModal'
+import { ProfileAccountBadge } from '../students/StudentListPage'
+import InviteLinkBox, { suggestionsFromProfile } from '../links/InviteLinkBox'
 
 export default function ClassStudentsTab({ classItem }) {
   const { db, setDb } = useData()
-  const { currentUser } = useAuth()
   const { showToast } = useToast()
 
   const [addOpen, setAddOpen] = useState(false)
   const [removeTarget, setRemoveTarget] = useState(null) // { member, profile }
-  const [invite, setInvite] = useState(null) // { profile, sentTo }
+  const [linkProfile, setLinkProfile] = useState(null) // hồ sơ đang xem link liên kết tài khoản
   const [showRemoved, setShowRemoved] = useState(false)
 
   const isActive = classItem.status === 'active'
@@ -56,67 +54,6 @@ export default function ClassStudentsTab({ classItem }) {
     showToast(`Đã thêm lại ${profile.fullName} vào lớp`)
   }
 
-  // "Gửi lời mời vào lớp": gửi thẳng tới tài khoản đã liên kết với hồ sơ, không cần nhập
-  function handleSendJoin(profile) {
-    const target = db.users.find((u) => u.id === profile.userId)
-    const result = checkInvitationTarget(db, {
-      type: 'join_class',
-      target,
-      tutorId: currentUser.id,
-      profile,
-      classId: classItem.id,
-    })
-    if (result.error) {
-      showToast(result.error, 'error')
-      return
-    }
-    const invitation = createInvitation({
-      type: 'join_class',
-      tutorId: currentUser.id,
-      studentId: profile.id,
-      classId: classItem.id,
-      toUserId: target.id,
-    })
-    setDb({ ...db, invitations: [...db.invitations, invitation] })
-    setInvite({ profile, sentTo: target }) // mở hộp thoại báo đã gửi + nút Gửi qua Zalo
-  }
-
-  // Các nút thao tác của 1 học sinh
-  function MemberActions({ member, profile }) {
-    if (!isActive) return null
-    const pendingAny = findPendingJoinInvitation(db, profile.id)
-    const pendingThisClass = findPendingJoinInvitation(db, profile.id, classItem.id)
-    return (
-      <div className="flex flex-wrap justify-end gap-1">
-        {!profile.userId && !pendingAny && (
-          <Button variant="ghost" className="px-2.5 py-1.5" onClick={() => setInvite({ profile, sentTo: null })}>
-            <UserPlus size={16} /> Mời liên kết tài khoản
-          </Button>
-        )}
-        {profile.userId && !member.confirmed && !pendingThisClass && (
-          <Button variant="ghost" className="px-2.5 py-1.5" onClick={() => handleSendJoin(profile)}>
-            <Send size={16} /> Gửi lời mời vào lớp
-          </Button>
-        )}
-        <Button
-          variant="ghost"
-          className="px-2.5 py-1.5 text-red-600 hover:bg-red-50"
-          onClick={() => setRemoveTarget({ member, profile })}
-        >
-          <UserMinus size={16} /> Gỡ khỏi lớp
-        </Button>
-      </div>
-    )
-  }
-
-  // Dòng ghi chú lời mời đang chờ
-  function PendingNote({ profile }) {
-    const pending = findPendingJoinInvitation(db, profile.id, classItem.id) || (!profile.userId && findPendingJoinInvitation(db, profile.id))
-    if (!pending) return null
-    const toUser = db.users.find((u) => u.id === pending.toUserId)
-    return <p className="mt-0.5 text-xs text-amber-700">Đã gửi lời mời tới @{toUser?.username}, đang chờ xác nhận</p>
-  }
-
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -127,33 +64,49 @@ export default function ClassStudentsTab({ classItem }) {
           </Button>
         )}
       </div>
+      {isActive && (
+        <p className="mb-4 text-xs text-slate-500">
+          Học sinh đã có tài khoản: gửi "Link tham gia lớp" ở phía trên để các em tự vào lớp. "Thêm học sinh" dùng cho học sinh chưa có tài khoản.
+        </p>
+      )}
 
       {activeMembers.length === 0 ? (
         <EmptyState
           icon={Users}
           title="Lớp chưa có học sinh"
-          description={isActive ? 'Thêm học sinh từ hồ sơ có sẵn hoặc tạo hồ sơ mới.' : undefined}
+          description={isActive ? 'Gửi link tham gia lớp, hoặc thêm học sinh từ hồ sơ có sẵn / tạo hồ sơ mới.' : undefined}
         />
       ) : (
         <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
-          {activeMembers.map(({ member, profile }) => {
-            const badge = MEMBER_STATUS_BADGE[getMemberAccountStatus(member, profile)]
-            return (
-              <li key={member.id} className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Link to={`/day-hoc/hoc-sinh/${profile.id}`} className="font-medium text-brand-700 hover:underline">
-                      {profile.fullName}
-                    </Link>
-                    <Badge color={badge.color}>{badge.label}</Badge>
-                  </div>
-                  <p className="text-xs text-slate-500">{profile.grade || 'Chưa cập nhật lớp/khối'}</p>
-                  <PendingNote profile={profile} />
+          {activeMembers.map(({ member, profile }) => (
+            <li key={member.id} className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link to={`/day-hoc/hoc-sinh/${profile.id}`} className="font-medium text-brand-700 hover:underline">
+                    {profile.fullName}
+                  </Link>
+                  <ProfileAccountBadge profile={profile} />
                 </div>
-                <MemberActions member={member} profile={profile} />
-              </li>
-            )
-          })}
+                <p className="text-xs text-slate-500">{profile.grade || 'Chưa cập nhật lớp/khối'}</p>
+              </div>
+              {isActive && (
+                <div className="flex flex-wrap justify-end gap-1">
+                  {!profile.userId && (
+                    <Button variant="ghost" className="px-2.5 py-1.5" onClick={() => setLinkProfile(profile)}>
+                      <Link2 size={16} /> Link liên kết tài khoản
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    className="px-2.5 py-1.5 text-red-600 hover:bg-red-50"
+                    onClick={() => setRemoveTarget({ member, profile })}
+                  >
+                    <UserMinus size={16} /> Gỡ khỏi lớp
+                  </Button>
+                </div>
+              )}
+            </li>
+          ))}
         </ul>
       )}
 
@@ -189,14 +142,15 @@ export default function ClassStudentsTab({ classItem }) {
 
       {addOpen && <AddStudentsModal classItem={classItem} onClose={() => setAddOpen(false)} />}
 
-      {invite && (
-        <InviteModal
-          type="join_class"
-          profile={invite.profile}
-          classItem={classItem}
-          sentTo={invite.sentTo}
-          onClose={() => setInvite(null)}
-        />
+      {/* ----- Link liên kết tài khoản của 1 hồ sơ ----- */}
+      {linkProfile && (
+        <Modal open title={`Link liên kết tài khoản – ${linkProfile.fullName}`} onClose={() => setLinkProfile(null)} size="lg">
+          <p className="mb-3 text-sm text-slate-600">
+            Gửi link này cho học sinh. Học sinh đăng nhập (hoặc đăng ký) rồi bấm Xác nhận để gắn tài khoản vào đúng hồ sơ
+            này và xem được các lớp đang học.
+          </p>
+          <InviteLinkBox type="profile" profile={linkProfile} zaloSuggestions={suggestionsFromProfile(linkProfile)} />
+        </Modal>
       )}
 
       <ConfirmDialog

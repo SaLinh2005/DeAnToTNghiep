@@ -2,12 +2,11 @@
 // GIAI ĐOẠN 1: chỉ hiển thị các mối quan hệ + khu vực thử component dùng chung.
 // GIAI ĐOẠN 4: sẽ thay bằng Dashboard đầy đủ (lịch hôm nay, bài tập, học phí...).
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Plus, Mail } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { useToast } from '../context/ToastContext'
-import { getRelations, countPendingInvitations } from '../utils/relations'
+import { getRelations } from '../utils/relations'
 import PageHeader from '../components/common/PageHeader'
 import Card from '../components/common/Card'
 import Badge from '../components/common/Badge'
@@ -22,7 +21,6 @@ export default function HomePage() {
   const { db } = useData()
   const { showToast } = useToast()
   const relations = getRelations(db, currentUser.id)
-  const inviteCount = countPendingInvitations(db, currentUser.id)
 
   const hasAnyRelation = relations.tutor || relations.student || relations.parent
 
@@ -30,7 +28,7 @@ export default function HomePage() {
   const teachingClasses = db.classes.filter((c) => c.tutorId === currentUser.id && c.status === 'active')
   const myProfileIds = db.studentProfiles.filter((p) => p.userId === currentUser.id).map((p) => p.id)
   const learningCount = db.classMembers.filter(
-    (m) => myProfileIds.includes(m.studentId) && m.confirmed && m.status === 'active'
+    (m) => myProfileIds.includes(m.studentId) && m.status === 'active'
   ).length
   const childCount = db.parentLinks.filter((l) => l.parentUserId === currentUser.id).length
 
@@ -50,20 +48,10 @@ export default function HomePage() {
         }
       />
 
-      {inviteCount > 0 && (
-        <Link
-          to="/loi-moi"
-          className="mb-6 flex items-center gap-3 rounded-xl border border-amber-200 bg-chalk-100 px-4 py-3 text-sm text-amber-900 hover:bg-amber-100"
-        >
-          <Mail size={18} />
-          Bạn có {inviteCount} lời mời liên kết đang chờ xác nhận.
-        </Link>
-      )}
-
       {!hasAnyRelation ? (
         <EmptyState
           title="Bạn chưa tham gia lớp học nào"
-          description="Tạo lớp nếu bạn muốn dạy, hoặc xác nhận lời mời từ gia sư để theo dõi việc học của bạn hay của con."
+          description="Tạo lớp nếu bạn muốn dạy, hoặc mở link liên kết gia sư gửi để theo dõi việc học của bạn hay của con."
           action={
             <LinkButton to="/tao-lop">
               <Plus size={16} /> Tạo lớp đầu tiên

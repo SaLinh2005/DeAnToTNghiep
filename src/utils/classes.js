@@ -76,31 +76,3 @@ export function getTutorClasses(db, tutorId) {
 export function countActiveMembers(db, classId) {
   return db.classMembers.filter((m) => m.classId === classId && m.status === 'active').length
 }
-
-// Lời mời vào lớp đang chờ của 1 hồ sơ
-//   classId = null -> tìm ở mọi lớp
-export function findPendingJoinInvitation(db, studentId, classId = null) {
-  return db.invitations.find(
-    (i) =>
-      i.type === 'join_class' &&
-      i.status === 'pending' &&
-      i.studentId === studentId &&
-      (classId === null || i.classId === classId)
-  )
-}
-
-// Trạng thái tài khoản của 1 học sinh trong lớp (hiện Badge):
-//   'confirmed' = Đã xác nhận (tài khoản HS đã xác nhận tham gia lớp)
-//   'waiting'   = Chờ xác nhận (hồ sơ đã liên kết tài khoản, chưa xác nhận lớp này)
-//   'unlinked'  = Chưa liên kết tài khoản
-export function getMemberAccountStatus(member, profile) {
-  if (member.confirmed) return 'confirmed'
-  if (profile.userId) return 'waiting'
-  return 'unlinked'
-}
-
-export const MEMBER_STATUS_BADGE = {
-  confirmed: { color: 'green', label: 'Đã xác nhận' },
-  waiting: { color: 'yellow', label: 'Chờ xác nhận' },
-  unlinked: { color: 'gray', label: 'Chưa liên kết tài khoản' },
-}

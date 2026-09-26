@@ -3,5 +3,5 @@ import { adminMenu } from './menuConfig'
 import AppLayout from './AppLayout'
 
 export default function AdminLayout() {
-  return <AppLayout groups={adminMenu} showCreateClass={false} inviteCount={0} />
+  return <AppLayout groups={adminMenu} showCreateClass={false} />
 }

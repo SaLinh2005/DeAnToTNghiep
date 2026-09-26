@@ -45,7 +45,7 @@ Mở http://localhost:5173 → hệ thống tự chuyển về trang **Đăng nh
 | nam.le | 0914555666 | Lê Hoàng Nam | Dạy + Học + Phụ huynh |
 | giabao2011 | – | Trần Gia Bảo | Học, không có SĐT → Quên mật khẩu gửi mã tới phụ huynh (0935***333) |
 | thuha.pham | 0987111222 | Phạm Thu Hà | Phụ huynh 2 con |
-| anhquan | 0903777888 | Đỗ Anh Quân | Chưa có quan hệ, có 1 lời mời |
+| anhquan | 0903777888 | Đỗ Anh Quân | Chưa có quan hệ; hồ sơ của Quân ở lớp IELTS có link hồ sơ chờ liên kết |
 | tung.vo | 0911000111 | Võ Thanh Tùng | Đã bị khóa → không đăng nhập được |
 
 Gợi ý thử:
@@ -55,5 +55,18 @@ Gợi ý thử:
 3. **Quên mật khẩu** với `lan.nguyen` (gửi SĐT của chính tài khoản) hoặc `giabao2011` (gửi SĐT phụ huynh), nhập mã `123456`, đặt mật khẩu mới.
 4. **Đăng xuất**: bấm avatar góc trên bên phải → Đăng xuất.
 5. **Thông tin cá nhân / Đổi mật khẩu**: menu bên trái mục "Tài khoản" hoặc menu avatar (Admin cũng có).
+6. **Lớp học / Hồ sơ học sinh** (GĐ5b): đăng nhập `lan.nguyen` → "Lớp tôi dạy", "Học sinh". Thử tạo lớp Thứ 3 lúc 19:00 → báo trùng lịch với lớp Toán 9.
+7. **Liên kết bằng link** (GĐ5b): dán link vào thanh địa chỉ (cùng trình duyệt). Chưa đăng nhập thì đăng nhập xong sẽ quay lại đúng link.
+
+| Link | Loại | Thử với tài khoản | Kết quả mong đợi |
+|---|---|---|---|
+| `/lien-ket/w3e6r9tb` | Link hồ sơ Đỗ Anh Quân (thầy Minh) | `anhquan` | Xác nhận → menu "Học tập" hiện, thấy lớp IELTS |
+| `/lien-ket/k7m2q9ta` | Link lớp Toán 9 (cô Lan) | `anhquan` | Xác nhận → tạo hồ sơ mới với cô Lan, vào lớp |
+| `/lien-ket/ph3dag5z` | Link phụ huynh của Nguyễn Hải Đăng | `thuha.pham` | Xác nhận → thêm 1 con |
+| `/lien-ket/k7m2q9ta` | Link lớp Toán 9 | `lan.nguyen` / `giabao2011` / `admin` | Bị chặn: gia sư của lớp / đã là học sinh / Admin |
+| `/lien-ket/oldc1abc` | Link cũ đã thay | bất kỳ | "Link không hợp lệ hoặc đã hết hiệu lực." |
+| `/lien-ket/z2n7c5mf` | Link lớp đã kết thúc | bất kỳ | "Link không hợp lệ hoặc đã hết hiệu lực." |
+
+Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link tham gia lớp"), tab Học sinh ("Link liên kết tài khoản") và trang chi tiết hồ sơ ("Link cho phụ huynh"). Dữ liệu lưu trong trình duyệt nên link chỉ mở được trên cùng máy, cùng trình duyệt.
 
 Muốn đưa dữ liệu về ban đầu: mở DevTools (F12) → Application → Local Storage → xóa khóa `sogiasu_db` → tải lại trang.

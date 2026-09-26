@@ -1,12 +1,12 @@
-// Thanh trên cùng: nút menu (điện thoại), lời mời, avatar.
+// Thanh trên cùng: nút menu (điện thoại), avatar.
 // Bấm avatar -> mở menu tài khoản (Thông tin cá nhân, Đổi mật khẩu, Đăng xuất).
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Menu, Mail, User, KeyRound, LogOut, ChevronDown } from 'lucide-react'
+import { Menu, User, KeyRound, LogOut, ChevronDown } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 
-export default function Header({ onOpenMenu, inviteCount = 0 }) {
+export default function Header({ onOpenMenu }) {
   const { currentUser, logout } = useAuth()
   const { showToast } = useToast()
   const navigate = useNavigate()
@@ -61,17 +61,6 @@ export default function Header({ onOpenMenu, inviteCount = 0 }) {
       </button>
 
       <div className="ml-auto flex items-center gap-2">
-        {!currentUser.isAdmin && (
-          <Link to="/loi-moi" className="relative rounded-md p-2 hover:bg-slate-100" aria-label="Lời mời liên kết">
-            <Mail size={20} />
-            {inviteCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-chalk-500 px-1 text-[10px] font-semibold text-white">
-                {inviteCount}
-              </span>
-            )}
-          </Link>
-        )}
-
         {/* ----- Avatar + menu tài khoản ----- */}
         <div className="relative" ref={accountRef}>
           <button

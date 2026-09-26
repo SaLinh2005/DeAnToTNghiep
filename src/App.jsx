@@ -4,7 +4,7 @@ import { userMenu, adminMenu } from './components/layout/menuConfig'
 import UserLayout from './components/layout/UserLayout'
 import AdminLayout from './components/layout/AdminLayout'
 import AuthLayout from './components/layout/AuthLayout'
-import { RequireUser, RequireAdmin, RequireRelation, GuestOnly } from './routes/guards'
+import { RequireUser, RequireAdmin, RequireRelation, GuestOnly, RequireLogin } from './routes/guards'
 import HomePage from './pages/HomePage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -21,7 +21,7 @@ import ClassDetailPage from './pages/classes/ClassDetailPage'
 import StudentListPage from './pages/students/StudentListPage'
 import StudentFormPage from './pages/students/StudentFormPage'
 import StudentDetailPage from './pages/students/StudentDetailPage'
-import InvitationsPage from './pages/invitations/InvitationsPage'
+import JoinLinkPage from './pages/links/JoinLinkPage'
 import ChangePasswordPage from './pages/account/ChangePasswordPage'
 
 // Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
@@ -64,6 +64,17 @@ export default function App() {
         <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
       </Route>
 
+      {/* ----- Mở link liên kết (UC2): cần đăng nhập, mọi loại tài khoản ----- */}
+      <Route
+        element={
+          <RequireLogin>
+            <AuthLayout />
+          </RequireLogin>
+        }
+      >
+        <Route path="/lien-ket/:code" element={<JoinLinkPage />} />
+      </Route>
+
       {/* ----- Khu vực Admin ----- */}
       <Route
         element={
@@ -90,7 +101,6 @@ export default function App() {
       >
         <Route path="/" element={<HomePage />} />
         <Route path="/tao-lop" element={<ClassFormPage key="create" />} />
-        <Route path="/loi-moi" element={<InvitationsPage />} />
 
         {/* Dạy học – Lớp học (UC4) */}
         <Route path="/day-hoc/lop" element={tutorOnly(<ClassListPage />)} />
