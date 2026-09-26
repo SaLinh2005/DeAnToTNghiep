@@ -1,27 +1,55 @@
-// Thanh trên cùng: nút menu (điện thoại), lời mời, tên người dùng.
-// Khối "Tài khoản demo" chỉ dùng tạm ở Giai đoạn 1, sẽ xóa khi có đăng nhập (Giai đoạn 2).
+// Thanh trên cùng: nút menu (điện thoại), lời mời, avatar.
+// Bấm avatar -> mở menu tài khoản (Thông tin cá nhân, Đổi mật khẩu, Đăng xuất).
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Menu, Mail, RotateCcw } from 'lucide-react'
+import { Menu, Mail, User, KeyRound, LogOut, ChevronDown } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
-import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 
 export default function Header({ onOpenMenu, inviteCount = 0 }) {
-  const { currentUser, setCurrentUserId } = useAuth()
-  const { db, resetDb } = useData()
+  const { currentUser, logout } = useAuth()
   const { showToast } = useToast()
   const navigate = useNavigate()
 
-  function handleChangeDemoUser(e) {
-    const user = db.users.find((u) => u.id === e.target.value)
-    setCurrentUserId(user.id)
-    navigate(user.isAdmin ? '/admin' : '/')
+  const [accountOpen, setAccountOpen] = useState(false)
+  const accountRef = useRef(null)
+
+  // Bấm ra ngoài menu tài khoản hoặc nhấn Esc -> đóng menu
+  useEffect(() => {
+    if (!accountOpen) return
+    function handleClickOutside(e) {
+      if (accountRef.current && !accountRef.current.contains(e.target)) setAccountOpen(false)
+    }
+    function handleKey(e) {
+      if (e.key === 'Escape') setAccountOpen(false)
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKey)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKey)
+    }
+  }, [accountOpen])
+
+  if (!currentUser) return null
+
+  // Các link trong menu tài khoản
+  const accountLinks = currentUser.isAdmin
+    ? []
+    : [
+        { to: '/tai-khoan', label: 'Thông tin cá nhân', icon: User },
+        { to: '/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
+      ]
+
+  function handleLogout() {
+    setAccountOpen(false)
+    logout()
+    navigate('/dang-nhap', { replace: true })
+    showToast('Bạn đã đăng xuất', 'info')
   }
 
-  function handleReset() {
-    resetDb()
-    showToast('Đã đặt lại dữ liệu mẫu', 'info')
-  }
+  // Chữ cái đầu của tên (tên là từ cuối cùng trong họ tên)
+  const initial = currentUser.fullName.trim().split(' ').pop().charAt(0).toUpperCase()
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:px-8">
@@ -29,29 +57,8 @@ export default function Header({ onOpenMenu, inviteCount = 0 }) {
         <Menu size={20} />
       </button>
 
-      {/* ---- TẠM THỜI - GIAI ĐOẠN 1 ---- */}
-      <div className="flex items-center gap-2 rounded-lg border border-dashed border-chalk-500 bg-chalk-100 px-2 py-1">
-        <label htmlFor="demo-user" className="hidden text-xs text-amber-800 sm:block">Tài khoản demo</label>
-        <select
-          id="demo-user"
-          value={currentUser?.id || ''}
-          onChange={handleChangeDemoUser}
-          className="max-w-[9rem] bg-transparent text-sm outline-none sm:max-w-none"
-        >
-          {db.users.map((u) => (
-            <option key={u.id} value={u.id} disabled={u.status === 'locked'}>
-              {u.fullName} {u.isAdmin ? '(Admin)' : ''} {u.status === 'locked' ? '(đã khóa)' : ''}
-            </option>
-          ))}
-        </select>
-        <button onClick={handleReset} title="Đặt lại dữ liệu mẫu" className="rounded p-1 text-amber-800 hover:bg-amber-100">
-          <RotateCcw size={14} />
-        </button>
-      </div>
-      {/* ---- HẾT PHẦN TẠM THỜI ---- */}
-
-      <div className="ml-auto flex items-center gap-3">
-        {!currentUser?.isAdmin && (
+      <div className="ml-auto flex items-center gap-2">
+        {!currentUser.isAdmin && (
           <Link to="/loi-moi" className="relative rounded-md p-2 hover:bg-slate-100" aria-label="Lời mời liên kết">
             <Mail size={20} />
             {inviteCount > 0 && (
@@ -61,11 +68,56 @@ export default function Header({ onOpenMenu, inviteCount = 0 }) {
             )}
           </Link>
         )}
-        <div className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700">
-            {currentUser?.fullName.split(' ').pop().charAt(0)}
-          </span>
-          <span className="hidden text-sm font-medium md:block">{currentUser?.fullName}</span>
+
+        {/* ----- Avatar + menu tài khoản ----- */}
+        <div className="relative" ref={accountRef}>
+          <button
+            onClick={() => setAccountOpen(!accountOpen)}
+            className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-slate-100"
+            aria-haspopup="menu"
+            aria-expanded={accountOpen}
+          >
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700">
+              {initial}
+            </span>
+            <span className="hidden max-w-[12rem] truncate text-sm font-medium md:block">{currentUser.fullName}</span>
+            <ChevronDown size={16} className="text-slate-400" />
+          </button>
+
+          {accountOpen && (
+            <div
+              role="menu"
+              className="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
+            >
+              <div className="border-b border-slate-100 px-4 py-3">
+                <p className="truncate text-sm font-semibold">{currentUser.fullName}</p>
+                <p className="truncate text-xs text-slate-500">@{currentUser.username}</p>
+              </div>
+              <div className="py-1">
+                {accountLinks.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      role="menuitem"
+                      onClick={() => setAccountOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                    >
+                      <Icon size={16} /> {item.label}
+                    </Link>
+                  )
+                })}
+                <button
+                  role="menuitem"
+                  onClick={handleLogout}
+                  className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50"
+                >
+                  <LogOut size={16} /> Đăng xuất
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </header>

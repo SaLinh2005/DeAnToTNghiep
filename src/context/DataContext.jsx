@@ -1,6 +1,6 @@
 // Kho dữ liệu chung của toàn website (thay cho Database thật)
 import { createContext, useContext, useEffect, useState } from 'react'
-import { loadDb, saveDb, getInitialData } from '../utils/storage'
+import { loadDb, saveDb, getInitialData, DB_KEY } from '../utils/storage'
 
 const DataContext = createContext(null)
 
@@ -11,6 +11,16 @@ export function DataProvider({ children }) {
   useEffect(() => {
     saveDb(db)
   }, [db])
+
+  // Khi một tab khác của trình duyệt sửa dữ liệu (ví dụ Admin khóa tài khoản)
+  // -> nạp lại dữ liệu mới ở tab này
+  useEffect(() => {
+    function handleStorage(e) {
+      if (e.key === DB_KEY) setDb(loadDb())
+    }
+    window.addEventListener('storage', handleStorage)
+    return () => window.removeEventListener('storage', handleStorage)
+  }, [])
 
   function resetDb() {
     setDb(getInitialData())

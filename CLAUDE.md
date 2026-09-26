@@ -1,3 +1,20 @@
+1. TÀI LIỆU BUSINESS RULE
+- Tạo file docs/business-rules.md, cập nhật sau MỖI giai đoạn.
+- Phần 1 - Business Rule: bảng gồm Mã BR | Use Case | Quy tắc | Màn hình áp dụng.
+  Mã theo nhóm: BR-TK (tài khoản), BR-LK (liên kết), BR-QT (quản trị), BR-LH (lớp học), BR-HS (học sinh), BR-LI (lịch), BR-BH (buổi học), BR-DD (điểm danh), BR-BT (bài tập), BR-HP (học phí), BR-NX (nhận xét), BR-ZL (Zalo), BR-BC (báo cáo).
+  Use Case dùng đúng tên UC1-UC17 trong CLAUDE.md.
+- Phần 2 - Danh sách thông báo: bảng gồm Mã MSG | Loại (Lỗi/Cảnh báo/Thành công/Xác nhận) | Nội dung | Khi nào hiển thị.
+  Nội dung phải khớp chính xác chữ hiển thị trên giao diện.
+- Ghi ngay các quy tắc và thông báo của Giai đoạn 2 và 3 (đăng nhập, đăng ký, quên mật khẩu, OTP demo 123456, khóa tài khoản, thông tin cá nhân, đổi mật khẩu).
+- Chỉ ghi quy tắc đã có trong CLAUDE.md hoặc đã được code. Không tự nghĩ thêm nghiệp vụ.
+
+2. TRƯỜNG BẮT BUỘC / KHÔNG BẮT BUỘC
+- Mọi form: chỉ trường thiết yếu mới bắt buộc (có dấu * đỏ). Trường phụ được bỏ trống, không báo lỗi.
+- Trường bỏ trống lưu là null. Khi hiển thị, giá trị null hiện "Chưa cập nhật" (chữ xám). Tạo 1 hàm dùng chung cho việc này.
+- Trường không bắt buộc nhưng có nhập thì vẫn phải đúng định dạng.
+- Khi làm form mới, liệt kê trường bắt buộc / không bắt buộc trong docs/business-rules.md.
+
+Làm xong: commit "Thêm business rules", liệt kê file đã tạo/sửa.
 # CLAUDE.md – Sổ Gia Sư (Front-end prototype)
 
 Đồ án tốt nghiệp: "Phân tích và thiết kế hệ thống hỗ trợ quản lý công việc cho gia sư tự do".
@@ -24,11 +41,14 @@ Màu: brand-* (xanh bảng đen), chalk-* (vàng phấn), ink, paper – khai b�
 src/data/mockData.js        Mock data gốc (tăng DATA_VERSION khi đổi cấu trúc)
 src/utils/storage.js        LocalStorage
 src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent }
-src/context/                DataContext (db, setDb, resetDb), AuthContext, ToastContext (showToast)
-src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, Badge, Card, PageHeader
-src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header, AppLayout, UserLayout, AdminLayout
-src/routes/guards.jsx       RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; PlaceholderPage cho màn hình chưa làm
+src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, email)
+src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
+src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
+src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, Badge, Card, PageHeader,
+                            FormField, TextInput, PasswordInput, Alert (error/warning/info/success)
+src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
+src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); PlaceholderPage cho màn hình chưa làm
 ```
 
 Thêm bảng mock mới thì thêm vào initialData, không sửa cấu trúc bảng cũ khi chưa hỏi.
@@ -54,7 +74,7 @@ Thêm bảng mock mới thì thêm vào initialData, không sửa cấu trúc b�
 - Đăng ký: bắt buộc Họ tên, Tên đăng nhập (duy nhất), Mật khẩu (≥ 8 ký tự, có chữ và số). SĐT và Email KHÔNG bắt buộc (nếu nhập phải đúng định dạng; SĐT 10 số, bắt đầu bằng 0).
 - Không nhập SĐT → nhắc: sau này chỉ khôi phục mật khẩu qua phụ huynh đã liên kết.
 - Đăng nhập: tên đăng nhập HOẶC SĐT + mật khẩu. Tài khoản bị khóa không đăng nhập được.
-- Quên mật khẩu: OTP mô phỏng (hiện mã trên màn hình) gửi về SĐT của tài khoản; không có SĐT → gửi SĐT phụ huynh đã liên kết; không có cả hai → báo không thể khôi phục.
+- Quên mật khẩu: OTP mô phỏng gửi về SĐT của tài khoản; không có SĐT → gửi SĐT phụ huynh đã liên kết; không có cả hai → báo không thể khôi phục. KHÔNG hiện mã OTP trên giao diện (chỉ hiện SĐT đã che, vd 0935***333); mã demo cố định 123456 = DEMO_OTP trong utils/auth.js, ghi trong README.
 - Có Đổi mật khẩu, xem/cập nhật thông tin cá nhân, đăng xuất.
 - Admin khóa = khóa toàn bộ tài khoản đó.
 
@@ -114,8 +134,10 @@ Hiện đại, sạch, responsive (≥ 360px, điện thoại và máy tính). F
 
 ## Tiến độ
 
-- [x] GĐ1: Project, layout, routing, mock data gốc, component chung. (Header có ô "Tài khoản demo" TẠM THỜI.)
-- [ ] GĐ2: Đăng nhập, Đăng ký, Quên mật khẩu (OTP SĐT), Đăng xuất; xóa ô "Tài khoản demo".
+Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực chất chỉ chứa code GĐ1. Code GĐ2 thật nằm ở commit "Giai đoạn 2" kế tiếp.
+
+- [x] GĐ1: Project, layout, routing, mock data gốc, component chung.
+- [x] GĐ2: Đăng nhập, Đăng ký, Quên mật khẩu (OTP SĐT), Đăng xuất; đã xóa ô "Tài khoản demo" và nút đặt lại dữ liệu.
 - [ ] GĐ3: Thông tin cá nhân, Đổi mật khẩu.
 - [ ] GĐ4: Dashboard (Trang chủ gộp + Admin).
 - [ ] GĐ5a: Admin quản lý tài khoản.

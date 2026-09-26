@@ -1,7 +1,7 @@
 // Đọc / ghi dữ liệu vào LocalStorage của trình duyệt
 import { initialData, DATA_VERSION } from '../data/mockData'
 
-const DB_KEY = 'sogiasu_db'
+export const DB_KEY = 'sogiasu_db'
 
 // Tạo bản sao mới của dữ liệu gốc (để không sửa trực tiếp vào mockData)
 export function getInitialData() {

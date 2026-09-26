@@ -2,7 +2,8 @@
 // MOCK DATA GỐC
 // Dữ liệu này dùng chung cho mọi màn hình.
 // Khi chạy lần đầu, dữ liệu được copy vào LocalStorage.
-// Muốn quay về dữ liệu ban đầu: bấm "Đặt lại dữ liệu mẫu" trên header.
+// Muốn quay về dữ liệu ban đầu: xóa khóa "sogiasu_db" trong LocalStorage
+// (DevTools > Application > Local Storage) rồi tải lại trang.
 //
 // Các giai đoạn sau sẽ bổ sung thêm: buổi học, điểm danh, bài tập,
 // học phí, nhận xét... (thêm bảng mới, không sửa cấu trúc bảng cũ).

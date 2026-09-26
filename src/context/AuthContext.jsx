@@ -1,6 +1,8 @@
-// Quản lý người dùng đang đăng nhập.
-// GIAI ĐOẠN 1: chưa có màn hình đăng nhập, nên dùng tạm "Tài khoản demo" trên header.
-// GIAI ĐOẠN 2: sẽ thay bằng đăng nhập / đăng xuất thật (mô phỏng).
+// Quản lý người dùng đang đăng nhập (mô phỏng, lưu id tài khoản vào LocalStorage).
+// - login(userId): ghi nhận đăng nhập
+// - logout(): đăng xuất
+// - currentUser: tài khoản đang đăng nhập, null nếu chưa đăng nhập
+//   (tài khoản bị khóa giữa chừng cũng coi như đã đăng xuất)
 import { createContext, useContext, useEffect, useState } from 'react'
 import { useData } from './DataContext'
 
@@ -9,18 +11,33 @@ const USER_KEY = 'sogiasu_current_user'
 
 export function AuthProvider({ children }) {
   const { db } = useData()
-  const [currentUserId, setCurrentUserId] = useState(
-    () => localStorage.getItem(USER_KEY) || 'u4'
-  )
+  const [currentUserId, setCurrentUserId] = useState(() => localStorage.getItem(USER_KEY))
 
+  // Lưu / xóa id người dùng trong LocalStorage mỗi khi thay đổi
   useEffect(() => {
-    localStorage.setItem(USER_KEY, currentUserId)
+    if (currentUserId) localStorage.setItem(USER_KEY, currentUserId)
+    else localStorage.removeItem(USER_KEY)
   }, [currentUserId])
 
-  const currentUser = db.users.find((u) => u.id === currentUserId) || null
+  const foundUser = db.users.find((u) => u.id === currentUserId)
+  // Chỉ tính là đang đăng nhập khi tài khoản còn tồn tại và chưa bị khóa
+  const currentUser = foundUser && foundUser.status === 'active' ? foundUser : null
+
+  // Tài khoản bị khóa hoặc không còn tồn tại -> tự đăng xuất
+  useEffect(() => {
+    if (currentUserId && !currentUser) setCurrentUserId(null)
+  }, [currentUserId, currentUser])
+
+  function login(userId) {
+    setCurrentUserId(userId)
+  }
+
+  function logout() {
+    setCurrentUserId(null)
+  }
 
   return (
-    <AuthContext.Provider value={{ currentUser, setCurrentUserId }}>
+    <AuthContext.Provider value={{ currentUser, login, logout }}>
       {children}
     </AuthContext.Provider>
   )

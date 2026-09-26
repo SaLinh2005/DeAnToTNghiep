@@ -3,11 +3,15 @@ import { Routes, Route } from 'react-router-dom'
 import { userMenu, adminMenu } from './components/layout/menuConfig'
 import UserLayout from './components/layout/UserLayout'
 import AdminLayout from './components/layout/AdminLayout'
-import { RequireUser, RequireAdmin, RequireRelation } from './routes/guards'
+import AuthLayout from './components/layout/AuthLayout'
+import { RequireUser, RequireAdmin, RequireRelation, GuestOnly } from './routes/guards'
 import HomePage from './pages/HomePage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import NotFoundPage from './pages/NotFoundPage'
 import AdminHomePage from './pages/admin/AdminHomePage'
+import LoginPage from './pages/auth/LoginPage'
+import RegisterPage from './pages/auth/RegisterPage'
+import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 
 // Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
 function placeholderRoutes(menu) {
@@ -31,6 +35,19 @@ function placeholderRoutes(menu) {
 export default function App() {
   return (
     <Routes>
+      {/* ----- Đăng nhập / Đăng ký / Quên mật khẩu (chỉ khi chưa đăng nhập) ----- */}
+      <Route
+        element={
+          <GuestOnly>
+            <AuthLayout />
+          </GuestOnly>
+        }
+      >
+        <Route path="/dang-nhap" element={<LoginPage />} />
+        <Route path="/dang-ky" element={<RegisterPage />} />
+        <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
+      </Route>
+
       {/* ----- Khu vực Admin ----- */}
       <Route
         element={
