@@ -10,7 +10,7 @@
 // =====================================================================
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 1
+export const DATA_VERSION = 2
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -56,46 +56,48 @@ const users = [
 
 // ---------------------------------------------------------------------
 // 2. LỚP HỌC
-// - type: 'one_on_one' (1-1) | 'group' (lớp ghép)
 // - feeType: 'per_session' (theo buổi) | 'monthly' (theo tháng) | 'course' (theo khóa)
 // - feeRules: chỉ dùng khi feeType = 'per_session'
 //     mode: 'none' (không tính) | 'always' (luôn tính) | 'over' (tính khi vượt `limit` buổi/tháng)
 // - schedule: lịch cố định. day theo JavaScript: 0 = Chủ nhật, 1 = Thứ 2, ..., 6 = Thứ 7
+// - expectedEndDate: ngày kết thúc dự kiến (không bắt buộc)
+// - endDate: ngày kết thúc thật (khi gia sư bấm Kết thúc lớp; mở lại lớp -> null)
 // - status: 'active' | 'ended'
+// - Lịch cố định của các lớp đang hoạt động của cùng 1 gia sư không được trùng giờ
 // ---------------------------------------------------------------------
 const classes = [
   {
-    id: 'c1', tutorId: 'u2', name: 'Toán 9 - Ôn thi vào 10', subject: 'Toán', type: 'group',
+    id: 'c1', tutorId: 'u2', name: 'Toán 9 - Ôn thi vào 10', subject: 'Toán',
     feeType: 'per_session', feeAmount: 150000,
     feeRules: { excused: { mode: 'over', limit: 2 }, unexcused: { mode: 'always', limit: 0 } },
     schedule: [{ day: 2, start: '18:00', end: '19:30' }, { day: 4, start: '18:00', end: '19:30' }],
-    startDate: '2026-09-01', endDate: null, status: 'active', note: 'Học tại nhà cô Lan',
+    startDate: '2026-09-01', expectedEndDate: null, endDate: null, status: 'active', note: 'Học tại nhà cô Lan',
   },
   {
-    id: 'c2', tutorId: 'u2', name: 'Toán 6 - Kèm 1-1', subject: 'Toán', type: 'one_on_one',
+    id: 'c2', tutorId: 'u2', name: 'Toán 6 - Kèm 1-1', subject: 'Toán',
     feeType: 'monthly', feeAmount: 1200000, feeRules: null,
     schedule: [{ day: 6, start: '09:00', end: '10:30' }],
-    startDate: '2026-08-01', endDate: null, status: 'active', note: '',
+    startDate: '2026-08-01', expectedEndDate: null, endDate: null, status: 'active', note: null,
   },
   {
-    id: 'c3', tutorId: 'u3', name: 'IELTS 6.5 - Nhóm tối', subject: 'Tiếng Anh', type: 'group',
+    id: 'c3', tutorId: 'u3', name: 'IELTS 6.5 - Nhóm tối', subject: 'Tiếng Anh',
     feeType: 'course', feeAmount: 6000000, feeRules: null,
     schedule: [{ day: 1, start: '19:30', end: '21:00' }, { day: 3, start: '19:30', end: '21:00' }],
-    startDate: '2026-09-07', endDate: null, status: 'active', note: 'Khóa 24 buổi',
+    startDate: '2026-09-07', expectedEndDate: null, endDate: null, status: 'active', note: 'Khóa 24 buổi',
   },
   {
-    id: 'c4', tutorId: 'u4', name: 'Hóa 10 - Nền tảng', subject: 'Hóa học', type: 'group',
+    id: 'c4', tutorId: 'u4', name: 'Hóa 10 - Nền tảng', subject: 'Hóa học',
     feeType: 'per_session', feeAmount: 120000,
     feeRules: { excused: { mode: 'none', limit: 0 }, unexcused: { mode: 'over', limit: 1 } },
     schedule: [{ day: 0, start: '14:00', end: '15:30' }],
-    startDate: '2026-09-06', endDate: null, status: 'active', note: '',
+    startDate: '2026-09-06', expectedEndDate: null, endDate: null, status: 'active', note: null,
   },
   {
-    id: 'c5', tutorId: 'u2', name: 'Toán 8 - Hè 2026', subject: 'Toán', type: 'group',
+    id: 'c5', tutorId: 'u2', name: 'Toán 8 - Hè 2026', subject: 'Toán',
     feeType: 'per_session', feeAmount: 130000,
     feeRules: { excused: { mode: 'none', limit: 0 }, unexcused: { mode: 'always', limit: 0 } },
     schedule: [{ day: 1, start: '08:00', end: '09:30' }, { day: 5, start: '08:00', end: '09:30' }],
-    startDate: '2026-06-01', endDate: '2026-08-15', status: 'ended', note: 'Lớp hè đã kết thúc',
+    startDate: '2026-06-01', expectedEndDate: '2026-08-15', endDate: '2026-08-15', status: 'ended', note: 'Lớp hè đã kết thúc',
   },
 ]
 
@@ -106,19 +108,19 @@ const classes = [
 // ---------------------------------------------------------------------
 const studentProfiles = [
   // Hồ sơ của cô Lan (u2)
-  { id: 'p1', tutorId: 'u2', userId: 'u5', fullName: 'Trần Gia Bảo', birthYear: 2011, school: 'THCS Nguyễn Huệ', grade: 'Lớp 9', phone: null, parentName: 'Trần Văn Minh', parentPhone: '0935222333', note: '' },
+  { id: 'p1', tutorId: 'u2', userId: 'u5', fullName: 'Trần Gia Bảo', birthYear: 2011, school: 'THCS Nguyễn Huệ', grade: 'Lớp 9', phone: null, parentName: 'Trần Văn Minh', parentPhone: '0935222333', note: null },
   { id: 'p2', tutorId: 'u2', userId: 'u8', fullName: 'Phạm Minh Khang', birthYear: 2011, school: 'THCS Lê Lợi', grade: 'Lớp 9', phone: '0978333444', parentName: 'Phạm Thu Hà', parentPhone: '0987111222', note: 'Hơi yếu phần hình học' },
   { id: 'p3', tutorId: 'u2', userId: null, fullName: 'Nguyễn Hải Đăng', birthYear: 2011, school: 'THCS Nguyễn Huệ', grade: 'Lớp 9', phone: null, parentName: 'Nguyễn Văn Tâm', parentPhone: '0905999000', note: 'Chưa có tài khoản' },
-  { id: 'p4', tutorId: 'u2', userId: 'u7', fullName: 'Lê Ngọc Na', birthYear: 2014, school: 'THCS Trưng Vương', grade: 'Lớp 6', phone: null, parentName: 'Lê Hoàng Nam', parentPhone: '0914555666', note: '' },
+  { id: 'p4', tutorId: 'u2', userId: 'u7', fullName: 'Lê Ngọc Na', birthYear: 2014, school: 'THCS Trưng Vương', grade: 'Lớp 6', phone: null, parentName: 'Lê Hoàng Nam', parentPhone: '0914555666', note: null },
 
   // Hồ sơ của thầy Minh (u3)
-  { id: 'p5', tutorId: 'u3', userId: 'u4', fullName: 'Lê Hoàng Nam', birthYear: 1998, school: '', grade: 'Người đi làm', phone: '0914555666', parentName: '', parentPhone: '', note: 'Mục tiêu IELTS 6.5' },
-  { id: 'p6', tutorId: 'u3', userId: 'u9', fullName: 'Phạm Thu Vy', birthYear: 2009, school: 'THPT Phan Châu Trinh', grade: 'Lớp 11', phone: null, parentName: 'Phạm Thu Hà', parentPhone: '0987111222', note: '' },
-  { id: 'p7', tutorId: 'u3', userId: null, fullName: 'Đỗ Anh Quân', birthYear: 2008, school: 'THPT Trần Phú', grade: 'Lớp 12', phone: '0903777888', parentName: '', parentPhone: '', note: 'Đã gửi lời mời, chờ xác nhận' },
+  { id: 'p5', tutorId: 'u3', userId: 'u4', fullName: 'Lê Hoàng Nam', birthYear: 1998, school: null, grade: 'Người đi làm', phone: '0914555666', parentName: null, parentPhone: null, note: 'Mục tiêu IELTS 6.5' },
+  { id: 'p6', tutorId: 'u3', userId: 'u9', fullName: 'Phạm Thu Vy', birthYear: 2009, school: 'THPT Phan Châu Trinh', grade: 'Lớp 11', phone: null, parentName: 'Phạm Thu Hà', parentPhone: '0987111222', note: null },
+  { id: 'p7', tutorId: 'u3', userId: null, fullName: 'Đỗ Anh Quân', birthYear: 2008, school: 'THPT Trần Phú', grade: 'Lớp 12', phone: '0903777888', parentName: null, parentPhone: null, note: 'Đã gửi lời mời, chờ xác nhận' },
 
   // Hồ sơ của thầy Nam (u4)
-  { id: 'p8', tutorId: 'u4', userId: null, fullName: 'Võ Minh Thư', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Võ Văn Hùng', parentPhone: '0909123123', note: '' },
-  { id: 'p9', tutorId: 'u4', userId: null, fullName: 'Hoàng Tuấn Kiệt', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Hoàng Văn Sơn', parentPhone: '0935444555', note: '' },
+  { id: 'p8', tutorId: 'u4', userId: null, fullName: 'Võ Minh Thư', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Võ Văn Hùng', parentPhone: '0909123123', note: null },
+  { id: 'p9', tutorId: 'u4', userId: null, fullName: 'Hoàng Tuấn Kiệt', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Hoàng Văn Sơn', parentPhone: '0935444555', note: null },
 ]
 
 // ---------------------------------------------------------------------
@@ -169,6 +171,13 @@ const invitations = [
   { id: 'i11', type: 'link_parent', tutorId: 'u3', studentId: 'p6', classId: null, toUserId: 'u6', status: 'accepted', createdAt: '2026-09-07' },
 ]
 
+// ---------------------------------------------------------------------
+// 7. TIN NHẮN ZALO ĐÃ GỬI (mô phỏng, một chiều)
+// - type: 'invitation' (lời mời) | các loại khác bổ sung ở giai đoạn sau
+// - toPhone: SĐT thực nhận (SĐT người nhận, hoặc SĐT phụ huynh nếu HS không có SĐT)
+// ---------------------------------------------------------------------
+const zaloMessages = []
+
 export const initialData = {
   version: DATA_VERSION,
   users,
@@ -177,4 +186,5 @@ export const initialData = {
   classMembers,
   parentLinks,
   invitations,
+  zaloMessages,
 }

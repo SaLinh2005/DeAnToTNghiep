@@ -25,8 +25,8 @@ export const userMenu = [
     title: 'Dạy học',
     relation: 'tutor',
     items: [
-      { path: '/day-hoc/lop', label: 'Lớp tôi dạy', icon: School, phase: '5b' },
-      { path: '/day-hoc/hoc-sinh', label: 'Học sinh', icon: Users, phase: '5b' },
+      { path: '/day-hoc/lop', label: 'Lớp tôi dạy', icon: School },
+      { path: '/day-hoc/hoc-sinh', label: 'Học sinh', icon: Users },
       { path: '/day-hoc/lich', label: 'Lịch dạy', icon: CalendarDays, phase: '5c' },
       { path: '/day-hoc/bai-tap', label: 'Bài tập', icon: ClipboardList, phase: '5d' },
       { path: '/day-hoc/hoc-phi', label: 'Học phí', icon: Wallet, phase: '5f' },
@@ -62,7 +62,7 @@ export const userMenu = [
     title: 'Tài khoản',
     relation: null,
     items: [
-      { path: '/loi-moi', label: 'Lời mời liên kết', icon: Mail, phase: '5b', showInviteCount: true },
+      { path: '/loi-moi', label: 'Lời mời liên kết', icon: Mail, showInviteCount: true },
       { path: '/tai-khoan', label: 'Thông tin cá nhân', icon: User },
       { path: '/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
     ],

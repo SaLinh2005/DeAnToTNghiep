@@ -13,6 +13,9 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | CHUNG | Quy tắc toàn hệ thống | GĐ1 |
 | TK | Tài khoản: đăng nhập, đăng ký, quên mật khẩu, đăng xuất, thông tin cá nhân, đổi mật khẩu | GĐ2, GĐ3 |
 | QT | Quản trị: Admin quản lý tài khoản người dùng | GĐ5a |
+| LH | Lớp học: tạo, xem, sửa, kết thúc, mở lại lớp; thêm/gỡ học sinh | GĐ5b |
+| HS | Hồ sơ học sinh của gia sư | GĐ5b |
+| LK | Lời mời liên kết, xác nhận liên kết, gửi thông báo Zalo cho lời mời | GĐ5b |
 
 ---
 
@@ -26,9 +29,11 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-CHUNG-02 | Tất cả | Nút "Tạo lớp" luôn hiện với mọi người dùng thường (không hiện với Admin). | Sidebar, Trang chủ (`/`) |
 | BR-CHUNG-03 | Tất cả | Vào trang của nhóm menu mà tài khoản không có quan hệ tương ứng (Dạy học / Học tập / Con của tôi) → hiện trang 403 (MSG-CHUNG-01). Người dùng thường vào trang Admin → trang 403. | Trang 403 |
 | BR-CHUNG-04 | Tất cả | Admin có giao diện riêng (`/admin/...`), chỉ có menu quản trị và tài khoản cá nhân; không có nút "Tạo lớp", không có biểu tượng lời mời. Admin vào trang của người dùng thường → tự chuyển về `/admin`. | Toàn bộ khu vực `/admin` |
-| BR-CHUNG-05 | Tất cả | Trường không bắt buộc bỏ trống → lưu `null` và hiển thị "Chưa cập nhật". | Thông tin cá nhân, Quản lý tài khoản (danh sách, chi tiết) |
+| BR-CHUNG-05 | Tất cả | Trường không bắt buộc bỏ trống → lưu `null` và hiển thị "Chưa cập nhật". | Thông tin cá nhân, Quản lý tài khoản (danh sách, chi tiết), Chi tiết lớp, Danh sách / Chi tiết hồ sơ học sinh |
 | BR-CHUNG-06 | Tất cả | Trường không bắt buộc nếu có nhập vẫn phải đúng định dạng (vd SĐT, Email). | Mọi form có trường không bắt buộc |
 | BR-CHUNG-07 | Tất cả | Đường dẫn không tồn tại → trang không tìm thấy (MSG-CHUNG-02). | Trang 404 |
+| BR-CHUNG-08 | Tất cả | Không có chức năng xóa lớp, xóa hồ sơ học sinh, thu hồi lời mời. "Gỡ" / "Kết thúc" chỉ đổi trạng thái, không xóa dữ liệu. | Lớp học, Hồ sơ học sinh, Lời mời |
+| BR-CHUNG-09 | Tất cả | Truy cập bản ghi (lớp, hồ sơ học sinh) của người khác qua đường dẫn → hiện "không tìm thấy" ngay trong giao diện (không lộ dữ liệu). | Chi tiết / Sửa lớp, Chi tiết / Sửa hồ sơ học sinh |
 
 ### 1.2. BR-TK – Tài khoản
 
@@ -64,6 +69,55 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-QT-08 | UC3 Quản lý tài khoản người dùng | Khóa là khóa toàn bộ tài khoản (mọi quan hệ dạy/học/phụ huynh). Chỉ đổi trạng thái, KHÔNG xóa dữ liệu lớp học, học sinh... | Quản lý tài khoản, Chi tiết tài khoản |
 | BR-QT-09 | UC3 Quản lý tài khoản người dùng | Tài khoản bị khóa đang đăng nhập → bị đăng xuất (BR-TK-14). Mở khóa → đăng nhập lại được bằng mật khẩu cũ. | Mọi trang bên trong |
 | BR-QT-10 | UC3 Quản lý tài khoản người dùng | Tổng quan Admin hiện 3 số: Tổng tài khoản, Đang hoạt động, Đã khóa; bấm vào số → mở danh sách đã lọc sẵn trạng thái đó. | Tổng quan Admin (`/admin`) |
+
+### 1.4. BR-LH – Lớp học
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-LH-01 | UC4 Quản lý lớp học | Mọi người dùng thường tạo được lớp (nút "Tạo lớp" luôn hiện). Tạo lớp đầu tiên → menu "Dạy học" tự hiện. | Tạo lớp (`/tao-lop`) |
+| BR-LH-02 | UC4 Quản lý lớp học | Gia sư chỉ xem/sửa lớp do mình tạo. Lớp của gia sư khác → "không tìm thấy" (MSG-LH-12). | Danh sách, Chi tiết, Sửa lớp |
+| BR-LH-03 | UC4 Quản lý lớp học | KHÔNG có loại lớp 1-1 / lớp ghép; lớp thêm bao nhiêu học sinh cũng được. | Tạo / Sửa lớp |
+| BR-LH-04 | UC4 Quản lý lớp học | Bắt buộc: Tên lớp (tối đa 100 ký tự), Môn, Hình thức học phí, Mức phí, Ngày bắt đầu, Lịch cố định. Không bắt buộc: Ngày kết thúc dự kiến, Ghi chú. | Tạo / Sửa lớp |
+| BR-LH-05 | UC4 Quản lý lớp học | Hình thức học phí: Theo buổi / Theo tháng / Theo khóa. Mức phí là số nguyên ≥ 0, hiển thị dạng `150.000đ`. | Tạo / Sửa lớp, Danh sách lớp, Chi tiết lớp |
+| BR-LH-06 | UC4 Quản lý lớp học | Ngày kết thúc dự kiến (nếu nhập) phải ≥ ngày bắt đầu. | Tạo / Sửa lớp |
+| BR-LH-07 | UC4 Quản lý lớp học | Lịch cố định: ít nhất 1 dòng; mỗi dòng gồm Thứ (Thứ 2 … Chủ nhật) + Giờ bắt đầu + Giờ kết thúc; giờ kết thúc phải sau giờ bắt đầu; các dòng trong cùng lớp không trùng giờ. | Tạo / Sửa lớp |
+| BR-LH-08 | UC4 Quản lý lớp học | Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ (cùng thứ và khoảng giờ giao nhau; giờ kết thúc lớp này = giờ bắt đầu lớp kia thì không tính là trùng). Trùng → báo lỗi MSG-LH-09, không lưu. | Tạo / Sửa lớp, Mở lại lớp |
+| BR-LH-09 | UC4 Quản lý lớp học | Quy tắc tính phí khi vắng CHỈ hiện và CHỈ lưu khi hình thức là "Theo buổi". Vắng có phép và Vắng không phép, mỗi loại chọn: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N nguyên 1–31, ô N chỉ hiện khi chọn lựa chọn này). Mặc định: Vắng có phép = Không tính, Vắng không phép = Luôn tính. | Tạo / Sửa lớp, Chi tiết lớp |
+| BR-LH-10 | UC4 Quản lý lớp học | Danh sách lớp có 2 tab Đang dạy / Đã kết thúc; tìm theo tên lớp, môn. Mỗi lớp hiện: Tên, Môn, Lịch cố định (vd "Thứ 3, Thứ 5 &#124; 18:00-19:30"), Số học sinh đang trong lớp, Hình thức + mức học phí (vd "150.000đ/buổi"). | Lớp tôi dạy (`/day-hoc/lop`) |
+| BR-LH-11 | UC4 Quản lý lớp học | Kết thúc lớp phải qua hộp xác nhận → trạng thái "Đã kết thúc", ngày kết thúc = hôm nay. Lớp đã kết thúc chỉ xem được: ẩn nút Sửa, Thêm học sinh, Gỡ, Mời, Thêm lại. | Chi tiết lớp (`/day-hoc/lop/:id`) |
+| BR-LH-12 | UC4 Quản lý lớp học | Lớp đã kết thúc được MỞ LẠI (qua hộp xác nhận), vẫn kiểm tra trùng lịch theo BR-LH-08; hợp lệ → "Đang dạy", ngày kết thúc = trống. | Chi tiết lớp |
+| BR-LH-13 | UC4 Quản lý lớp học | Thêm học sinh: chọn nhiều hồ sơ có sẵn của gia sư (ẩn hồ sơ đã từng ở trong lớp) hoặc tạo hồ sơ mới ngay (chỉ bắt buộc Họ tên). Học sinh vào lớp NGAY, chưa xác nhận. Hồ sơ đã liên kết tài khoản (tài khoản chưa bị khóa) → TỰ tạo lời mời vào lớp gửi tới tài khoản đó. | Chi tiết lớp – tab Học sinh (hộp thoại Thêm học sinh) |
+| BR-LH-14 | UC4 Quản lý lớp học | Trạng thái tài khoản của học sinh trong lớp: "Đã xác nhận" (đã xác nhận tham gia lớp) / "Chờ xác nhận" (hồ sơ đã liên kết tài khoản, chưa xác nhận lớp này) / "Chưa liên kết tài khoản". | Chi tiết lớp – tab Học sinh |
+| BR-LH-15 | UC4 Quản lý lớp học | Gỡ khỏi lớp phải qua hộp xác nhận; chỉ đổi trạng thái thành "đã gỡ", không xóa dữ liệu. Học sinh đã gỡ hiện ở mục "Đã gỡ khỏi lớp" (thu gọn được) với nút "Thêm lại". | Chi tiết lớp – tab Học sinh |
+| BR-LH-16 | UC4 Quản lý lớp học | Hồ sơ học sinh vẫn điểm danh, tính học phí được dù chưa có / chưa liên kết tài khoản. | Chi tiết lớp (các tab của GĐ5c, 5f) |
+
+### 1.5. BR-HS – Hồ sơ học sinh
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-HS-01 | UC5 Quản lý thông tin học sinh | Hồ sơ học sinh thuộc riêng gia sư tạo ra nó. Gia sư chỉ thấy hồ sơ của mình; hồ sơ của gia sư khác → "không tìm thấy" (MSG-HS-05). | Học sinh (`/day-hoc/hoc-sinh`), Chi tiết, Sửa hồ sơ |
+| BR-HS-02 | UC5 Quản lý thông tin học sinh | Bắt buộc: Họ tên (tối đa 50 ký tự). Không bắt buộc: Năm sinh (1950 đến năm hiện tại), Trường, Lớp/khối, SĐT học sinh, Tên phụ huynh, SĐT phụ huynh, Ghi chú. | Thêm / Sửa hồ sơ, Thêm học sinh (tạo hồ sơ mới) |
+| BR-HS-03 | UC5 Quản lý thông tin học sinh | SĐT học sinh, SĐT phụ huynh nếu nhập phải đúng định dạng (10 số, bắt đầu bằng 0); KHÔNG kiểm tra trùng. | Thêm / Sửa hồ sơ, Thêm học sinh |
+| BR-HS-04 | UC5 Quản lý thông tin học sinh | Danh sách: tìm theo họ tên, SĐT (học sinh hoặc phụ huynh; không phân biệt hoa thường, bỏ dấu); lọc theo lớp. Cột: Họ tên, Lớp/khối, Các lớp đang học (lớp đang dạy của gia sư này mà học sinh chưa bị gỡ), Tài khoản, Số phụ huynh đã liên kết. Máy tính: bảng; điện thoại: thẻ. | Học sinh (`/day-hoc/hoc-sinh`) |
+| BR-HS-05 | UC5 Quản lý thông tin học sinh | Chi tiết hồ sơ hiện: thông tin hồ sơ; các lớp đang học và đã gỡ; tài khoản học sinh (tên đăng nhập đã liên kết, hoặc "Chưa liên kết" + lời mời đang chờ); phụ huynh đã liên kết (họ tên, tên đăng nhập) + lời mời phụ huynh đang chờ. | Chi tiết hồ sơ (`/day-hoc/hoc-sinh/:id`) |
+| BR-HS-06 | UC5 Quản lý thông tin học sinh | Một hồ sơ liên kết được với nhiều phụ huynh; một phụ huynh liên kết được nhiều con. | Chi tiết hồ sơ |
+| BR-HS-07 | UC5 Quản lý thông tin học sinh | Tên phụ huynh / SĐT phụ huynh trong hồ sơ chỉ là thông tin gia sư ghi lại, KHÔNG phải liên kết tài khoản phụ huynh. | Thêm / Sửa hồ sơ, Chi tiết hồ sơ |
+
+### 1.6. BR-LK – Lời mời và xác nhận liên kết
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-LK-01 | UC5 Quản lý thông tin học sinh | Gửi lời mời bằng "Tên đăng nhập hoặc SĐT" của người được mời. Có 2 loại: Mời học sinh vào lớp (gắn hồ sơ + lớp) và Mời phụ huynh liên kết (gắn hồ sơ). | Hộp thoại Gửi lời mời (Chi tiết lớp – tab Học sinh, Chi tiết hồ sơ) |
+| BR-LK-02 | UC5 Quản lý thông tin học sinh | Chặn và báo lỗi khi: không tìm thấy tài khoản; tài khoản Admin; tài khoản bị khóa; mời chính mình; đã có lời mời đang chờ giống vậy. | Hộp thoại Gửi lời mời, nút "Gửi lời mời vào lớp" |
+| BR-LK-03 | UC5 Quản lý thông tin học sinh | Mời học sinh: chặn khi tài khoản đã liên kết (hoặc đang được mời liên kết) với hồ sơ khác của cùng gia sư. | Hộp thoại Gửi lời mời |
+| BR-LK-04 | UC5 Quản lý thông tin học sinh | Mời phụ huynh: chặn khi tài khoản chính là học sinh của hồ sơ này, hoặc đã là phụ huynh liên kết với hồ sơ này. | Hộp thoại Gửi lời mời (Chi tiết hồ sơ) |
+| BR-LK-05 | UC4 Quản lý lớp học | Nút "Mời liên kết tài khoản" chỉ hiện khi hồ sơ chưa liên kết tài khoản và chưa có lời mời vào lớp đang chờ (ở bất kỳ lớp nào). Nút "Gửi lời mời vào lớp" chỉ hiện khi hồ sơ đã liên kết tài khoản, chưa xác nhận lớp này và chưa có lời mời đang chờ cho lớp này; bấm là gửi thẳng, không cần nhập. | Chi tiết lớp – tab Học sinh |
+| BR-LK-06 | UC16 Gửi thông báo qua Zalo | Gửi lời mời xong hiện nút "Gửi qua Zalo" nếu có SĐT nhận: SĐT người nhận; không có → SĐT phụ huynh đã liên kết; không có SĐT nào → không hiện nút. Bấm → mô phỏng gửi (MSG-LK-11), lưu vào bảng `zaloMessages`. | Hộp thoại Gửi lời mời (bước đã gửi) |
+| BR-LK-07 | UC2 Xác nhận liên kết | Lời mời hiện ở trang "Lời mời liên kết" của người nhận, 2 tab Đang chờ / Đã xử lý. Mỗi lời mời hiện: loại, tên gia sư, tên lớp (và tên hồ sơ) hoặc tên học sinh, ngày gửi, trạng thái. Số lời mời đang chờ hiện trên biểu tượng thư ở header và menu, cập nhật ngay. | Lời mời liên kết (`/loi-moi`), Header, Sidebar |
+| BR-LK-08 | UC2 Xác nhận liên kết | Xác nhận lời mời vào lớp: hồ sơ được gắn với tài khoản (nếu hồ sơ chưa liên kết) và học sinh được đánh dấu đã xác nhận ĐÚNG lớp đó (không tự xác nhận các lớp khác) → tài khoản được xem dữ liệu lớp, menu "Học tập" tự hiện. | Lời mời liên kết |
+| BR-LK-09 | UC2 Xác nhận liên kết | Xác nhận lời mời phụ huynh: thêm liên kết phụ huynh – học sinh → được xem dữ liệu của con, menu "Con của tôi" tự hiện. | Lời mời liên kết |
+| BR-LK-10 | UC2 Xác nhận liên kết | Lời mời không còn xác nhận được khi: học sinh đã bị gỡ khỏi lớp, hồ sơ đã liên kết với tài khoản khác, hoặc tài khoản đã liên kết với hồ sơ khác của cùng gia sư → báo MSG-LK-15; người nhận vẫn Từ chối được. | Lời mời liên kết |
+| BR-LK-11 | UC2 Xác nhận liên kết | Từ chối phải qua hộp xác nhận → trạng thái "Đã từ chối". Gia sư có thể gửi lời mời mới sau đó. | Lời mời liên kết |
 
 ---
 
@@ -123,6 +177,78 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-QT-05 | Trống | Không tìm thấy tài khoản phù hợp (mô tả: Thử đổi từ khóa tìm kiếm hoặc bộ lọc trạng thái.) | Danh sách tài khoản: không có kết quả theo tìm kiếm/bộ lọc |
 | MSG-QT-06 | Trống | Không tìm thấy tài khoản (mô tả: Tài khoản không tồn tại hoặc đường dẫn không đúng.) | Chi tiết tài khoản: mã không tồn tại hoặc là tài khoản Admin |
 
+### 2.4. MSG-LH – Lớp học
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-LH-01 | Lỗi | Vui lòng nhập tên lớp. | Tạo / Sửa lớp: bỏ trống Tên lớp |
+| MSG-LH-02 | Lỗi | Tên lớp tối đa 100 ký tự. | Tên lớp dài hơn 100 ký tự |
+| MSG-LH-03 | Lỗi | Vui lòng nhập môn học. | Bỏ trống Môn học |
+| MSG-LH-04 | Lỗi | Vui lòng nhập mức phí. | Bỏ trống Mức phí |
+| MSG-LH-05 | Lỗi | Vui lòng chọn ngày bắt đầu. | Bỏ trống Ngày bắt đầu |
+| MSG-LH-06 | Lỗi | Ngày kết thúc dự kiến phải từ ngày bắt đầu trở đi. | Ngày kết thúc dự kiến < Ngày bắt đầu |
+| MSG-LH-07 | Lỗi | Vui lòng thêm ít nhất 1 buổi trong lịch cố định. | Lịch cố định không có dòng nào |
+| MSG-LH-08 | Lỗi | Dòng `<số>`: Vui lòng chọn giờ bắt đầu và giờ kết thúc. / Dòng `<số>`: Giờ kết thúc phải sau giờ bắt đầu. / Dòng `<số>`: Trùng giờ với dòng `<số>`. | Dòng lịch thiếu giờ / giờ kết thúc không sau giờ bắt đầu / trùng giờ với dòng khác của cùng lớp |
+| MSG-LH-09 | Lỗi | Trùng lịch với lớp `<tên lớp>` (`<thứ>`, `<giờ bắt đầu>`-`<giờ kết thúc>`). | Lưu lớp có lịch trùng lớp đang dạy khác của mình |
+| MSG-LH-10 | Lỗi | Số buổi N phải là số nguyên từ 1 đến 31. | Chọn "Chỉ tính khi vượt N buổi trong tháng" nhưng N sai |
+| MSG-LH-11 | Toast | Đã tạo lớp `<tên lớp>` / Đã lưu thay đổi lớp `<tên lớp>` | Tạo lớp / Sửa lớp thành công |
+| MSG-LH-12 | Trống | Không tìm thấy lớp học (mô tả: Lớp không tồn tại hoặc không thuộc về bạn.) | Mở chi tiết / sửa lớp không tồn tại hoặc của gia sư khác |
+| MSG-LH-13 | Trống | Lớp đã kết thúc (mô tả: Lớp đã kết thúc chỉ xem được. Mở lại lớp nếu muốn sửa.) | Vào trang Sửa của lớp đã kết thúc |
+| MSG-LH-14 | Xác nhận | Kết thúc lớp `<tên lớp>`? Lớp sẽ chỉ xem được, không sửa, thêm hay gỡ học sinh được nữa. Bạn có thể mở lại lớp sau. | Bấm "Kết thúc lớp" |
+| MSG-LH-15 | Toast | Đã kết thúc lớp `<tên lớp>` | Xác nhận kết thúc lớp |
+| MSG-LH-16 | Xác nhận | Mở lại lớp `<tên lớp>`? Lớp sẽ trở lại trạng thái đang dạy. | Bấm "Mở lại lớp" |
+| MSG-LH-17 | Lỗi | Không thể mở lại lớp. `<nội dung MSG-LH-09>` Hãy sửa lịch của lớp đang dạy bị trùng trước. | Mở lại lớp nhưng lịch trùng lớp đang dạy khác |
+| MSG-LH-18 | Toast | Đã mở lại lớp `<tên lớp>` | Mở lại lớp thành công |
+| MSG-LH-19 | Thông tin | Lớp đã kết thúc nên chỉ xem được. Bấm "Mở lại lớp" nếu muốn tiếp tục dạy. | Chi tiết lớp đã kết thúc |
+| MSG-LH-20 | Trống | Chưa có lớp đang dạy (mô tả: Tạo lớp để bắt đầu quản lý học sinh, lịch dạy và học phí.) / Chưa có lớp đã kết thúc | Danh sách lớp: tab không có lớp nào |
+| MSG-LH-21 | Trống | Không tìm thấy lớp phù hợp (mô tả: Thử đổi từ khóa tìm kiếm.) | Danh sách lớp: tìm không có kết quả |
+| MSG-LH-22 | Trống | Sẽ làm ở giai đoạn `<giai đoạn>` (mô tả: Chức năng "`<tên tab>`" của lớp đang được xây dựng.) | Tab Buổi học / Bài tập / Học phí của lớp (chưa làm) |
+| MSG-LH-23 | Trống | Lớp chưa có học sinh (mô tả: Thêm học sinh từ hồ sơ có sẵn hoặc tạo hồ sơ mới.) | Tab Học sinh: lớp chưa có ai |
+| MSG-LH-24 | Toast | Đã thêm `<N>` học sinh vào lớp. / Đã thêm `<N>` học sinh vào lớp. Đã gửi lời mời vào lớp tới `<M>` tài khoản đã liên kết. | Thêm học sinh thành công (câu sau khi có hồ sơ đã liên kết tài khoản) |
+| MSG-LH-25 | Thông tin | Không còn hồ sơ nào để thêm. Hãy chuyển sang "Tạo hồ sơ mới". | Hộp thoại Thêm học sinh: mọi hồ sơ đã ở trong lớp |
+| MSG-LH-26 | Xác nhận | Gỡ `<tên học sinh>` khỏi lớp `<tên lớp>`? Dữ liệu của học sinh vẫn được giữ lại, bạn có thể thêm lại sau. | Bấm "Gỡ khỏi lớp" |
+| MSG-LH-27 | Toast | Đã gỡ `<tên học sinh>` khỏi lớp | Xác nhận gỡ |
+| MSG-LH-28 | Toast | Đã thêm lại `<tên học sinh>` vào lớp | Bấm "Thêm lại" |
+| MSG-LH-29 | Thông tin | Đã gửi lời mời tới @`<tên đăng nhập>`, đang chờ xác nhận | Tab Học sinh: học sinh có lời mời vào lớp đang chờ |
+
+### 2.5. MSG-HS – Hồ sơ học sinh
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-HS-01 | Lỗi | Năm sinh phải từ 1950 đến `<năm hiện tại>`. | Năm sinh sai |
+| MSG-HS-02 | Toast | Đã thêm hồ sơ học sinh | Thêm hồ sơ thành công (trang Thêm hồ sơ) |
+| MSG-HS-03 | Toast | Đã lưu hồ sơ học sinh | Sửa hồ sơ thành công |
+| MSG-HS-04 | Trống | Chưa có hồ sơ học sinh (mô tả: Thêm hồ sơ học sinh để đưa vào lớp, điểm danh và tính học phí.) | Danh sách học sinh trống |
+| MSG-HS-05 | Trống | Không tìm thấy hồ sơ học sinh (mô tả: Hồ sơ không tồn tại hoặc không thuộc về bạn.) | Mở chi tiết / sửa hồ sơ không tồn tại hoặc của gia sư khác |
+| MSG-HS-06 | Trống | Không tìm thấy học sinh phù hợp (mô tả: Thử đổi từ khóa hoặc bộ lọc lớp.) | Danh sách học sinh: tìm / lọc không có kết quả |
+| MSG-HS-07 | Thông tin | Chưa có phụ huynh nào liên kết. | Chi tiết hồ sơ: chưa có phụ huynh liên kết hay lời mời phụ huynh |
+| MSG-HS-08 | Thông tin | Mời liên kết tài khoản học sinh từ trang chi tiết lớp, tab Học sinh. | Chi tiết hồ sơ: chưa liên kết tài khoản và chưa có lời mời |
+
+Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK-24.
+
+### 2.6. MSG-LK – Lời mời và xác nhận liên kết
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-LK-01 | Lỗi | Không tìm thấy tài khoản với tên đăng nhập/SĐT này. | Gửi lời mời: không có tài khoản khớp |
+| MSG-LK-02 | Lỗi | Không thể gửi lời mời tới tài khoản quản trị viên. | Gửi lời mời tới Admin |
+| MSG-LK-03 | Lỗi | Tài khoản này đã bị khóa, không thể gửi lời mời. | Gửi lời mời tới tài khoản bị khóa |
+| MSG-LK-04 | Lỗi | Bạn không thể gửi lời mời cho chính mình. | Gửi lời mời tới chính mình |
+| MSG-LK-05 | Lỗi | Đã có lời mời đang chờ xác nhận gửi tới tài khoản này. | Đã có lời mời đang chờ giống vậy |
+| MSG-LK-06 | Lỗi | Tài khoản này đã liên kết với hồ sơ học sinh khác của bạn (`<tên hồ sơ>`). | Mời học sinh: tài khoản đã liên kết / đang được mời với hồ sơ khác của cùng gia sư |
+| MSG-LK-07 | Lỗi | Tài khoản này chính là học sinh của hồ sơ này. | Mời phụ huynh: tài khoản là học sinh của hồ sơ |
+| MSG-LK-08 | Lỗi | Tài khoản này đã liên kết phụ huynh với học sinh này rồi. | Mời phụ huynh: đã liên kết từ trước |
+| MSG-LK-09 | Lỗi | Vui lòng nhập tên đăng nhập hoặc số điện thoại. | Gửi lời mời: bỏ trống ô nhập |
+| MSG-LK-10 | Thành công | Đã gửi lời mời tới `<họ tên>` (@`<tên đăng nhập>`). Lời mời sẽ hiện ở mục "Lời mời liên kết" của người nhận. | Gửi lời mời thành công (hộp thoại) |
+| MSG-LK-11 | Toast | Đã gửi thông báo qua Zalo tới `<SĐT che>` | Bấm "Gửi qua Zalo" |
+| MSG-LK-12 | Nội dung Zalo | [Sổ Gia Sư] Gia sư `<tên gia sư>` mời bạn tham gia lớp "`<tên lớp>`". Vui lòng đăng nhập Sổ Gia Sư, vào mục "Lời mời liên kết" để xác nhận. | Nội dung tin Zalo lời mời vào lớp (lưu trong `zaloMessages`) |
+| MSG-LK-13 | Nội dung Zalo | [Sổ Gia Sư] Gia sư `<tên gia sư>` mời bạn liên kết phụ huynh với học sinh `<tên học sinh>`. Vui lòng đăng nhập Sổ Gia Sư, vào mục "Lời mời liên kết" để xác nhận. | Nội dung tin Zalo lời mời phụ huynh |
+| MSG-LK-14 | Toast | Đã tham gia lớp `<tên lớp>` / Đã liên kết với học sinh `<tên học sinh>` | Xác nhận lời mời vào lớp / lời mời phụ huynh |
+| MSG-LK-15 | Toast lỗi | Lời mời không còn hiệu lực. Vui lòng liên hệ gia sư. | Xác nhận lời mời không còn hợp lệ (BR-LK-10) |
+| MSG-LK-16 | Xác nhận | Từ chối lời mời này? Gia sư có thể gửi lời mời mới cho bạn sau. | Bấm "Từ chối" |
+| MSG-LK-17 | Toast | Đã từ chối lời mời | Xác nhận từ chối |
+| MSG-LK-18 | Trống | Không có lời mời đang chờ (mô tả: Khi gia sư mời bạn vào lớp hoặc liên kết phụ huynh, lời mời sẽ hiện ở đây.) / Chưa có lời mời đã xử lý | Trang Lời mời liên kết: tab trống |
+
 ---
 
 ## 3. Trường dữ liệu các form
@@ -171,3 +297,50 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | Mật khẩu hiện tại | Có | Mật khẩu (ẩn/hiện) | Đúng mật khẩu đang dùng – BR-TK-12 |
 | Mật khẩu mới | Có | ≥ 8 ký tự, có chữ và số | BR-TK-03, khác mật khẩu hiện tại – BR-TK-12 |
 | Nhập lại mật khẩu mới | Có | Giống Mật khẩu mới | BR-TK-03 |
+
+### 3.6. Tạo / Sửa lớp (`/tao-lop`, `/day-hoc/lop/:id/sua`)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Tên lớp | Có | Chữ, tối đa 100 ký tự | BR-LH-04 |
+| Môn học | Có | Chữ (có gợi ý: Toán, Ngữ văn, Tiếng Anh...) | BR-LH-04 |
+| Ngày bắt đầu | Có | Ngày (mặc định hôm nay) | BR-LH-04 |
+| Ngày kết thúc dự kiến | Không | Ngày | ≥ Ngày bắt đầu – BR-LH-06, BR-CHUNG-05 |
+| Ghi chú | Không | Chữ nhiều dòng | BR-CHUNG-05 |
+| Lịch cố định (danh sách dòng) | Có (≥ 1 dòng) | Mỗi dòng: Thứ + Giờ bắt đầu + Giờ kết thúc | BR-LH-07, BR-LH-08 |
+| Hình thức học phí | Có | Chọn: Theo buổi / Theo tháng / Theo khóa (mặc định Theo buổi) | BR-LH-05 |
+| Mức phí | Có | Số nguyên ≥ 0, hiển thị `150.000` + đ | BR-LH-05 |
+| Vắng có phép | Có (khi Theo buổi) | Chọn: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (mặc định Không tính) | BR-LH-09 |
+| Vắng không phép | Có (khi Theo buổi) | Như trên (mặc định Luôn tính) | BR-LH-09 |
+| N (buổi/tháng) | Có (khi chọn "Chỉ tính khi vượt N buổi") | Số nguyên 1–31 | BR-LH-09 |
+
+### 3.7. Thêm / Sửa hồ sơ học sinh (`/day-hoc/hoc-sinh/moi`, `/day-hoc/hoc-sinh/:id/sua`)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Họ tên học sinh | Có | Chữ, tối đa 50 ký tự | BR-HS-02 |
+| Năm sinh | Không | 4 chữ số, 1950 – năm hiện tại | BR-HS-02, BR-CHUNG-05, BR-CHUNG-06 |
+| Trường | Không | Chữ | BR-CHUNG-05 |
+| Lớp/khối | Không | Chữ | BR-CHUNG-05 |
+| SĐT học sinh | Không | 10 chữ số, bắt đầu bằng 0 | BR-HS-03, BR-CHUNG-05, BR-CHUNG-06 |
+| Tên phụ huynh | Không | Chữ | BR-HS-07, BR-CHUNG-05 |
+| SĐT phụ huynh | Không | 10 chữ số, bắt đầu bằng 0 | BR-HS-03, BR-HS-07, BR-CHUNG-05, BR-CHUNG-06 |
+| Ghi chú | Không | Chữ nhiều dòng | BR-CHUNG-05 |
+
+### 3.8. Thêm học sinh vào lớp – Tạo hồ sơ mới (hộp thoại, bản rút gọn)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Họ tên học sinh | Có | Chữ, tối đa 50 ký tự | BR-HS-02, BR-LH-13 |
+| Lớp/khối | Không | Chữ | BR-CHUNG-05 |
+| SĐT học sinh | Không | 10 chữ số, bắt đầu bằng 0 | BR-HS-03 |
+| Tên phụ huynh | Không | Chữ | BR-HS-07 |
+| SĐT phụ huynh | Không | 10 chữ số, bắt đầu bằng 0 | BR-HS-03 |
+
+Cách "Chọn hồ sơ có sẵn": chọn ≥ 1 hồ sơ (ô đánh dấu, chọn được nhiều) – BR-LH-13.
+
+### 3.9. Gửi lời mời (hộp thoại)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Tên đăng nhập hoặc số điện thoại | Có | Chữ | BR-LK-01, BR-LK-02, BR-LK-03 (mời học sinh), BR-LK-04 (mời phụ huynh) |

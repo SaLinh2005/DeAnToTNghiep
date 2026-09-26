@@ -1,6 +1,7 @@
 // =====================================================================
 // CÁC HÀM HỖ TRỢ ĐĂNG NHẬP / ĐĂNG KÝ / QUÊN MẬT KHẨU (mô phỏng, không có Backend)
 // =====================================================================
+import { todayISO } from './format'
 
 // Mã OTP mô phỏng. KHÔNG hiển thị mã này trên giao diện.
 // Người thử hệ thống xem mã trong README (mục "Cách thử").
@@ -76,6 +77,6 @@ export function createUser(form) {
     password: form.password,
     isAdmin: false,
     status: 'active',
-    createdAt: new Date().toISOString().slice(0, 10), // dạng YYYY-MM-DD
+    createdAt: todayISO(), // dạng YYYY-MM-DD
   }
 }

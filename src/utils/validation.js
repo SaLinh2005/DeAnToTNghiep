@@ -78,3 +78,24 @@ export function validateEmail(value, users, excludeUserId = null) {
 export function hasErrors(errors) {
   return Object.values(errors).some((message) => message)
 }
+
+// ----- SĐT không bắt buộc, KHÔNG kiểm tra trùng (dùng cho hồ sơ học sinh) -----
+export function validatePhoneFormat(value) {
+  const phone = value.trim()
+  if (!phone) return ''
+  if (!PHONE_REGEX.test(phone)) return 'Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.'
+  return ''
+}
+
+// ----- Năm sinh (không bắt buộc): số nguyên từ 1950 đến năm hiện tại -----
+export const BIRTH_YEAR_MIN = 1950
+export function validateBirthYear(value) {
+  const text = String(value).trim()
+  if (!text) return ''
+  const year = Number(text)
+  const currentYear = new Date().getFullYear()
+  if (!/^\d{4}$/.test(text) || year < BIRTH_YEAR_MIN || year > currentYear) {
+    return `Năm sinh phải từ ${BIRTH_YEAR_MIN} đến ${currentYear}.`
+  }
+  return ''
+}

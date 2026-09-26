@@ -27,15 +27,18 @@ Màu: brand-* (xanh bảng đen), chalk-* (vàng phấn), ink, paper – khai b�
 src/data/mockData.js        Mock data gốc (tăng DATA_VERSION khi đổi cấu trúc)
 src/utils/storage.js        LocalStorage
 src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent }
-src/utils/format.js         formatDate, normalizeText (bỏ dấu tiếng Việt để tìm kiếm)
+src/utils/format.js         formatDate, todayISO, normalizeText, formatMoney, formatFee, dayLabel, formatSchedule
+src/utils/classes.js        Kiểm tra lịch cố định, trùng lịch, trạng thái học sinh trong lớp
+src/utils/invitations.js    Kiểm tra / tạo / xác nhận lời mời, nội dung Zalo lời mời
+src/utils/zalo.js           getZaloPhone (SĐT nhận, không có thì SĐT phụ huynh), createZaloMessage
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, email)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
 src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, Badge, Card, PageHeader,
-                            FormField, TextInput, PasswordInput, Alert (error/warning/info/success)
+                            FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, ZaloButton
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/invitations/ (GĐ5b); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -91,8 +94,11 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 
 ## Lớp học và lịch
 
-- Gia sư tạo, xem, sửa, kết thúc lớp; thêm và gỡ học sinh (gỡ = không xóa cứng).
-- Form lớp: môn, loại 1-1/lớp ghép, hình thức học phí, mức phí, quy tắc tính phí, LỊCH CỐ ĐỊNH (chọn thứ + giờ cụ thể).
+- Gia sư tạo, xem, sửa, kết thúc lớp, MỞ LẠI lớp đã kết thúc; thêm và gỡ học sinh (gỡ = không xóa cứng).
+- KHÔNG có chức năng xóa lớp và xóa hồ sơ học sinh. KHÔNG có chức năng thu hồi lời mời.
+- Form lớp: tên, môn, hình thức học phí, mức phí, quy tắc tính phí, ngày bắt đầu, ngày kết thúc dự kiến, LỊCH CỐ ĐỊNH (chọn thứ + giờ cụ thể).
+  KHÔNG có loại lớp 1-1/ghép: lớp thêm bao nhiêu học sinh cũng được.
+- Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ → không cho lưu (kiểm tra cả khi mở lại lớp).
 - Màn hình Lịch: dời, hủy, thêm buổi học bù, xem lịch dạy tổng hợp các lớp. (Không thiết lập lịch cố định ở đây.)
 - Học sinh/Phụ huynh chỉ xem lịch trong phạm vi của mình (có buổi dời/hủy/bù).
 
@@ -145,7 +151,7 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ2: Đăng nhập, Đăng ký, Quên mật khẩu (OTP SĐT), Đăng xuất; đã xóa ô "Tài khoản demo" và nút đặt lại dữ liệu.
 - [x] GĐ3: Thông tin cá nhân, Đổi mật khẩu (cả người dùng thường và Admin).
 - [x] GĐ5a: Admin quản lý tài khoản (UC3): danh sách, tìm kiếm, lọc, phân trang, chi tiết, khóa/mở khóa.
-- [ ] GĐ5b: Lớp học, hồ sơ học sinh, lời mời, xác nhận liên kết.
+- [x] GĐ5b: Lớp học (UC4), hồ sơ học sinh (UC5), lời mời, xác nhận liên kết (UC2). Bỏ trường type của lớp, thêm expectedEndDate, bảng zaloMessages (DATA_VERSION 2).
 - [ ] GĐ5c: Lịch, buổi học, điểm danh, nhận xét buổi; lịch và quá trình học của HS/PH.
 - [ ] GĐ5d: Bài tập 4 dạng, làm bài, chấm.
 - [ ] GĐ5e: AI đề xuất bài tập.

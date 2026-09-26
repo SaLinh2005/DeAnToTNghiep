@@ -15,6 +15,13 @@ import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import ProfilePage from './pages/account/ProfilePage'
+import ClassListPage from './pages/classes/ClassListPage'
+import ClassFormPage from './pages/classes/ClassFormPage'
+import ClassDetailPage from './pages/classes/ClassDetailPage'
+import StudentListPage from './pages/students/StudentListPage'
+import StudentFormPage from './pages/students/StudentFormPage'
+import StudentDetailPage from './pages/students/StudentDetailPage'
+import InvitationsPage from './pages/invitations/InvitationsPage'
 import ChangePasswordPage from './pages/account/ChangePasswordPage'
 
 // Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
@@ -34,6 +41,11 @@ function placeholderRoutes(menu) {
         />
       ))
   )
+}
+
+// Trang thuộc nhóm "Dạy học": chỉ người đã tạo ít nhất 1 lớp mới vào được
+function tutorOnly(page) {
+  return <RequireRelation relation="tutor">{page}</RequireRelation>
 }
 
 export default function App() {
@@ -77,7 +89,19 @@ export default function App() {
         }
       >
         <Route path="/" element={<HomePage />} />
-        <Route path="/tao-lop" element={<PlaceholderPage title="Tạo lớp" phase="5b" />} />
+        <Route path="/tao-lop" element={<ClassFormPage key="create" />} />
+        <Route path="/loi-moi" element={<InvitationsPage />} />
+
+        {/* Dạy học – Lớp học (UC4) */}
+        <Route path="/day-hoc/lop" element={tutorOnly(<ClassListPage />)} />
+        <Route path="/day-hoc/lop/:id" element={tutorOnly(<ClassDetailPage />)} />
+        <Route path="/day-hoc/lop/:id/sua" element={tutorOnly(<ClassFormPage key="edit" />)} />
+
+        {/* Dạy học – Hồ sơ học sinh (UC5) */}
+        <Route path="/day-hoc/hoc-sinh" element={tutorOnly(<StudentListPage />)} />
+        <Route path="/day-hoc/hoc-sinh/moi" element={tutorOnly(<StudentFormPage key="create" />)} />
+        <Route path="/day-hoc/hoc-sinh/:id" element={tutorOnly(<StudentDetailPage />)} />
+        <Route path="/day-hoc/hoc-sinh/:id/sua" element={tutorOnly(<StudentFormPage key="edit" />)} />
         <Route path="/tai-khoan" element={<ProfilePage />} />
         <Route path="/doi-mat-khau" element={<ChangePasswordPage />} />
         {placeholderRoutes(userMenu)}
