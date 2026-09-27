@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặc tả UC1</title>
+<style>
+  body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.4; color: #000; background: #fff; max-width: 900px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 16pt; text-align: center; margin: 0 0 20px; }
+  h2 { font-size: 14pt; margin: 24px 0 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 16px; }
+  td { border: 1px solid #000; padding: 4px 8px; vertical-align: top; font-family: "Times New Roman", Times, serif; font-size: 13pt; }
+  td.k { width: 25%; font-weight: bold; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  ul.ma { list-style-type: none; padding-left: 0; }
+  ul.ma ul.ma { padding-left: 22px; }
+  p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<h1>Đặc tả UC1. Quản lý tài khoản cá nhân</h1>
+
+<!-- ============================ 1.1 ============================ -->
+<h2>1.1. Đăng ký tài khoản</h2>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.1</td></tr>
+<tr><td class="k">Use case name</td><td>Đăng ký tài khoản</td></tr>
+<tr><td class="k">Description</td><td>Là một người chưa có tài khoản (gia sư, học sinh hoặc phụ huynh), tôi muốn đăng ký một tài khoản để dùng chung cho việc dạy, học hoặc theo dõi việc học của con.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh (người chưa có tài khoản).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm liên kết “Đăng ký” (dòng “Chưa có tài khoản? Đăng ký”) trên trang Đăng nhập.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng chưa đăng nhập (đang đăng nhập thì hệ thống chuyển vào trang bên trong, không mở trang Đăng ký).</li>
+  <li>Người dùng chưa có tài khoản trong hệ thống.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Tài khoản mới được tạo với trạng thái Hoạt động, là tài khoản người dùng thường (tài khoản Admin do hệ thống tạo sẵn, không đăng ký được).</li>
+  <li>Số điện thoại bỏ trống được lưu là chưa cập nhật.</li>
+  <li>Hệ thống chuyển tới trang Đăng nhập, điền sẵn tên đăng nhập vừa tạo; người dùng phải đăng nhập để bắt đầu sử dụng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm “Đăng ký” trên trang Đăng nhập.</li>
+  <li>Hệ thống hiển thị trang “Tạo tài khoản” gồm các ô: Họ tên (*), Tên đăng nhập (*), Số điện thoại, Mật khẩu (*), Nhập lại mật khẩu (*) và nút “Đăng ký”.</li>
+  <li>Người dùng nhập Họ tên, Tên đăng nhập, Số điện thoại, Mật khẩu và Nhập lại mật khẩu.</li>
+  <li>Người dùng bấm “Đăng ký”.</li>
+  <li>Hệ thống kiểm tra dữ liệu của tất cả các ô.</li>
+  <li>Hệ thống tạo tài khoản mới với trạng thái Hoạt động.</li>
+  <li>Hệ thống chuyển tới trang Đăng nhập, điền sẵn tên đăng nhập và hiển thị thông báo “Đăng ký thành công! Vui lòng đăng nhập để bắt đầu sử dụng.” (MSG-TK-07).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Người dùng để trống Số điện thoại:
+    <ul class="ma">
+      <li>3a1. Hệ thống hiển thị cảnh báo “Nếu không nhập số điện thoại, sau này bạn chỉ khôi phục được mật khẩu qua số điện thoại của phụ huynh đã liên kết.” (MSG-TK-06).</li>
+      <li>3a2. Người dùng vẫn tiếp tục bước 4; tài khoản được tạo không có số điện thoại.</li>
+    </ul>
+  </li>
+  <li>3b. Người dùng bấm “Đăng nhập” (dòng “Đã có tài khoản? Đăng nhập”): hệ thống chuyển tới trang Đăng nhập, use case kết thúc.</li>
+  <li>7a. Người dùng đến trang Đăng ký trong lúc đang mở link liên kết (/lien-ket/&lt;mã&gt;):
+    <ul class="ma">
+      <li>7a1. Hệ thống ghi nhớ link đang mở khi chuyển tới trang Đăng nhập.</li>
+      <li>7a2. Sau khi người dùng đăng nhập thành công (UC 1.2), hệ thống quay lại đúng link liên kết đó.</li>
+    </ul>
+  </li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>5a. Nếu Họ tên bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập họ tên.” (MSG-TK-16).</li>
+  <li>5b. Nếu Họ tên dài hơn 50 ký tự thì hệ thống hiển thị thông báo “Họ tên tối đa 50 ký tự.” (MSG-TK-17).</li>
+  <li>5c. Nếu Tên đăng nhập bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên đăng nhập.” (MSG-TK-18).</li>
+  <li>5d. Nếu Tên đăng nhập sai định dạng thì hệ thống hiển thị thông báo “Tên đăng nhập 4-30 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm (.) và gạch dưới (_).” (MSG-TK-19).</li>
+  <li>5e. Nếu Tên đăng nhập đã có tài khoản khác dùng thì hệ thống hiển thị thông báo “Tên đăng nhập đã được sử dụng.” (MSG-TK-03).</li>
+  <li>5f. Nếu Số điện thoại có nhập nhưng sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-TK-24).</li>
+  <li>5g. Nếu Số điện thoại đã được tài khoản khác dùng thì hệ thống hiển thị thông báo “Số điện thoại đã được sử dụng bởi tài khoản khác.” (MSG-TK-04).</li>
+  <li>5h. Nếu Mật khẩu bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
+  <li>5i. Nếu Mật khẩu ít hơn 8 ký tự hoặc không có cả chữ và số thì hệ thống hiển thị thông báo “Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.” (MSG-TK-21).</li>
+  <li>5j. Nếu Nhập lại mật khẩu bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập lại mật khẩu.” (MSG-TK-22).</li>
+  <li>5k. Nếu Nhập lại mật khẩu khác Mật khẩu thì hệ thống hiển thị thông báo “Mật khẩu nhập lại không khớp.” (MSG-TK-23).</li>
+  <li>Với 5a–5k: thông báo lỗi hiển thị ngay dưới ô tương ứng, hệ thống không tạo tài khoản, giữ nguyên dữ liệu đã nhập; người dùng sửa và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-01: Họ tên bắt buộc, tối đa 50 ký tự.</li>
+  <li>BR-TK-02: Tên đăng nhập bắt buộc, 4–30 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm, gạch dưới; không trùng; không được sửa sau khi tạo.</li>
+  <li>BR-TK-03: Mật khẩu ≥ 8 ký tự, có cả chữ và số; Nhập lại mật khẩu phải khớp.</li>
+  <li>BR-TK-04: Số điện thoại không bắt buộc; nếu nhập: 10 số, bắt đầu bằng 0, không trùng tài khoản khác.</li>
+  <li>BR-TK-05: Tài khoản không có Email; gồm Họ tên, Tên đăng nhập, Số điện thoại, Mật khẩu.</li>
+  <li>BR-TK-06: Bỏ trống Số điện thoại thì hiện cảnh báo MSG-TK-06.</li>
+  <li>BR-TK-07: Đang mở link liên kết thì đăng ký, đăng nhập xong quay lại đúng link đó.</li>
+  <li>BR-TK-13: Đã đăng nhập thì không vào lại trang Đăng ký.</li>
+  <li>BR-CHUNG-05, BR-CHUNG-06: Trường không bắt buộc bỏ trống hiển thị “Chưa cập nhật”; nếu có nhập vẫn phải đúng định dạng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: ô Mật khẩu và Nhập lại mật khẩu ẩn ký tự khi nhập, có nút hiện/ẩn mật khẩu.</li>
+  <li>Validation: kiểm tra toàn bộ các ô khi bấm “Đăng ký”, lỗi hiển thị ngay dưới từng ô; ô bắt buộc có dấu (*); ô Họ tên giới hạn 50 ký tự, ô Số điện thoại giới hạn 10 ký tự.</li>
+  <li>Hiệu năng: thời gian phản hồi ≤ 3 giây; trong lúc xử lý nút “Đăng ký” hiển thị trạng thái đang xử lý và không bấm lại được.</li>
+  <li>Giao diện: hiển thị tốt trên điện thoại (chiều rộng ≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ============================ 1.2 ============================ -->
+<h2>1.2. Đăng nhập</h2>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.2</td></tr>
+<tr><td class="k">Use case name</td><td>Đăng nhập</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng đã có tài khoản (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đăng nhập bằng tên đăng nhập hoặc số điện thoại và mật khẩu để sử dụng các chức năng của hệ thống theo quyền của mình.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm nút “Đăng nhập” trên trang Đăng nhập (trang hiển thị khi người dùng chưa đăng nhập mà truy cập hệ thống, mở một trang bên trong hoặc mở link liên kết).</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng đã có tài khoản (đã đăng ký, hoặc tài khoản Admin do hệ thống tạo sẵn).</li>
+  <li>Người dùng chưa đăng nhập.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Thành công: hệ thống ghi nhận tài khoản đang đăng nhập (vẫn giữ khi tải lại trang) và chuyển tới trang phù hợp; menu hiển thị theo quyền và quan hệ của tài khoản.</li>
+  <li>Thất bại: người dùng vẫn ở trang Đăng nhập, không vào được trang bên trong.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng truy cập hệ thống khi chưa đăng nhập.</li>
+  <li>Hệ thống hiển thị trang “Đăng nhập” gồm ô “Tên đăng nhập hoặc số điện thoại”, ô “Mật khẩu”, liên kết “Quên mật khẩu?”, nút “Đăng nhập” và liên kết “Đăng ký”.</li>
+  <li>Người dùng nhập tên đăng nhập hoặc số điện thoại và mật khẩu.</li>
+  <li>Người dùng bấm “Đăng nhập”.</li>
+  <li>Hệ thống kiểm tra các ô bắt buộc.</li>
+  <li>Hệ thống tìm tài khoản theo tên đăng nhập (không phân biệt chữ hoa, chữ thường) hoặc số điện thoại và kiểm tra mật khẩu.</li>
+  <li>Hệ thống kiểm tra trạng thái tài khoản.</li>
+  <li>Hệ thống ghi nhận đăng nhập và chuyển trang: Admin vào trang quản trị (/admin), người dùng thường vào Trang chủ (/).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Người dùng bị chuyển tới trang Đăng nhập khi đang mở một trang bên trong (khác Trang chủ): hệ thống ghi nhớ trang đó và hiển thị “Vui lòng đăng nhập để tiếp tục.” (MSG-TK-32).</li>
+  <li>2b. Người dùng bị chuyển tới trang Đăng nhập khi đang mở link liên kết: hệ thống ghi nhớ link và hiển thị “Vui lòng đăng nhập (hoặc đăng ký tài khoản) để mở link liên kết.” (MSG-TK-32).</li>
+  <li>2c. Người dùng được chuyển tới từ trang Đăng ký hoặc Quên mật khẩu: hệ thống điền sẵn tên đăng nhập và hiển thị “Đăng ký thành công! Vui lòng đăng nhập để bắt đầu sử dụng.” (MSG-TK-07) hoặc “Đặt lại mật khẩu thành công. Vui lòng đăng nhập bằng mật khẩu mới.” (MSG-TK-11).</li>
+  <li>3a. Người dùng bấm “Quên mật khẩu?”: chuyển sang UC 1.3.</li>
+  <li>3b. Người dùng bấm “Đăng ký”: chuyển sang UC 1.1.</li>
+  <li>8a. Trước đó người dùng đang mở link liên kết: hệ thống quay lại đúng link đó (áp dụng cho mọi tài khoản).</li>
+  <li>8b. Trước đó người dùng đang mở một trang bên trong khác: nếu trang thuộc đúng khu vực của tài khoản (Admin – trang quản trị, người dùng thường – trang người dùng) thì hệ thống quay lại trang đó; nếu không thì chuyển như bước 8.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>5a. Nếu ô “Tên đăng nhập hoặc số điện thoại” bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên đăng nhập hoặc số điện thoại.” (MSG-TK-26).</li>
+  <li>5b. Nếu ô “Mật khẩu” bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
+  <li>6a. Nếu không tìm thấy tài khoản hoặc mật khẩu không đúng thì hệ thống hiển thị thông báo “Tên đăng nhập/SĐT hoặc mật khẩu không đúng.” (MSG-TK-01).</li>
+  <li>7a. Nếu mật khẩu đúng nhưng tài khoản đã bị khóa thì hệ thống hiển thị thông báo “Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn.” (MSG-TK-02).</li>
+  <li>Với 5a–7a: hệ thống không đăng nhập, người dùng nhập lại và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-07: Đăng nhập bằng tên đăng nhập hoặc số điện thoại + mật khẩu; quy tắc chuyển trang sau khi đăng nhập.</li>
+  <li>BR-TK-08: Tài khoản bị khóa không đăng nhập được.</li>
+  <li>BR-TK-13: Chưa đăng nhập thì không vào được trang bên trong; đã đăng nhập thì không vào lại trang Đăng nhập.</li>
+  <li>BR-TK-14: Tài khoản bị khóa trong lúc đang đăng nhập thì coi như đã đăng xuất.</li>
+  <li>BR-CHUNG-01: Menu tự hiện theo quan hệ suy ra từ dữ liệu, không có nút chuyển vai trò.</li>
+  <li>BR-CHUNG-04: Admin có giao diện quản trị riêng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: ô Mật khẩu ẩn ký tự, có nút hiện/ẩn; thông báo lỗi không cho biết sai tên đăng nhập hay sai mật khẩu.</li>
+  <li>Validation: kiểm tra ô bỏ trống trước khi kiểm tra tài khoản, lỗi hiển thị dưới từng ô.</li>
+  <li>Hiệu năng: thời gian phản hồi ≤ 3 giây; trong lúc xử lý nút “Đăng nhập” hiển thị trạng thái đang xử lý và không bấm lại được.</li>
+  <li>Giao diện: hiển thị tốt trên điện thoại (chiều rộng ≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ============================ 1.3 ============================ -->
+<h2>1.3. Quên mật khẩu</h2>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.3</td></tr>
+<tr><td class="k">Use case name</td><td>Quên mật khẩu</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng quên mật khẩu (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đặt lại mật khẩu bằng mã xác thực gửi tới số điện thoại để lấy lại quyền đăng nhập vào tài khoản.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm liên kết “Quên mật khẩu?” trên trang Đăng nhập.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng chưa đăng nhập.</li>
+  <li>Tài khoản tồn tại và không bị khóa.</li>
+  <li>Tài khoản có số điện thoại, hoặc đã được liên kết với phụ huynh có số điện thoại.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Mật khẩu mới thay thế mật khẩu cũ của tài khoản.</li>
+  <li>Hệ thống chuyển tới trang Đăng nhập, điền sẵn tên đăng nhập; người dùng đăng nhập bằng mật khẩu mới.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm “Quên mật khẩu?” trên trang Đăng nhập.</li>
+  <li>Hệ thống hiển thị trang “Quên mật khẩu” gồm thanh 3 bước (1. Tài khoản, 2. Mã xác thực, 3. Mật khẩu mới); bước 1 có ô “Tên đăng nhập hoặc số điện thoại” và nút “Gửi mã xác thực”.</li>
+  <li>Người dùng nhập tên đăng nhập hoặc số điện thoại và bấm “Gửi mã xác thực”.</li>
+  <li>Hệ thống tìm tài khoản và kiểm tra trạng thái tài khoản.</li>
+  <li>Hệ thống xác định số điện thoại nhận mã: số điện thoại của tài khoản; nếu tài khoản không có thì dùng số điện thoại của phụ huynh đã liên kết.</li>
+  <li>Hệ thống gửi mã xác thực 6 chữ số tới SĐT của tài khoản (hoặc SĐT phụ huynh đã liên kết), chuyển sang bước 2 và hiển thị “Mã xác thực đã được gửi tới số &lt;SĐT che&gt;.” (MSG-TK-08), trong đó số điện thoại được che bớt (vd 0935***333).</li>
+  <li>Người dùng nhập mã xác thực và bấm “Xác nhận”.</li>
+  <li>Hệ thống kiểm tra mã xác thực.</li>
+  <li>Hệ thống chuyển sang bước 3, hiển thị “Đặt mật khẩu mới cho tài khoản &lt;tên đăng nhập&gt;.” cùng ô “Mật khẩu mới” (*) và “Nhập lại mật khẩu mới” (*).</li>
+  <li>Người dùng nhập mật khẩu mới, nhập lại mật khẩu mới và bấm “Đặt lại mật khẩu”.</li>
+  <li>Hệ thống kiểm tra mật khẩu mới.</li>
+  <li>Hệ thống lưu mật khẩu mới, chuyển tới trang Đăng nhập, điền sẵn tên đăng nhập và hiển thị “Đặt lại mật khẩu thành công. Vui lòng đăng nhập bằng mật khẩu mới.” (MSG-TK-11).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Ở bất kỳ bước nào, người dùng bấm “Quay lại đăng nhập”: hệ thống chuyển về trang Đăng nhập, mật khẩu không thay đổi, use case kết thúc.</li>
+  <li>6a. Tài khoản không có số điện thoại nhưng đã liên kết với phụ huynh có số điện thoại:
+    <ul class="ma">
+      <li>6a1. Hệ thống gửi mã xác thực tới số điện thoại của phụ huynh.</li>
+      <li>6a2. Hệ thống hiển thị “Mã xác thực đã được gửi tới số &lt;SĐT che&gt; (số của phụ huynh &lt;tên&gt;).” (MSG-TK-08), tiếp tục bước 7.</li>
+    </ul>
+  </li>
+  <li>7a. Người dùng bấm “Gửi lại mã”:
+    <ul class="ma">
+      <li>7a1. Hệ thống gửi lại mã xác thực, xóa mã đã nhập và hiển thị “Đã gửi lại mã xác thực tới số &lt;SĐT che&gt;.” (MSG-TK-29).</li>
+      <li>7a2. Quay lại bước 7.</li>
+    </ul>
+  </li>
+  <li>7b. Người dùng bấm “Nhập tài khoản khác”: hệ thống xóa mã đã nhập và quay lại bước 2.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>3a. Nếu ô “Tên đăng nhập hoặc số điện thoại” bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên đăng nhập hoặc số điện thoại.” (MSG-TK-26).</li>
+  <li>4a. Nếu không tìm thấy tài khoản thì hệ thống hiển thị thông báo “Không tìm thấy tài khoản với tên đăng nhập/SĐT này.” (MSG-TK-27).</li>
+  <li>4b. Nếu tài khoản đã bị khóa thì hệ thống hiển thị thông báo “Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn.” (MSG-TK-02).</li>
+  <li>5a. Nếu tài khoản không có số điện thoại và không có phụ huynh đã liên kết nào có số điện thoại thì hệ thống hiển thị thông báo “Không thể khôi phục mật khẩu: tài khoản chưa có số điện thoại và chưa liên kết với phụ huynh nào có số điện thoại.” (MSG-TK-10); không gửi mã.</li>
+  <li>8a. Nếu mã xác thực chưa đủ 6 chữ số thì hệ thống hiển thị thông báo “Vui lòng nhập đủ 6 chữ số.” (MSG-TK-28).</li>
+  <li>8b. Nếu mã xác thực không đúng thì hệ thống hiển thị thông báo “Mã xác thực không đúng.” (MSG-TK-09).</li>
+  <li>11a. Nếu Mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
+  <li>11b. Nếu Mật khẩu mới ít hơn 8 ký tự hoặc không có cả chữ và số thì hệ thống hiển thị thông báo “Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.” (MSG-TK-21).</li>
+  <li>11c. Nếu Nhập lại mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập lại mật khẩu.” (MSG-TK-22).</li>
+  <li>11d. Nếu Nhập lại mật khẩu mới khác Mật khẩu mới thì hệ thống hiển thị thông báo “Mật khẩu nhập lại không khớp.” (MSG-TK-23).</li>
+  <li>Với 3a–4b, 8a–11d: hệ thống ở lại bước hiện tại để người dùng nhập lại. Với 5a: người dùng không thể tự khôi phục mật khẩu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-03: Mật khẩu mới ≥ 8 ký tự, có cả chữ và số; nhập lại phải khớp.</li>
+  <li>BR-TK-08: Tài khoản bị khóa không khôi phục mật khẩu được.</li>
+  <li>BR-TK-09: Mã gửi về số điện thoại của tài khoản; không có thì gửi số điện thoại phụ huynh đã liên kết; không có cả hai thì không thể khôi phục.</li>
+  <li>BR-TK-10: Mã xác thực không hiển thị trên giao diện; chỉ hiện số điện thoại đã che (vd 0935***333).</li>
+  <li>BR-TK-13: Đã đăng nhập thì không vào trang Quên mật khẩu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: số điện thoại nhận mã luôn được che bớt; mã xác thực không hiển thị trên màn hình; ô mật khẩu ẩn ký tự, có nút hiện/ẩn.</li>
+  <li>Validation: ô mã xác thực chỉ nhận chữ số, tối đa 6 ký tự; lỗi hiển thị dưới ô hoặc trong khung thông báo lỗi.</li>
+  <li>Khả dụng: thanh 3 bước cho người dùng biết đang ở bước nào.</li>
+  <li>Hiệu năng: thời gian phản hồi ≤ 3 giây; trong lúc xử lý các nút hiển thị trạng thái đang xử lý và không bấm lại được.</li>
+  <li>Giao diện: hiển thị tốt trên điện thoại (chiều rộng ≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ============================ 1.4 ============================ -->
+<h2>1.4. Xem và cập nhật thông tin cá nhân</h2>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.4</td></tr>
+<tr><td class="k">Use case name</td><td>Xem và cập nhật thông tin cá nhân</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng đã đăng nhập (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn xem và cập nhật họ tên, số điện thoại của mình để thông tin tài khoản luôn chính xác và khôi phục được mật khẩu khi cần.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm avatar trên header rồi chọn “Thông tin cá nhân”, hoặc bấm mục “Thông tin cá nhân” trong nhóm menu “Tài khoản” bên trái.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng đã đăng nhập.</li>
+  <li>Tài khoản đang ở trạng thái Hoạt động.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Xem: thông tin tài khoản được hiển thị đầy đủ.</li>
+  <li>Cập nhật thành công: Họ tên, Số điện thoại mới được lưu; số điện thoại mới dùng được ngay để đăng nhập và khôi phục mật khẩu; trang trở về chế độ xem.</li>
+  <li>Tên đăng nhập không thay đổi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm “Thông tin cá nhân”.</li>
+  <li>Hệ thống hiển thị trang “Thông tin cá nhân” ở chế độ xem gồm: Họ tên, Tên đăng nhập (kèm ghi chú “Tên đăng nhập không thể thay đổi.”), Số điện thoại, Ngày tạo tài khoản; trường chưa có dữ liệu hiển thị “Chưa cập nhật”.</li>
+  <li>Người dùng bấm “Chỉnh sửa”.</li>
+  <li>Hệ thống hiển thị form gồm ô Họ tên (*), ô Tên đăng nhập (bị khóa, không sửa được), ô Số điện thoại, nút “Hủy” và “Lưu thay đổi”.</li>
+  <li>Người dùng sửa Họ tên và/hoặc Số điện thoại.</li>
+  <li>Người dùng bấm “Lưu thay đổi”.</li>
+  <li>Hệ thống kiểm tra dữ liệu.</li>
+  <li>Hệ thống lưu thông tin, trở về chế độ xem và hiển thị thông báo “Đã lưu thông tin cá nhân” (MSG-TK-12).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Người dùng là Admin: hệ thống mở trang Thông tin cá nhân trong giao diện quản trị (/admin/tai-khoan-ca-nhan), các bước tiếp theo giống luồng chính.</li>
+  <li>3a. Người dùng chỉ xem, không bấm “Chỉnh sửa”: use case kết thúc ở bước 2.</li>
+  <li>5a. Người dùng để trống Số điện thoại:
+    <ul class="ma">
+      <li>5a1. Hệ thống hiển thị cảnh báo “Nếu không nhập số điện thoại, sau này bạn chỉ khôi phục được mật khẩu qua số điện thoại của phụ huynh đã liên kết.” (MSG-TK-06).</li>
+      <li>5a2. Người dùng vẫn lưu được; tài khoản không còn số điện thoại.</li>
+    </ul>
+  </li>
+  <li>5b. Người dùng đổi Số điện thoại: hệ thống lưu ngay khi bấm “Lưu thay đổi”, không yêu cầu mã xác thực.</li>
+  <li>6a. Người dùng bấm “Hủy”: hệ thống trả lại giá trị cũ, trở về chế độ xem, không lưu thay đổi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>7a. Nếu Họ tên bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập họ tên.” (MSG-TK-16).</li>
+  <li>7b. Nếu Họ tên dài hơn 50 ký tự thì hệ thống hiển thị thông báo “Họ tên tối đa 50 ký tự.” (MSG-TK-17).</li>
+  <li>7c. Nếu Số điện thoại có nhập nhưng sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-TK-24).</li>
+  <li>7d. Nếu Số điện thoại đã được tài khoản khác dùng thì hệ thống hiển thị thông báo “Số điện thoại đã được sử dụng bởi tài khoản khác.” (MSG-TK-04).</li>
+  <li>Với 7a–7d: thông báo lỗi hiển thị dưới ô tương ứng, hệ thống không lưu; người dùng sửa và quay lại bước 6.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-01: Họ tên bắt buộc, tối đa 50 ký tự.</li>
+  <li>BR-TK-02: Tên đăng nhập không được sửa sau khi tạo.</li>
+  <li>BR-TK-04: Số điện thoại không bắt buộc; nếu nhập: 10 số, bắt đầu bằng 0, không trùng tài khoản khác.</li>
+  <li>BR-TK-05: Tài khoản không có Email.</li>
+  <li>BR-TK-06: Bỏ trống Số điện thoại thì hiện cảnh báo MSG-TK-06.</li>
+  <li>BR-TK-11: Áp dụng cho mọi tài khoản, kể cả Admin; kiểm tra trùng bỏ qua chính tài khoản đang sửa; đổi số điện thoại không cần mã xác thực; “Hủy” trả lại giá trị cũ.</li>
+  <li>BR-CHUNG-05, BR-CHUNG-06: Trường không bắt buộc bỏ trống hiển thị “Chưa cập nhật”; nếu có nhập vẫn phải đúng định dạng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: chỉ xem và sửa được thông tin của chính tài khoản đang đăng nhập.</li>
+  <li>Validation: lỗi hiển thị ngay dưới từng ô; ô Họ tên giới hạn 50 ký tự, ô Số điện thoại giới hạn 10 ký tự.</li>
+  <li>Hiệu năng: thời gian phản hồi ≤ 3 giây; trong lúc lưu nút “Lưu thay đổi” hiển thị trạng thái đang xử lý và không bấm lại được.</li>
+  <li>Giao diện: hiển thị tốt trên điện thoại (chiều rộng ≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ============================ 1.5 ============================ -->
+<h2>1.5. Đổi mật khẩu</h2>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.5</td></tr>
+<tr><td class="k">Use case name</td><td>Đổi mật khẩu</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng đã đăng nhập (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đổi mật khẩu để bảo vệ tài khoản của mình.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm avatar trên header rồi chọn “Đổi mật khẩu”, hoặc bấm mục “Đổi mật khẩu” trong nhóm menu “Tài khoản” bên trái.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng đã đăng nhập.</li>
+  <li>Người dùng biết mật khẩu hiện tại.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Mật khẩu mới thay thế mật khẩu cũ; lần đăng nhập sau phải dùng mật khẩu mới.</li>
+  <li>Người dùng vẫn giữ trạng thái đăng nhập; form được xóa trắng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm “Đổi mật khẩu”.</li>
+  <li>Hệ thống hiển thị trang “Đổi mật khẩu” gồm ô Mật khẩu hiện tại (*), Mật khẩu mới (*) (gợi ý “Ít nhất 8 ký tự, gồm cả chữ và số, khác mật khẩu hiện tại.”), Nhập lại mật khẩu mới (*) và nút “Đổi mật khẩu”.</li>
+  <li>Người dùng nhập mật khẩu hiện tại, mật khẩu mới và nhập lại mật khẩu mới.</li>
+  <li>Người dùng bấm “Đổi mật khẩu”.</li>
+  <li>Hệ thống kiểm tra mật khẩu hiện tại và mật khẩu mới.</li>
+  <li>Hệ thống lưu mật khẩu mới, xóa trắng form và hiển thị thông báo “Đã đổi mật khẩu” (MSG-TK-15).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Người dùng là Admin: hệ thống mở trang Đổi mật khẩu trong giao diện quản trị (/admin/doi-mat-khau), các bước tiếp theo giống luồng chính.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>5a. Nếu Mật khẩu hiện tại bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu hiện tại.” (MSG-TK-30).</li>
+  <li>5b. Nếu Mật khẩu hiện tại không đúng thì hệ thống hiển thị thông báo “Mật khẩu hiện tại không đúng.” (MSG-TK-13).</li>
+  <li>5c. Nếu Mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
+  <li>5d. Nếu Mật khẩu mới ít hơn 8 ký tự hoặc không có cả chữ và số thì hệ thống hiển thị thông báo “Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.” (MSG-TK-21).</li>
+  <li>5e. Nếu Mật khẩu mới trùng mật khẩu hiện tại thì hệ thống hiển thị thông báo “Mật khẩu mới phải khác mật khẩu hiện tại.” (MSG-TK-14).</li>
+  <li>5f. Nếu Nhập lại mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập lại mật khẩu.” (MSG-TK-22).</li>
+  <li>5g. Nếu Nhập lại mật khẩu mới khác Mật khẩu mới thì hệ thống hiển thị thông báo “Mật khẩu nhập lại không khớp.” (MSG-TK-23).</li>
+  <li>Với 5a–5g: thông báo lỗi hiển thị dưới ô tương ứng, hệ thống không lưu; người dùng sửa và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-03: Mật khẩu mới ≥ 8 ký tự, có cả chữ và số; nhập lại phải khớp.</li>
+  <li>BR-TK-12: Áp dụng cho mọi tài khoản, kể cả Admin; mật khẩu hiện tại phải đúng; mật khẩu mới khác mật khẩu hiện tại; đổi xong vẫn giữ đăng nhập, xóa trắng form.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: phải nhập đúng mật khẩu hiện tại mới đổi được; các ô mật khẩu ẩn ký tự, có nút hiện/ẩn; form được xóa trắng sau khi đổi thành công.</li>
+  <li>Validation: kiểm tra toàn bộ các ô khi bấm “Đổi mật khẩu”, lỗi hiển thị dưới từng ô.</li>
+  <li>Hiệu năng: thời gian phản hồi ≤ 3 giây; trong lúc lưu nút “Đổi mật khẩu” hiển thị trạng thái đang xử lý và không bấm lại được.</li>
+  <li>Giao diện: hiển thị tốt trên điện thoại (chiều rộng ≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ============================ 1.6 ============================ -->
+<h2>1.6. Đăng xuất</h2>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.6</td></tr>
+<tr><td class="k">Use case name</td><td>Đăng xuất</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng đã đăng nhập (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đăng xuất khỏi hệ thống để người khác dùng chung thiết bị không truy cập được tài khoản của tôi.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm avatar trên header rồi chọn “Đăng xuất”.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng đã đăng nhập.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Phiên đăng nhập kết thúc; hệ thống hiển thị trang Đăng nhập.</li>
+  <li>Người dùng không vào được các trang bên trong cho tới khi đăng nhập lại.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm avatar trên header.</li>
+  <li>Hệ thống hiển thị menu tài khoản gồm họ tên, @tên đăng nhập, “Thông tin cá nhân”, “Đổi mật khẩu” và “Đăng xuất”.</li>
+  <li>Người dùng bấm “Đăng xuất”.</li>
+  <li>Hệ thống kết thúc phiên đăng nhập, chuyển tới trang Đăng nhập và hiển thị thông báo “Bạn đã đăng xuất” (MSG-TK-31).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Tài khoản bị Admin khóa trong lúc người dùng đang đăng nhập: hệ thống tự coi như tài khoản đã đăng xuất (kể cả ở tab trình duyệt khác), người dùng không thao tác tiếp được.</li>
+  <li>3a. Người dùng bấm ra ngoài menu hoặc nhấn phím Esc: hệ thống đóng menu tài khoản, không đăng xuất, use case kết thúc.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>Không có.</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-13: Chưa đăng nhập thì không vào được trang bên trong (chuyển về trang Đăng nhập).</li>
+  <li>BR-TK-14: Tài khoản bị khóa trong lúc đang đăng nhập thì coi như đã đăng xuất (kể cả ở tab trình duyệt khác).</li>
+  <li>BR-TK-15: Đăng xuất nằm trong menu khi bấm avatar trên header.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: sau khi đăng xuất, mở lại trang bên trong (kể cả bấm nút Quay lại của trình duyệt) đều bị chuyển về trang Đăng nhập.</li>
+  <li>Hiệu năng: thời gian phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: menu avatar dùng được trên điện thoại (chiều rộng ≥ 360px) và máy tính; đóng được bằng cách bấm ra ngoài hoặc nhấn Esc.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ============================ ĐIỂM CẦN XÁC NHẬN ============================ -->
+<h2>Điểm cần xác nhận</h2>
+<ol>
+  <li><b>Admin dùng Quên mật khẩu (1.3):</b> đặc tả liệt kê Admin là actor, nhưng trong dữ liệu mẫu tài khoản Admin không có số điện thoại và không liên kết phụ huynh, nên Admin luôn gặp MSG-TK-10. Đề xuất: (a) thêm số điện thoại cho tài khoản Admin trong dữ liệu mẫu, hoặc (b) bỏ Admin khỏi actor của 1.3.</li>
+  <li><b>Tài khoản bị khóa nhưng nhập sai mật khẩu (1.2):</b> code kiểm tra mật khẩu trước, nên trường hợp này báo MSG-TK-01, chỉ khi đúng mật khẩu mới báo MSG-TK-02. Khớp docs, cần xác nhận đây là chủ ý (không tiết lộ tài khoản bị khóa cho người không biết mật khẩu).</li>
+  <li><b>Email trong MSG-TK-02:</b> thông báo có địa chỉ admin@sogiasu.vn trong khi hệ thống không có Email tài khoản. Cần xác nhận địa chỉ liên hệ này được dùng trong báo cáo.</li>
+  <li><b>Nhiều phụ huynh có số điện thoại (1.3):</b> code gửi mã tới phụ huynh đầu tiên tìm thấy; BR-TK-09 chưa nói chọn phụ huynh nào. Đề xuất: ghi rõ “phụ huynh liên kết sớm nhất”, hoặc cho người dùng chọn số nhận mã.</li>
+  <li><b>Mật khẩu mới khi Quên mật khẩu (1.3):</b> Đổi mật khẩu bắt buộc mật khẩu mới khác mật khẩu hiện tại (BR-TK-12), nhưng Quên mật khẩu không kiểm tra điều này. Cần xác nhận có giữ khác biệt này không.</li>
+  <li><b>Mã xác thực (1.3):</b> chưa quy định thời hạn hiệu lực của mã, số lần nhập sai tối đa, số lần “Gửi lại mã”. Cần xác nhận có đưa vào đặc tả hay không.</li>
+  <li><b>Đổi số điện thoại không cần mã xác thực (1.4):</b> theo BR-TK-11. Số điện thoại lại là kênh khôi phục mật khẩu, nên cần xác nhận giữ nguyên quy tắc này.</li>
+  <li><b>Đăng xuất không có hộp xác nhận (1.6):</b> bấm “Đăng xuất” là đăng xuất ngay. CLAUDE.md yêu cầu “Confirm Dialog khi cần”; cần xác nhận Đăng xuất không cần hỏi lại.</li>
+  <li><b>Ngày tạo tài khoản (1.4):</b> trang Thông tin cá nhân hiển thị thêm “Ngày tạo tài khoản”, nhưng BR-TK-05 chỉ liệt kê Họ tên, Tên đăng nhập, SĐT, Mật khẩu. Đề xuất bổ sung vào BR-TK-05.</li>
+  <li><b>Lưu mật khẩu:</b> bản prototype lưu mật khẩu dạng chữ thường trong LocalStorage (ghi chú trong mockData: mã hóa bcrypt thuộc Backend). Cần xác nhận cách ghi yêu cầu “mật khẩu được mã hóa khi lưu” trong đồ án (yêu cầu cho hệ thống thật, không có trong prototype).</li>
+  <li><b>MSG-TK-17 (Họ tên &gt; 50 ký tự):</b> ô Họ tên đã giới hạn 50 ký tự khi nhập nên thông báo này gần như không xuất hiện trên giao diện. Vẫn giữ trong đặc tả để đầy đủ quy tắc.</li>
+  <li><b>Mã MSG bị trống:</b> docs/business-rules.md không có MSG-TK-05 và MSG-TK-25 (có thể đã bỏ khi xóa Email). Cần xác nhận để nguyên hay đánh số lại.</li>
+</ol>
+
+</body>
+</html>
