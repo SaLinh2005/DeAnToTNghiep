@@ -38,6 +38,7 @@ src/utils/sessions.js       Buổi học: suy ra buổi theo lịch, dời/hủy
 src/utils/download.js       downloadText (tải tệp .txt về máy)
 src/utils/assignments.js    Bài tập (GĐ5d): trạng thái, hạn nộp, kiểm tra form, tự chấm trắc nghiệm, nộp bài, SĐT nhắc nộp, nội dung Zalo
 src/utils/files.js          Tệp tải lên của bài tập: kiểm tra định dạng / dung lượng, đọc thành dataUrl
+src/utils/fee.js            Học phí (GĐ5f): tính 1 học sinh / 1 lớp / 1 tháng, chốt, kiểm tra form điều chỉnh / thanh toán, nhắc Zalo
 src/utils/ai.js             AI đề xuất (mô phỏng): kiểm tra tài liệu, phân tích theo môn, tham khảo kết quả, sinh đề xuất
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
@@ -46,7 +47,7 @@ src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState
                             FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton, ZaloSendModal
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -66,7 +67,9 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - UC9 Quản lý bài tập (9.1 Tạo, 9.2 Đề xuất bằng AI, 9.3 Xem danh sách, 9.4 Cập nhật, 9.5 Xóa, 9.6 Giao, 9.7 Theo dõi nộp, 9.8 Chấm và nhận xét bài tập)
 - UC10 Làm bài tập (học sinh làm, nộp, sửa bài nộp, xem kết quả; phụ huynh xem bài tập của con)
 - UC16 Gửi thông báo qua Zalo
-- UC11–UC15, UC17: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
+- UC11 Quản lý học phí (gia sư: tính, chốt, điều chỉnh, ghi nhận thanh toán, nhắc học phí)
+- UC17 Theo dõi học phí (học sinh, phụ huynh: chỉ xem)
+- UC12–UC15: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
 
 ## Actor
 
@@ -170,17 +173,28 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Câu / thẻ / đề bài thêm từ AI có nhãn nhỏ "AI" trong form; bài có dùng AI lưu aiGenerated = true + aiSource,
   hiện badge "AI đề xuất" ở danh sách và chi tiết bài tập. Chỉ gia sư thấy; học sinh, phụ huynh không thấy.
 
-## Học phí
+## Học phí (UC11 Quản lý học phí – gia sư, UC17 Theo dõi học phí – học sinh / phụ huynh)
 
-- Hình thức: theo buổi / theo tháng / theo khóa. Kỳ tính phí theo tháng.
-- Theo buổi – gia sư TỰ thiết lập cho từng lớp:
-  - Có mặt: luôn tính.
-  - Vắng có phép: chọn Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng.
-  - Vắng không phép: chọn riêng, 3 lựa chọn như trên.
+- Hình thức: theo buổi / theo tháng / theo khóa. Kỳ tính phí THEO THÁNG ('YYYY-MM'). KHÔNG thanh toán online.
+- Theo buổi – gia sư TỰ thiết lập cho từng lớp (feeRules):
+  - Chỉ tính buổi ĐÃ ĐIỂM DANH trong tháng. Có mặt: luôn tính.
+  - Vắng có phép / Vắng không phép: mỗi loại chọn Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng
+    (N buổi đầu không tính, từ buổi thứ N+1 trở đi mới tính).
   - Buổi bị hủy: không tính. Buổi bù: tính theo điểm danh như buổi thường.
-- Theo tháng/khóa: phí cố định, vắng không tự trừ.
-- Điều chỉnh theo từng học sinh: mức phí riêng (ghi đè mức lớp) + khoản cộng/trừ từng kỳ (bắt buộc lý do).
-- Gia sư ghi nhận khoản đã thu, theo dõi công nợ, nhắc học phí qua Zalo. HS/PH chỉ xem. KHÔNG thanh toán online.
+  - Buổi đã tới ngày mà chưa điểm danh: chưa tính tiền, hiện cảnh báo.
+- Theo tháng: mỗi tháng học sinh còn trong lớp tính đủ 1 tháng (kể cả vào giữa tháng); vắng không tự trừ.
+- Theo khóa: tính 1 lần vào tháng học sinh vào lớp; đóng nhiều đợt được (ghi nhận nhiều khoản thu cho tháng đó).
+- Gỡ khỏi lớp / kết thúc lớp: không phát sinh học phí từ tháng sau thời điểm đó (classMembers thêm removedAt).
+  Mở lại lớp / thêm lại học sinh thì tính tiếp.
+- Mức phí riêng từng học sinh (classMembers.customFee) thay mức phí lớp, chỉ ảnh hưởng các tháng chưa chốt.
+  Điều chỉnh cộng / trừ theo tháng (feeAdjustments), bắt buộc lý do.
+- Chốt học phí tháng (feeClosings), gia sư chốt theo lớp:
+  - Chưa chốt = Tạm tính (tính trực tiếp từ điểm danh, mức phí, điều chỉnh).
+  - Chốt = lưu cố định số tiền; sửa điểm danh hoặc mức phí sau đó KHÔNG làm đổi tháng đã chốt.
+  - Chỉ ghi nhận thanh toán cho tháng đã chốt. Mở chốt được khi tháng đó chưa có khoản thu nào.
+- Thanh toán (payments): nhiều lần, mỗi lần > 0 và không vượt số còn nợ của tháng. Nhập nhầm thì xóa (có xác nhận).
+- Trạng thái mỗi học sinh / lớp / tháng: Tạm tính / Chưa đóng / Đóng một phần / Đã đóng đủ.
+- Gia sư theo dõi công nợ, nhắc học phí qua Zalo (tháng đã chốt còn nợ). Học sinh, phụ huynh chỉ xem.
 
 ## Gửi Zalo và báo cáo
 
@@ -211,7 +225,7 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ5c: Lịch dạy (UC6), buổi học (UC7), điểm danh (UC8), nhận xét buổi; Lớp tôi học, Lịch học, Lịch học của con, Quá trình học tập. Bảng sessions, attendance, sessionComments, sessionDocuments (DATA_VERSION 5).
 - [x] GĐ5d: Bài tập 4 loại (UC9, UC10): tạo/sửa/xóa/giao, nháp, theo dõi nộp, nhắc nộp Zalo, chấm; học sinh làm/nộp/sửa bài nộp; phụ huynh xem. Bảng assignments, submissions (DATA_VERSION 6).
 - [x] GĐ5e: AI đề xuất bài tập (UC9 9.2) ngay trong form bài tập: hộp thoại "Tạo bằng AI" 3 bước, tài liệu mẫu + bộ câu hỏi soạn sẵn, gợi ý mức độ theo kết quả học tập, nhãn/badge AI. assignments thêm aiGenerated, aiSource (DATA_VERSION 7).
-- [ ] GĐ5f: Học phí.
+- [x] GĐ5f: Học phí (UC11, UC17): tính theo tháng, chốt / mở chốt, mức phí riêng, điều chỉnh, ghi nhận / xóa thanh toán, nhắc Zalo; HS/PH chỉ xem. Bảng feeAdjustments, feeClosings, payments; classMembers thêm removedAt; sinh buổi + điểm danh lớp hè c5 (DATA_VERSION 8).
 - [ ] GĐ5g: Nhận xét giai đoạn, Gửi Zalo.
 - [ ] GĐ5h: Báo cáo thống kê.
 - [ ] GĐ4: Dashboard (Trang chủ gộp + Admin). Làm SAU các GĐ5 vì Trang chủ cần dữ liệu của GĐ5.

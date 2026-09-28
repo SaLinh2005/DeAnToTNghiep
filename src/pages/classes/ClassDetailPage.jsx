@@ -3,7 +3,7 @@
 // Nút: Sửa, Kết thúc lớp (lớp đang dạy) / Mở lại lớp (lớp đã kết thúc).
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Pencil, Flag, RotateCcw, SearchX, Hammer } from 'lucide-react'
+import { ArrowLeft, Pencil, Flag, RotateCcw, SearchX } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
@@ -22,11 +22,7 @@ import ClassStudentsTab from './ClassStudentsTab'
 import ClassSessionsTab from './ClassSessionsTab'
 import InviteLinkBox from '../links/InviteLinkBox'
 import ClassAssignmentsTab from '../assignments/ClassAssignmentsTab'
-
-// Các tab chưa làm: hiện thông báo giai đoạn sẽ làm
-const LATER_TABS = {
-  fees: { label: 'Học phí', phase: '5f' },
-}
+import FeeSummary from '../fees/FeeSummary'
 
 export default function ClassDetailPage() {
   const { id } = useParams()
@@ -164,7 +160,7 @@ export default function ClassDetailPage() {
           { value: 'students', label: 'Học sinh' },
           { value: 'sessions', label: 'Buổi học' },
           { value: 'homework', label: 'Bài tập' },
-          ...Object.entries(LATER_TABS).map(([value, t]) => ({ value, label: t.label })),
+          { value: 'fees', label: 'Học phí' },
         ]}
       />
       {tab === 'students' ? (
@@ -174,10 +170,10 @@ export default function ClassDetailPage() {
       ) : tab === 'homework' ? (
         <ClassAssignmentsTab classItem={classItem} />
       ) : (
-        <EmptyState
-          icon={Hammer}
-          title={`Sẽ làm ở giai đoạn ${LATER_TABS[tab].phase}`}
-          description={`Chức năng "${LATER_TABS[tab].label}" của lớp đang được xây dựng.`}
+        // Lớp đã kết thúc: mở sẵn tháng kết thúc lớp
+        <FeeSummary
+          classes={[classItem]}
+          initialMonth={!isActive && classItem.endDate ? classItem.endDate.slice(0, 7) : undefined}
         />
       )}
 

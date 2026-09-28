@@ -10,10 +10,10 @@
 // =====================================================================
 
 import { todayISO } from '../utils/format'
-import { addDays } from '../utils/dates'
+import { addDays, weekDayOf } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 7
+export const DATA_VERSION = 8
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -132,18 +132,19 @@ const studentProfiles = [
 // - Tài khoản học sinh (hồ sơ có userId) xem được mọi lớp mà hồ sơ đang học (status 'active')
 // - status: 'active' | 'removed' (gỡ khỏi lớp, không xóa cứng)
 // - customFee: mức phí riêng cho học sinh này (null = dùng mức của lớp)
+// - removedAt: ngày bị gỡ khỏi lớp (null = đang học) – học phí không phát sinh từ tháng sau ngày này (GĐ5f)
 // ---------------------------------------------------------------------
 const classMembers = [
-  { id: 'm1', classId: 'c1', studentId: 'p1', status: 'active', customFee: null, joinedAt: '2026-09-01' },
-  { id: 'm2', classId: 'c1', studentId: 'p2', status: 'active', customFee: 130000, joinedAt: '2026-09-01' },
-  { id: 'm3', classId: 'c1', studentId: 'p3', status: 'active', customFee: null, joinedAt: '2026-09-03' },
-  { id: 'm4', classId: 'c2', studentId: 'p4', status: 'active', customFee: null, joinedAt: '2026-08-01' },
-  { id: 'm5', classId: 'c3', studentId: 'p5', status: 'active', customFee: null, joinedAt: '2026-09-07' },
-  { id: 'm6', classId: 'c3', studentId: 'p6', status: 'active', customFee: null, joinedAt: '2026-09-07' },
-  { id: 'm7', classId: 'c3', studentId: 'p7', status: 'active', customFee: null, joinedAt: '2026-09-24' },
-  { id: 'm8', classId: 'c4', studentId: 'p8', status: 'active', customFee: null, joinedAt: '2026-09-06' },
-  { id: 'm9', classId: 'c4', studentId: 'p9', status: 'active', customFee: null, joinedAt: '2026-09-06' },
-  { id: 'm10', classId: 'c5', studentId: 'p1', status: 'active', customFee: null, joinedAt: '2026-06-01' },
+  { id: 'm1', classId: 'c1', studentId: 'p1', status: 'active', customFee: null, joinedAt: '2026-09-01', removedAt: null },
+  { id: 'm2', classId: 'c1', studentId: 'p2', status: 'active', customFee: 130000, joinedAt: '2026-09-01', removedAt: null },
+  { id: 'm3', classId: 'c1', studentId: 'p3', status: 'active', customFee: null, joinedAt: '2026-09-03', removedAt: null },
+  { id: 'm4', classId: 'c2', studentId: 'p4', status: 'active', customFee: null, joinedAt: '2026-08-01', removedAt: null },
+  { id: 'm5', classId: 'c3', studentId: 'p5', status: 'active', customFee: null, joinedAt: '2026-09-07', removedAt: null },
+  { id: 'm6', classId: 'c3', studentId: 'p6', status: 'active', customFee: null, joinedAt: '2026-09-07', removedAt: null },
+  { id: 'm7', classId: 'c3', studentId: 'p7', status: 'active', customFee: null, joinedAt: '2026-09-24', removedAt: null },
+  { id: 'm8', classId: 'c4', studentId: 'p8', status: 'active', customFee: null, joinedAt: '2026-09-06', removedAt: null },
+  { id: 'm9', classId: 'c4', studentId: 'p9', status: 'active', customFee: null, joinedAt: '2026-09-06', removedAt: null },
+  { id: 'm10', classId: 'c5', studentId: 'p1', status: 'active', customFee: null, joinedAt: '2026-06-01', removedAt: null },
 ]
 
 // ---------------------------------------------------------------------
@@ -295,6 +296,19 @@ const attendance = [
   ...attend('s21', { p8: P, p9: U }),
   ...attend('s22', { p8: P, p9: P }),
 ]
+
+// Lớp c5 – Toán 8 hè (Thứ 2, Thứ 6, 08:00-09:30, 01/06 – 15/08/2026): sinh tự động các buổi và điểm danh
+// của Bảo (p1) để tính học phí các tháng 6, 7, 8. Vắng có phép 10/07 (lớp không tính), vắng không phép 03/08 (lớp luôn tính).
+const c5Sessions = []
+const c5Attendance = []
+for (let date = '2026-06-01'; date <= '2026-08-15'; date = addDays(date, 1)) {
+  const day = weekDayOf(date)
+  if (day !== 1 && day !== 5) continue
+  const id = `s5_${date.replaceAll('-', '')}`
+  c5Sessions.push(regular(id, 'c5', date, '08:00', '09:30', 'Ôn tập và luyện đề Toán 8 (lớp hè).'))
+  const status = date === '2026-07-10' ? E : date === '2026-08-03' ? U : P
+  c5Attendance.push(...attend(id, { p1: status }))
+}
 
 // ---------------------------------------------------------------------
 // 10. NHẬN XÉT THEO BUỔI (mỗi học sinh 1 nhận xét / buổi)
@@ -473,6 +487,34 @@ const submissions = [
   }),
 ]
 
+// ---------------------------------------------------------------------
+// 14. HỌC PHÍ (GĐ5f) – cách tính xem utils/fee.js. month: 'YYYY-MM'
+// - feeAdjustments: điều chỉnh cộng (+) / trừ (-) theo tháng, bắt buộc lý do
+// - feeClosings: chốt tháng – lưu cố định số tiền (sessionCount = số buổi tính tiền, null nếu không theo buổi)
+// - payments: khoản đã thu (chỉ cho tháng đã chốt). method: 'cash' | 'transfer' | null
+// Trạng thái mẫu:
+//   Na (p4) – Toán 6 (theo tháng) tháng 08: đã chốt, có khoản trừ, ĐÃ ĐÓNG ĐỦ; tháng 09: tạm tính
+//   Bảo (p1) – Toán 8 hè (theo buổi, 130.000đ): tháng 06 ĐÃ ĐÓNG ĐỦ, tháng 07 ĐÓNG MỘT PHẦN, tháng 08 CHƯA ĐÓNG
+//   Các lớp tháng 09: tạm tính (Bảo – Toán 9 có khoản cộng tiền photo)
+// ---------------------------------------------------------------------
+const feeAdjustments = [
+  { id: 'fa1', classId: 'c2', studentId: 'p4', month: '2026-08', amount: -100000, reason: 'Gia sư nghỉ buổi 22/08, trừ lại cho phụ huynh', createdAt: '2026-08-25' },
+  { id: 'fa2', classId: 'c1', studentId: 'p1', month: '2026-09', amount: 50000, reason: 'Tiền photo bộ đề ôn thi vào 10', createdAt: '2026-09-24' },
+]
+
+const feeClosings = [
+  { id: 'fc1', classId: 'c2', studentId: 'p4', month: '2026-08', sessionCount: null, baseAmount: 1200000, adjustmentTotal: -100000, totalAmount: 1100000, closedAt: '2026-08-31' },
+  { id: 'fc2', classId: 'c5', studentId: 'p1', month: '2026-06', sessionCount: 9, baseAmount: 1170000, adjustmentTotal: 0, totalAmount: 1170000, closedAt: '2026-06-30' },
+  { id: 'fc3', classId: 'c5', studentId: 'p1', month: '2026-07', sessionCount: 8, baseAmount: 1040000, adjustmentTotal: 0, totalAmount: 1040000, closedAt: '2026-07-31' },
+  { id: 'fc4', classId: 'c5', studentId: 'p1', month: '2026-08', sessionCount: 4, baseAmount: 520000, adjustmentTotal: 0, totalAmount: 520000, closedAt: '2026-08-16' },
+]
+
+const payments = [
+  { id: 'pm1', classId: 'c2', studentId: 'p4', month: '2026-08', amount: 1100000, paidAt: '2026-09-02', method: 'transfer', note: 'Phụ huynh chuyển khoản', createdAt: '2026-09-02' },
+  { id: 'pm2', classId: 'c5', studentId: 'p1', month: '2026-06', amount: 1170000, paidAt: '2026-07-01', method: 'cash', note: null, createdAt: '2026-07-01' },
+  { id: 'pm3', classId: 'c5', studentId: 'p1', month: '2026-07', amount: 500000, paidAt: '2026-08-03', method: 'transfer', note: 'Đóng trước một phần', createdAt: '2026-08-03' },
+]
+
 export const initialData = {
   version: DATA_VERSION,
   users,
@@ -482,10 +524,13 @@ export const initialData = {
   parentLinks,
   inviteLinks,
   zaloMessages,
-  sessions,
-  attendance,
+  sessions: [...sessions, ...c5Sessions],
+  attendance: [...attendance, ...c5Attendance],
   sessionComments,
   sessionDocuments,
   assignments,
   submissions,
+  feeAdjustments,
+  feeClosings,
+  payments,
 }

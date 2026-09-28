@@ -58,6 +58,7 @@ export default function AddStudentsModal({ classItem, onClose }) {
       status: 'active',
       customFee: null,
       joinedAt: today,
+      removedAt: null,
     }))
     return { ...baseDb, classMembers: [...baseDb.classMembers, ...newMembers] }
   }

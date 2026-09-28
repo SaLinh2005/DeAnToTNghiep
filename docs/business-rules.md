@@ -22,6 +22,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | DD | Điểm danh | GĐ5c |
 | HT | Học tập (học sinh) và Con của tôi (phụ huynh): lớp, lịch, quá trình học – chỉ xem | GĐ5c |
 | BT | Bài tập: tạo, giao, sửa, xóa, theo dõi nộp, nhắc nộp, chấm (gia sư); làm, nộp, sửa bài nộp (học sinh); xem bài tập của con (phụ huynh); AI đề xuất bài tập trong form (GĐ5e) | GĐ5d, GĐ5e |
+| HP | Học phí: tính theo tháng, chốt, điều chỉnh, mức phí riêng, ghi nhận thanh toán, nhắc học phí (gia sư); xem học phí (học sinh, phụ huynh) | GĐ5f |
 
 ---
 
@@ -220,6 +221,27 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-BT-32 | UC9 (9.1 Tạo bài tập) | Cạnh tên loại bài trong form hiện cách chấm: Trắc nghiệm "Tự động chấm"; Tự luận, Nộp bằng file "Gia sư chấm"; Flashcard "Không chấm điểm". | Tạo / Sửa bài tập |
 | BR-BT-33 | UC9 (9.2) | Hộp thoại "Tạo bằng AI" có thanh tiến trình 3 bước; trên điện thoại hiện toàn màn hình (nội dung tự cuộn, nút luôn ở dưới), trên máy tính là hộp thoại giữa màn hình. Đang phân tích / đang tạo câu hỏi thì không đóng được hộp thoại. | Hộp thoại Tạo bằng AI |
 
+### 1.13. BR-HP – Học phí
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-HP-01 | UC11 Quản lý học phí | Kỳ tính phí theo THÁNG. KHÔNG có thanh toán online: gia sư tự ghi nhận khoản đã thu. Gia sư chỉ xem / thao tác học phí các lớp mình dạy. | Học phí (`/day-hoc/hoc-phi`), Chi tiết học phí, Chi tiết lớp – tab Học phí |
+| BR-HP-02 | UC11 Quản lý học phí | Lớp theo buổi: chỉ tính các buổi ĐÃ ĐIỂM DANH trong tháng. Có mặt luôn tính. Vắng có phép / Vắng không phép theo quy tắc của lớp (BR-LH-09): Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N buổi vắng đầu tiên của loại đó trong tháng không tính, từ buổi thứ N+1 mới tính). Buổi hủy không tính; buổi học bù tính theo điểm danh như buổi thường. Tiền gốc = số buổi tính tiền × đơn giá. | Chi tiết học phí, Học phí |
+| BR-HP-03 | UC11 Quản lý học phí | Buổi đã tới ngày mà chưa điểm danh: CHƯA tính tiền, hiện cảnh báo (MSG-HP-05, MSG-HP-18). Buổi chưa tới ngày không tính, không cảnh báo. Buổi đã điểm danh nhưng không có học sinh đó (chưa vào lớp / đã rời lớp) bỏ qua. | Học phí, Chi tiết học phí |
+| BR-HP-04 | UC11 Quản lý học phí | Lớp theo tháng: mỗi tháng học sinh còn trong lớp tính đủ 1 tháng (kể cả vào lớp giữa tháng), vắng không tự trừ. Lớp theo khóa: tính 1 lần vào tháng học sinh vào lớp (tháng muộn hơn giữa ngày vào lớp và ngày bắt đầu lớp); đóng được nhiều đợt cho tháng đó. | Học phí, Chi tiết học phí |
+| BR-HP-05 | UC11 Quản lý học phí | Học phí phát sinh từ tháng học sinh vào lớp đến tháng hiện tại. Gỡ khỏi lớp: không phát sinh từ tháng sau tháng bị gỡ (lưu ngày gỡ removedAt). Kết thúc lớp: không phát sinh từ tháng sau tháng kết thúc. Mở lại lớp / thêm lại học sinh thì tính tiếp. | Học phí, Chi tiết học phí, Học phí của tôi / của con |
+| BR-HP-06 | UC11 Quản lý học phí | Mức phí riêng từng học sinh (số nguyên ≥ 0; để trống = dùng mức phí lớp) thay mức phí của lớp, chỉ ảnh hưởng các tháng chưa chốt. | Chi tiết học phí – hộp thoại Mức phí riêng |
+| BR-HP-07 | UC11 Quản lý học phí | Điều chỉnh theo tháng (chỉ tháng chưa chốt): số tiền nguyên khác 0 (dương = cộng, âm = trừ), lý do bắt buộc (tối đa 200 ký tự); phải thu sau điều chỉnh không được âm. Xóa được điều chỉnh của tháng chưa chốt (có xác nhận). Học sinh, phụ huynh thấy điều chỉnh kèm lý do. | Chi tiết học phí – hộp thoại Thêm điều chỉnh |
+| BR-HP-08 | UC11 Quản lý học phí | Chốt học phí tháng: nút "Chốt học phí tháng" theo lớp ở trang Học phí / tab Học phí (chốt mọi học sinh chưa chốt của lớp trong tháng), hoặc "Chốt học phí tháng này" ở Chi tiết học phí (1 học sinh). Hộp xác nhận hiện danh sách số tiền sẽ chốt; còn buổi chưa điểm danh thì cảnh báo nhưng vẫn cho chốt. Chỉ chốt được tháng hiện tại hoặc các tháng trước. | Học phí, Chi tiết lớp – tab Học phí, Chi tiết học phí |
+| BR-HP-09 | UC11 Quản lý học phí | Chưa chốt = Tạm tính (tính trực tiếp từ điểm danh, mức phí, điều chỉnh). Đã chốt = lưu cố định số buổi tính tiền, tiền gốc, tổng điều chỉnh, phải thu (bảng feeClosings); sửa điểm danh hoặc mức phí sau đó KHÔNG làm đổi tháng đã chốt. Mở chốt chỉ khi tháng đó chưa có khoản thu nào (có xác nhận). | Chi tiết học phí |
+| BR-HP-10 | UC11 Quản lý học phí | Ghi nhận thanh toán: chỉ cho tháng đã chốt và còn nợ. Bắt buộc số tiền (nguyên, > 0, ≤ còn nợ) và ngày đóng (không sau hôm nay); không bắt buộc hình thức (Tiền mặt / Chuyển khoản), ghi chú. Được đóng nhiều lần. Nhập nhầm thì xóa khoản thu (có xác nhận). | Chi tiết học phí – hộp thoại Ghi nhận thanh toán |
+| BR-HP-11 | UC11, UC17 | Trạng thái học phí 1 học sinh / 1 lớp / 1 tháng: Tạm tính (chưa chốt) / Chưa đóng (đã chốt, chưa thu) / Đóng một phần / Đã đóng đủ (đã thu ≥ phải thu, kể cả phải thu = 0). Còn nợ = phải thu - đã thu. | Mọi màn hình Học phí |
+| BR-HP-12 | UC11 Quản lý học phí | Trang Học phí: chọn tháng (mặc định tháng hiện tại), lọc Lớp, Trạng thái; 4 thẻ số Phải thu, Đã thu, Còn nợ, Số học sinh còn nợ (tính theo các dòng đang lọc, gồm cả tạm tính); bảng Học sinh, Lớp, Số buổi tính tiền (chỉ lớp theo buổi, lớp khác "—"), Phải thu, Đã thu, Còn nợ, Trạng thái. Điện thoại hiện dạng thẻ. Bấm 1 dòng → Chi tiết học phí. Tab Học phí của lớp dùng chung bảng này (lớp đã kết thúc mở sẵn tháng kết thúc lớp). | Học phí, Chi tiết lớp – tab Học phí |
+| BR-HP-13 | UC11 Quản lý học phí | Chi tiết học phí 1 học sinh trong 1 lớp: mức phí đang áp dụng, chọn tháng (các tháng có học phí, mới nhất trước); bảng điểm danh trong tháng (lớp theo buổi) có cột Tính tiền / Không tính; tiền gốc, các khoản điều chỉnh, phải thu, đã thu, còn nợ, trạng thái; lịch sử thanh toán. Lớp / học sinh không thuộc gia sư → "không tìm thấy" (MSG-HP-12). | Chi tiết học phí (`/day-hoc/hoc-phi/:classId/:studentId`) |
+| BR-HP-14 | UC16 Gửi thông báo qua Zalo | Nhắc học phí qua Zalo (mô phỏng, chỉ tháng đã chốt còn nợ): nút "Nhắc học phí qua Zalo" ở Chi tiết học phí và "Nhắc tất cả học sinh còn nợ" (qua hộp xác nhận) ở trang Học phí. Gửi tới SĐT phụ huynh đã liên kết; không có thì SĐT phụ huynh trong hồ sơ; không có thì SĐT học sinh; không có SĐT nào → báo lỗi. Nội dung gồm tháng, lớp, số còn nợ (MSG-HP-11). Lưu bảng `zaloMessages` với type `fee_reminder`. | Học phí, Chi tiết học phí |
+| BR-HP-15 | UC17 Theo dõi học phí | Học phí của tôi (học sinh) / Học phí của con (phụ huynh, có bộ chọn con – BR-HT-05): CHỈ XEM. Theo từng lớp đang học, từng tháng (mới nhất trước): số buổi tính tiền (lớp theo buổi) hoặc mức phí, tiền gốc, điều chỉnh kèm lý do, phải thu, đã đóng, còn nợ, trạng thái, lịch sử thanh toán. Tháng chưa chốt có nhãn "Tạm tính - có thể thay đổi". Đầu trang: tổng còn nợ các tháng đã chốt và tổng tạm tính các tháng chưa chốt. Không có nút thanh toán. | Học phí của tôi (`/hoc-tap/hoc-phi`), Học phí của con (`/con/hoc-phi`) |
+| BR-HP-16 | UC11, UC17 | Tiền hiển thị dạng `1.200.000đ`; điều chỉnh có dấu `+50.000đ` / `-100.000đ`. | Mọi màn hình Học phí |
+
 ---
 
 ## 2. Thông điệp (MSG)
@@ -303,7 +325,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-LH-19 | Thông tin | Lớp đã kết thúc nên chỉ xem được. Bấm "Mở lại lớp" nếu muốn tiếp tục dạy. | Chi tiết lớp đã kết thúc |
 | MSG-LH-20 | Trống | Chưa có lớp đang dạy (mô tả: Tạo lớp để bắt đầu quản lý học sinh, lịch dạy và học phí.) / Chưa có lớp đã kết thúc | Danh sách lớp: tab không có lớp nào |
 | MSG-LH-21 | Trống | Không tìm thấy lớp phù hợp (mô tả: Thử đổi từ khóa tìm kiếm.) | Danh sách lớp: tìm không có kết quả |
-| MSG-LH-22 | Trống | Sẽ làm ở giai đoạn `<giai đoạn>` (mô tả: Chức năng "`<tên tab>`" của lớp đang được xây dựng.) | Tab Học phí của lớp (chưa làm) |
+| MSG-LH-22 | – | (Bỏ từ GĐ5f: mọi tab của lớp đã có màn hình thật – tab Học phí xem MSG-HP) | – |
 | MSG-LH-23 | Trống | Lớp chưa có học sinh (mô tả: Gửi link tham gia lớp, hoặc thêm học sinh từ hồ sơ có sẵn / tạo hồ sơ mới.) | Tab Học sinh: lớp chưa có ai |
 | MSG-LH-24 | Toast | Đã thêm `<N>` học sinh vào lớp. | Thêm học sinh thành công (chọn hồ sơ có sẵn: N = số hồ sơ đã chọn; tạo hồ sơ mới: N = 1) |
 | MSG-LH-25 | Thông tin | Không còn hồ sơ nào để thêm. Hãy chuyển sang "Tạo hồ sơ mới". | Hộp thoại Thêm học sinh: mọi hồ sơ đã ở trong lớp |
@@ -517,6 +539,52 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 
 `<hạn nộp>` có dạng `Thứ 4, 30/09/2026 21:00`.
 
+### 2.13. MSG-HP – Học phí
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-HP-01 | Trống | Không có học phí nào trong tháng `<mm/yyyy>`. | Trang Học phí / tab Học phí: tháng không có dòng nào |
+| MSG-HP-02 | Nhãn | Phải thu · Đã thu · Còn nợ · Số học sinh còn nợ | 4 thẻ số của trang Học phí |
+| MSG-HP-03 | Nhãn | Tạm tính / Chưa đóng / Đóng một phần / Đã đóng đủ | Trạng thái học phí (BR-HP-11) |
+| MSG-HP-04 | Thông tin | Chưa chốt được học phí của tháng sau tháng hiện tại. | Trang Học phí đang xem tháng tương lai |
+| MSG-HP-05 | Cảnh báo | Có buổi đã tới ngày nhưng chưa điểm danh, chưa được tính tiền. | Bảng học phí có dòng tạm tính còn buổi chưa điểm danh |
+| MSG-HP-06 | Xác nhận | Chốt học phí tháng `<mm/yyyy>` lớp `<tên lớp>`? Sau khi chốt, sửa điểm danh hoặc mức phí không làm đổi số tiền của tháng này. (kèm danh sách `<học sinh>` – `<phải thu>`) | Bấm "Chốt học phí tháng" theo lớp |
+| MSG-HP-07 | Cảnh báo | Còn `<n>` buổi chưa điểm danh, chưa được tính tiền. Bạn vẫn có thể chốt. | Trong hộp xác nhận chốt theo lớp |
+| MSG-HP-08 | Toast | Đã chốt học phí tháng `<mm/yyyy>` lớp `<tên lớp>` / Đã chốt học phí tháng `<mm/yyyy>` | Chốt theo lớp / chốt 1 học sinh thành công |
+| MSG-HP-09 | Xác nhận | Gửi nhắc học phí qua Zalo tới `<n>` học sinh còn nợ tháng `<mm/yyyy>`? | Bấm "Nhắc tất cả học sinh còn nợ" |
+| MSG-HP-10 | Toast / Toast lỗi | Đã gửi nhắc học phí qua Zalo tới `<SĐT che>` / Đã gửi nhắc học phí qua Zalo tới `<n>` học sinh. / Không gửi được: `<tên>` chưa có số điện thoại của phụ huynh hoặc học sinh. / Không gửi được cho: `<tên, ...>` (chưa có số điện thoại). | Kết quả nhắc học phí |
+| MSG-HP-11 | Nội dung Zalo | [Sổ Gia Sư] Nhắc học phí tháng `<mm/yyyy>` – lớp "`<tên lớp>`" – học sinh `<tên>`: còn nợ `<số tiền>`. Vui lòng thanh toán trực tiếp cho gia sư. | Tin nhắn nhắc học phí |
+| MSG-HP-12 | Trống | Không tìm thấy học phí (mô tả: Học sinh hoặc lớp không tồn tại, hoặc lớp không thuộc về bạn.) | Mở Chi tiết học phí không thuộc gia sư |
+| MSG-HP-13 | Thông tin | Học sinh đã bị gỡ khỏi lớp ngày `<dd/mm/yyyy>`; học phí không phát sinh từ tháng sau thời điểm đó. | Chi tiết học phí của học sinh đã bị gỡ |
+| MSG-HP-14 | Thông tin | Không có – dùng mức phí của lớp · Mức phí riêng chỉ ảnh hưởng các tháng chưa chốt. | Khung Mức phí của Chi tiết học phí |
+| MSG-HP-15 | Trống | Chưa phát sinh học phí | Chi tiết học phí khi chưa có tháng nào |
+| MSG-HP-16 | Thông tin | Đã chốt ngày `<dd/mm/yyyy>`. Sửa điểm danh hoặc mức phí sau khi chốt không làm đổi số tiền tháng này. | Tháng đã chốt |
+| MSG-HP-17 | Thông tin | Tạm tính – chưa chốt. Chỉ ghi nhận thanh toán được sau khi chốt học phí tháng. | Tháng chưa chốt (gia sư) |
+| MSG-HP-18 | Cảnh báo | Còn `<n>` buổi đã tới ngày nhưng chưa điểm danh, chưa được tính tiền. | Tháng chưa chốt có buổi chưa điểm danh |
+| MSG-HP-19 | Thông tin | Có mặt `<x>` · Vắng có phép `<y>` · Vắng không phép `<z>` · Chưa điểm danh `<n>` / Tính tiền / Không tính / Chưa điểm danh / Không có buổi học nào trong tháng. / Điểm danh hiện tại; số buổi tính tiền lấy theo số đã chốt. | Bảng điểm danh trong tháng (lớp theo buổi) |
+| MSG-HP-20 | Xác nhận | Chốt học phí tháng `<mm/yyyy>` của `<tên>`: phải thu `<số tiền>`? Sau khi chốt, sửa điểm danh hoặc mức phí không làm đổi số tiền tháng này. Lưu ý: còn `<n>` buổi chưa điểm danh, chưa được tính tiền. | Bấm "Chốt học phí tháng này" (câu "Lưu ý" chỉ có khi còn buổi chưa điểm danh) |
+| MSG-HP-21 | Xác nhận | Mở chốt học phí tháng `<mm/yyyy>`? Số tiền sẽ quay về tạm tính theo điểm danh, mức phí và điều chỉnh hiện tại. | Bấm "Mở chốt" |
+| MSG-HP-22 | Toast | Đã mở chốt học phí tháng `<mm/yyyy>` | Mở chốt thành công |
+| MSG-HP-23 | Thông tin | Tháng đã có khoản thu nên không mở chốt được. | Tháng đã chốt và có khoản thu |
+| MSG-HP-24 | Xác nhận | Xóa khoản thu `<số tiền>` ngày `<dd/mm/yyyy>`? Thao tác này không hoàn tác được. | Bấm "Xóa" ở lịch sử thanh toán |
+| MSG-HP-25 | Toast | Đã xóa khoản thu | Xóa khoản thu thành công |
+| MSG-HP-26 | Xác nhận | Xóa điều chỉnh `<±số tiền>` (`<lý do>`)? | Bấm xóa 1 điều chỉnh của tháng chưa chốt |
+| MSG-HP-27 | Toast | Đã xóa điều chỉnh | Xóa điều chỉnh thành công |
+| MSG-HP-28 | Lỗi | Mức phí phải là số nguyên từ 0 trở lên. | Mức phí riêng sai |
+| MSG-HP-29 | Toast | Đã lưu mức phí riêng / Đã bỏ mức phí riêng, dùng mức phí của lớp | Lưu mức phí riêng (có nhập / để trống) |
+| MSG-HP-30 | Lỗi | Vui lòng nhập số tiền. | Điều chỉnh / Ghi nhận thanh toán: bỏ trống số tiền |
+| MSG-HP-31 | Lỗi | Số tiền phải là số nguyên khác 0 (số âm là khoản trừ). | Điều chỉnh: số tiền = 0 hoặc không phải số nguyên |
+| MSG-HP-32 | Lỗi | Khoản trừ làm phải thu nhỏ hơn 0. | Điều chỉnh: khoản trừ lớn hơn số phải thu hiện tại |
+| MSG-HP-33 | Lỗi | Vui lòng nhập lý do điều chỉnh. | Điều chỉnh: bỏ trống lý do |
+| MSG-HP-34 | Toast | Đã thêm điều chỉnh | Thêm điều chỉnh thành công |
+| MSG-HP-35 | Lỗi | Số tiền phải là số nguyên lớn hơn 0. | Ghi nhận thanh toán: số tiền ≤ 0 hoặc không phải số nguyên |
+| MSG-HP-36 | Lỗi | Số tiền không được vượt số còn nợ (`<số tiền>`). | Ghi nhận thanh toán: số tiền > còn nợ |
+| MSG-HP-37 | Lỗi | Vui lòng chọn ngày đóng. / Ngày đóng không được sau hôm nay. | Ghi nhận thanh toán: ngày đóng sai |
+| MSG-HP-38 | Toast | Đã ghi nhận thanh toán | Ghi nhận thanh toán thành công |
+| MSG-HP-39 | Thông tin | Chưa có khoản thu nào. / Không có (điều chỉnh) | Tháng chưa có khoản thu / chưa có điều chỉnh |
+| MSG-HP-40 | Thông tin | Tổng còn nợ (các tháng đã chốt) · Tạm tính các tháng chưa chốt · Tạm tính - có thể thay đổi · Học phí đóng trực tiếp cho gia sư, hệ thống không có thanh toán online. | Học phí của tôi / Học phí của con |
+| MSG-HP-41 | Trống | Chưa có học phí nào. | Học phí của tôi / của con khi chưa có tháng nào |
+
 ---
 
 ## 3. Trường dữ liệu các form
@@ -690,3 +758,25 @@ Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp – BR-
 | Mức độ (bước 3) | Có | Chọn: Dễ / Trung bình / Khó (không chọn sẵn; có nút "Dùng gợi ý") | BR-BT-26, BR-BT-27 |
 | Số câu / Số thẻ (bước 3) | Có (chỉ Trắc nghiệm, Flashcard) | Số nguyên 1-20, mặc định 5 | BR-BT-26 |
 | Câu / thẻ đề xuất (kết quả) | Có (≥ 1, chỉ Trắc nghiệm, Flashcard) | Ô đánh dấu, mặc định chọn hết | BR-BT-29, BR-BT-30 |
+
+### 3.18. Mức phí riêng (hộp thoại trong Chi tiết học phí)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Mức phí riêng (đồng) | Không (để trống = dùng mức phí lớp) | Số nguyên ≥ 0 (nhận cả dạng `130.000`) | BR-HP-06 |
+
+### 3.19. Thêm điều chỉnh (hộp thoại trong Chi tiết học phí)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Số tiền (đồng) | Có | Số nguyên khác 0; dương = cộng, âm = trừ (vd `-100000`) | Phải thu sau điều chỉnh ≥ 0 – BR-HP-07 |
+| Lý do | Có | Chữ, tối đa 200 ký tự | BR-HP-07 |
+
+### 3.20. Ghi nhận thanh toán (hộp thoại trong Chi tiết học phí)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Số tiền (đồng) | Có | Số nguyên > 0 (điền sẵn số còn nợ) | ≤ số còn nợ của tháng – BR-HP-10 |
+| Ngày đóng | Có | Ngày (mặc định hôm nay) | Không sau hôm nay – BR-HP-10 |
+| Hình thức | Không | Chọn: Tiền mặt / Chuyển khoản | BR-HP-10, BR-CHUNG-05 |
+| Ghi chú | Không | Chữ, tối đa 200 ký tự | BR-HP-10, BR-CHUNG-05 |

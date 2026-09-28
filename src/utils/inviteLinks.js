@@ -152,10 +152,10 @@ export function confirmLink(db, info, user) {
     // Đang bị gỡ khỏi lớp -> thêm lại; chưa từng ở trong lớp -> thêm mới
     const oldMember = next.classMembers.find((m) => m.classId === classItem.id && m.studentId === myProfile.id)
     const classMembers = oldMember
-      ? next.classMembers.map((m) => (m.id === oldMember.id ? { ...m, status: 'active' } : m))
+      ? next.classMembers.map((m) => (m.id === oldMember.id ? { ...m, status: 'active', removedAt: null } : m))
       : [
           ...next.classMembers,
-          { id: `m${Date.now()}`, classId: classItem.id, studentId: myProfile.id, status: 'active', customFee: null, joinedAt: today },
+          { id: `m${Date.now()}`, classId: classItem.id, studentId: myProfile.id, status: 'active', customFee: null, joinedAt: today, removedAt: null },
         ]
     return { ...next, classMembers }
   }

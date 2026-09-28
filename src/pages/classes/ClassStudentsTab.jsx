@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import { UserPlus, UserMinus, RotateCcw, Users, ChevronDown, Link2 } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
+import { todayISO } from '../../utils/format'
 import Button from '../../components/common/Button'
 import EmptyState from '../../components/common/EmptyState'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
@@ -40,7 +41,7 @@ export default function ClassStudentsTab({ classItem }) {
     const { member, profile } = removeTarget
     setDb({
       ...db,
-      classMembers: db.classMembers.map((m) => (m.id === member.id ? { ...m, status: 'removed' } : m)),
+      classMembers: db.classMembers.map((m) => (m.id === member.id ? { ...m, status: 'removed', removedAt: todayISO() } : m)),
     })
     setRemoveTarget(null)
     showToast(`Đã gỡ ${profile.fullName} khỏi lớp`)
@@ -49,7 +50,7 @@ export default function ClassStudentsTab({ classItem }) {
   function handleReAdd(member, profile) {
     setDb({
       ...db,
-      classMembers: db.classMembers.map((m) => (m.id === member.id ? { ...m, status: 'active' } : m)),
+      classMembers: db.classMembers.map((m) => (m.id === member.id ? { ...m, status: 'active', removedAt: null } : m)),
     })
     showToast(`Đã thêm lại ${profile.fullName} vào lớp`)
   }

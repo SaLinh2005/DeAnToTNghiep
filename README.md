@@ -77,7 +77,7 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - `thuha.pham` → **Lịch học của con**, **Quá trình học tập** (bộ chọn 2 con: Khang, Vy).
    - `minh.tran` → lớp IELTS có **Link học online** (nút "Vào học online" ở phía học sinh `nam.le`).
 
-9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 7).
+9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 8).
    - `lan.nguyen` → **Bài tập**: tab Còn hạn / Hết hạn / Nháp, lọc theo lớp, loại bài. Bài "Trình bày lời giải bài toán chuyển động" (hết hạn) có Khang chờ chấm → **Chấm bài**; Đăng quá hạn.
    - Bài "Trắc nghiệm hệ phương trình" → **Nhắc nộp**: Khang gửi SĐT của Khang; Đăng không có SĐT, không có phụ huynh liên kết → báo lỗi. Bài đã có bài nộp: không xóa được, chỉ sửa Tiêu đề / Mô tả / Hạn nộp.
    - Bài nháp "Kiểm tra 15 phút" → **Sửa** → **Giao bài** → hộp Gửi qua Zalo hiện ra.
@@ -91,3 +91,11 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - Thử các loại bài khác: Tự luận / Nộp file điền vào ô đề bài (ô đang có chữ thì hỏi trước khi thay); Flashcard thêm thẻ.
    - Bài nháp "Luyện tập: Hàm số bậc nhất - Dễ" có badge **✨ AI đề xuất** và nhãn **AI** trên từng câu (chỉ gia sư thấy).
    - `minh.tran` (lớp IELTS, môn Tiếng Anh) → tài liệu mẫu "Các thì trong tiếng Anh"; khung tham khảo báo "Chưa đủ dữ liệu".
+
+11. **Học phí** (GĐ5f – không có thanh toán online):
+   - `lan.nguyen` → **Học phí**: tháng 09/2026 đều Tạm tính → bấm **Chốt học phí tháng** theo lớp (hiện danh sách số tiền sẽ chốt). Lùi về tháng 06, 07, 08 để xem các tháng đã chốt.
+   - Bảo – lớp Toán 8 hè: tháng 06 Đã đóng đủ, tháng 07 Đóng một phần (còn 540.000đ) → **Ghi nhận thanh toán**, **Nhắc học phí qua Zalo**; tháng 08 Chưa đóng → **Mở chốt** (chưa có khoản thu).
+   - Na – lớp Toán 6 (theo tháng): tháng 08 có khoản trừ 100.000đ, Đã đóng đủ. Khang – Toán 9 có mức phí riêng 130.000đ/buổi.
+   - Chi tiết học phí: **Đặt mức phí riêng**, **Thêm điều chỉnh** (số âm = trừ), bảng điểm danh cho biết buổi nào tính tiền.
+   - `nam.le` → lớp Hóa 10: buổi 27/09 chưa điểm danh → cảnh báo, chưa tính tiền; Kiệt vắng không phép lần đầu không tính (lớp "chỉ tính khi vượt 1 buổi").
+   - `giabao2011` → **Học phí của tôi**; `thuha.pham`, `nam.le` → **Học phí của con** (chỉ xem, tháng chưa chốt ghi "Tạm tính - có thể thay đổi").
