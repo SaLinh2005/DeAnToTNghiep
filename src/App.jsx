@@ -31,6 +31,12 @@ import SessionViewPage from './pages/learning/SessionViewPage'
 import ChildSchedulePage from './pages/learning/ChildSchedulePage'
 import ChildProgressPage from './pages/learning/ChildProgressPage'
 import ChangePasswordPage from './pages/account/ChangePasswordPage'
+import TutorAssignmentsPage from './pages/assignments/TutorAssignmentsPage'
+import AssignmentFormPage from './pages/assignments/AssignmentFormPage'
+import AssignmentDetailPage from './pages/assignments/AssignmentDetailPage'
+import MyAssignmentsPage from './pages/assignments/MyAssignmentsPage'
+import DoAssignmentPage from './pages/assignments/DoAssignmentPage'
+import ChildAssignmentsPage from './pages/assignments/ChildAssignmentsPage'
 
 // Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
 function placeholderRoutes(menu) {
@@ -129,16 +135,25 @@ export default function App() {
         <Route path="/day-hoc/lich" element={tutorOnly(<TutorSchedulePage />)} />
         <Route path="/day-hoc/buoi/:id" element={tutorOnly(<SessionDetailPage />)} />
 
+        {/* Dạy học – Bài tập (UC9) */}
+        <Route path="/day-hoc/bai-tap" element={tutorOnly(<TutorAssignmentsPage />)} />
+        <Route path="/day-hoc/bai-tap/moi" element={tutorOnly(<AssignmentFormPage key="create" />)} />
+        <Route path="/day-hoc/bai-tap/:id" element={tutorOnly(<AssignmentDetailPage />)} />
+        <Route path="/day-hoc/bai-tap/:id/sua" element={tutorOnly(<AssignmentFormPage key="edit" />)} />
+
         {/* Học tập – phía học sinh */}
         <Route path="/hoc-tap/lop" element={studentOnly(<MyClassesPage />)} />
         <Route path="/hoc-tap/lop/:id" element={studentOnly(<MyClassDetailPage />)} />
         <Route path="/hoc-tap/lich" element={studentOnly(<MySchedulePage />)} />
         <Route path="/hoc-tap/buoi/:id" element={studentOnly(<SessionViewPage mode="student" />)} />
+        <Route path="/hoc-tap/bai-tap" element={studentOnly(<MyAssignmentsPage />)} />
+        <Route path="/hoc-tap/bai-tap/:id" element={studentOnly(<DoAssignmentPage />)} />
 
         {/* Con của tôi – phía phụ huynh */}
         <Route path="/con/lich" element={parentOnly(<ChildSchedulePage />)} />
         <Route path="/con/qua-trinh" element={parentOnly(<ChildProgressPage />)} />
         <Route path="/con/buoi/:id" element={parentOnly(<SessionViewPage mode="parent" />)} />
+        <Route path="/con/bai-tap" element={parentOnly(<ChildAssignmentsPage />)} />
 
         {/* Dạy học – Hồ sơ học sinh (UC5) */}
         <Route path="/day-hoc/hoc-sinh" element={tutorOnly(<StudentListPage />)} />

@@ -28,7 +28,7 @@ export const userMenu = [
       { path: '/day-hoc/lop', label: 'Lớp tôi dạy', icon: School },
       { path: '/day-hoc/hoc-sinh', label: 'Học sinh', icon: Users },
       { path: '/day-hoc/lich', label: 'Lịch dạy', icon: CalendarDays },
-      { path: '/day-hoc/bai-tap', label: 'Bài tập', icon: ClipboardList, phase: '5d' },
+      { path: '/day-hoc/bai-tap', label: 'Bài tập', icon: ClipboardList },
       { path: '/day-hoc/hoc-phi', label: 'Học phí', icon: Wallet, phase: '5f' },
       { path: '/day-hoc/nhan-xet', label: 'Nhận xét', icon: MessageSquareText, phase: '5g' },
       { path: '/day-hoc/gui-zalo', label: 'Gửi qua Zalo', icon: Send, phase: '5g' },
@@ -42,7 +42,7 @@ export const userMenu = [
     items: [
       { path: '/hoc-tap/lop', label: 'Lớp tôi học', icon: BookOpen },
       { path: '/hoc-tap/lich', label: 'Lịch học', icon: CalendarDays },
-      { path: '/hoc-tap/bai-tap', label: 'Bài tập của tôi', icon: ClipboardList, phase: '5d' },
+      { path: '/hoc-tap/bai-tap', label: 'Bài tập của tôi', icon: ClipboardList },
       { path: '/hoc-tap/hoc-phi', label: 'Học phí của tôi', icon: Wallet, phase: '5f' },
     ],
   },
@@ -53,7 +53,7 @@ export const userMenu = [
     items: [
       { path: '/con/lich', label: 'Lịch học của con', icon: CalendarDays },
       { path: '/con/qua-trinh', label: 'Quá trình học tập', icon: BookOpen },
-      { path: '/con/bai-tap', label: 'Bài tập của con', icon: ClipboardList, phase: '5d' },
+      { path: '/con/bai-tap', label: 'Bài tập của con', icon: ClipboardList },
       { path: '/con/hoc-phi', label: 'Học phí của con', icon: Wallet, phase: '5f' },
     ],
   },

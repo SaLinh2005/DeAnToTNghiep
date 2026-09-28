@@ -64,3 +64,21 @@ export function formatMonth(iso) {
   const [year, month] = iso.split('-')
   return `Tháng ${month}/${year}`
 }
+
+// ----- Ngày giờ dạng 'YYYY-MM-DDTHH:mm' (giờ máy) – dùng cho hạn nộp, thời gian nộp bài (GĐ5d) -----
+
+// Thời điểm hiện tại: '2026-09-28T20:15' (so sánh 2 chuỗi cùng dạng này là so sánh thời gian)
+export function nowLocal() {
+  const d = new Date()
+  const hours = String(d.getHours()).padStart(2, '0')
+  const minutes = String(d.getMinutes()).padStart(2, '0')
+  return `${toISO(d)}T${hours}:${minutes}`
+}
+
+// '2026-09-29T21:00' -> '29/09/2026 21:00'
+export function formatDateTime(value) {
+  if (!value) return '—'
+  const [date, time] = value.split('T')
+  const [year, month, day] = date.split('-')
+  return `${day}/${month}/${year} ${time.slice(0, 5)}`
+}

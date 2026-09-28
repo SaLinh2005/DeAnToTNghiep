@@ -1,0 +1,415 @@
+// Tạo / Sửa bài tập (UC9 – 9.1 Tạo, 9.4 Cập nhật, 9.6 Giao bài tập)
+//   /day-hoc/bai-tap/moi?lop=<id lớp>&buoi=<id buổi>  (lớp, buổi chọn sẵn khi tạo từ trang lớp / buổi học)
+//   /day-hoc/bai-tap/:id/sua
+// - Chỉ chọn lớp đang dạy. Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem.
+// - Bài nháp / bài mới: 2 nút "Lưu nháp" và "Giao bài". Bài đã giao: nút "Lưu thay đổi".
+// - Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp; khóa các phần còn lại.
+import { useState } from 'react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowLeft, SearchX, School, Lock } from 'lucide-react'
+import { useData } from '../../context/DataContext'
+import { useAuth } from '../../context/AuthContext'
+import { useToast } from '../../context/ToastContext'
+import { wait } from '../../utils/auth'
+import { todayISO } from '../../utils/format'
+import { addDays, nowLocal } from '../../utils/dates'
+import { listClassSessions, findSession, materialize } from '../../utils/sessions'
+import {
+  ASSIGNMENT_TYPES, TITLE_MAX, DESCRIPTION_MAX, PROMPT_MAX, emptyForm, formFromAssignment, validateAssignmentForm,
+  contentFromForm, studentIdsFromForm, activeStudentIds, hasSubmissions, sessionLabel, newId,
+} from '../../utils/assignments'
+import PageHeader from '../../components/common/PageHeader'
+import Card from '../../components/common/Card'
+import Button, { LinkButton } from '../../components/common/Button'
+import FormField from '../../components/common/FormField'
+import TextInput from '../../components/common/TextInput'
+import TextArea from '../../components/common/TextArea'
+import Select from '../../components/common/Select'
+import Alert from '../../components/common/Alert'
+import EmptyState from '../../components/common/EmptyState'
+import FileAttachments from './FileAttachments'
+import { QuizEditor, FlashcardEditor } from './ContentEditors'
+
+export default function AssignmentFormPage() {
+  const { id } = useParams()
+  const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
+  const { db, setDb } = useData()
+  const { currentUser } = useAuth()
+  const { showToast } = useToast()
+
+  const editing = !!id
+  const assignment = editing ? db.assignments.find((a) => a.id === id && a.tutorId === currentUser.id) : null
+  const activeClasses = db.classes.filter((c) => c.tutorId === currentUser.id && c.status === 'active')
+
+  // Giá trị ban đầu: bài đang sửa, hoặc form trống (chọn sẵn lớp / buổi từ đường dẫn nếu hợp lệ)
+  const [form, setForm] = useState(() => {
+    if (assignment) return formFromAssignment(assignment)
+    const presetClass = activeClasses.find((c) => c.id === searchParams.get('lop'))
+    return emptyForm(presetClass?.id || '', presetClass ? searchParams.get('buoi') || '' : '')
+  })
+  const [errors, setErrors] = useState({})
+  const [saving, setSaving] = useState('') // 'draft' | 'assign' | 'save' | ''
+
+  // ----- Không tìm thấy / không được sửa -----
+  if (editing && !assignment) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="Không tìm thấy bài tập"
+        description="Bài tập không tồn tại hoặc không thuộc lớp của bạn."
+        action={<LinkButton to="/day-hoc/bai-tap" variant="secondary">Về danh sách bài tập</LinkButton>}
+      />
+    )
+  }
+  const originalClass = assignment && db.classes.find((c) => c.id === assignment.classId)
+  if (editing && originalClass?.status !== 'active') {
+    return (
+      <EmptyState
+        icon={Lock}
+        title="Lớp đã kết thúc nên bài tập chỉ xem được."
+        action={<LinkButton to={`/day-hoc/bai-tap/${assignment.id}`} variant="secondary">Xem bài tập</LinkButton>}
+      />
+    )
+  }
+  if (!editing && activeClasses.length === 0) {
+    return (
+      <EmptyState
+        icon={School}
+        title="Bạn chưa có lớp đang dạy nào"
+        description="Lớp đã kết thúc không tạo được bài tập mới. Hãy tạo lớp hoặc mở lại lớp trước."
+        action={<LinkButton to="/day-hoc/lop" variant="secondary">Về danh sách lớp</LinkButton>}
+      />
+    )
+  }
+
+  const isDraft = !assignment || assignment.status === 'draft'
+  const locked = editing && hasSubmissions(db, assignment.id) // đã có bài nộp -> chỉ sửa Tiêu đề, Mô tả, Hạn nộp
+  const classItem = db.classes.find((c) => c.id === form.classId)
+
+  // Buổi học của lớp đã chọn (bỏ buổi đã hủy), mới nhất lên trước; giữ buổi đang chọn nếu nằm ngoài khoảng
+  let sessionOptions = classItem
+    ? listClassSessions(db, classItem, classItem.startDate, addDays(todayISO(), 30))
+        .filter((s) => s.status !== 'cancelled')
+        .reverse()
+    : []
+  if (form.sessionId && !sessionOptions.some((s) => s.id === form.sessionId)) {
+    const current = findSession(db, form.sessionId)
+    if (current && current.classId === form.classId) sessionOptions = [current, ...sessionOptions]
+  }
+
+  // Học sinh đang trong lớp (để chọn khi giao từng học sinh)
+  const classStudents = classItem
+    ? db.studentProfiles.filter((p) => activeStudentIds(db, classItem.id).includes(p.id))
+    : []
+
+  function setField(name, value) {
+    setForm((old) => ({ ...old, [name]: value }))
+    setErrors((old) => ({ ...old, [name]: '' }))
+  }
+
+  // Đổi lớp -> bỏ chọn buổi học và học sinh
+  function changeClass(value) {
+    setForm((old) => ({ ...old, classId: value, sessionId: '', studentIds: [] }))
+    setErrors((old) => ({ ...old, classId: '', studentIds: '' }))
+  }
+
+  function toggleStudent(profileId) {
+    const ids = form.studentIds.includes(profileId)
+      ? form.studentIds.filter((x) => x !== profileId)
+      : [...form.studentIds, profileId]
+    setField('studentIds', ids)
+  }
+
+  // action: 'draft' (Lưu nháp) | 'assign' (Giao bài) | 'save' (Lưu thay đổi bài đã giao)
+  async function handleSubmit(action) {
+    // Hạn nộp phải sau hiện tại khi: tạo mới, đổi hạn nộp, hoặc giao bài
+    const checkDue = !editing || form.dueAt !== assignment.dueAt || action === 'assign'
+    const newErrors = validateAssignmentForm(form, { checkDue, limited: locked })
+    const studentIds = studentIdsFromForm(db, form)
+    if (!locked && action !== 'draft' && form.assignTo === 'class' && studentIds.length === 0) {
+      newErrors.studentIds = 'Lớp chưa có học sinh nào để giao bài.'
+    }
+    setErrors(newErrors)
+    if (Object.values(newErrors).some(Boolean)) return
+
+    setSaving(action)
+    await wait(400)
+
+    let nextDb = db
+    let saved
+    if (locked) {
+      // Đã có bài nộp: chỉ cập nhật Tiêu đề, Mô tả, Hạn nộp
+      saved = { ...assignment, title: form.title.trim(), description: form.description.trim() || null, dueAt: form.dueAt }
+    } else {
+      // Buổi học đang là buổi "ảo" (theo lịch cố định) -> lưu thành buổi thật để gắn bài tập
+      let sessionId = null
+      const session = form.sessionId ? findSession(db, form.sessionId) : null
+      if (session) {
+        const result = materialize(nextDb, session)
+        nextDb = result.db
+        sessionId = result.session.id
+      }
+      saved = {
+        id: assignment?.id || newId('as'),
+        tutorId: currentUser.id,
+        classId: form.classId,
+        sessionId,
+        title: form.title.trim(),
+        description: form.description.trim() || null,
+        type: form.type,
+        dueAt: form.dueAt,
+        status: action === 'draft' ? 'draft' : 'assigned',
+        assignTo: form.assignTo,
+        // Nháp: chưa chốt danh sách; khi giao: cả lớp = học sinh đang trong lớp lúc giao
+        studentIds: action === 'draft' ? (form.assignTo === 'students' ? form.studentIds : []) : studentIds,
+        attachments: form.attachments,
+        content: contentFromForm(form),
+        createdAt: assignment?.createdAt || nowLocal(),
+      }
+    }
+
+    const exists = nextDb.assignments.some((a) => a.id === saved.id)
+    setDb({
+      ...nextDb,
+      assignments: exists ? nextDb.assignments.map((a) => (a.id === saved.id ? saved : a)) : [...nextDb.assignments, saved],
+    })
+    setSaving('')
+    showToast(action === 'draft' ? 'Đã lưu nháp' : action === 'assign' ? 'Đã giao bài tập' : 'Đã lưu thay đổi')
+    // Giao bài xong -> trang chi tiết mở hộp "Gửi qua Zalo"
+    navigate(`/day-hoc/bai-tap/${saved.id}`, { replace: true, state: action === 'assign' ? { justAssigned: true } : null })
+  }
+
+  const hasError = Object.values(errors).some(Boolean)
+
+  return (
+    <>
+      <button onClick={() => navigate(-1)} className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-ink">
+        <ArrowLeft size={16} /> Quay lại
+      </button>
+      <PageHeader title={editing ? 'Sửa bài tập' : 'Tạo bài tập'} />
+
+      {locked && (
+        <Alert type="warning" className="mb-4">
+          Bài tập đã có học sinh nộp bài nên chỉ sửa được Tiêu đề, Mô tả và Hạn nộp.
+        </Alert>
+      )}
+
+      <form onSubmit={(e) => e.preventDefault()} noValidate className="max-w-3xl space-y-4">
+        {/* ----- Thông tin chung ----- */}
+        <Card title="Thông tin bài tập">
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <FormField label="Lớp" htmlFor="classId" required error={errors.classId}>
+                <Select id="classId" value={form.classId} onChange={(e) => changeClass(e.target.value)} error={errors.classId} disabled={locked}>
+                  <option value="">-- Chọn lớp --</option>
+                  {activeClasses.map((c) => (
+                    <option key={c.id} value={c.id}>{c.name}</option>
+                  ))}
+                </Select>
+              </FormField>
+              <FormField label="Buổi học" htmlFor="sessionId" hint="Không bắt buộc. Bài tập sẽ hiện trong chi tiết buổi học.">
+                <Select id="sessionId" value={form.sessionId} onChange={(e) => setField('sessionId', e.target.value)} disabled={locked || !classItem}>
+                  <option value="">-- Không gắn buổi học --</option>
+                  {sessionOptions.map((s) => (
+                    <option key={s.id} value={s.id}>{sessionLabel(db, classItem, s)}</option>
+                  ))}
+                </Select>
+              </FormField>
+            </div>
+
+            <FormField label="Tiêu đề" htmlFor="title" required error={errors.title}>
+              <TextInput
+                id="title"
+                maxLength={TITLE_MAX}
+                value={form.title}
+                onChange={(e) => setField('title', e.target.value)}
+                error={errors.title}
+                placeholder="vd: Trắc nghiệm hệ phương trình"
+              />
+            </FormField>
+
+            <FormField label="Loại bài" htmlFor="type-quiz" required>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {Object.entries(ASSIGNMENT_TYPES).map(([value, t]) => (
+                  <label
+                    key={value}
+                    className={`flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2 text-center text-sm font-medium ${
+                      form.type === value ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-300 hover:bg-slate-50'
+                    } ${locked ? 'cursor-not-allowed opacity-60' : ''}`}
+                  >
+                    <input
+                      id={`type-${value}`}
+                      type="radio"
+                      name="type"
+                      value={value}
+                      checked={form.type === value}
+                      onChange={() => setField('type', value)}
+                      disabled={locked}
+                      className="sr-only"
+                    />
+                    {t.label}
+                  </label>
+                ))}
+              </div>
+            </FormField>
+
+            <FormField label="Mô tả" htmlFor="description" hint="Không bắt buộc.">
+              <TextArea
+                id="description"
+                rows={2}
+                maxLength={DESCRIPTION_MAX}
+                value={form.description}
+                onChange={(e) => setField('description', e.target.value)}
+                placeholder="vd: Làm trong 30 phút, không dùng máy tính."
+              />
+            </FormField>
+
+            <FormField label="Hạn nộp" htmlFor="dueAt" required error={errors.dueAt} hint="Phải sau thời điểm hiện tại.">
+              <TextInput
+                id="dueAt"
+                type="datetime-local"
+                value={form.dueAt}
+                min={nowLocal()}
+                onChange={(e) => setField('dueAt', e.target.value)}
+                error={errors.dueAt}
+                className="sm:max-w-xs"
+              />
+            </FormField>
+
+            <FormField label="File đính kèm" htmlFor="attachments" hint={locked ? undefined : 'Không bắt buộc.'}>
+              <FileAttachments
+                files={form.attachments}
+                onChange={locked ? undefined : (files) => setField('attachments', files)}
+                emptyText="Không có file đính kèm."
+              />
+            </FormField>
+          </div>
+        </Card>
+
+        {/* ----- Nội dung theo loại bài ----- */}
+        <Card title={`Nội dung – ${ASSIGNMENT_TYPES[form.type].label}`}>
+          {form.type === 'quiz' && (
+            <QuizEditor
+              questions={form.questions}
+              onChange={(questions) => setField('questions', questions)}
+              errors={errors.questions || {}}
+              disabled={locked}
+            />
+          )}
+          {form.type === 'flashcard' && (
+            <FlashcardEditor
+              cards={form.cards}
+              onChange={(cards) => setField('cards', cards)}
+              errors={errors.cards || {}}
+              disabled={locked}
+            />
+          )}
+          {form.type === 'essay' && (
+            <FormField label="Đề bài" htmlFor="prompt" required error={errors.prompt}>
+              <TextArea
+                id="prompt"
+                rows={5}
+                maxLength={PROMPT_MAX}
+                value={form.prompt}
+                onChange={(e) => setField('prompt', e.target.value)}
+                error={errors.prompt}
+                disabled={locked}
+              />
+            </FormField>
+          )}
+          {form.type === 'file' && (
+            <FormField
+              label="Hướng dẫn nộp bài"
+              htmlFor="instructions"
+              required
+              error={errors.instructions}
+              hint="Học sinh nộp file PDF, DOCX, XLSX, PPTX, JPG hoặc PNG."
+            >
+              <TextArea
+                id="instructions"
+                rows={4}
+                maxLength={PROMPT_MAX}
+                value={form.instructions}
+                onChange={(e) => setField('instructions', e.target.value)}
+                error={errors.instructions}
+                disabled={locked}
+              />
+            </FormField>
+          )}
+          {errors.content && <p className="mt-2 text-sm text-red-600">{errors.content}</p>}
+        </Card>
+
+        {/* ----- Giao cho ----- */}
+        <Card title="Giao cho">
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-4">
+              {[
+                { value: 'class', label: 'Cả lớp' },
+                { value: 'students', label: 'Chọn học sinh' },
+              ].map((option) => (
+                <label key={option.value} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="assignTo"
+                    checked={form.assignTo === option.value}
+                    onChange={() => setField('assignTo', option.value)}
+                    disabled={locked}
+                    className="h-4 w-4 accent-brand-600"
+                  />
+                  {option.label}
+                </label>
+              ))}
+            </div>
+
+            {!classItem ? (
+              <p className="text-sm text-slate-500">Chọn lớp để xem danh sách học sinh.</p>
+            ) : form.assignTo === 'class' ? (
+              <p className="text-sm text-slate-500">
+                Giao cho {classStudents.length} học sinh đang trong lớp lúc giao bài. Học sinh vào lớp sau sẽ không có bài này.
+              </p>
+            ) : classStudents.length === 0 ? (
+              <p className="text-sm text-slate-500">Lớp chưa có học sinh.</p>
+            ) : (
+              <div className="grid gap-2 sm:grid-cols-2">
+                {classStudents.map((p) => (
+                  <label key={p.id} className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={form.studentIds.includes(p.id)}
+                      onChange={() => toggleStudent(p.id)}
+                      disabled={locked}
+                      className="h-4 w-4 accent-brand-600"
+                    />
+                    {p.fullName}
+                  </label>
+                ))}
+              </div>
+            )}
+            {errors.studentIds && <p className="text-sm text-red-600">{errors.studentIds}</p>}
+          </div>
+        </Card>
+
+        {hasError && <Alert type="error">Vui lòng kiểm tra lại các ô được báo lỗi.</Alert>}
+
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button variant="secondary" onClick={() => navigate(-1)} disabled={!!saving}>Hủy</Button>
+          {isDraft ? (
+            <>
+              <Button variant="secondary" onClick={() => handleSubmit('draft')} loading={saving === 'draft'} disabled={!!saving}>
+                Lưu nháp
+              </Button>
+              <Button onClick={() => handleSubmit('assign')} loading={saving === 'assign'} disabled={!!saving}>
+                Giao bài
+              </Button>
+            </>
+          ) : (
+            <Button onClick={() => handleSubmit('save')} loading={saving === 'save'} disabled={!!saving}>
+              Lưu thay đổi
+            </Button>
+          )}
+        </div>
+      </form>
+    </>
+  )
+}

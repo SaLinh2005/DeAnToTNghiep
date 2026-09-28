@@ -5,12 +5,15 @@
 // Muốn quay về dữ liệu ban đầu: xóa khóa "sogiasu_db" trong LocalStorage
 // (DevTools > Application > Local Storage) rồi tải lại trang.
 //
-// Các giai đoạn sau sẽ bổ sung thêm: bài tập, học phí, nhận xét giai đoạn...
+// Các giai đoạn sau sẽ bổ sung thêm: học phí, nhận xét giai đoạn...
 // (thêm bảng mới, không sửa cấu trúc bảng cũ).
 // =====================================================================
 
+import { todayISO } from '../utils/format'
+import { addDays } from '../utils/dates'
+
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 5
+export const DATA_VERSION = 6
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -319,6 +322,148 @@ const sessionDocuments = [
   { id: 'd2', sessionId: 's19', name: 'IELTS-Writing-Task2-samples.txt', size: new Blob([doc2]).size, mimeType: 'text/plain', dataUrl: textFile(doc2), uploadedAt: '2026-09-23' },
 ]
 
+// ---------------------------------------------------------------------
+// 12. BÀI TẬP (GĐ5d) – cấu trúc chi tiết xem utils/assignments.js
+// - dueAt, createdAt, submittedAt...: 'YYYY-MM-DDTHH:mm' (giờ máy)
+// - Bài CÒN HẠN tính hạn nộp theo ngày hôm nay (lúc nạp dữ liệu) để luôn còn hạn khi chạy thử.
+// - studentIds: học sinh được giao. Giao cả lớp -> các học sinh đang trong lớp lúc giao
+//   (vd Quân – p7 vào lớp IELTS ngày 24/09 nên không có trong bài giao ngày 23/09).
+// ---------------------------------------------------------------------
+const TODAY = todayISO()
+function dueIn(days, time) {
+  return `${addDays(TODAY, days)}T${time}`
+}
+
+const doc3 = 'BÀI TẬP TRANG 20 – TOÁN 6\nBài 1: Tính nhanh 25 x 37 x 4\nBài 2: Tìm x biết 3x + 5 = 20\nBài 3: Viết tập hợp các số tự nhiên nhỏ hơn 6.'
+const doc4 = 'PHIẾU BÀI TẬP – THỨ TỰ THỰC HIỆN PHÉP TÍNH\nBài 1: 18 : 3 + 2 x 5\nBài 2: 100 - (25 + 15) : 8\nBài 3: 2 x (3 + 4)^2'
+// Ảnh PNG rất nhỏ làm bài nộp mẫu
+const samplePng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
+
+function assignment(fields) {
+  return { sessionId: null, description: null, status: 'assigned', assignTo: 'class', attachments: [], ...fields }
+}
+
+const assignments = [
+  // Cô Lan – lớp Toán 9 (c1: p1 Bảo, p2 Khang, p3 Đăng)
+  assignment({
+    id: 'as1', tutorId: 'u2', classId: 'c1', sessionId: 's9', type: 'quiz',
+    title: 'Trắc nghiệm hệ phương trình', description: 'Chọn 1 đáp án đúng cho mỗi câu.',
+    dueAt: dueIn(2, '21:00'), studentIds: ['p1', 'p2', 'p3'], createdAt: '2026-09-24T20:00',
+    content: {
+      questions: [
+        { id: 'q1', text: 'Nghiệm của hệ x + y = 5 và x - y = 1 là:', options: ['(3; 2)', '(2; 3)', '(4; 1)', '(1; 4)'], correctIndex: 0 },
+        { id: 'q2', text: 'Hệ 2x + y = 3 và 4x + 2y = 6 có bao nhiêu nghiệm?', options: ['Vô nghiệm', '1 nghiệm', 'Vô số nghiệm'], correctIndex: 2 },
+        { id: 'q3', text: 'Cặp số nào là nghiệm của phương trình 2x - y = 1?', options: ['(1; 1)', '(0; 1)', '(2; 1)', '(1; 2)'], correctIndex: 0 },
+        { id: 'q4', text: 'Giải hệ bằng phương pháp cộng, ta cần làm gì trước?', options: ['Rút x theo y', 'Làm cho hệ số của 1 ẩn đối nhau'], correctIndex: 1 },
+      ],
+    },
+  }),
+  assignment({
+    id: 'as2', tutorId: 'u2', classId: 'c1', sessionId: 's7', type: 'essay',
+    title: 'Trình bày lời giải bài toán chuyển động', description: 'Trình bày đầy đủ các bước lập hệ phương trình.',
+    dueAt: '2026-09-20T21:00', studentIds: ['p1', 'p2', 'p3'], createdAt: '2026-09-17T20:00',
+    content: {
+      prompt: 'Một ô tô đi từ A đến B với vận tốc 40 km/h, lúc về đi với vận tốc 50 km/h nên thời gian về ít hơn thời gian đi 30 phút. Tính quãng đường AB.',
+    },
+  }),
+  assignment({
+    id: 'as3', tutorId: 'u2', classId: 'c1', type: 'quiz', status: 'draft',
+    title: 'Kiểm tra 15 phút – Hàm số bậc nhất', dueAt: dueIn(9, '21:00'), studentIds: [], createdAt: '2026-09-25T21:00',
+    content: {
+      questions: [
+        { id: 'q1', text: 'Hàm số y = 2x + 1 đồng biến hay nghịch biến?', options: ['Đồng biến', 'Nghịch biến'], correctIndex: 0 },
+        { id: 'q2', text: 'Đồ thị hàm số y = -x + 3 cắt trục tung tại điểm nào?', options: ['(0; 3)', '(3; 0)', '(0; -3)'], correctIndex: 0 },
+      ],
+    },
+  }),
+
+  // Cô Lan – lớp Toán 6 (c2: p4 Na)
+  assignment({
+    id: 'as4', tutorId: 'u2', classId: 'c2', sessionId: 's12', type: 'file',
+    title: 'Nộp ảnh bài làm trang 20', dueAt: dueIn(3, '20:00'), studentIds: ['p4'], createdAt: '2026-09-12T11:00',
+    attachments: [{ id: 'f1', name: 'Bai-tap-trang-20.txt', size: new Blob([doc3]).size, mimeType: 'text/plain', dataUrl: textFile(doc3), uploadedAt: '2026-09-12T11:00' }],
+    content: { instructions: 'Làm 3 bài trong tệp đề, chụp ảnh hoặc scan bài làm rồi nộp (JPG, PNG hoặc PDF).' },
+  }),
+  assignment({
+    id: 'as7', tutorId: 'u2', classId: 'c2', sessionId: 's11', type: 'file',
+    title: 'Phiếu bài tập thứ tự thực hiện phép tính', dueAt: '2026-09-11T20:00', studentIds: ['p4'], createdAt: '2026-09-05T11:00',
+    attachments: [{ id: 'f2', name: 'Phieu-bai-tap.txt', size: new Blob([doc4]).size, mimeType: 'text/plain', dataUrl: textFile(doc4), uploadedAt: '2026-09-05T11:00' }],
+    content: { instructions: 'In phiếu hoặc chép ra vở, làm xong chụp ảnh nộp lại.' },
+  }),
+
+  // Thầy Minh – lớp IELTS (c3: p5 Nam, p6 Vy, p7 Quân vào lớp 24/09)
+  assignment({
+    id: 'as5', tutorId: 'u3', classId: 'c3', sessionId: 's19', type: 'flashcard',
+    title: 'Từ vựng Writing Task 2 – Education', description: 'Lật từng thẻ, tự đánh dấu từ đã thuộc rồi bấm Hoàn thành.',
+    dueAt: dueIn(5, '22:00'), studentIds: ['p5', 'p6'], createdAt: '2026-09-23T21:00',
+    content: {
+      cards: [
+        { id: 't1', front: 'curriculum', back: 'chương trình học' },
+        { id: 't2', front: 'tuition fee', back: 'học phí' },
+        { id: 't3', front: 'compulsory', back: 'bắt buộc' },
+        { id: 't4', front: 'vocational training', back: 'đào tạo nghề' },
+        { id: 't5', front: 'academic performance', back: 'kết quả học tập' },
+        { id: 't6', front: 'extracurricular', back: 'ngoại khóa' },
+      ],
+    },
+  }),
+  assignment({
+    id: 'as6', tutorId: 'u3', classId: 'c3', type: 'essay', assignTo: 'students',
+    title: 'Viết mở bài Writing Task 2', description: 'Viết khoảng 50-70 từ.',
+    dueAt: dueIn(4, '22:00'), studentIds: ['p5', 'p6'], createdAt: '2026-09-24T21:00',
+    content: { prompt: 'Some people think that university students should study whatever they like. Others believe they should only study subjects useful for the future. Write an introduction for this topic.' },
+  }),
+
+  // Thầy Nam – lớp Hóa 10 (c4: p8 Thư, p9 Kiệt – chưa có tài khoản)
+  assignment({
+    id: 'as8', tutorId: 'u4', classId: 'c4', sessionId: 's22', type: 'essay', assignTo: 'students',
+    title: 'Viết cấu hình electron 10 nguyên tố đầu', dueAt: dueIn(6, '21:00'), studentIds: ['p8'], createdAt: '2026-09-20T16:00',
+    content: { prompt: 'Viết cấu hình electron của các nguyên tố có Z từ 1 đến 10 và cho biết số electron lớp ngoài cùng.' },
+  }),
+]
+
+// ---------------------------------------------------------------------
+// 13. BÀI NỘP (mỗi học sinh 1 bài nộp / bài tập) – cấu trúc xem utils/assignments.js
+// ---------------------------------------------------------------------
+function submission(fields) {
+  return { updatedAt: null, answers: null, files: [], score: null, comment: null, gradedAt: null, remembered: [], ...fields }
+}
+
+const submissions = [
+  // as1 trắc nghiệm: Bảo nộp, hệ thống tự chấm 3/4 câu = 7.5, gia sư thêm nhận xét
+  submission({
+    id: 'b1', assignmentId: 'as1', studentId: 'p1', submittedAt: '2026-09-25T20:15',
+    answers: { q1: 0, q2: 2, q3: 0, q4: 0 }, score: 7.5, gradedAt: '2026-09-25T20:15',
+    comment: 'Xem lại câu 4 về phương pháp cộng đại số.',
+  }),
+  // as2 tự luận (đã hết hạn): Bảo đã chấm, Khang nộp đúng hạn chờ chấm, Đăng quá hạn
+  submission({
+    id: 'b2', assignmentId: 'as2', studentId: 'p1', submittedAt: '2026-09-19T14:00', updatedAt: '2026-09-19T21:30',
+    answers: 'Gọi quãng đường AB là x (km, x > 0). Thời gian đi là x/40 giờ, thời gian về là x/50 giờ. Ta có x/40 - x/50 = 1/2, giải ra x = 100. Vậy quãng đường AB dài 100 km.',
+    score: 9, comment: 'Lời giải đúng và gọn. Cần ghi rõ điều kiện của ẩn khi kết luận.', gradedAt: '2026-09-21T09:00',
+  }),
+  submission({
+    id: 'b3', assignmentId: 'as2', studentId: 'p2', submittedAt: '2026-09-20T19:30',
+    answers: 'Gọi quãng đường là x. Đi hết x/40, về hết x/50. Thời gian chênh 30 phút nên x/40 - x/50 = 30, x = 6000 km.',
+  }),
+  // as7 nộp file (đã hết hạn): Na nộp ảnh, đã chấm
+  submission({
+    id: 'b4', assignmentId: 'as7', studentId: 'p4', submittedAt: '2026-09-10T19:00',
+    files: [{ id: 'f3', name: 'Bai-lam-Na.png', size: 70, mimeType: 'image/png', dataUrl: samplePng, uploadedAt: '2026-09-10T19:00' }],
+    score: 8.5, comment: 'Làm đúng 3 bài, chữ viết cẩn thận.', gradedAt: '2026-09-12T08:30',
+  }),
+  // as5 flashcard: Nam thuộc 5/6 thẻ
+  submission({
+    id: 'b5', assignmentId: 'as5', studentId: 'p5', submittedAt: '2026-09-24T15:00',
+    remembered: ['t1', 't2', 't3', 't5', 't6'], gradedAt: '2026-09-24T15:00',
+  }),
+  // as6 tự luận CÒN HẠN, CHƯA CHẤM: Nam đã nộp -> thử chức năng "Sửa bài nộp" (đăng nhập nam.le)
+  submission({
+    id: 'b6', assignmentId: 'as6', studentId: 'p5', submittedAt: '2026-09-26T21:10',
+    answers: 'It is argued that university students should be free to choose any subject, while others think they should focus on subjects that are useful for their future careers. This essay will discuss both views.',
+  }),
+]
+
 export const initialData = {
   version: DATA_VERSION,
   users,
@@ -332,4 +477,6 @@ export const initialData = {
   attendance,
   sessionComments,
   sessionDocuments,
+  assignments,
+  submissions,
 }

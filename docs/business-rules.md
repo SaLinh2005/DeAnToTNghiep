@@ -21,6 +21,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BH | Buổi học: chi tiết buổi, nội dung đã dạy, tài liệu, nhận xét theo buổi | GĐ5c |
 | DD | Điểm danh | GĐ5c |
 | HT | Học tập (học sinh) và Con của tôi (phụ huynh): lớp, lịch, quá trình học – chỉ xem | GĐ5c |
+| BT | Bài tập: tạo, giao, sửa, xóa, theo dõi nộp, nhắc nộp, chấm (gia sư); làm, nộp, sửa bài nộp (học sinh); xem bài tập của con (phụ huynh) | GĐ5d |
 
 ---
 
@@ -153,7 +154,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 
 | Mã | Use Case | Quy tắc | Màn hình áp dụng |
 |---|---|---|---|
-| BR-BH-01 | UC7 (7.1 Xem chi tiết buổi học) | Chi tiết buổi gồm: thời gian, trạng thái (đã dời / đã hủy / học bù), link học online, điểm danh, nội dung đã dạy, tài liệu, nhận xét theo buổi, bài tập gắn buổi (GĐ5d). Gia sư chỉ xem được buổi của lớp mình; buổi không tồn tại / của gia sư khác → "không tìm thấy". | Chi tiết buổi (`/day-hoc/buoi/:id`) |
+| BR-BH-01 | UC7 (7.1 Xem chi tiết buổi học) | Chi tiết buổi gồm: thời gian, trạng thái (đã dời / đã hủy / học bù), link học online, điểm danh, nội dung đã dạy, tài liệu, nhận xét theo buổi, bài tập gắn buổi (danh sách bài tập lọc theo buổi – BR-BT-09). Gia sư chỉ xem được buổi của lớp mình; buổi không tồn tại / của gia sư khác → "không tìm thấy". | Chi tiết buổi (`/day-hoc/buoi/:id`) |
 | BR-BH-02 | UC7 (7.1) | Lớp đã kết thúc hoặc buổi đã hủy → chỉ xem. Buổi chưa tới ngày học → chưa được điểm danh, ghi nội dung, nhận xét (vẫn tải tài liệu lên trước được). | Chi tiết buổi |
 | BR-BH-03 | UC7 (7.2 Cập nhật nội dung buổi học) | Ghi / sửa "Nội dung đã dạy" (không bắt buộc, tối đa 2000 ký tự). | Chi tiết buổi |
 | BR-BH-04 | UC7 (7.3 Đăng tài liệu) | Tải lên tài liệu cho buổi, mỗi lần 1 tệp, tối đa 1 MB (bản demo lưu trong trình duyệt). Mọi người xem được buổi đều tải xuống được. | Chi tiết buổi, Xem buổi học (HS/PH) |
@@ -180,6 +181,33 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-HT-04 | UC7 (7.1) | Xem buổi học (HS/PH): điểm danh, nhận xét của gia sư (của chính học sinh đó), nội dung đã dạy, tài liệu (tải xuống), link học online. Buổi không thuộc phạm vi → "không tìm thấy". | Xem buổi (`/hoc-tap/buoi/:id`, `/con/buoi/:id`) |
 | BR-HT-05 | UC2 Xác nhận liên kết | "Con của tôi" có bộ chọn con (BR-HS-08); con đang chọn giữ trên đường dẫn (`?con=`). Phụ huynh chỉ thấy lớp của con đã liên kết. | Lịch học của con, Quá trình học tập (`/con/qua-trinh`) |
 | BR-HT-06 | UC7 (7.1) | "Quá trình học tập": chọn con → chọn lớp (nếu con học nhiều lớp) → thông tin lớp + các buổi theo tháng như BR-HT-02. | Quá trình học tập |
+
+### 1.12. BR-BT – Bài tập
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-BT-01 | UC9 Quản lý bài tập (9.1 Tạo bài tập) | 4 loại bài: Trắc nghiệm, Tự luận, Flashcard, Nộp bằng file; mỗi loại có giao diện tạo và làm riêng. Bài tập thuộc 1 lớp; gắn buổi học là tùy chọn (chỉ buổi chưa hủy của lớp đã chọn). Chỉ chọn được lớp đang dạy; lớp đã kết thúc không tạo bài mới (MSG-BT-05). Tạo từ tab Bài tập của lớp / Chi tiết buổi thì lớp, buổi được chọn sẵn. | Tạo bài tập (`/day-hoc/bai-tap/moi`) |
+| BR-BT-02 | UC9 (9.1 Tạo bài tập) | Bắt buộc: Lớp, Tiêu đề (tối đa 150 ký tự), Loại bài, Hạn nộp (ngày giờ, phải sau thời điểm hiện tại), nội dung theo loại. Không bắt buộc: Buổi học, Mô tả (tối đa 1000 ký tự), File đính kèm (nhiều tệp, mỗi tệp tối đa 1 MB như tài liệu buổi học – BR-BH-04). Hạn nộp chỉ kiểm tra "sau hiện tại" khi tạo mới, khi đổi hạn nộp hoặc khi bấm "Giao bài". | Tạo / Sửa bài tập |
+| BR-BT-03 | UC9 (9.1 Tạo bài tập) | Nội dung theo loại: Trắc nghiệm – ít nhất 1 câu, mỗi câu có nội dung, 2-4 đáp án không để trống (nút "Thêm đáp án" ẩn khi đủ 4), chọn đúng 1 đáp án đúng. Tự luận – đề bài bắt buộc. Flashcard – ít nhất 1 thẻ, mỗi thẻ đủ mặt trước và mặt sau. Nộp bằng file – hướng dẫn nộp bài bắt buộc. | Tạo / Sửa bài tập |
+| BR-BT-04 | UC9 (9.6 Giao bài tập) | Giao cho: Cả lớp (= các học sinh ĐANG TRONG LỚP LÚC GIAO; học sinh vào lớp sau không có bài) hoặc Chọn học sinh (ô đánh dấu các học sinh đang trong lớp, chọn ít nhất 1). Giao cả lớp khi lớp chưa có học sinh → MSG-BT-20. | Tạo / Sửa bài tập |
+| BR-BT-05 | UC9 (9.6 Giao bài tập) | Trạng thái bài: Nháp / Đã giao. Bài mới và bài nháp có 2 nút "Lưu nháp" và "Giao bài"; bài đã giao chỉ có "Lưu thay đổi" (không quay về Nháp). Học sinh chỉ thấy bài đã giao cho chính mình. | Tạo / Sửa bài tập, Chi tiết bài tập |
+| BR-BT-06 | UC16 Gửi thông báo qua Zalo | Giao bài xong: mở trang chi tiết bài và hiện hộp "Gửi qua Zalo" (MSG-BT-29, nội dung MSG-BT-30, gợi ý SĐT học sinh / phụ huynh của các học sinh được giao), có thể "Không gửi". Bài đã giao có nút "Gửi qua Zalo" để gửi lại. Lưu bảng `zaloMessages` với type `assignment`. | Chi tiết bài tập |
+| BR-BT-07 | UC9 (9.4 Cập nhật bài tập) | Bài chưa có bài nộp: sửa được mọi phần. Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp; khóa Lớp, Buổi học, Loại, File đính kèm, câu hỏi / đáp án / thẻ / đề bài, danh sách được giao (MSG-BT-22). Lớp đã kết thúc: không sửa (MSG-BT-04). | Sửa bài tập (`/day-hoc/bai-tap/:id/sua`) |
+| BR-BT-08 | UC9 (9.5 Xóa bài tập) | Xóa phải qua hộp xác nhận (MSG-BT-27). Bài đã có bài nộp không xóa được (MSG-BT-26). Lớp đã kết thúc: không có nút Xóa. | Chi tiết bài tập |
+| BR-BT-09 | UC9 (9.3 Xem danh sách bài tập) | Gia sư chỉ thấy bài của lớp mình dạy. Danh sách có tab Còn hạn (mặc định) / Hết hạn / Nháp, lọc theo lớp và loại bài. Mỗi bài: tiêu đề, loại, lớp, hạn nộp, "Đã nộp x/y", "Chờ chấm z" (bài nháp: "Chưa giao"). Còn hạn xếp hạn gần nhất lên trước; Hết hạn xếp hạn mới nhất lên trước. Tab Bài tập của lớp và mục "Bài tập gắn buổi" dùng chung danh sách này (lọc theo lớp / buổi; không có bài còn hạn thì mở tab đầu tiên có bài). | Bài tập (`/day-hoc/bai-tap`), Chi tiết lớp – tab Bài tập, Chi tiết buổi |
+| BR-BT-10 | UC9 (9.7 Theo dõi nộp bài) | Trạng thái của từng học sinh: Chưa nộp / Đã nộp (chờ chấm) / Đã chấm / Quá hạn (hết hạn mà chưa nộp). Chi tiết bài có bảng học sinh được giao: Họ tên (ghi "Đã rời lớp" nếu đã bị gỡ), Trạng thái, Thời gian nộp (+ "Đã sửa lúc ..."), Điểm (flashcard: "Thuộc x/y thẻ"). | Chi tiết bài tập (`/day-hoc/bai-tap/:id`) |
+| BR-BT-11 | UC16 Gửi thông báo qua Zalo | Nhắc nộp (mô phỏng): nút "Nhắc nộp" từng học sinh Chưa nộp và "Nhắc tất cả chưa nộp" (qua hộp xác nhận), chỉ khi bài còn hạn và lớp đang dạy. Gửi thẳng tới SĐT học sinh (hồ sơ hoặc tài khoản đã liên kết); không có thì SĐT phụ huynh đã liên kết; không có SĐT nào → báo lỗi. Lưu bảng `zaloMessages` với type `assignment_reminder`. | Chi tiết bài tập |
+| BR-BT-12 | UC9 (9.8 Chấm và nhận xét bài tập) | Hộp Chấm bài hiện bài làm MỚI NHẤT theo loại: đáp án đã chọn (trắc nghiệm), câu trả lời + file (tự luận), file đã nộp có nút tải (nộp file), tỷ lệ thẻ đã thuộc (flashcard). Tự luận / Nộp file: nhập điểm 0-10, tối đa 1 chữ số thập phân (nhận cả dấu phẩy). Trắc nghiệm: điểm tự tính, gia sư sửa được. Flashcard: không có điểm. Nhận xét không bắt buộc, tối đa 1000 ký tự. Lưu → Đã chấm. Lớp đã kết thúc vẫn chấm được. | Chi tiết bài tập – hộp Chấm bài |
+| BR-BT-13 | UC9 (9.8), UC10 Làm bài tập | Trắc nghiệm tự chấm khi nộp: số câu đúng / tổng câu × 10, làm tròn 1 chữ số thập phân (câu bỏ trống tính sai). Trắc nghiệm và Flashcard được ghi nhận kết quả ngay khi nộp nên chuyển thẳng sang Đã chấm; gia sư vẫn sửa điểm / thêm nhận xét được. | Làm bài tập, Chi tiết bài tập |
+| BR-BT-14 | UC10 Làm bài tập | "Bài tập của tôi": chỉ bài đã giao cho chính mình ở các lớp đang học. Tab Cần làm (Chưa nộp) / Đã nộp (Đã nộp + Đã chấm) / Quá hạn. Mỗi bài: tiêu đề, loại, lớp, hạn nộp, trạng thái, điểm (nếu có). Mở bài không được giao → "không tìm thấy" (MSG-BT-46). | Bài tập của tôi (`/hoc-tap/bai-tap`), Làm bài tập (`/hoc-tap/bai-tap/:id`) |
+| BR-BT-15 | UC10 Làm bài tập | Giao diện làm bài: Trắc nghiệm – chọn 1 đáp án mỗi câu, hiện số câu đã làm. Tự luận – ô câu trả lời (bắt buộc, tối đa 5000 ký tự) + file (không bắt buộc). Flashcard – bấm để lật thẻ, nút Trước / Sau, đánh dấu Đã thuộc / Chưa thuộc (thẻ không đánh dấu = chưa thuộc), thanh tiến độ, nút "Hoàn thành". Nộp bằng file – tải đề, tải lên file bài làm (bắt buộc). Nút tải file đính kèm của đề chỉ hiện khi đề có file. | Làm bài tập |
+| BR-BT-16 | UC10 Làm bài tập | File bài làm: chỉ nhận PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB; bản demo lưu tệp trong trình duyệt nên chỉ nhận tối đa 1 MB mỗi tệp. Được nộp nhiều tệp. | Làm bài tập |
+| BR-BT-17 | UC10 Làm bài tập | Nộp phải qua hộp xác nhận: Trắc nghiệm, Flashcard – MSG-BT-51, MSG-BT-52; Tự luận, Nộp file – MSG-BT-53. Quá hạn (kể cả vừa hết hạn lúc bấm nộp) → không làm / nộp được. Lớp đã kết thúc → không nộp được. | Làm bài tập |
+| BR-BT-18 | UC10 Làm bài tập | Sửa bài đã nộp: Trắc nghiệm, Flashcard nộp 1 lần, không sửa được. Tự luận, Nộp file: nút "Sửa bài nộp" chỉ hiện khi CHƯA ĐẾN HẠN NỘP VÀ GIA SƯ CHƯA CHẤM; mở lại bài cũ để sửa (đổi câu trả lời, thêm / xóa file), Lưu → ghi đè bài cũ, cập nhật thời gian sửa, hiện "Đã sửa lúc ...". Đã chấm hoặc quá hạn → khóa, chỉ xem. | Làm bài tập |
+| BR-BT-19 | UC10 Làm bài tập | Nộp xong học sinh thấy điểm (flashcard: số thẻ đã thuộc) và nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn từng câu. | Làm bài tập |
+| BR-BT-20 | UC10 Làm bài tập | "Bài tập của con": phụ huynh chỉ xem, có bộ chọn con (BR-HT-05). Danh sách như BR-BT-14 kèm nhận xét của gia sư; không mở làm bài, không sửa. | Bài tập của con (`/con/bai-tap`) |
+| BR-BT-21 | UC9, UC10 | Quyền: gia sư chỉ thấy bài của lớp mình; học sinh chỉ thấy bài giao cho mình; phụ huynh chỉ thấy bài của con đã liên kết. Mở id không thuộc quyền → "không tìm thấy" (BR-CHUNG-09). | Mọi trang Bài tập |
+| BR-BT-22 | UC9, UC10 | Lớp đã kết thúc: không tạo bài mới, không sửa / xóa / giao / nhắc nộp; bài cũ vẫn xem được (MSG-BT-04); gia sư vẫn chấm được bài đã nộp. | Bài tập, Chi tiết bài tập, Làm bài tập |
 
 ---
 
@@ -264,7 +292,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-LH-19 | Thông tin | Lớp đã kết thúc nên chỉ xem được. Bấm "Mở lại lớp" nếu muốn tiếp tục dạy. | Chi tiết lớp đã kết thúc |
 | MSG-LH-20 | Trống | Chưa có lớp đang dạy (mô tả: Tạo lớp để bắt đầu quản lý học sinh, lịch dạy và học phí.) / Chưa có lớp đã kết thúc | Danh sách lớp: tab không có lớp nào |
 | MSG-LH-21 | Trống | Không tìm thấy lớp phù hợp (mô tả: Thử đổi từ khóa tìm kiếm.) | Danh sách lớp: tìm không có kết quả |
-| MSG-LH-22 | Trống | Sẽ làm ở giai đoạn `<giai đoạn>` (mô tả: Chức năng "`<tên tab>`" của lớp đang được xây dựng.) | Tab Buổi học / Bài tập / Học phí của lớp (chưa làm) |
+| MSG-LH-22 | Trống | Sẽ làm ở giai đoạn `<giai đoạn>` (mô tả: Chức năng "`<tên tab>`" của lớp đang được xây dựng.) | Tab Học phí của lớp (chưa làm) |
 | MSG-LH-23 | Trống | Lớp chưa có học sinh (mô tả: Gửi link tham gia lớp, hoặc thêm học sinh từ hồ sơ có sẵn / tạo hồ sơ mới.) | Tab Học sinh: lớp chưa có ai |
 | MSG-LH-24 | Toast | Đã thêm `<N>` học sinh vào lớp. | Thêm học sinh thành công (chọn hồ sơ có sẵn: N = số hồ sơ đã chọn; tạo hồ sơ mới: N = 1) |
 | MSG-LH-25 | Thông tin | Không còn hồ sơ nào để thêm. Hãy chuyển sang "Tạo hồ sơ mới". | Hộp thoại Thêm học sinh: mọi hồ sơ đã ở trong lớp |
@@ -360,7 +388,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BH-14 | Thông tin | Chưa có nhận xét. | Buổi chưa có nhận xét (xem) |
 | MSG-BH-15 | Nội dung Zalo | [Sổ Gia Sư] Nhận xét buổi học `<thời gian>` – lớp "`<tên lớp>`" – học sinh `<tên>`: `<nhận xét>` | Gửi nhận xét qua Zalo |
 | MSG-BH-16 | Nội dung tệp | NHẬN XÉT BUỔI HỌC – Lớp `<tên lớp>` / `<thời gian>` / - `<tên học sinh>`: `<nhận xét>` (mỗi học sinh 1 dòng) | Tệp .txt khi bấm "Tải nhận xét (.txt)" |
-| MSG-BH-17 | Thông tin | Sẽ làm ở giai đoạn 5d. | Mục Bài tập gắn buổi |
+| MSG-BH-17 | – | (Bỏ từ GĐ5d: mục Bài tập gắn buổi hiện danh sách bài tập thật – xem MSG-BT-02, MSG-BT-03) | – |
 
 ### 2.10. MSG-DD – Điểm danh
 
@@ -382,6 +410,77 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-HT-05 | Trống | Con chưa học lớp nào | Con của tôi: con chưa có lớp |
 | MSG-HT-06 | Cảnh báo | Buổi học đã hủy – lý do: `<lý do>`. | Xem buổi đã hủy (HS/PH) |
 | MSG-HT-07 | Thông tin | Chưa điểm danh / Sắp tới | Trạng thái điểm danh của buổi chưa điểm danh (đã tới ngày / chưa tới ngày) |
+
+### 2.12. MSG-BT – Bài tập
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-BT-01 | Trống | Không tìm thấy bài tập (mô tả: Bài tập không tồn tại hoặc không thuộc lớp của bạn.) | Gia sư mở bài không tồn tại / của gia sư khác |
+| MSG-BT-02 | Trống | Không có bài tập còn hạn. / Không có bài tập hết hạn. / Không có bài tập nháp. | Danh sách bài tập của gia sư: tab không có bài |
+| MSG-BT-03 | Thông tin | Đã nộp `<số đã nộp>`/`<số được giao>` · Chờ chấm `<số>` · Chưa giao | Mỗi bài trong danh sách của gia sư (bài nháp: "Chưa giao") |
+| MSG-BT-04 | Trống / Thông tin | Lớp đã kết thúc nên bài tập chỉ xem được. | Chi tiết bài tập, mở trang Sửa bài của lớp đã kết thúc |
+| MSG-BT-05 | Trống | Bạn chưa có lớp đang dạy nào (mô tả: Lớp đã kết thúc không tạo được bài tập mới. Hãy tạo lớp hoặc mở lại lớp trước.) | Mở Tạo bài tập khi không có lớp đang dạy |
+| MSG-BT-06 | Lỗi | Vui lòng chọn lớp. | Tạo bài tập: chưa chọn lớp |
+| MSG-BT-07 | Lỗi | Vui lòng nhập tiêu đề. | Bỏ trống Tiêu đề |
+| MSG-BT-08 | Lỗi | Tiêu đề tối đa 150 ký tự. | Tiêu đề dài hơn 150 ký tự |
+| MSG-BT-09 | Lỗi | Vui lòng chọn hạn nộp. | Bỏ trống Hạn nộp |
+| MSG-BT-10 | Lỗi | Hạn nộp phải sau thời điểm hiện tại. | Hạn nộp ≤ hiện tại (khi tạo mới, đổi hạn nộp, giao bài) |
+| MSG-BT-11 | Lỗi | Vui lòng thêm ít nhất 1 câu hỏi. | Trắc nghiệm: đã xóa hết câu hỏi |
+| MSG-BT-12 | Lỗi | Vui lòng nhập nội dung câu hỏi. | Trắc nghiệm: câu hỏi để trống nội dung (hiện dưới câu đó) |
+| MSG-BT-13 | Lỗi | Vui lòng nhập đủ nội dung các đáp án. | Trắc nghiệm: có đáp án để trống |
+| MSG-BT-14 | Lỗi | Vui lòng chọn 1 đáp án đúng. | Trắc nghiệm: câu chưa chọn đáp án đúng |
+| MSG-BT-15 | Lỗi | Vui lòng nhập đề bài. | Tự luận: bỏ trống Đề bài |
+| MSG-BT-16 | Lỗi | Vui lòng thêm ít nhất 1 thẻ. | Flashcard: đã xóa hết thẻ |
+| MSG-BT-17 | Lỗi | Vui lòng nhập đủ mặt trước và mặt sau. | Flashcard: thẻ thiếu mặt trước / mặt sau |
+| MSG-BT-18 | Lỗi | Vui lòng nhập hướng dẫn nộp bài. | Nộp bằng file: bỏ trống Hướng dẫn nộp bài |
+| MSG-BT-19 | Lỗi | Vui lòng chọn ít nhất 1 học sinh. | Giao cho "Chọn học sinh" mà chưa chọn ai |
+| MSG-BT-20 | Lỗi | Lớp chưa có học sinh nào để giao bài. | Giao cả lớp khi lớp chưa có học sinh |
+| MSG-BT-21 | Lỗi | Vui lòng kiểm tra lại các ô được báo lỗi. | Form Tạo / Sửa bài tập còn lỗi khi bấm lưu |
+| MSG-BT-22 | Cảnh báo | Bài tập đã có học sinh nộp bài nên chỉ sửa được Tiêu đề, Mô tả và Hạn nộp. | Sửa bài đã có bài nộp |
+| MSG-BT-23 | Thông tin | Giao cho `<số>` học sinh đang trong lớp lúc giao bài. Học sinh vào lớp sau sẽ không có bài này. | Form bài tập, chọn "Cả lớp" |
+| MSG-BT-24 | Toast | Đã lưu nháp / Đã giao bài tập / Đã lưu thay đổi | Bấm Lưu nháp / Giao bài / Lưu thay đổi thành công |
+| MSG-BT-25 | Thông tin | Bài tập đang là bản nháp, học sinh chưa thấy. Bấm "Sửa" rồi "Giao bài" để giao cho học sinh. | Chi tiết bài nháp |
+| MSG-BT-26 | Toast lỗi | Bài tập đã có học sinh nộp bài nên không xóa được. | Bấm Xóa bài đã có bài nộp |
+| MSG-BT-27 | Xác nhận | Xóa bài tập "`<tiêu đề>`"? Thao tác này không hoàn tác được. | Bấm Xóa bài chưa có bài nộp |
+| MSG-BT-28 | Toast | Đã xóa bài tập | Xóa thành công |
+| MSG-BT-29 | Thành công | Đã giao bài tập. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo. | Hộp Gửi qua Zalo mở ngay sau khi giao bài |
+| MSG-BT-30 | Nội dung Zalo | [Sổ Gia Sư] Lớp "`<tên lớp>`" có bài tập mới: "`<tiêu đề>`" (`<loại bài>`). Hạn nộp: `<hạn nộp>`. Vào mục "Bài tập của tôi" để làm bài. | Gửi Zalo thông báo giao bài |
+| MSG-BT-31 | Xác nhận | Gửi nhắc nộp qua Zalo tới `<số>` học sinh chưa nộp? Học sinh không có số điện thoại sẽ gửi tới số của phụ huynh đã liên kết. | Bấm "Nhắc tất cả chưa nộp" |
+| MSG-BT-32 | Nội dung Zalo | [Sổ Gia Sư] Nhắc nộp bài: học sinh `<tên>` chưa nộp bài tập "`<tiêu đề>`" của lớp "`<tên lớp>`". Hạn nộp: `<hạn nộp>`. | Tin nhắn nhắc nộp |
+| MSG-BT-33 | Toast | Đã gửi nhắc nộp qua Zalo tới `<SĐT che>` / Đã gửi nhắc nộp qua Zalo tới `<số>` học sinh. | Nhắc nộp 1 học sinh / nhắc tất cả thành công |
+| MSG-BT-34 | Toast lỗi | Không gửi được: `<tên>` và phụ huynh đã liên kết chưa có số điện thoại. / Không gửi được cho: `<tên, ...>` (chưa có số điện thoại). | Học sinh không có SĐT và không có phụ huynh đã liên kết có SĐT |
+| MSG-BT-35 | Thông tin | Bài tập chưa giao cho học sinh nào. | Bảng theo dõi nộp bài trống |
+| MSG-BT-36 | Nhãn | Chưa nộp / Đã nộp (chờ chấm) / Đã chấm / Quá hạn | Trạng thái bài làm của từng học sinh |
+| MSG-BT-37 | Lỗi | Vui lòng nhập điểm. | Chấm bài: bỏ trống điểm |
+| MSG-BT-38 | Lỗi | Điểm phải từ 0 đến 10, tối đa 1 chữ số thập phân. | Chấm bài: điểm sai |
+| MSG-BT-39 | Gợi ý | Điểm hệ thống tự tính: `<điểm>`. Bạn có thể sửa. | Chấm bài trắc nghiệm |
+| MSG-BT-40 | Toast | Đã lưu kết quả chấm bài của `<tên học sinh>` | Lưu chấm bài thành công |
+| MSG-BT-41 | Lỗi | Chỉ nhận tệp PDF, DOCX, XLSX, PPTX, JPG, PNG. | Tải lên file bài làm sai định dạng |
+| MSG-BT-42 | Lỗi | Tệp vượt quá 20 MB. | File bài làm lớn hơn 20 MB |
+| MSG-BT-43 | Lỗi | Tệp quá lớn. Bản demo chỉ tải lên được tệp tối đa 1 MB. | Tệp lớn hơn 1 MB (file đính kèm của đề, file bài làm) |
+| MSG-BT-44 | Lỗi | Không đọc được tệp. Vui lòng thử lại. | Lỗi khi đọc tệp tải lên |
+| MSG-BT-45 | Trống | Không có bài tập cần làm. / Chưa có bài tập đã nộp. / Không có bài tập quá hạn. | Bài tập của tôi / Bài tập của con: tab không có bài |
+| MSG-BT-46 | Trống | Không tìm thấy bài tập (mô tả: Bài tập không tồn tại hoặc chưa được giao cho bạn.) | Học sinh mở bài không được giao |
+| MSG-BT-47 | Lỗi | Đã quá hạn nộp bài. Bạn không làm và nộp bài được nữa. | Mở bài quá hạn chưa nộp |
+| MSG-BT-48 | Thông tin | Lớp đã kết thúc nên bạn không nộp bài được. | Mở bài chưa nộp của lớp đã kết thúc |
+| MSG-BT-49 | Lỗi | Vui lòng nhập câu trả lời. | Tự luận: bỏ trống câu trả lời |
+| MSG-BT-50 | Lỗi | Vui lòng tải lên file bài làm. | Nộp bằng file: chưa có tệp nào |
+| MSG-BT-51 | Xác nhận | Bạn còn `<số>` câu chưa làm. Sau khi nộp sẽ không sửa được. | Nộp bài trắc nghiệm (câu đầu chỉ có khi còn câu chưa làm) |
+| MSG-BT-52 | Xác nhận | Bạn đã thuộc `<x>`/`<y>` thẻ. Sau khi nộp sẽ không sửa được. | Bấm "Hoàn thành" flashcard |
+| MSG-BT-53 | Xác nhận | Bạn vẫn sửa được trước hạn nộp nếu gia sư chưa chấm. | Nộp bài tự luận / nộp file |
+| MSG-BT-54 | Toast | Đã nộp bài | Nộp bài thành công |
+| MSG-BT-55 | Toast lỗi | Đã quá hạn nộp bài. Bạn không nộp được nữa. | Bấm nộp đúng lúc vừa hết hạn |
+| MSG-BT-56 | Toast | Đã cập nhật bài nộp | Lưu bài nộp đã sửa |
+| MSG-BT-57 | Toast lỗi | Không sửa được: đã hết hạn nộp hoặc gia sư đã chấm bài. | Lưu bài sửa khi vừa hết hạn / gia sư vừa chấm |
+| MSG-BT-58 | Thông tin | Bài đã nộp, đang chờ gia sư chấm. | Kết quả: bài chưa chấm |
+| MSG-BT-59 | Thông tin | Gia sư đã chấm bài nên bạn không sửa bài nộp được nữa. / Đã hết hạn nộp nên bạn không sửa bài nộp được nữa. | Bài tự luận / nộp file đã khóa sửa |
+| MSG-BT-60 | Thông tin | Nộp lúc `<dd/mm/yyyy HH:mm>` · Đã sửa lúc `<dd/mm/yyyy HH:mm>` | Bài làm đã nộp (phần "Đã sửa lúc" chỉ có khi đã sửa) |
+| MSG-BT-61 | Thông tin | Chưa có nhận xét. | Kết quả: gia sư chưa nhận xét |
+| MSG-BT-62 | Thông tin | Đúng `<x>`/`<y>` câu · (đã chọn) · (đáp án đúng) · Không trả lời | Xem bài trắc nghiệm đã nộp / nội dung bài của gia sư |
+| MSG-BT-63 | Thông tin | Đã thuộc `<x>`/`<y>` thẻ (`<phần trăm>`%) / Thuộc `<x>`/`<y>` thẻ | Xem bài flashcard / cột Điểm |
+| MSG-BT-64 | Thông tin | Đã rời lớp | Học sinh được giao bài nhưng sau đó bị gỡ khỏi lớp |
+
+`<hạn nộp>` có dạng `Thứ 4, 30/09/2026 21:00`.
 
 ---
 
@@ -507,3 +606,42 @@ Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác
 | Nội dung đã dạy | Không | Chữ nhiều dòng, tối đa 2000 ký tự | BR-BH-03, BR-BH-02 |
 | Tài liệu | Không | 1 tệp mỗi lần, tối đa 1 MB | BR-BH-04 |
 | Nhận xét từng học sinh | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-BH-06, BR-BH-02 |
+
+### 3.14. Tạo / Sửa bài tập (`/day-hoc/bai-tap/moi`, `/day-hoc/bai-tap/:id/sua`)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Lớp | Có | Chọn trong các lớp đang dạy | BR-BT-01 (khóa khi đã có bài nộp – BR-BT-07) |
+| Buổi học | Không | Chọn buổi chưa hủy của lớp đã chọn | BR-BT-01, BR-CHUNG-05 |
+| Tiêu đề | Có | Chữ, tối đa 150 ký tự | BR-BT-02 |
+| Loại bài | Có | Chọn: Trắc nghiệm / Tự luận / Flashcard / Nộp bằng file (mặc định Trắc nghiệm) | BR-BT-01 |
+| Mô tả | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-BT-02, BR-CHUNG-05 |
+| Hạn nộp | Có | Ngày + giờ | Sau thời điểm hiện tại – BR-BT-02 |
+| File đính kèm | Không | Nhiều tệp, mỗi tệp tối đa 1 MB | BR-BT-02 |
+| Câu hỏi (Trắc nghiệm) | Có (≥ 1 câu) | Chữ nhiều dòng, tối đa 500 ký tự | BR-BT-03 |
+| Đáp án (Trắc nghiệm) | Có (2-4 đáp án / câu) | Chữ, tối đa 200 ký tự | BR-BT-03 |
+| Đáp án đúng (Trắc nghiệm) | Có (đúng 1 / câu) | Chọn nút tròn | BR-BT-03 |
+| Đề bài (Tự luận) | Có | Chữ nhiều dòng, tối đa 3000 ký tự | BR-BT-03 |
+| Thẻ (Flashcard) | Có (≥ 1 thẻ) | Mặt trước + Mặt sau, mỗi mặt tối đa 200 ký tự | BR-BT-03 |
+| Hướng dẫn nộp bài (Nộp bằng file) | Có | Chữ nhiều dòng, tối đa 3000 ký tự | BR-BT-03 |
+| Giao cho | Có | Chọn: Cả lớp / Chọn học sinh (mặc định Cả lớp) | BR-BT-04 |
+| Học sinh được giao | Có (khi Chọn học sinh, ≥ 1) | Ô đánh dấu các học sinh đang trong lớp | BR-BT-04 |
+
+Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp – BR-BT-07.
+
+### 3.15. Làm bài tập (`/hoc-tap/bai-tap/:id`)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Đáp án từng câu (Trắc nghiệm) | Không (câu bỏ trống tính sai) | Chọn 1 đáp án | BR-BT-13, BR-BT-15 |
+| Đánh dấu từng thẻ (Flashcard) | Không (không đánh dấu = chưa thuộc) | Chọn: Đã thuộc / Chưa thuộc | BR-BT-15 |
+| Câu trả lời (Tự luận) | Có | Chữ nhiều dòng, tối đa 5000 ký tự | BR-BT-15 |
+| File đính kèm (Tự luận) | Không | PDF, DOCX, XLSX, PPTX, JPG, PNG; tối đa 20 MB (bản demo 1 MB) mỗi tệp | BR-BT-16 |
+| File bài làm (Nộp bằng file) | Có (≥ 1 tệp) | PDF, DOCX, XLSX, PPTX, JPG, PNG; tối đa 20 MB (bản demo 1 MB) mỗi tệp | BR-BT-16 |
+
+### 3.16. Chấm bài (hộp thoại)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Điểm | Có (Trắc nghiệm, Tự luận, Nộp bằng file); không có (Flashcard) | Số 0-10, tối đa 1 chữ số thập phân (vd 8 hoặc 8.5); trắc nghiệm điền sẵn điểm tự tính | BR-BT-12, BR-BT-13 |
+| Nhận xét | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-BT-12, BR-CHUNG-05 |

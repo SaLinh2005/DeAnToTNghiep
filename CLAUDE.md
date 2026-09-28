@@ -31,9 +31,11 @@ src/utils/format.js         formatDate, todayISO, normalizeText, formatMoney, fo
 src/utils/classes.js        Kiểm tra lịch cố định, trùng lịch, trạng thái học sinh trong lớp
 src/utils/inviteLinks.js    Link liên kết: tạo mã, tạo link (1 lần), kiểm tra link, xác nhận link, nội dung tin nhắn
 src/utils/zalo.js           createZaloMessage, phoneSuggestionsForProfiles (gợi ý SĐT HS/PH)
-src/utils/dates.js          Ngày 'YYYY-MM-DD': addDays, startOfWeek, monthRange, formatDayDate...
+src/utils/dates.js          Ngày 'YYYY-MM-DD': addDays, startOfWeek, monthRange, formatDayDate...; ngày giờ 'YYYY-MM-DDTHH:mm': nowLocal, formatDateTime
 src/utils/sessions.js       Buổi học: suy ra buổi theo lịch, dời/hủy/bù, điểm danh, nhận xét, tài liệu, nội dung Zalo
 src/utils/download.js       downloadText (tải tệp .txt về máy)
+src/utils/assignments.js    Bài tập (GĐ5d): trạng thái, hạn nộp, kiểm tra form, tự chấm trắc nghiệm, nộp bài, SĐT nhắc nộp, nội dung Zalo
+src/utils/files.js          Tệp tải lên của bài tập: kiểm tra định dạng / dung lượng, đọc thành dataUrl
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
@@ -41,7 +43,7 @@ src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState
                             FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton, ZaloSendModal
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -58,9 +60,10 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - UC6 (6.1 Xem lịch dạy, 6.2 Dời buổi, 6.3 Hủy lịch, 6.4 Thêm buổi học) – CHƯA CÓ TÊN UC
 - UC7 (7.1 Xem chi tiết buổi, 7.2 Cập nhật nội dung buổi, 7.3 Đăng tài liệu, 7.4 Xóa tài liệu) – CHƯA CÓ TÊN UC
 - UC8 (8.1 Điểm danh, 8.2 Cập nhật điểm danh) – CHƯA CÓ TÊN UC
-- UC9 (9.1 Tạo, 9.2 Đề xuất bằng AI, 9.3 Xem danh sách, 9.4 Cập nhật, 9.5 Xóa, 9.6 Giao, 9.7 Theo dõi nộp, 9.8 Chấm và nhận xét bài tập) – CHƯA CÓ TÊN UC
+- UC9 Quản lý bài tập (9.1 Tạo, 9.2 Đề xuất bằng AI, 9.3 Xem danh sách, 9.4 Cập nhật, 9.5 Xóa, 9.6 Giao, 9.7 Theo dõi nộp, 9.8 Chấm và nhận xét bài tập)
+- UC10 Làm bài tập (học sinh làm, nộp, sửa bài nộp, xem kết quả; phụ huynh xem bài tập của con)
 - UC16 Gửi thông báo qua Zalo
-- UC10–UC15, UC17: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
+- UC11–UC15, UC17: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
 
 ## Actor
 
@@ -126,13 +129,30 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - HS/PH chỉ thấy điểm danh và nhận xét của CHÍNH học sinh đó.
 - Nhận xét theo buổi và tổng kết theo giai đoạn; gửi qua Zalo hoặc tải về máy.
 
-## Bài tập
+## Bài tập (UC9 Quản lý bài tập, UC10 Làm bài tập)
 
-- Gia sư: tạo, sửa, xóa, giao cả lớp hoặc từng học sinh, theo dõi nộp bài, nhắc nộp, chấm (0–10), nhận xét. Danh sách mặc định bài còn hạn, lọc xem bài hết hạn.
-- 4 dạng, mỗi dạng có giao diện tạo và làm riêng: Trắc nghiệm, Tự luận, Flashcard, Nộp bài bằng file.
-- Nút tải đề chỉ hiện khi bài có file đính kèm.
-- Bài đã có bài nộp không được xóa; bài làm đã nộp không sửa được.
-- AI đề xuất (mô phỏng): dựa trên kết quả, lịch sử, chủ đề, mức độ. Luồng: yêu cầu → xem đề xuất → chỉnh sửa → Lưu/Giao hoặc Bỏ qua. AI KHÔNG tự giao bài.
+- Gia sư: tạo, sửa, xóa, giao cả lớp hoặc từng học sinh, theo dõi nộp bài, nhắc nộp, chấm (0–10), nhận xét.
+  Danh sách mặc định bài còn hạn; lọc Còn hạn / Hết hạn / Nháp, theo lớp, theo loại bài.
+- 4 loại, mỗi loại có giao diện tạo và làm riêng:
+  + Trắc nghiệm: nhiều câu, mỗi câu 2-4 đáp án, đúng 1 đáp án đúng. Hệ thống tự chấm: số câu đúng / tổng câu × 10
+    (làm tròn 1 chữ số thập phân). Gia sư sửa được điểm và nhận xét.
+  + Tự luận: đề bài dạng chữ (+ file nếu cần). Học sinh gõ câu trả lời (+ file nếu muốn). Gia sư chấm 0-10 và nhận xét.
+  + Flashcard: bộ thẻ mặt trước/mặt sau. Học sinh lật thẻ, tự đánh dấu Đã thuộc/Chưa thuộc, bấm Hoàn thành.
+    Không chấm điểm, ghi nhận tỷ lệ thẻ đã thuộc. Gia sư có thể nhận xét.
+  + Nộp bằng file: đề có hướng dẫn (+ file đính kèm). Học sinh tải lên file bài làm (PDF, DOCX, XLSX, PPTX, JPG, PNG,
+    tối đa 20 MB; bản demo lưu trong trình duyệt nên tối đa 1 MB như tài liệu GĐ5c). Gia sư chấm 0-10 và nhận xét.
+- Bài tập thuộc 1 lớp; gắn buổi học là tùy chọn. Giao cho cả lớp (các học sinh đang trong lớp LÚC GIAO) hoặc chọn từng học sinh.
+- Trạng thái bài: Nháp / Đã giao. Học sinh chỉ thấy bài đã giao cho mình. Hạn nộp bắt buộc (sau thời điểm hiện tại). Quá hạn không nộp được.
+- Trạng thái của từng học sinh: Chưa nộp / Đã nộp (chờ chấm) / Đã chấm / Quá hạn.
+  Trắc nghiệm và Flashcard được hệ thống ghi nhận kết quả ngay khi nộp nên chuyển thẳng sang Đã chấm.
+- Sửa bài đã nộp: Trắc nghiệm, Flashcard nộp 1 lần, không sửa được. Tự luận, Nộp file được sửa khi CHƯA ĐẾN HẠN NỘP
+  VÀ GIA SƯ CHƯA CHẤM (ghi đè bài cũ, hiện "Đã sửa lúc ...").
+- Bài đã có bài nộp: không xóa được; chỉ sửa được Tiêu đề, Mô tả, Hạn nộp. Chưa ai nộp thì sửa và xóa thoải mái.
+- Nút tải file đính kèm của đề chỉ hiện khi bài có file đính kèm.
+- Nộp xong học sinh thấy điểm; trắc nghiệm thấy đáp án đúng và đáp án đã chọn.
+- Nhắc nộp qua Zalo (mô phỏng): gửi tới SĐT học sinh, không có thì SĐT phụ huynh đã liên kết, không có SĐT nào thì báo lỗi.
+- Phụ huynh chỉ xem (bộ chọn con). Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem (gia sư vẫn chấm được bài đã nộp).
+- AI đề xuất (mô phỏng, GĐ5e): dựa trên kết quả, lịch sử, chủ đề, mức độ. Luồng: yêu cầu → xem đề xuất → chỉnh sửa → Lưu/Giao hoặc Bỏ qua. AI KHÔNG tự giao bài.
 
 ## Học phí
 
@@ -173,7 +193,7 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ5a: Admin quản lý tài khoản (UC3): danh sách, tìm kiếm, lọc, phân trang, chi tiết, khóa/mở khóa.
 - [x] GĐ5b: Lớp học (UC4), hồ sơ học sinh (UC5), liên kết bằng link (UC2). Bảng inviteLinks thay invitations, zaloMessages, bỏ type lớp và confirmed của classMembers.
 - [x] GĐ5c: Lịch dạy (UC6), buổi học (UC7), điểm danh (UC8), nhận xét buổi; Lớp tôi học, Lịch học, Lịch học của con, Quá trình học tập. Bảng sessions, attendance, sessionComments, sessionDocuments (DATA_VERSION 5).
-- [ ] GĐ5d: Bài tập 4 dạng, làm bài, chấm.
+- [x] GĐ5d: Bài tập 4 loại (UC9, UC10): tạo/sửa/xóa/giao, nháp, theo dõi nộp, nhắc nộp Zalo, chấm; học sinh làm/nộp/sửa bài nộp; phụ huynh xem. Bảng assignments, submissions (DATA_VERSION 6).
 - [ ] GĐ5e: AI đề xuất bài tập.
 - [ ] GĐ5f: Học phí.
 - [ ] GĐ5g: Nhận xét giai đoạn, Gửi Zalo.

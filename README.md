@@ -76,3 +76,12 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - `giabao2011` → **Lớp tôi học**, **Lịch học** (chỉ thấy điểm danh / nhận xét của mình).
    - `thuha.pham` → **Lịch học của con**, **Quá trình học tập** (bộ chọn 2 con: Khang, Vy).
    - `minh.tran` → lớp IELTS có **Link học online** (nút "Vào học online" ở phía học sinh `nam.le`).
+
+9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại vì DATA_VERSION đã tăng lên 6.
+   - `lan.nguyen` → **Bài tập**: tab Còn hạn / Hết hạn / Nháp, lọc theo lớp, loại bài. Bài "Trình bày lời giải bài toán chuyển động" (hết hạn) có Khang chờ chấm → **Chấm bài**; Đăng quá hạn.
+   - Bài "Trắc nghiệm hệ phương trình" → **Nhắc nộp**: Khang gửi SĐT của Khang; Đăng không có SĐT, không có phụ huynh liên kết → báo lỗi. Bài đã có bài nộp: không xóa được, chỉ sửa Tiêu đề / Mô tả / Hạn nộp.
+   - Bài nháp "Kiểm tra 15 phút" → **Sửa** → **Giao bài** → hộp Gửi qua Zalo hiện ra.
+   - `nam.le` → **Bài tập của tôi**: bài tự luận "Viết mở bài Writing Task 2" đã nộp, còn hạn, chưa chấm → **Sửa bài nộp**.
+   - `thuvy` → làm Flashcard (lật thẻ, Đã thuộc / Chưa thuộc, Hoàn thành) và bài tự luận. `minhkhang` → làm Trắc nghiệm (nộp xong thấy điểm và đáp án đúng).
+   - `ngocna2013` → bài **Nộp bằng file** có nút tải đề; tải lên PDF / DOCX / XLSX / PPTX / JPG / PNG (bản demo tối đa 1 MB).
+   - `thuha.pham` → **Bài tập của con** (chỉ xem, có điểm và nhận xét).

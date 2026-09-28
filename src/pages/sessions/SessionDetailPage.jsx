@@ -2,6 +2,7 @@
 // UC7: xem chi tiết buổi, ghi nội dung đã dạy, đăng / xóa tài liệu
 // UC8: điểm danh, cập nhật điểm danh
 // UC6: dời buổi, hủy buổi
+// UC9: bài tập gắn buổi (dùng chung danh sách bài tập, lọc theo buổi)
 // Quy tắc sửa:
 //   - Lớp đã kết thúc hoặc buổi đã hủy: chỉ xem
 //   - Điểm danh, nội dung đã dạy, nhận xét: chỉ khi đã tới ngày học (ngày học <= hôm nay)
@@ -30,6 +31,7 @@ import SessionComments from './SessionComments'
 import SessionDocuments from './SessionDocuments'
 import SessionTimeModal from './SessionTimeModal'
 import CancelSessionModal from './CancelSessionModal'
+import ClassAssignmentsTab from '../assignments/ClassAssignmentsTab'
 
 // Ô "Nội dung đã dạy"
 function ContentEditor({ session, editable }) {
@@ -164,7 +166,7 @@ export default function SessionDetailPage() {
             <SessionComments key={session.id} session={session} classItem={classItem} editable={canRecord} />
           </Card>
           <Card title="Bài tập gắn buổi" className="lg:col-span-2">
-            <p className="text-sm text-slate-500">Sẽ làm ở giai đoạn 5d.</p>
+            <ClassAssignmentsTab classItem={classItem} session={session} />
           </Card>
         </div>
       )}

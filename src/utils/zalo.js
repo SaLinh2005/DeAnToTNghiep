@@ -4,7 +4,8 @@
 
 // Tạo bản ghi tin nhắn Zalo đã gửi (lưu vào bảng zaloMessages)
 //   toPhone: SĐT người nhận; toName: tên người nhận nếu biết (có thể null)
-//   type: 'class_link' | 'profile_link' | 'parent_link' | ... (bổ sung ở GĐ5g)
+//   type: 'class_link' | 'profile_link' | 'parent_link' | 'session_cancelled' | 'session_comment' | ...
+//         | 'assignment' (giao bài tập) | 'assignment_reminder' (nhắc nộp bài) – GĐ5d
 export function createZaloMessage({ tutorId, toPhone, toName = null, type, content }) {
   return {
     id: `z${Date.now()}`,
