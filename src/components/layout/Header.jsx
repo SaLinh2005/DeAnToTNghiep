@@ -55,7 +55,7 @@ export default function Header({ onOpenMenu }) {
   const initial = currentUser.fullName.trim().split(' ').pop().charAt(0).toUpperCase()
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:px-8">
+    <header className="print-hide sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:px-8">
       <button className="rounded-md p-2 hover:bg-slate-100 lg:hidden" onClick={onOpenMenu} aria-label="Mở menu">
         <Menu size={20} />
       </button>

@@ -25,3 +25,19 @@ body {
   background-color: var(--color-paper);
   color: var(--color-ink);
 }
+
+/* ----- In ấn (GĐ5g – Tải nhận xét): chỉ in phiếu nhận xét, ẩn menu và header ----- */
+@media print {
+  .print-hide {
+    display: none !important;
+  }
+  /* Bỏ khung cuộn cố định chiều cao để in được nhiều trang */
+  .print-reset {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body {
+    background: white;
+  }
+}

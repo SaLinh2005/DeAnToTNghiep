@@ -4,18 +4,19 @@
 //   type 'class'   -> cần classItem  (Link tham gia lớp – trang chi tiết lớp)
 //   type 'profile' -> cần profile    (Link liên kết tài khoản của hồ sơ)
 //   type 'parent'  -> cần profile    (Link cho phụ huynh – trang chi tiết hồ sơ)
-// zaloSuggestions: gợi ý SĐT cho hộp thoại Gửi qua Zalo.
+// Gửi qua Zalo (GĐ5g): hộp thoại dùng chung, mẫu "Link liên kết"; link lớp nhập SĐT học sinh mới,
+// link hồ sơ / phụ huynh chọn học sinh / phụ huynh của hồ sơ hoặc nhập SĐT khác.
 import { useState } from 'react'
 import { Send, Link2 } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
-import { getActiveLink, createLink, linkUrl, buildLinkMessage, LINK_ZALO_TYPE } from '../../utils/inviteLinks'
+import { getActiveLink, createLink, linkUrl } from '../../utils/inviteLinks'
 import Button from '../../components/common/Button'
 import CopyButton from '../../components/common/CopyButton'
 import ZaloSendModal from '../../components/common/ZaloSendModal'
 
-export default function InviteLinkBox({ type, classItem = null, profile = null, zaloSuggestions = [] }) {
+export default function InviteLinkBox({ type, classItem = null, profile = null }) {
   const { db, setDb } = useData()
   const { currentUser } = useAuth()
   const { showToast } = useToast()
@@ -24,6 +25,12 @@ export default function InviteLinkBox({ type, classItem = null, profile = null, 
   const targetId = type === 'class' ? classItem.id : profile.id
   const link = getActiveLink(db, type, targetId)
   const url = link ? linkUrl(link.code) : ''
+  // Lớp của hồ sơ (để ghi vào lịch sử gửi): lớp đang học đầu tiên với gia sư này
+  const profileClass =
+    profile &&
+    db.classes.find(
+      (c) => c.tutorId === currentUser.id && db.classMembers.some((m) => m.classId === c.id && m.studentId === profile.id && m.status === 'active')
+    )
 
   // Chỉ dùng khi lớp / hồ sơ chưa có link (dữ liệu cũ): tạo link 1 lần, sau đó dùng mãi
   function handleCreate() {
@@ -68,20 +75,15 @@ export default function InviteLinkBox({ type, classItem = null, profile = null, 
 
       {zaloOpen && (
         <ZaloSendModal
-          type={LINK_ZALO_TYPE[type]}
-          content={buildLinkMessage({ type, tutorName: currentUser.fullName, classItem, profile, url })}
-          suggestions={zaloSuggestions}
+          template="link"
+          classItem={type === 'class' ? classItem : profileClass || null}
+          target={{ linkType: type }}
+          profileIds={type === 'class' ? [] : [profile.id]}
+          allowManual
+          manualProfile={profile}
           onClose={() => setZaloOpen(false)}
         />
       )}
     </div>
   )
-}
-
-// Gợi ý SĐT gửi Zalo từ hồ sơ học sinh: SĐT học sinh và SĐT phụ huynh (nếu có)
-export function suggestionsFromProfile(profile) {
-  return [
-    { label: 'Học sinh', name: profile.fullName, phone: profile.phone },
-    { label: 'Phụ huynh', name: profile.parentName, phone: profile.parentPhone },
-  ]
 }

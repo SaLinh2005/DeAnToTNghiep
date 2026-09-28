@@ -23,7 +23,8 @@ import EmptyState from '../../components/common/EmptyState'
 import InfoRow from '../../components/common/InfoRow'
 import Select from '../../components/common/Select'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
-import { FeeStatusBadge, useFeeReminder } from './FeeParts'
+import { FeeStatusBadge } from './FeeParts'
+import ZaloSendModal from '../../components/common/ZaloSendModal'
 import FeeMonthBreakdown from './FeeMonthBreakdown'
 import { CustomFeeModal, AdjustmentModal, PaymentModal } from './FeeModals'
 
@@ -34,9 +35,8 @@ export default function StudentFeeDetailPage() {
   const { db, setDb } = useData()
   const { currentUser } = useAuth()
   const { showToast } = useToast()
-  const sendReminders = useFeeReminder()
 
-  const [modal, setModal] = useState(null) // 'customFee' | 'adjust' | 'payment' | null
+  const [modal, setModal] = useState(null) // 'customFee' | 'adjust' | 'payment' | 'zalo' | null
   const [confirm, setConfirm] = useState(null) // { type: 'close' | 'reopen' | 'deletePayment' | 'deleteAdjustment', item }
   const [busy, setBusy] = useState(false)
 
@@ -90,11 +90,6 @@ export default function StudentFeeDetailPage() {
     setConfirm(null)
   }
 
-  async function handleRemind() {
-    setBusy(true)
-    await sendReminders([{ classItem, profile, fee }])
-    setBusy(false)
-  }
 
   // Câu hỏi trong hộp xác nhận
   let confirmMessage = ''
@@ -247,7 +242,7 @@ export default function StudentFeeDetailPage() {
                 <Button onClick={() => setModal('payment')}>
                   <Wallet size={16} /> Ghi nhận thanh toán
                 </Button>
-                <Button variant="secondary" onClick={handleRemind} loading={busy && !confirm}>
+                <Button variant="secondary" onClick={() => setModal('zalo')}>
                   <BellRing size={16} /> Nhắc học phí qua Zalo
                 </Button>
               </>
@@ -266,6 +261,9 @@ export default function StudentFeeDetailPage() {
 
       {modal === 'customFee' && <CustomFeeModal classItem={classItem} member={member} profile={profile} onClose={() => setModal(null)} />}
       {modal === 'adjust' && <AdjustmentModal classItem={classItem} member={member} month={month} fee={fee} onClose={() => setModal(null)} />}
+      {modal === 'zalo' && (
+        <ZaloSendModal template="fee_reminder" classItem={classItem} target={{ month }} profileIds={[profile.id]} onClose={() => setModal(null)} />
+      )}
       {modal === 'payment' && <PaymentModal classItem={classItem} member={member} month={month} fee={fee} onClose={() => setModal(null)} />}
 
       <ConfirmDialog

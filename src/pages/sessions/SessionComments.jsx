@@ -1,18 +1,20 @@
-// Nhận xét theo buổi cho từng học sinh. Gửi qua Zalo hoặc tải về máy (.txt).
-// editable = false -> chỉ xem.
+// Nhận xét theo buổi cho từng học sinh (UC13 – 13.1, 13.3). Gửi qua Zalo hoặc tải về máy (.txt).
+// editable = false -> chỉ xem. KHÔNG có chức năng xóa nhận xét: nhận xét đã lưu chỉ sửa được, không để trống.
+// Nhận xét đã sửa hiện "Đã sửa lúc <giờ>".
 import { useState } from 'react'
 import { Send, Download } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
 import { downloadText } from '../../utils/download'
-import { phoneSuggestionsForProfiles } from '../../utils/zalo'
+import { formatStamp, isEdited } from '../../utils/comments'
 import {
-  getSessionStudents, getComment, saveComments, buildCommentMessage, formatSessionTime, COMMENT_MAX,
+  getSessionStudents, getComment, saveComments, formatSessionTime, COMMENT_MAX,
 } from '../../utils/sessions'
 import Button from '../../components/common/Button'
 import TextArea from '../../components/common/TextArea'
 import ZaloSendModal from '../../components/common/ZaloSendModal'
+import Alert from '../../components/common/Alert'
 
 export default function SessionComments({ session, classItem, editable }) {
   const { db, setDb } = useData()
@@ -27,6 +29,7 @@ export default function SessionComments({ session, classItem, editable }) {
   })
   const [saving, setSaving] = useState(false)
   const [zaloProfile, setZaloProfile] = useState(null)
+  const [error, setError] = useState('')
 
   if (students.length === 0) return <p className="text-sm text-slate-500">Lớp chưa có học sinh.</p>
 
@@ -34,6 +37,13 @@ export default function SessionComments({ session, classItem, editable }) {
   const savedComments = students.map((p) => ({ profile: p, comment: saved(p) })).filter((x) => x.comment)
 
   async function handleSave() {
+    // Không có chức năng xóa nhận xét: nhận xét đã lưu không được để trống
+    const cleared = students.filter((p) => saved(p) && !contentMap[p.id].trim())
+    if (cleared.length > 0) {
+      setError(`Không xóa được nhận xét đã lưu (${cleared.map((p) => p.fullName).join(', ')}). Hãy sửa nội dung thay vì để trống.`)
+      return
+    }
+    setError('')
     setSaving(true)
     await wait(400)
     setDb(saveComments(db, session, contentMap).db)
@@ -61,6 +71,7 @@ export default function SessionComments({ session, classItem, editable }) {
           <li key={profile.id}>
             <span className="font-medium">{profile.fullName}: </span>
             {comment.content}
+            {isEdited(comment) && <span className="ml-1 text-xs text-slate-400">(Đã sửa lúc {formatStamp(comment.updatedAt)})</span>}
           </li>
         ))}
       </ul>
@@ -92,10 +103,14 @@ export default function SessionComments({ session, classItem, editable }) {
                 onChange={(e) => setContentMap({ ...contentMap, [profile.id]: e.target.value })}
                 placeholder="Nhận xét về buổi học của học sinh..."
               />
+              {comment && isEdited(comment) && (
+                <p className="mt-1 text-xs text-slate-500">Đã sửa lúc {formatStamp(comment.updatedAt)}</p>
+              )}
             </li>
           )
         })}
       </ul>
+      {error && <Alert type="error">{error}</Alert>}
       <div className="flex flex-wrap justify-end gap-2">
         {savedComments.length > 0 && (
           <Button variant="secondary" onClick={handleDownload}>
@@ -107,9 +122,10 @@ export default function SessionComments({ session, classItem, editable }) {
 
       {zaloProfile && (
         <ZaloSendModal
-          type="session_comment"
-          content={buildCommentMessage(classItem, session, zaloProfile, saved(zaloProfile).content)}
-          suggestions={phoneSuggestionsForProfiles(db, [zaloProfile])}
+          template="comment"
+          classItem={classItem}
+          target={{ kind: 'session', comment: saved(zaloProfile), session }}
+          profileIds={[zaloProfile.id]}
           onClose={() => setZaloProfile(null)}
         />
       )}

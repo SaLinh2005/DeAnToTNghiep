@@ -10,10 +10,10 @@
 // =====================================================================
 
 import { todayISO } from '../utils/format'
-import { addDays, weekDayOf } from '../utils/dates'
+import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 8
+export const DATA_VERSION = 9
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -193,11 +193,8 @@ const inviteLinks = [
 ]
 
 // ---------------------------------------------------------------------
-// 7. TIN NHẮN ZALO ĐÃ GỬI (mô phỏng, một chiều) – dùng tiếp ở GĐ5g
-// - toPhone: SĐT người nhận (gia sư nhập); toName: tên người nhận nếu biết (có thể null)
-// - type: 'class_link' | 'profile_link' | 'parent_link' | các loại khác bổ sung ở giai đoạn sau
+// 7. TIN NHẮN ZALO ĐÃ GỬI: khai báo ở mục 16 (cuối file) vì nội dung cần dữ liệu bài tập
 // ---------------------------------------------------------------------
-const zaloMessages = []
 
 // ---------------------------------------------------------------------
 // 8. BUỔI HỌC (chỉ lưu buổi CÓ THAY ĐỔI; buổi theo lịch cố định được tự suy ra – xem utils/sessions.js)
@@ -311,16 +308,17 @@ for (let date = '2026-06-01'; date <= '2026-08-15'; date = addDays(date, 1)) {
 }
 
 // ---------------------------------------------------------------------
-// 10. NHẬN XÉT THEO BUỔI (mỗi học sinh 1 nhận xét / buổi)
+// 10. NHẬN XÉT THEO BUỔI (mỗi học sinh 1 nhận xét / buổi). createdAt / updatedAt: 'YYYY-MM-DDTHH:mm'
+//     updatedAt khác createdAt = đã sửa (hiện "Đã sửa lúc ..."). Không có chức năng xóa nhận xét.
 // ---------------------------------------------------------------------
 const sessionComments = [
-  { id: 'n1', sessionId: 's9', studentId: 'p1', content: 'Làm đề tốt, 8/10 câu đúng. Cần trình bày lời giải gọn hơn.', createdAt: '2026-09-24', updatedAt: '2026-09-24' },
-  { id: 'n2', sessionId: 's9', studentId: 'p2', content: 'Vắng không phép, cần tự làm lại đề luyện tập và nộp vào buổi sau.', createdAt: '2026-09-24', updatedAt: '2026-09-24' },
-  { id: 'n3', sessionId: 's9', studentId: 'p3', content: 'Tiến bộ ở dạng toán chuyển động, còn nhầm dấu khi chuyển vế.', createdAt: '2026-09-24', updatedAt: '2026-09-24' },
-  { id: 'n4', sessionId: 's8', studentId: 'p1', content: 'Hiểu bài nhanh, chủ động hỏi bài.', createdAt: '2026-09-22', updatedAt: '2026-09-22' },
-  { id: 'n5', sessionId: 's12', studentId: 'p4', content: 'Na làm bài cẩn thận, cần luyện thêm tính nhẩm.', createdAt: '2026-09-12', updatedAt: '2026-09-12' },
-  { id: 'n6', sessionId: 's19', studentId: 'p5', content: 'Bài viết có ý tốt, cần đa dạng cấu trúc câu hơn.', createdAt: '2026-09-23', updatedAt: '2026-09-23' },
-  { id: 'n7', sessionId: 's19', studentId: 'p6', content: 'Cần luyện thêm cách viết mở bài cho Task 2.', createdAt: '2026-09-23', updatedAt: '2026-09-23' },
+  { id: 'n1', sessionId: 's9', studentId: 'p1', content: 'Làm đề tốt, 8/10 câu đúng. Cần trình bày lời giải gọn hơn.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-24T20:30' },
+  { id: 'n2', sessionId: 's9', studentId: 'p2', content: 'Vắng không phép, cần tự làm lại đề luyện tập và nộp vào buổi sau.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-24T20:30' },
+  { id: 'n3', sessionId: 's9', studentId: 'p3', content: 'Tiến bộ ở dạng toán chuyển động, còn nhầm dấu khi chuyển vế.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-25T08:15' },
+  { id: 'n4', sessionId: 's8', studentId: 'p1', content: 'Hiểu bài nhanh, chủ động hỏi bài.', createdAt: '2026-09-22T20:30', updatedAt: '2026-09-22T20:30' },
+  { id: 'n5', sessionId: 's12', studentId: 'p4', content: 'Na làm bài cẩn thận, cần luyện thêm tính nhẩm.', createdAt: '2026-09-12T20:30', updatedAt: '2026-09-12T20:30' },
+  { id: 'n6', sessionId: 's19', studentId: 'p5', content: 'Bài viết có ý tốt, cần đa dạng cấu trúc câu hơn.', createdAt: '2026-09-23T20:30', updatedAt: '2026-09-23T20:30' },
+  { id: 'n7', sessionId: 's19', studentId: 'p6', content: 'Cần luyện thêm cách viết mở bài cho Task 2.', createdAt: '2026-09-23T20:30', updatedAt: '2026-09-23T20:30' },
 ]
 
 // ---------------------------------------------------------------------
@@ -515,6 +513,93 @@ const payments = [
   { id: 'pm3', classId: 'c5', studentId: 'p1', month: '2026-07', amount: 500000, paidAt: '2026-08-03', method: 'transfer', note: 'Đóng trước một phần', createdAt: '2026-08-03' },
 ]
 
+// ---------------------------------------------------------------------
+// 15. NHẬN XÉT GIAI ĐOẠN (GĐ5g – UC13). createdAt / updatedAt: 'YYYY-MM-DDTHH:mm'
+// ---------------------------------------------------------------------
+const periodComments = [
+  {
+    id: 'pc1', tutorId: 'u2', classId: 'c1', studentId: 'p1', fromDate: '2026-09-01', toDate: '2026-09-26',
+    content: 'Bảo tiến bộ rõ ở chương hệ phương trình, làm bài cẩn thận và nộp bài đúng hạn.',
+    strengths: 'Nắm chắc phương pháp thế và phương pháp cộng đại số; chủ động hỏi bài.',
+    improvements: 'Trình bày lời giải còn dài, cần ghi rõ điều kiện của ẩn khi kết luận.',
+    createdAt: '2026-09-26T21:00', updatedAt: '2026-09-27T08:30', // đã sửa
+  },
+  {
+    id: 'pc2', tutorId: 'u2', classId: 'c1', studentId: 'p3', fromDate: '2026-09-03', toDate: '2026-09-26',
+    content: 'Đăng đi học chưa đều (2 buổi vắng không phép) nên còn hổng phần giải bài toán bằng cách lập hệ phương trình.',
+    strengths: 'Hiểu bài nhanh khi được giảng lại, tiến bộ ở dạng toán chuyển động.',
+    improvements: 'Đi học đều hơn, làm đủ bài tập về nhà.',
+    createdAt: '2026-09-26T21:10', updatedAt: '2026-09-26T21:10',
+  },
+  {
+    id: 'pc3', tutorId: 'u2', classId: 'c2', studentId: 'p4', fromDate: '2026-09-01', toDate: '2026-09-20',
+    content: 'Na học đều (1 buổi vắng có phép), nắm vững tập hợp và thứ tự thực hiện phép tính.',
+    strengths: 'Cẩn thận, chữ viết rõ ràng, nộp bài đầy đủ.', improvements: 'Luyện thêm tính nhẩm để làm bài nhanh hơn.',
+    createdAt: '2026-09-20T10:00', updatedAt: '2026-09-20T10:00',
+  },
+  {
+    id: 'pc4', tutorId: 'u3', classId: 'c3', studentId: 'p5', fromDate: '2026-09-07', toDate: '2026-09-26',
+    content: 'Anh Nam theo kịp tiến độ lớp, kỹ năng Reading và Writing Task 1 tiến bộ rõ.',
+    strengths: 'Từ vựng chủ đề Education tốt.', improvements: 'Speaking Part 1 còn ngập ngừng, cần luyện nói mỗi ngày.',
+    createdAt: '2026-09-26T22:00', updatedAt: '2026-09-26T22:00',
+  },
+  {
+    id: 'pc5', tutorId: 'u4', classId: 'c4', studentId: 'p8', fromDate: '2026-09-06', toDate: '2026-09-26',
+    content: 'Thư học chăm, nắm được thành phần nguyên tử và cấu hình electron cơ bản.',
+    strengths: 'Đi học đầy đủ, làm bài chính xác.', improvements: null,
+    createdAt: '2026-09-26T16:00', updatedAt: '2026-09-26T16:00',
+  },
+]
+
+// ---------------------------------------------------------------------
+// 16. TIN NHẮN ZALO ĐÃ GỬI (GĐ5g – UC16, mô phỏng một chiều) – lịch sử gửi mẫu
+// { id, tutorId, classId, template, toName, toPhone, recipientType: 'student' | 'parent', content, sentAt }
+// template: 'schedule' | 'assignment' | 'assignment_reminder' | 'fee_reminder' | 'comment' | 'link'
+// ---------------------------------------------------------------------
+// Hạn nộp dạng 'Thứ 4, 30/09/2026 21:00' (giống giao diện)
+function dueText(dueAt) {
+  return `${formatDayDate(dueAt.slice(0, 10))} ${dueAt.slice(11)}`
+}
+const as1 = assignments.find((a) => a.id === 'as1')
+const as8 = assignments.find((a) => a.id === 'as8')
+const zaloMessages = [
+  {
+    id: 'z1', tutorId: 'u2', classId: 'c5', template: 'fee_reminder', toName: 'Trần Văn Minh', toPhone: '0935222333', recipientType: 'parent',
+    content: '[Sổ Gia Sư] Kính gửi phụ huynh em Trần Gia Bảo, học phí tháng 07/2026 lớp "Toán 8 - Hè 2026" của em Trần Gia Bảo: phải thu 1.040.000đ, đã đóng 500.000đ, còn nợ 540.000đ. Vui lòng thanh toán trực tiếp cho gia sư.',
+    sentAt: '2026-08-20T09:00',
+  },
+  {
+    id: 'z2', tutorId: 'u2', classId: 'c1', template: 'comment', toName: 'Trần Văn Minh', toPhone: '0935222333', recipientType: 'parent',
+    content: '[Sổ Gia Sư] Kính gửi phụ huynh em Trần Gia Bảo, nhận xét buổi học Thứ 5, 24/09/2026 · 18:00-19:30 lớp "Toán 9 - Ôn thi vào 10" của em Trần Gia Bảo: Làm đề tốt, 8/10 câu đúng. Cần trình bày lời giải gọn hơn.',
+    sentAt: '2026-09-24T21:00',
+  },
+  {
+    id: 'z3', tutorId: 'u2', classId: 'c1', template: 'assignment', toName: 'Phạm Minh Khang', toPhone: '0978333444', recipientType: 'student',
+    content: `[Sổ Gia Sư] Chào Phạm Minh Khang, lớp "Toán 9 - Ôn thi vào 10" có bài tập mới "${as1.title}" (Trắc nghiệm), hạn nộp ${dueText(as1.dueAt)}. Vào mục "Bài tập của tôi" trên Sổ Gia Sư để làm bài.`,
+    sentAt: '2026-09-24T20:10',
+  },
+  {
+    id: 'z4', tutorId: 'u2', classId: 'c1', template: 'schedule', toName: 'Trần Văn Minh', toPhone: '0935222333', recipientType: 'parent',
+    content: '[Sổ Gia Sư] Kính gửi phụ huynh em Trần Gia Bảo, lớp "Toán 9 - Ôn thi vào 10" dời buổi học Thứ 3, 29/09/2026 · 18:00-19:30 sang Thứ 4, 30/09/2026 · 18:00-19:30. Lý do: Trùng lịch họp phụ huynh ở trường.',
+    sentAt: '2026-09-25T20:05',
+  },
+  {
+    id: 'z5', tutorId: 'u2', classId: 'c1', template: 'schedule', toName: 'Phạm Minh Khang', toPhone: '0978333444', recipientType: 'student',
+    content: '[Sổ Gia Sư] Chào Phạm Minh Khang, lớp "Toán 9 - Ôn thi vào 10" dời buổi học Thứ 3, 29/09/2026 · 18:00-19:30 sang Thứ 4, 30/09/2026 · 18:00-19:30. Lý do: Trùng lịch họp phụ huynh ở trường.',
+    sentAt: '2026-09-25T20:05',
+  },
+  {
+    id: 'z6', tutorId: 'u3', classId: 'c3', template: 'comment', toName: 'Lê Hoàng Nam', toPhone: '0914555666', recipientType: 'student',
+    content: '[Sổ Gia Sư] Chào Lê Hoàng Nam, nhận xét buổi học Thứ 4, 23/09/2026 · 19:30-21:00 lớp "IELTS 6.5 - Nhóm tối" của em Lê Hoàng Nam: Bài viết có ý tốt, cần đa dạng cấu trúc câu hơn.',
+    sentAt: '2026-09-23T21:30',
+  },
+  {
+    id: 'z7', tutorId: 'u4', classId: 'c4', template: 'assignment_reminder', toName: 'Võ Văn Hùng', toPhone: '0909123123', recipientType: 'parent',
+    content: `[Sổ Gia Sư] Kính gửi phụ huynh em Võ Minh Thư, em Võ Minh Thư chưa nộp bài tập "${as8.title}" của lớp "Hóa 10 - Nền tảng", hạn nộp ${dueText(as8.dueAt)}.`,
+    sentAt: '2026-09-27T19:00',
+  },
+]
+
 export const initialData = {
   version: DATA_VERSION,
   users,
@@ -533,4 +618,5 @@ export const initialData = {
   feeAdjustments,
   feeClosings,
   payments,
+  periodComments,
 }

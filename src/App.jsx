@@ -41,6 +41,11 @@ import TutorFeesPage from './pages/fees/TutorFeesPage'
 import StudentFeeDetailPage from './pages/fees/StudentFeeDetailPage'
 import MyFeesPage from './pages/fees/MyFeesPage'
 import ChildFeesPage from './pages/fees/ChildFeesPage'
+import CommentListPage from './pages/comments/CommentListPage'
+import PeriodCommentFormPage from './pages/comments/PeriodCommentFormPage'
+import PeriodCommentDetailPage from './pages/comments/PeriodCommentDetailPage'
+import PeriodCommentPrintPage from './pages/comments/PeriodCommentPrintPage'
+import ZaloPage from './pages/zalo/ZaloPage'
 
 // Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
 function placeholderRoutes(menu) {
@@ -148,6 +153,14 @@ export default function App() {
         {/* Dạy học – Học phí (UC11) */}
         <Route path="/day-hoc/hoc-phi" element={tutorOnly(<TutorFeesPage />)} />
         <Route path="/day-hoc/hoc-phi/:classId/:studentId" element={tutorOnly(<StudentFeeDetailPage />)} />
+
+        {/* Dạy học – Nhận xét (UC13), Gửi qua Zalo (UC16) */}
+        <Route path="/day-hoc/nhan-xet" element={tutorOnly(<CommentListPage />)} />
+        <Route path="/day-hoc/nhan-xet/moi" element={tutorOnly(<PeriodCommentFormPage key="create" />)} />
+        <Route path="/day-hoc/nhan-xet/:id" element={tutorOnly(<PeriodCommentDetailPage />)} />
+        <Route path="/day-hoc/nhan-xet/:id/sua" element={tutorOnly(<PeriodCommentFormPage key="edit" />)} />
+        <Route path="/day-hoc/nhan-xet/:id/in" element={tutorOnly(<PeriodCommentPrintPage />)} />
+        <Route path="/day-hoc/gui-zalo" element={tutorOnly(<ZaloPage />)} />
 
         {/* Học tập – phía học sinh */}
         <Route path="/hoc-tap/lop" element={studentOnly(<MyClassesPage />)} />

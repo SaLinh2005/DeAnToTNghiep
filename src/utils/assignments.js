@@ -323,26 +323,3 @@ export function getStudentAssignments(db, memberships) {
   // Hạn nộp gần nhất lên trước
   return result.sort((a, b) => a.assignment.dueAt.localeCompare(b.assignment.dueAt))
 }
-
-// ---------------------------------------------------------------------
-// 5. GỬI ZALO: giao bài, nhắc nộp
-// ---------------------------------------------------------------------
-// SĐT nhận nhắc nộp: SĐT học sinh (hồ sơ hoặc tài khoản đã liên kết),
-// không có thì SĐT phụ huynh đã liên kết. Không có SĐT nào -> null.
-export function findReminderPhone(db, profile) {
-  const account = db.users.find((u) => u.id === profile.userId)
-  const studentPhone = profile.phone || account?.phone
-  if (studentPhone) return { phone: studentPhone, name: profile.fullName }
-  const parentIds = db.parentLinks.filter((l) => l.studentId === profile.id).map((l) => l.parentUserId)
-  const parent = db.users.find((u) => parentIds.includes(u.id) && u.phone)
-  if (parent) return { phone: parent.phone, name: parent.fullName }
-  return null
-}
-
-export function buildAssignedMessage(classItem, assignment) {
-  return `[Sổ Gia Sư] Lớp "${classItem.name}" có bài tập mới: "${assignment.title}" (${ASSIGNMENT_TYPES[assignment.type].label}). Hạn nộp: ${formatDue(assignment)}. Vào mục "Bài tập của tôi" để làm bài.`
-}
-
-export function buildReminderMessage(classItem, assignment, profile) {
-  return `[Sổ Gia Sư] Nhắc nộp bài: học sinh ${profile.fullName} chưa nộp bài tập "${assignment.title}" của lớp "${classItem.name}". Hạn nộp: ${formatDue(assignment)}.`
-}

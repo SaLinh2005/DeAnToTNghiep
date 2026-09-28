@@ -8,12 +8,10 @@ import { ArrowLeft, Pencil, Trash2, Send, SearchX, BellRing } from 'lucide-react
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
-import { maskPhone, wait } from '../../utils/auth'
-import { createZaloMessage, phoneSuggestionsForProfiles } from '../../utils/zalo'
 import { findSession } from '../../utils/sessions'
 import {
   ASSIGNMENT_TYPES, STUDENT_STATUS, formatDue, formatDateTime, isExpired, getSubmission, hasSubmissions,
-  getAssignedProfiles, studentStatus, resultText, findReminderPhone, buildAssignedMessage, buildReminderMessage,
+  getAssignedProfiles, studentStatus, resultText,
   sessionLabel, activeStudentIds,
 } from '../../utils/assignments'
 import PageHeader from '../../components/common/PageHeader'
@@ -75,11 +73,15 @@ export default function AssignmentDetailPage() {
   const { currentUser } = useAuth()
   const { showToast } = useToast()
 
-  // Vừa giao bài xong (từ form) -> mở sẵn hộp "Gửi qua Zalo"
-  const [zaloOpen, setZaloOpen] = useState(() => !!location.state?.justAssigned)
-  const [confirm, setConfirm] = useState(null) // 'delete' | 'remindAll' | null
+  // Hộp "Gửi qua Zalo": { template: 'assignment' | 'assignment_reminder', profileIds, intro } | null
+  // Vừa giao bài xong (từ form) -> mở sẵn hộp gửi thông báo giao bài
+  const [zalo, setZalo] = useState(() =>
+    location.state?.justAssigned
+      ? { template: 'assignment', intro: 'Đã giao bài tập. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.' }
+      : null
+  )
+  const [confirm, setConfirm] = useState(null) // 'delete' | null
   const [grading, setGrading] = useState(null) // { submission, profile }
-  const [remindingId, setRemindingId] = useState('') // hồ sơ đang gửi nhắc nộp ('all' = nhắc tất cả)
 
   const assignment = db.assignments.find((a) => a.id === id && a.tutorId === currentUser.id)
   if (!assignment) {
@@ -124,51 +126,8 @@ export default function AssignmentDetailPage() {
     navigate('/day-hoc/bai-tap', { replace: true })
   }
 
-  // ----- Nhắc nộp qua Zalo (mô phỏng): gửi thẳng tới SĐT học sinh / phụ huynh đã liên kết -----
-  // Trả về danh sách tin nhắn đã tạo và tên học sinh không có SĐT
-  function buildReminders(targetRows) {
-    const messages = []
-    const missing = []
-    targetRows.forEach(({ profile }) => {
-      const receiver = findReminderPhone(db, profile)
-      if (!receiver) {
-        missing.push(profile.fullName)
-        return
-      }
-      messages.push(
-        createZaloMessage({
-          tutorId: currentUser.id,
-          toPhone: receiver.phone,
-          toName: receiver.name,
-          type: 'assignment_reminder',
-          content: buildReminderMessage(classItem, assignment, profile),
-        })
-      )
-    })
-    return { messages, missing }
-  }
-
-  async function sendReminders(targetRows, key) {
-    setConfirm(null)
-    setRemindingId(key)
-    await wait(400)
-    const { messages, missing } = buildReminders(targetRows)
-    // Mỗi tin nhắn cần id riêng (createZaloMessage dùng thời gian nên có thể trùng khi gửi nhiều tin cùng lúc)
-    const unique = messages.map((m, index) => ({ ...m, id: `${m.id}_${index}` }))
-    setDb((old) => ({ ...old, zaloMessages: [...(old.zaloMessages || []), ...unique] }))
-    setRemindingId('')
-
-    if (targetRows.length === 1) {
-      if (messages.length === 1) showToast(`Đã gửi nhắc nộp qua Zalo tới ${maskPhone(messages[0].toPhone)}`)
-      else showToast(`Không gửi được: ${missing[0]} và phụ huynh đã liên kết chưa có số điện thoại.`, 'error')
-      return
-    }
-    if (messages.length > 0) showToast(`Đã gửi nhắc nộp qua Zalo tới ${messages.length} học sinh.`)
-    if (missing.length > 0) showToast(`Không gửi được cho: ${missing.join(', ')} (chưa có số điện thoại).`, 'error')
-  }
-
   function closeZalo() {
-    setZaloOpen(false)
+    setZalo(null)
     navigate(location.pathname, { replace: true, state: null }) // không tự mở lại khi tải lại trang
   }
 
@@ -188,7 +147,7 @@ export default function AssignmentDetailPage() {
           classActive && (
             <>
               {!isDraft && (
-                <Button variant="secondary" onClick={() => setZaloOpen(true)}>
+                <Button variant="secondary" onClick={() => setZalo({ template: 'assignment' })}>
                   <Send size={16} /> Gửi qua Zalo
                 </Button>
               )}
@@ -267,7 +226,7 @@ export default function AssignmentDetailPage() {
           actions={
             canRemind &&
             todoRows.length > 0 && (
-              <Button variant="secondary" className="px-3 py-1.5" onClick={() => setConfirm('remindAll')} loading={remindingId === 'all'}>
+              <Button variant="secondary" className="px-3 py-1.5" onClick={() => setZalo({ template: 'assignment_reminder' })}>
                 <BellRing size={16} /> Nhắc tất cả chưa nộp
               </Button>
             )
@@ -321,8 +280,7 @@ export default function AssignmentDetailPage() {
                       <Button
                         variant="secondary"
                         className="px-3 py-1.5"
-                        onClick={() => sendReminders([{ profile }], profile.id)}
-                        loading={remindingId === profile.id}
+                        onClick={() => setZalo({ template: 'assignment_reminder', profileIds: [profile.id] })}
                       >
                         <BellRing size={16} /> Nhắc nộp
                       </Button>
@@ -344,14 +302,6 @@ export default function AssignmentDetailPage() {
         onConfirm={handleDelete}
         onCancel={() => setConfirm(null)}
       />
-      <ConfirmDialog
-        open={confirm === 'remindAll'}
-        title="Nhắc nộp bài"
-        message={`Gửi nhắc nộp qua Zalo tới ${todoRows.length} học sinh chưa nộp? Học sinh không có số điện thoại sẽ gửi tới số của phụ huynh đã liên kết.`}
-        confirmText="Gửi nhắc nộp"
-        onConfirm={() => sendReminders(todoRows, 'all')}
-        onCancel={() => setConfirm(null)}
-      />
       {grading && (
         <GradeModal
           assignment={assignment}
@@ -360,12 +310,13 @@ export default function AssignmentDetailPage() {
           onClose={() => setGrading(null)}
         />
       )}
-      {zaloOpen && !isDraft && (
+      {zalo && !isDraft && (
         <ZaloSendModal
-          type="assignment"
-          content={buildAssignedMessage(classItem, assignment)}
-          suggestions={phoneSuggestionsForProfiles(db, profiles)}
-          intro={location.state?.justAssigned ? 'Đã giao bài tập. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.' : undefined}
+          template={zalo.template}
+          classItem={classItem}
+          target={{ assignment }}
+          profileIds={zalo.profileIds}
+          intro={zalo.intro}
           onClose={closeZalo}
         />
       )}

@@ -1,5 +1,5 @@
 // Con của tôi – Quá trình học tập (/con/qua-trinh?con=...):
-// chọn con -> chọn lớp -> xem các buổi học theo tháng (điểm danh, nhận xét của con).
+// chọn con -> chọn lớp -> xem các buổi học theo tháng (điểm danh, nhận xét của con) + nhận xét giai đoạn (GĐ5g).
 import { useState } from 'react'
 import { BookOpen } from 'lucide-react'
 import PageHeader from '../../components/common/PageHeader'
@@ -9,6 +9,7 @@ import Tabs from '../../components/common/Tabs'
 import ChildPicker, { useSelectedChild } from './ChildPicker'
 import ClassInfoCard from './ClassInfoCard'
 import ClassHistory from './ClassHistory'
+import PeriodCommentsView from '../comments/PeriodCommentsView'
 
 export default function ChildProgressPage() {
   const { childList, child, memberships, selectChild } = useSelectedChild()
@@ -48,6 +49,8 @@ export default function ChildProgressPage() {
               sessionLink={(s) => `/con/buoi/${s.id}?con=${child.key}`}
             />
           </Card>
+          {/* Nhận xét giai đoạn của gia sư (GĐ5g) */}
+          <PeriodCommentsView classItem={membership.classItem} profile={membership.profile} className="mt-4" />
         </>
       )}
     </>

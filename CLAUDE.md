@@ -32,22 +32,24 @@ src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent
 src/utils/format.js         formatDate, todayISO, normalizeText, formatMoney, formatFee, dayLabel, formatSchedule
 src/utils/classes.js        Kiểm tra lịch cố định, trùng lịch, trạng thái học sinh trong lớp
 src/utils/inviteLinks.js    Link liên kết: tạo mã, tạo link (1 lần), kiểm tra link, xác nhận link, nội dung tin nhắn
-src/utils/zalo.js           createZaloMessage, phoneSuggestionsForProfiles (gợi ý SĐT HS/PH)
+src/utils/zalo.js           Gửi Zalo theo mẫu (GĐ5g): 6 mẫu, đối tượng theo mẫu, người nhận, SĐT HS/PH, nội dung tin, bản ghi zaloMessages
 src/utils/dates.js          Ngày 'YYYY-MM-DD': addDays, startOfWeek, monthRange, formatDayDate...; ngày giờ 'YYYY-MM-DDTHH:mm': nowLocal, formatDateTime
 src/utils/sessions.js       Buổi học: suy ra buổi theo lịch, dời/hủy/bù, điểm danh, nhận xét, tài liệu, nội dung Zalo
 src/utils/download.js       downloadText (tải tệp .txt về máy)
 src/utils/assignments.js    Bài tập (GĐ5d): trạng thái, hạn nộp, kiểm tra form, tự chấm trắc nghiệm, nộp bài, SĐT nhắc nộp, nội dung Zalo
 src/utils/files.js          Tệp tải lên của bài tập: kiểm tra định dạng / dung lượng, đọc thành dataUrl
 src/utils/fee.js            Học phí (GĐ5f): tính 1 học sinh / 1 lớp / 1 tháng, chốt, kiểm tra form điều chỉnh / thanh toán, nhắc Zalo
+src/utils/comments.js       Nhận xét (GĐ5g): tóm tắt giai đoạn, kiểm tra form, lưu nhận xét giai đoạn, danh sách nhận xét
 src/utils/ai.js             AI đề xuất (mô phỏng): kiểm tra tài liệu, phân tích theo môn, tham khảo kết quả, sinh đề xuất
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
 src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, Badge, Card, PageHeader,
-                            FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton, ZaloSendModal
+                            FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton,
+                            ZaloSendModal + ZaloComposer (GĐ5g: chọn người nhận, ghi chú, xem trước, gửi – dùng chung)
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); pages/comments/ (GĐ5g: nhận xét); pages/zalo/ (GĐ5g: Gửi qua Zalo); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -69,7 +71,9 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - UC16 Gửi thông báo qua Zalo
 - UC11 Quản lý học phí (gia sư: tính, chốt, điều chỉnh, ghi nhận thanh toán, nhắc học phí)
 - UC17 Theo dõi học phí (học sinh, phụ huynh: chỉ xem)
-- UC12–UC15: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
+- UC13 Đánh giá nhận xét học sinh (13.1 Nhận xét theo buổi – GĐ5c, 13.2 Nhận xét giai đoạn, 13.3 Cập nhật nhận xét, 13.4 Tải nhận xét)
+- UC14 (14.4 Xem nhận xét của gia sư – học sinh, phụ huynh) – CHƯA CÓ TÊN UC
+- UC12, UC15: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
 
 ## Actor
 
@@ -135,6 +139,20 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - HS/PH chỉ thấy điểm danh và nhận xét của CHÍNH học sinh đó.
 - Nhận xét theo buổi và tổng kết theo giai đoạn; gửi qua Zalo hoặc tải về máy.
 
+## Nhận xét (UC13 Đánh giá nhận xét học sinh, GĐ5g)
+
+- Trang /day-hoc/nhan-xet (gia sư, chỉ lớp mình dạy): danh sách nhận xét theo buổi và theo giai đoạn; lọc lớp, học sinh, loại.
+  Mỗi dòng: học sinh, lớp, loại, thời gian (ngày buổi học hoặc từ ngày - đến ngày), trích nội dung, "Đã sửa lúc..." nếu có.
+- 13.2 Nhận xét giai đoạn (bảng periodComments): nút "Thêm nhận xét giai đoạn" ở trang Nhận xét, Chi tiết học sinh,
+  tab Học sinh của Chi tiết lớp. Bắt buộc Lớp, Học sinh (đang trong lớp), Từ ngày, Đến ngày (>= Từ ngày), Nội dung;
+  không bắt buộc Điểm mạnh, Cần cải thiện. Khung "Tóm tắt giai đoạn" tự tính theo khoảng ngày: số buổi Có mặt / Vắng có phép /
+  Vắng không phép; số bài được giao / đã nộp; điểm TB các bài đã chấm. Lưu xong có nút "Gửi qua Zalo" và "Tải nhận xét".
+- 13.3 Cập nhật: sửa được nhận xét buổi và nhận xét giai đoạn, lưu updatedAt, hiện "Đã sửa lúc <giờ>". KHÔNG có chức năng xóa nhận xét.
+- 13.4 Tải nhận xét: mở trang in (window.print) chỉ gồm phiếu nhận xét (tên gia sư, lớp, học sinh, giai đoạn, tóm tắt,
+  nội dung, điểm mạnh, cần cải thiện, ngày lập); CSS @media print ẩn menu và header; hướng dẫn "Chọn 'Lưu dưới dạng PDF' để tải về máy".
+- 14.4 Học sinh, phụ huynh xem nhận xét giai đoạn (mới nhất trước, chỉ xem) trong Chi tiết lớp tôi học / Quá trình học tập.
+  Phụ huynh có bộ chọn con; học sinh chỉ thấy của mình.
+
 ## Bài tập (UC9 Quản lý bài tập, UC10 Làm bài tập)
 
 - Gia sư: tạo, sửa, xóa, giao cả lớp hoặc từng học sinh, theo dõi nộp bài, nhắc nộp, chấm (0–10), nhận xét.
@@ -156,7 +174,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Bài đã có bài nộp: không xóa được; chỉ sửa được Tiêu đề, Mô tả, Hạn nộp. Chưa ai nộp thì sửa và xóa thoải mái.
 - Nút tải file đính kèm của đề chỉ hiện khi bài có file đính kèm.
 - Nộp xong học sinh thấy điểm; trắc nghiệm thấy đáp án đúng và đáp án đã chọn.
-- Nhắc nộp qua Zalo (mô phỏng): gửi tới SĐT học sinh, không có thì SĐT phụ huynh đã liên kết, không có SĐT nào thì báo lỗi.
+- Nhắc nộp qua Zalo (mô phỏng): mở hộp thoại Gửi qua Zalo dùng chung (mẫu Nhắc nộp bài), chọn gửi học sinh / phụ huynh.
 - Phụ huynh chỉ xem (bộ chọn con). Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem (gia sư vẫn chấm được bài đã nộp).
 
 ## AI đề xuất bài tập (UC9 – 9.2, GĐ5e)
@@ -196,10 +214,23 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Trạng thái mỗi học sinh / lớp / tháng: Tạm tính / Chưa đóng / Đóng một phần / Đã đóng đủ.
 - Gia sư theo dõi công nợ, nhắc học phí qua Zalo (tháng đã chốt còn nợ). Học sinh, phụ huynh chỉ xem.
 
-## Gửi Zalo và báo cáo
+## Gửi thông báo qua Zalo (UC16, GĐ5g) và báo cáo
 
-- Sau mỗi sự kiện (link liên kết, dời/hủy/bù, giao bài, nhắc nộp, nhắc học phí, nhận xét) hiện nút "Gửi qua Zalo" để gia sư bấm thủ công. Có thêm màn hình gửi chủ động: chọn người nhận → chọn mẫu → xem trước → Gửi (mô phỏng). Người nhận không có SĐT → báo lỗi. HS không có SĐT → gửi SĐT phụ huynh đã liên kết.
-- Gửi link qua Zalo (mô phỏng): Modal nhập SĐT người nhận (bắt buộc, đúng định dạng; gợi ý sẵn SĐT học sinh / phụ huynh trong hồ sơ) → xem trước nội dung có link → Gửi → lưu bảng zaloMessages {id, tutorId, toPhone, toName, type, content, sentAt}.
+- Chỉ MÔ PHỎNG gửi MỘT CHIỀU theo mẫu: không có ô chat, không có phản hồi.
+- 6 mẫu: Thay đổi lịch học / Giao bài tập / Nhắc nộp bài / Nhắc học phí / Gửi nhận xét / Link liên kết.
+- Trang /day-hoc/gui-zalo (gia sư), tab "Gửi thông báo" 3 bước:
+  1. Chọn mẫu, chọn Lớp, chọn đối tượng tương ứng (buổi đã dời/hủy/bù, bài tập, tháng học phí, nhận xét, loại link).
+  2. Chọn người nhận: học sinh của lớp (theo mẫu), mỗi em có ô "Học sinh" và "Phụ huynh", nút chọn tất cả; hiện SĐT đã che,
+     không có SĐT thì hiện "Không có SĐT" và không tick được. SĐT học sinh: hồ sơ -> tài khoản đã liên kết.
+     SĐT phụ huynh: tài khoản phụ huynh đã liên kết -> SĐT phụ huynh trong hồ sơ.
+  3. Xem trước nội dung đã điền thông tin thật (tên học sinh, lớp, ngày giờ, số tiền, link...), ô "Ghi chú thêm"
+     (không bắt buộc, tối đa 200 ký tự). "Gửi qua Zalo": lưu mỗi người nhận 1 dòng zaloMessages, toast "Đã gửi X thông báo qua Zalo";
+     học sinh không gửi được (không có SĐT) thì liệt kê tên.
+- Tab "Lịch sử gửi": Thời gian, Lớp, Mẫu, Người nhận, SĐT đã che, Nội dung (xem chi tiết); lọc lớp, mẫu, khoảng ngày; mới nhất trước.
+- zaloMessages: {id, tutorId, classId, template, toName, toPhone, recipientType: 'student' | 'parent', content, sentAt}.
+- Component dùng chung ZaloSendModal (chọn người nhận + xem trước + ghi chú) thay mọi nút "Gửi qua Zalo" ở các giai đoạn trước:
+  link mời, dời/hủy/thêm buổi, giao bài, nhắc nộp, nhắc học phí, nhận xét – điền sẵn mẫu và đối tượng.
+  Link lớp (học sinh mới chưa ở trong lớp) và link của 1 hồ sơ cho nhập thêm "SĐT khác".
 - Không có Zalo: nút "Sao chép link" để gia sư tự gửi qua Messenger, SMS... Chưa đăng nhập mà mở link → đăng nhập/đăng ký xong quay lại đúng link.
 - Báo cáo: chuyên cần, học phí, kết quả học tập; lọc theo lớp, học sinh, khoảng thời gian.
 
@@ -226,7 +257,7 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ5d: Bài tập 4 loại (UC9, UC10): tạo/sửa/xóa/giao, nháp, theo dõi nộp, nhắc nộp Zalo, chấm; học sinh làm/nộp/sửa bài nộp; phụ huynh xem. Bảng assignments, submissions (DATA_VERSION 6).
 - [x] GĐ5e: AI đề xuất bài tập (UC9 9.2) ngay trong form bài tập: hộp thoại "Tạo bằng AI" 3 bước, tài liệu mẫu + bộ câu hỏi soạn sẵn, gợi ý mức độ theo kết quả học tập, nhãn/badge AI. assignments thêm aiGenerated, aiSource (DATA_VERSION 7).
 - [x] GĐ5f: Học phí (UC11, UC17): tính theo tháng, chốt / mở chốt, mức phí riêng, điều chỉnh, ghi nhận / xóa thanh toán, nhắc Zalo; HS/PH chỉ xem. Bảng feeAdjustments, feeClosings, payments; classMembers thêm removedAt; sinh buổi + điểm danh lớp hè c5 (DATA_VERSION 8).
-- [ ] GĐ5g: Nhận xét giai đoạn, Gửi Zalo.
+- [x] GĐ5g: Nhận xét (UC13, 14.4): danh sách, nhận xét giai đoạn + tóm tắt, sửa (không xóa), phiếu in; HS/PH xem. Gửi qua Zalo (UC16): 6 mẫu, trang 3 bước + lịch sử, hộp thoại dùng chung thay mọi nút gửi cũ. Bảng periodComments; zaloMessages thêm classId, template, recipientType (DATA_VERSION 9).
 - [ ] GĐ5h: Báo cáo thống kê.
 - [ ] GĐ4: Dashboard (Trang chủ gộp + Admin). Làm SAU các GĐ5 vì Trang chủ cần dữ liệu của GĐ5.
 - [ ] GĐ6: Rà soát validation, trạng thái giao diện, responsive, quyền.

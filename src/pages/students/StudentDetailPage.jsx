@@ -3,7 +3,7 @@
 // phụ huynh đã liên kết, "Link cho phụ huynh".
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Pencil, SearchX, Link2 } from 'lucide-react'
+import { ArrowLeft, Pencil, SearchX, Link2, MessageSquarePlus } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import PageHeader from '../../components/common/PageHeader'
@@ -13,7 +13,7 @@ import EmptyState from '../../components/common/EmptyState'
 import Badge from '../../components/common/Badge'
 import InfoRow from '../../components/common/InfoRow'
 import Modal from '../../components/common/Modal'
-import InviteLinkBox, { suggestionsFromProfile } from '../links/InviteLinkBox'
+import InviteLinkBox from '../links/InviteLinkBox'
 
 export default function StudentDetailPage() {
   const { id } = useParams()
@@ -49,8 +49,6 @@ export default function StudentDetailPage() {
   const parentLinks = db.parentLinks.filter((l) => l.studentId === profile.id)
 
   // Gợi ý SĐT Zalo: link phụ huynh ưu tiên SĐT phụ huynh
-  const profileSuggestions = suggestionsFromProfile(profile)
-  const parentSuggestions = [...profileSuggestions].reverse()
 
   return (
     <>
@@ -61,9 +59,17 @@ export default function StudentDetailPage() {
         title={profile.fullName}
         description={profile.grade || 'Hồ sơ học sinh'}
         actions={
-          <LinkButton to={`/day-hoc/hoc-sinh/${profile.id}/sua`} variant="secondary">
-            <Pencil size={16} /> Sửa hồ sơ
-          </LinkButton>
+          <>
+            {/* Nhận xét giai đoạn (GĐ5g) – học sinh được chọn sẵn; chỉ khi đang học ít nhất 1 lớp đang dạy */}
+            {memberships.some((x) => x.member.status === 'active' && x.classItem.status === 'active') && (
+              <LinkButton to={`/day-hoc/nhan-xet/moi?hs=${profile.id}`} variant="secondary">
+                <MessageSquarePlus size={16} /> Thêm nhận xét giai đoạn
+              </LinkButton>
+            )}
+            <LinkButton to={`/day-hoc/hoc-sinh/${profile.id}/sua`} variant="secondary">
+              <Pencil size={16} /> Sửa hồ sơ
+            </LinkButton>
+          </>
         }
       />
 
@@ -127,7 +133,7 @@ export default function StudentDetailPage() {
           Gửi link này cho phụ huynh. Phụ huynh đăng nhập (hoặc đăng ký) rồi bấm Xác nhận để theo dõi việc học của{' '}
           {profile.fullName}. Một hồ sơ có thể liên kết nhiều phụ huynh.
         </p>
-        <InviteLinkBox type="parent" profile={profile} zaloSuggestions={parentSuggestions} />
+        <InviteLinkBox type="parent" profile={profile} />
       </Card>
 
       {/* ----- Các lớp ----- */}
@@ -173,7 +179,7 @@ export default function StudentDetailPage() {
             Gửi link này cho học sinh. Học sinh đăng nhập (hoặc đăng ký) rồi bấm Xác nhận để gắn tài khoản vào đúng hồ sơ
             này và xem được các lớp đang học.
           </p>
-          <InviteLinkBox type="profile" profile={profile} zaloSuggestions={profileSuggestions} />
+          <InviteLinkBox type="profile" profile={profile} />
         </Modal>
       )}
     </>

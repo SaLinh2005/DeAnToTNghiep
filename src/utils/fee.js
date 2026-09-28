@@ -337,22 +337,3 @@ export function makePayment(classItem, member, month, form) {
     createdAt: todayISO(),
   }
 }
-
-// ---------------------------------------------------------------------
-// 6. NHẮC HỌC PHÍ QUA ZALO
-// ---------------------------------------------------------------------
-// SĐT nhận: phụ huynh đã liên kết -> SĐT phụ huynh trong hồ sơ -> SĐT học sinh. Không có -> null.
-export function findFeeReminderPhone(db, profile) {
-  const parentIds = db.parentLinks.filter((l) => l.studentId === profile.id).map((l) => l.parentUserId)
-  const parent = db.users.find((u) => parentIds.includes(u.id) && u.phone)
-  if (parent) return { phone: parent.phone, name: parent.fullName }
-  if (profile.parentPhone) return { phone: profile.parentPhone, name: profile.parentName || null }
-  const account = db.users.find((u) => u.id === profile.userId)
-  const studentPhone = profile.phone || account?.phone
-  if (studentPhone) return { phone: studentPhone, name: profile.fullName }
-  return null
-}
-
-export function buildFeeReminderMessage(classItem, profile, month, remaining) {
-  return `[Sổ Gia Sư] Nhắc học phí ${monthLabel(month).toLowerCase()} – lớp "${classItem.name}" – học sinh ${profile.fullName}: còn nợ ${formatMoney(remaining)}. Vui lòng thanh toán trực tiếp cho gia sư.`
-}

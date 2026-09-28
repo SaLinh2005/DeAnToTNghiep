@@ -6,7 +6,7 @@
 //   'parent'  : link phụ huynh – liên kết phụ huynh với 1 hồ sơ
 // Mỗi lớp / hồ sơ chỉ có 1 link, dùng nhiều lần, không hết hạn, KHÔNG tạo lại.
 // =====================================================================
-import { todayISO, formatSchedule } from './format'
+import { todayISO } from './format'
 
 export const INVALID_LINK_MESSAGE = 'Link không hợp lệ hoặc đã hết hiệu lực.'
 
@@ -172,19 +172,4 @@ export function confirmLink(db, info, user) {
   // link.type === 'parent'
   const newParentLink = { id: `l${Date.now()}`, studentId: profile.id, parentUserId: user.id, linkedAt: today }
   return { ...db, parentLinks: [...db.parentLinks, newParentLink] }
-}
-
-// ---------------------------------------------------------------------
-// NỘI DUNG TIN NHẮN kèm link (dùng khi Gửi qua Zalo)
-// ---------------------------------------------------------------------
-export const LINK_ZALO_TYPE = { class: 'class_link', profile: 'profile_link', parent: 'parent_link' }
-
-export function buildLinkMessage({ type, tutorName, classItem, profile, url }) {
-  if (type === 'class') {
-    return `[Sổ Gia Sư] Gia sư ${tutorName} mời bạn tham gia lớp "${classItem.name}" (${classItem.subject}, ${formatSchedule(classItem.schedule)}). Bấm link để đăng nhập và xác nhận: ${url}`
-  }
-  if (type === 'profile') {
-    return `[Sổ Gia Sư] Gia sư ${tutorName} mời bạn liên kết tài khoản với hồ sơ học sinh ${profile.fullName}. Bấm link để đăng nhập và xác nhận: ${url}`
-  }
-  return `[Sổ Gia Sư] Gia sư ${tutorName} mời phụ huynh liên kết để theo dõi việc học của ${profile.fullName}. Bấm link để đăng nhập và xác nhận: ${url}`
 }

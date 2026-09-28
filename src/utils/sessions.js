@@ -9,7 +9,7 @@
 // - Buổi học bù luôn là bản ghi thật (type 'makeup').
 // =====================================================================
 import { todayISO, formatDate, dayLabel } from './format'
-import { addDays, weekDayOf, formatDayDate } from './dates'
+import { addDays, weekDayOf, formatDayDate, nowLocal } from './dates'
 
 export const ATTENDANCE_OPTIONS = [
   { value: 'present', label: 'Có mặt', color: 'green' },
@@ -270,21 +270,22 @@ export function getComment(db, sessionId, studentId) {
   return db.sessionComments.find((c) => c.sessionId === sessionId && c.studentId === studentId) || null
 }
 
-// Lưu nhận xét của nhiều học sinh: { studentId: 'nội dung' }. Nội dung trống -> xóa nhận xét.
+// Lưu nhận xét của nhiều học sinh: { studentId: 'nội dung' }. Nội dung trống -> bỏ qua (không xóa nhận xét đã có).
+// createdAt / updatedAt: 'YYYY-MM-DDTHH:mm' (GĐ5g: sửa nhận xét thì cập nhật updatedAt, hiện "Đã sửa lúc ...")
 export function saveComments(db, session, contentMap) {
   const saved = materialize(db, session)
   const sessionId = saved.session.id
-  const today = todayISO()
+  const now = nowLocal()
   let comments = saved.db.sessionComments
   Object.entries(contentMap).forEach(([studentId, text]) => {
     const content = text.trim()
     const old = comments.find((c) => c.sessionId === sessionId && c.studentId === studentId)
     if (!content) {
-      comments = comments.filter((c) => c !== old)
+      // Nội dung trống: không lưu (KHÔNG có chức năng xóa nhận xét – GĐ5g), nhận xét cũ giữ nguyên
     } else if (old) {
-      if (old.content !== content) comments = comments.map((c) => (c === old ? { ...c, content, updatedAt: today } : c))
+      if (old.content !== content) comments = comments.map((c) => (c === old ? { ...c, content, updatedAt: now } : c))
     } else {
-      comments = [...comments, { id: newId('n'), sessionId, studentId, content, createdAt: today, updatedAt: today }]
+      comments = [...comments, { id: newId('n'), sessionId, studentId, content, createdAt: now, updatedAt: now }]
     }
   })
   return { db: { ...saved.db, sessionComments: comments }, session: saved.session }
@@ -312,30 +313,4 @@ export function formatFileSize(bytes) {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`
-}
-
-// ---------------------------------------------------------------------
-// 7. NỘI DUNG TIN NHẮN ZALO
-// ---------------------------------------------------------------------
-function onlineLine(classItem) {
-  return classItem.onlineLink ? ` Link học online: ${classItem.onlineLink}` : ''
-}
-
-export function buildRescheduleMessage(classItem, oldSession, newSession) {
-  const reason = newSession.note ? ` Lý do: ${newSession.note}.` : ''
-  return `[Sổ Gia Sư] Lớp "${classItem.name}": buổi học ${formatSessionTime(oldSession)} được dời sang ${formatSessionTime(newSession)}.${reason}${onlineLine(classItem)}`
-}
-
-export function buildCancelMessage(classItem, session) {
-  const reason = session.note ? ` Lý do: ${session.note}.` : ''
-  return `[Sổ Gia Sư] Lớp "${classItem.name}": buổi học ${formatSessionTime(session)} đã được hủy.${reason}`
-}
-
-export function buildMakeupMessage(classItem, session) {
-  const note = session.note ? ` Ghi chú: ${session.note}.` : ''
-  return `[Sổ Gia Sư] Lớp "${classItem.name}": thêm buổi học bù vào ${formatSessionTime(session)}.${note}${onlineLine(classItem)}`
-}
-
-export function buildCommentMessage(classItem, session, profile, content) {
-  return `[Sổ Gia Sư] Nhận xét buổi học ${formatSessionTime(session)} – lớp "${classItem.name}" – học sinh ${profile.fullName}: ${content}`
 }

@@ -4,8 +4,7 @@ import { useState } from 'react'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
-import { phoneSuggestionsForProfiles } from '../../utils/zalo'
-import { cancelSession, buildCancelMessage, formatSessionTime } from '../../utils/sessions'
+import { cancelSession, formatSessionTime } from '../../utils/sessions'
 import Modal from '../../components/common/Modal'
 import Button from '../../components/common/Button'
 import FormField from '../../components/common/FormField'
@@ -27,13 +26,11 @@ export default function CancelSessionModal({ session, classItem, onClose }) {
     setSaving(false)
     showToast('Đã hủy buổi học')
 
-    const profiles = result.db.studentProfiles.filter((p) =>
-      result.db.classMembers.some((m) => m.classId === classItem.id && m.studentId === p.id && m.status === 'active')
-    )
+    // Mời gửi thông báo qua Zalo (mẫu "Thay đổi lịch học")
     setZalo({
-      type: 'session_cancelled',
-      content: buildCancelMessage(classItem, result.session),
-      suggestions: phoneSuggestionsForProfiles(result.db, profiles),
+      template: 'schedule',
+      classItem,
+      target: { session: result.session },
       intro: 'Đã hủy buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.',
     })
   }

@@ -5,17 +5,17 @@
 // Lớp đã kết thúc: chỉ xem, ẩn Thêm / Gỡ / Link / Thêm lại.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { UserPlus, UserMinus, RotateCcw, Users, ChevronDown, Link2 } from 'lucide-react'
+import { UserPlus, UserMinus, RotateCcw, Users, ChevronDown, Link2, MessageSquarePlus } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 import { todayISO } from '../../utils/format'
-import Button from '../../components/common/Button'
+import Button, { LinkButton } from '../../components/common/Button'
 import EmptyState from '../../components/common/EmptyState'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
 import Modal from '../../components/common/Modal'
 import AddStudentsModal from './AddStudentsModal'
 import { ProfileAccountBadge } from '../students/StudentListPage'
-import InviteLinkBox, { suggestionsFromProfile } from '../links/InviteLinkBox'
+import InviteLinkBox from '../links/InviteLinkBox'
 
 export default function ClassStudentsTab({ classItem }) {
   const { db, setDb } = useData()
@@ -60,9 +60,17 @@ export default function ClassStudentsTab({ classItem }) {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-slate-500">{activeMembers.length} học sinh trong lớp</p>
         {isActive && (
-          <Button onClick={() => setAddOpen(true)}>
-            <UserPlus size={16} /> Thêm học sinh
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            {/* Nhận xét giai đoạn (GĐ5g) – lớp được chọn sẵn */}
+            {activeMembers.length > 0 && (
+              <LinkButton to={`/day-hoc/nhan-xet/moi?lop=${classItem.id}`} variant="secondary">
+                <MessageSquarePlus size={16} /> Thêm nhận xét giai đoạn
+              </LinkButton>
+            )}
+            <Button onClick={() => setAddOpen(true)}>
+              <UserPlus size={16} /> Thêm học sinh
+            </Button>
+          </div>
         )}
       </div>
       {isActive && (
@@ -150,7 +158,7 @@ export default function ClassStudentsTab({ classItem }) {
             Gửi link này cho học sinh. Học sinh đăng nhập (hoặc đăng ký) rồi bấm Xác nhận để gắn tài khoản vào đúng hồ sơ
             này và xem được các lớp đang học.
           </p>
-          <InviteLinkBox type="profile" profile={linkProfile} zaloSuggestions={suggestionsFromProfile(linkProfile)} />
+          <InviteLinkBox type="profile" profile={linkProfile} />
         </Modal>
       )}
 

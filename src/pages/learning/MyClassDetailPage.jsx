@@ -10,6 +10,7 @@ import EmptyState from '../../components/common/EmptyState'
 import { LinkButton } from '../../components/common/Button'
 import ClassInfoCard from './ClassInfoCard'
 import ClassHistory from './ClassHistory'
+import PeriodCommentsView from '../comments/PeriodCommentsView'
 
 export default function MyClassDetailPage() {
   const { id } = useParams()
@@ -38,6 +39,8 @@ export default function MyClassDetailPage() {
       <Card title="Các buổi học" className="mt-4">
         <ClassHistory classItem={classItem} profile={profile} sessionLink={(s) => `/hoc-tap/buoi/${s.id}`} />
       </Card>
+      {/* Nhận xét giai đoạn của gia sư (GĐ5g) – chỉ của chính mình */}
+      <PeriodCommentsView classItem={classItem} profile={profile} className="mt-4" />
     </>
   )
 }

@@ -77,7 +77,7 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - `thuha.pham` → **Lịch học của con**, **Quá trình học tập** (bộ chọn 2 con: Khang, Vy).
    - `minh.tran` → lớp IELTS có **Link học online** (nút "Vào học online" ở phía học sinh `nam.le`).
 
-9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 8).
+9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 9).
    - `lan.nguyen` → **Bài tập**: tab Còn hạn / Hết hạn / Nháp, lọc theo lớp, loại bài. Bài "Trình bày lời giải bài toán chuyển động" (hết hạn) có Khang chờ chấm → **Chấm bài**; Đăng quá hạn.
    - Bài "Trắc nghiệm hệ phương trình" → **Nhắc nộp**: Khang gửi SĐT của Khang; Đăng không có SĐT, không có phụ huynh liên kết → báo lỗi. Bài đã có bài nộp: không xóa được, chỉ sửa Tiêu đề / Mô tả / Hạn nộp.
    - Bài nháp "Kiểm tra 15 phút" → **Sửa** → **Giao bài** → hộp Gửi qua Zalo hiện ra.
@@ -99,3 +99,11 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - Chi tiết học phí: **Đặt mức phí riêng**, **Thêm điều chỉnh** (số âm = trừ), bảng điểm danh cho biết buổi nào tính tiền.
    - `nam.le` → lớp Hóa 10: buổi 27/09 chưa điểm danh → cảnh báo, chưa tính tiền; Kiệt vắng không phép lần đầu không tính (lớp "chỉ tính khi vượt 1 buổi").
    - `giabao2011` → **Học phí của tôi**; `thuha.pham`, `nam.le` → **Học phí của con** (chỉ xem, tháng chưa chốt ghi "Tạm tính - có thể thay đổi").
+
+12. **Nhận xét và Gửi qua Zalo** (GĐ5g – Zalo chỉ mô phỏng, gửi một chiều):
+   - `lan.nguyen` → **Nhận xét**: lọc lớp / học sinh / loại; nhận xét giai đoạn của Bảo có "Đã sửa lúc". Mở 1 nhận xét giai đoạn → **Sửa**, **Gửi qua Zalo**, **Tải nhận xét** (trang in, chọn "Lưu dưới dạng PDF").
+   - **Thêm nhận xét giai đoạn** (cũng có ở Chi tiết học sinh, tab Học sinh của lớp): chọn khoảng ngày → khung "Tóm tắt giai đoạn" tự tính điểm danh, bài tập, điểm TB.
+   - Nhận xét buổi (Chi tiết buổi 24/09): sửa được, không xóa được (để trống rồi lưu sẽ báo lỗi).
+   - **Gửi qua Zalo** → tab Gửi thông báo: chọn mẫu → lớp → đối tượng → tick Học sinh / Phụ huynh → xem trước, ghi chú → Gửi. Tab **Lịch sử gửi**: lọc lớp, mẫu, khoảng ngày; bấm "Xem" để đọc toàn văn.
+   - Mọi nút "Gửi qua Zalo" cũ (link, dời / hủy / bù buổi, giao bài, nhắc nộp, nhắc học phí, nhận xét) giờ mở cùng một hộp thoại chọn người nhận.
+   - `giabao2011` → Lớp tôi học → Toán 9: phần **Nhận xét giai đoạn**; `minh.tran` → **Quá trình học tập** (xem của con).

@@ -9,10 +9,9 @@ import { useToast } from '../../context/ToastContext'
 import { todayISO } from '../../utils/format'
 import { wait } from '../../utils/auth'
 import { hasErrors } from '../../utils/validation'
-import { phoneSuggestionsForProfiles } from '../../utils/zalo'
 import {
   validateSessionTime, findTimeConflict, rescheduleSession, addMakeupSession,
-  buildRescheduleMessage, buildMakeupMessage, formatSessionTime,
+  formatSessionTime,
 } from '../../utils/sessions'
 import Modal from '../../components/common/Modal'
 import Button from '../../components/common/Button'
@@ -77,16 +76,11 @@ export default function SessionTimeModal({ mode, session = null, classItem = nul
     showToast(isReschedule ? 'Đã dời buổi học' : 'Đã thêm buổi học bù')
     if (onDone) onDone(result.session)
 
-    // Mời gửi thông báo qua Zalo cho học sinh / phụ huynh của lớp
-    const profiles = result.db.studentProfiles.filter((p) =>
-      result.db.classMembers.some((m) => m.classId === selectedClass.id && m.studentId === p.id && m.status === 'active')
-    )
+    // Mời gửi thông báo qua Zalo (mẫu "Thay đổi lịch học") cho học sinh / phụ huynh của lớp
     setZalo({
-      type: isReschedule ? 'session_rescheduled' : 'session_makeup',
-      content: isReschedule
-        ? buildRescheduleMessage(selectedClass, session, result.session)
-        : buildMakeupMessage(selectedClass, result.session),
-      suggestions: phoneSuggestionsForProfiles(result.db, profiles),
+      template: 'schedule',
+      classItem: selectedClass,
+      target: { session: result.session },
       intro: isReschedule
         ? 'Đã dời buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.'
         : 'Đã thêm buổi học bù. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.',

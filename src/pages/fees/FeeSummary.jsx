@@ -17,22 +17,21 @@ import {
 import Select from '../../components/common/Select'
 import Button from '../../components/common/Button'
 import EmptyState from '../../components/common/EmptyState'
-import ConfirmDialog from '../../components/common/ConfirmDialog'
+import ZaloSendModal from '../../components/common/ZaloSendModal'
 import Modal from '../../components/common/Modal'
 import Alert from '../../components/common/Alert'
 import PeriodNav from '../sessions/PeriodNav'
-import { FeeStatusBadge, FeeStatCards, useFeeReminder } from './FeeParts'
+import { FeeStatusBadge, FeeStatCards } from './FeeParts'
 
 export default function FeeSummary({ classes, showClassFilter = false, initialMonth = currentMonth() }) {
   const { db, setDb } = useData()
   const { showToast } = useToast()
-  const sendReminders = useFeeReminder()
 
   const [month, setMonth] = useState(initialMonth)
   const [classId, setClassId] = useState('')
   const [status, setStatus] = useState('')
   const [closingClass, setClosingClass] = useState(null) // lớp đang mở hộp xác nhận chốt
-  const [remindOpen, setRemindOpen] = useState(false)
+  const [remindClass, setRemindClass] = useState(null) // lớp đang mở hộp "Gửi qua Zalo" nhắc học phí
   const [busy, setBusy] = useState(false)
 
   const shownClasses = classes.filter((c) => !classId || c.id === classId)
@@ -46,6 +45,7 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
     .filter((x) => x.rows.length > 0)
   // Học sinh còn nợ ở tháng đã chốt (để nhắc)
   const debtRows = rows.filter((r) => r.fee.closed && r.fee.remaining > 0)
+  const debtClasses = shownClasses.filter((c) => debtRows.some((r) => r.classItem.id === c.id))
 
   async function handleClose() {
     setBusy(true)
@@ -56,12 +56,6 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
     setClosingClass(null)
   }
 
-  async function handleRemindAll() {
-    setBusy(true)
-    await sendReminders(debtRows)
-    setBusy(false)
-    setRemindOpen(false)
-  }
 
   const closingUnmarked = closingClass ? closingClass.rows.reduce((sum, r) => sum + r.fee.unmarkedCount, 0) : 0
 
@@ -105,11 +99,12 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
                 <Lock size={16} /> Chốt học phí tháng{shownClasses.length > 1 ? ` – ${x.classItem.name}` : ''}
               </Button>
             ))}
-          {debtRows.length > 0 && (
-            <Button variant="secondary" onClick={() => setRemindOpen(true)}>
-              <BellRing size={16} /> Nhắc tất cả học sinh còn nợ
+          {/* Nhắc học phí mở hộp "Gửi qua Zalo" theo từng lớp (mẫu Nhắc học phí) */}
+          {debtClasses.map((c) => (
+            <Button key={c.id} variant="secondary" onClick={() => setRemindClass(c)}>
+              <BellRing size={16} /> Nhắc tất cả học sinh còn nợ{debtClasses.length > 1 ? ` – ${c.name}` : ''}
             </Button>
-          )}
+          ))}
         </div>
       )}
       {!canCloseMonth(month) && <p className="mb-4 text-xs text-slate-500">Chưa chốt được học phí của tháng sau tháng hiện tại.</p>}
@@ -197,15 +192,9 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
         )}
       </Modal>
 
-      <ConfirmDialog
-        open={remindOpen}
-        title="Nhắc học phí"
-        message={`Gửi nhắc học phí qua Zalo tới ${debtRows.length} học sinh còn nợ ${monthLabel(month).toLowerCase()}?`}
-        confirmText="Gửi nhắc"
-        loading={busy}
-        onConfirm={handleRemindAll}
-        onCancel={() => setRemindOpen(false)}
-      />
+      {remindClass && (
+        <ZaloSendModal template="fee_reminder" classItem={remindClass} target={{ month }} onClose={() => setRemindClass(null)} />
+      )}
     </div>
   )
 }
