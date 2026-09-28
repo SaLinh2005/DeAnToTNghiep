@@ -41,6 +41,7 @@ src/utils/files.js          Tệp tải lên của bài tập: kiểm tra địn
 src/utils/fee.js            Học phí (GĐ5f): tính 1 học sinh / 1 lớp / 1 tháng, chốt, kiểm tra form điều chỉnh / thanh toán, nhắc Zalo
 src/utils/comments.js       Nhận xét (GĐ5g): tóm tắt giai đoạn, kiểm tra form, lưu nhận xét giai đoạn, danh sách nhận xét
 src/utils/report.js         Báo cáo thống kê (GĐ5h): chuyên cần, học phí, kết quả học tập theo phạm vi lớp / học sinh / khoảng thời gian
+src/utils/dashboard.js      Trang chủ (GĐ4): gom số liệu khối Dạy học / Học tập / Con của tôi bằng các hàm tính sẵn có
 src/utils/ai.js             AI đề xuất (mô phỏng): kiểm tra tài liệu, phân tích theo môn, tham khảo kết quả, sinh đề xuất
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
@@ -50,7 +51,7 @@ src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState
                             ZaloSendModal + ZaloComposer (GĐ5g: chọn người nhận, ghi chú, xem trước, gửi – dùng chung)
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); pages/comments/ (GĐ5g: nhận xét); pages/zalo/ (GĐ5g: Gửi qua Zalo); pages/reports/ (GĐ5h: Báo cáo thống kê, tải riêng bằng React.lazy); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); pages/comments/ (GĐ5g: nhận xét); pages/zalo/ (GĐ5g: Gửi qua Zalo); pages/reports/ (GĐ5h: Báo cáo thống kê, tải riêng bằng React.lazy); pages/home/ (GĐ4: các khối Trang chủ); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -90,7 +91,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
   - "Dạy học": khi đã tạo ≥ 1 lớp. Nút "Tạo lớp" luôn hiện với mọi người dùng thường.
   - "Học tập": khi đã xác nhận tham gia ≥ 1 lớp.
   - "Con của tôi": khi đã xác nhận liên kết ≥ 1 học sinh (có bộ chọn con).
-  - "Trang chủ" gộp các khối theo quan hệ; "Tài khoản" luôn hiện.
+  - "Trang chủ" gộp các khối theo quan hệ (thứ tự Dạy học -> Học tập -> Con của tôi, GĐ4); "Tài khoản" luôn hiện.
 - Quyền: Dạy học chỉ thấy lớp mình tạo; Học tập chỉ thấy dữ liệu của mình; Con của tôi chỉ thấy con đã liên kết. Sai quyền → trang 403.
 
 ## Tài khoản
@@ -277,5 +278,5 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ5f: Học phí (UC11, UC17): tính theo tháng, chốt / mở chốt, mức phí riêng, điều chỉnh, ghi nhận / xóa thanh toán, nhắc Zalo; HS/PH chỉ xem. Bảng feeAdjustments, feeClosings, payments; classMembers thêm removedAt; sinh buổi + điểm danh lớp hè c5 (DATA_VERSION 8).
 - [x] GĐ5g: Nhận xét (UC13, 14.4): danh sách, nhận xét giai đoạn + tóm tắt, sửa (không xóa), phiếu in; HS/PH xem. Gửi qua Zalo (UC16): 6 mẫu, trang 3 bước + lịch sử, hộp thoại dùng chung thay mọi nút gửi cũ. Bảng periodComments; zaloMessages thêm classId, template, recipientType (DATA_VERSION 9).
 - [x] GĐ5h: Báo cáo thống kê (UC12): bộ lọc lớp / học sinh / khoảng thời gian, 3 tab Chuyên cần, Học phí, Kết quả học tập với thẻ số, biểu đồ recharts, bảng; utils/report.js. Bổ sung buổi + điểm danh lớp Toán 6 tháng 8, bài tập tháng 7–8 (DATA_VERSION 10).
-- [ ] GĐ4: Dashboard (Trang chủ gộp + Admin). Làm SAU các GĐ5 vì Trang chủ cần dữ liệu của GĐ5.
+- [x] GĐ4: Dashboard – Trang chủ gộp khối Dạy học (lịch hôm nay, việc cần làm, tóm tắt tháng) / Học tập / Con của tôi theo quan hệ; Tổng quan Admin thêm đăng ký mới 30 ngày + tài khoản mới nhất. utils/dashboard.js dùng lại hàm tính sẵn có; trang Học phí nhận ?thang=&lop=.
 - [ ] GĐ6: Rà soát validation, trạng thái giao diện, responsive, quyền.

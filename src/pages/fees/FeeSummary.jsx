@@ -1,7 +1,7 @@
 // Bảng tổng hợp học phí theo tháng (UC11 Quản lý học phí) – dùng chung cho:
 // - Trang Học phí (/day-hoc/hoc-phi): mọi lớp của gia sư, có lọc theo lớp
 // - Tab Học phí trong Chi tiết lớp: chỉ 1 lớp
-// Props: classes (các lớp được xem), showClassFilter, initialMonth (mặc định tháng hiện tại)
+// Props: classes (các lớp được xem), showClassFilter, initialMonth (mặc định tháng hiện tại), initialClassId (lớp lọc sẵn)
 // Gồm: chọn tháng (mặc định tháng hiện tại), lọc lớp, lọc trạng thái, 4 thẻ số, bảng học sinh,
 //      nút "Chốt học phí tháng" theo lớp, nút "Nhắc tất cả học sinh còn nợ" (chỉ tháng đã chốt).
 import { useState } from 'react'
@@ -23,12 +23,12 @@ import Alert from '../../components/common/Alert'
 import PeriodNav from '../sessions/PeriodNav'
 import { FeeStatusBadge, FeeStatCards } from './FeeParts'
 
-export default function FeeSummary({ classes, showClassFilter = false, initialMonth = currentMonth() }) {
+export default function FeeSummary({ classes, showClassFilter = false, initialMonth = currentMonth(), initialClassId = '' }) {
   const { db, setDb } = useData()
   const { showToast } = useToast()
 
   const [month, setMonth] = useState(initialMonth)
-  const [classId, setClassId] = useState('')
+  const [classId, setClassId] = useState(initialClassId)
   const [status, setStatus] = useState('')
   const [closingClass, setClosingClass] = useState(null) // lớp đang mở hộp xác nhận chốt
   const [remindClass, setRemindClass] = useState(null) // lớp đang mở hộp "Gửi qua Zalo" nhắc học phí

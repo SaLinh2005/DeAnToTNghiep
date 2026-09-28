@@ -25,6 +25,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | HP | Học phí: tính theo tháng, chốt, điều chỉnh, mức phí riêng, ghi nhận thanh toán, nhắc học phí (gia sư); xem học phí (học sinh, phụ huynh) | GĐ5f |
 | NX | Nhận xét: danh sách nhận xét, nhận xét giai đoạn, cập nhật, tải (in) nhận xét; học sinh / phụ huynh xem nhận xét giai đoạn | GĐ5g |
 | BC | Báo cáo thống kê: chuyên cần, học phí, kết quả học tập (gia sư) | GĐ5h |
+| TC | Trang chủ (Dashboard): khối Dạy học / Học tập / Con của tôi của người dùng thường; Tổng quan của Admin | GĐ4 |
 
 ---
 
@@ -281,6 +282,23 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-BC-10 | UC12 | Chọn 1 học sinh: cả 3 tab chỉ tính số liệu của học sinh đó (chuyên cần: buổi chưa điểm danh chỉ đếm từ ngày học sinh vào lớp); bảng hiện "Chi tiết từng tháng" (Tháng + các cột số liệu) thay cho danh sách học sinh. | Báo cáo thống kê |
 | BR-BC-11 | UC12 | Không có dữ liệu trong khoảng: tab hiện MSG-BC-05 (tab Chuyên cần vẫn ghi chú số buổi chưa điểm danh nếu có). | Báo cáo thống kê |
 | BR-BC-12 | UC12 | Tiền dạng `1.200.000đ` (trục biểu đồ viết gọn `1,2tr`, `150k`); phần trăm làm tròn 1 chữ số; điểm dạng `7.8/10`; không có số liệu hiện "—". Biểu đồ tự co giãn theo bề rộng; điện thoại: thẻ số 2 cột, bảng chuyển dạng thẻ. Số liệu tính trong useMemo (chỉ tính lại khi dữ liệu hoặc bộ lọc đổi); trang Báo cáo tải riêng khi mở (thư viện biểu đồ recharts). | Báo cáo thống kê |
+
+### 1.16. BR-TC – Trang chủ (Dashboard)
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-TC-01 | Tất cả | Trang chủ người dùng thường: đầu trang "Xin chào, `<họ tên>`", ngày hôm nay dạng "Thứ Hai, 28/09/2026", nút "Tạo lớp" (BR-CHUNG-02). Các khối tự hiện theo quan hệ (BR-CHUNG-01), thứ tự Dạy học → Học tập → Con của tôi, mỗi khối có tiêu đề nhóm. Không có quan hệ nào → MSG-TC-01. Vào trang có Loading ngắn. Mọi số liệu dùng chung hàm tính của trang chi tiết tương ứng (src/utils/dashboard.js gọi sessions.js, assignments.js, fee.js, report.js, relations.js) nên luôn khớp. | Trang chủ (`/`) |
+| BR-TC-02 | UC6 (6.1) | Dạy học – Lịch dạy hôm nay: mọi buổi hôm nay của các lớp gia sư dạy (theo giờ bắt đầu): giờ, lớp, trạng thái buổi (Bình thường / Đã dời / Học bù / Đã hủy), trạng thái điểm danh ("Đã điểm danh (có mặt x/y)" / "Chưa điểm danh"), nút "Điểm danh" (buổi chưa hủy chưa điểm danh) hoặc "Xem" → Chi tiết buổi học. Không có buổi → MSG-TC-02. Kèm "Ngày mai: `<n>` buổi" (buổi chưa hủy). | Trang chủ – khối Dạy học |
+| BR-TC-03 | UC8 | Việc cần làm – "Buổi đã qua chưa điểm danh": buổi của lớp ĐANG DẠY, chưa hủy, từ ngày bắt đầu lớp, đã kết thúc (ngày trước hôm nay, hoặc hôm nay và đã qua giờ kết thúc), chưa có điểm danh. Mới nhất trước; mỗi dòng mở Chi tiết buổi học. | Trang chủ – khối Dạy học |
+| BR-TC-04 | UC9 (9.8) | Việc cần làm – "Bài nộp chờ chấm": tổng số bài nộp chưa chấm của các bài đã giao (cùng cách tính cột "Chờ chấm" của danh sách bài tập – BR-BT-09); mỗi dòng là 1 bài tập (số bài chờ chấm) mở Chi tiết bài tập. | Trang chủ – khối Dạy học |
+| BR-TC-05 | UC11 | Việc cần làm – "Lớp chưa chốt học phí tháng `<mm/yyyy>`" (THÁNG TRƯỚC): số lớp còn học sinh có học phí tháng trước chưa chốt (cùng cách tính nút "Chốt học phí tháng" – BR-HP-08); mỗi dòng mở trang Học phí đã chọn sẵn tháng trước và lớp đó (`/day-hoc/hoc-phi?thang=<tháng>&lop=<lớp>`). | Trang chủ – khối Dạy học, Học phí |
+| BR-TC-06 | UC11 | Việc cần làm – "Học sinh còn nợ học phí": số học sinh (khác nhau) và tổng tiền còn nợ của các tháng ĐÃ CHỐT (tháng tạm tính chưa tính là nợ), mọi lớp của gia sư; mỗi dòng (học sinh – lớp – số nợ, nợ nhiều nhất trước) mở Chi tiết học phí. | Trang chủ – khối Dạy học |
+| BR-TC-07 | Tất cả | Việc cần làm: mỗi mục có số và tối đa 3 dòng chi tiết có link ("... và `<n>` mục khác" nếu nhiều hơn); mục = 0 thì ẩn; tất cả = 0 → MSG-TC-03. | Trang chủ – khối Dạy học |
+| BR-TC-08 | UC12 | Dạy học – Tóm tắt tháng này: Lớp đang dạy (lớp đang hoạt động), Tổng học sinh (học sinh khác nhau đang trong các lớp đang dạy), Tỷ lệ có mặt và Đã thu / Phải thu (bằng trang Báo cáo với bộ lọc Tất cả lớp – Tháng này; Phải thu gồm tháng tạm tính – bằng trang Học phí tháng hiện tại). | Trang chủ – khối Dạy học |
+| BR-TC-09 | UC10, UC17 | Học tập: Buổi học sắp tới (các lớp đang học, từ bây giờ tới hết 7 ngày, tối đa 5 buổi, có nhãn Đã dời / Đã hủy / Học bù, bấm mở buổi); Bài tập cần làm (bài Chưa nộp, hạn gần nhất trước, tối đa 5, còn ≤ 3 ngày tô cảnh báo "Sắp hết hạn", nút "Làm bài"); Kết quả mới (3 bài được chấm gần nhất: điểm hoặc số thẻ đã thuộc, nhận xét ngắn); Học phí còn nợ (tổng các tháng đã chốt – như trang Học phí của tôi) và link "Xem Học phí của tôi". Mỗi phần không có dữ liệu → MSG-TC-04. | Trang chủ – khối Học tập |
+| BR-TC-10 | UC14, UC17 | Con của tôi: mỗi con 1 thẻ (các hồ sơ cùng 1 tài khoản gộp thành 1 con – BR-HT-05): buổi học sắp tới gần nhất (buổi chưa hủy trong 7 ngày), tỷ lệ có mặt tháng này (cộng số liệu Báo cáo của từng lớp con học), số bài chưa nộp (như tab Cần làm của Bài tập của con), điểm mới nhất, học phí còn nợ (các tháng đã chốt). Link Lịch học / Quá trình học tập / Bài tập / Học phí đã chọn sẵn đúng con (`?con=<con>`). | Trang chủ – khối Con của tôi |
+| BR-TC-11 | UC3 | Tổng quan Admin: 3 thẻ số Tổng tài khoản / Đang hoạt động / Đã khóa (bấm mở danh sách đã lọc); thẻ "Đăng ký mới trong 30 ngày" (tài khoản thường có ngày tạo trong 30 ngày gần nhất, gồm hôm nay); bảng "Tài khoản mới nhất" (5 tài khoản thường tạo gần nhất: họ tên, tên đăng nhập, ngày tạo, trạng thái; bấm mở Chi tiết tài khoản). KHÔNG hiện dữ liệu nghiệp vụ (BR-QT-05). | Tổng quan (`/admin`) |
+| BR-TC-12 | Tất cả | Giao diện: máy tính các khối dạng lưới 2 cột; điện thoại (≥ 360px) 1 cột, ô số 2 cột. Tiền dạng `1.200.000đ`, phần trăm 1 chữ số. | Trang chủ, Tổng quan Admin |
 
 ---
 
@@ -684,6 +702,21 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BC-11 | Nhãn | Số bài đã giao · Tỷ lệ nộp bài · Điểm trung bình · Số bài quá hạn chưa nộp | 4 thẻ số tab Kết quả học tập |
 | MSG-BC-12 | Thông tin | Điểm trung bình chỉ tính bài đã chấm có điểm; flashcard không tính điểm, "Hoàn thành flashcard" là tỷ lệ thẻ đã thuộc trung bình của các bài flashcard đã nộp. | Dưới bảng tab Kết quả học tập |
 | MSG-BC-13 | Tiêu đề | Tỷ lệ có mặt theo tháng (%) · Phải thu và Đã thu theo tháng · Điểm trung bình theo tháng · Phân bố điểm (số bài đã chấm) · Theo học sinh · Theo học sinh (còn nợ nhiều nhất lên đầu) · Chi tiết từng tháng · Chi tiết từng tháng (theo hạn nộp) | Tiêu đề biểu đồ và bảng |
+
+### 2.16. MSG-TC – Trang chủ
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-TC-01 | Trống | Bạn chưa tham gia lớp học nào (mô tả: Bấm Tạo lớp nếu bạn muốn dạy, hoặc mở link mà gia sư gửi cho bạn.) | Trang chủ của tài khoản chưa có quan hệ nào |
+| MSG-TC-02 | Thông tin | Hôm nay không có buổi dạy / Ngày mai: `<n>` buổi | Khối Dạy học – Lịch dạy hôm nay |
+| MSG-TC-03 | Thông tin | Không có việc tồn đọng | Khối Dạy học – Việc cần làm khi mọi mục = 0 |
+| MSG-TC-04 | Thông tin | Không có buổi học nào trong 7 ngày tới. / Không có bài tập cần làm. / Chưa có bài nào được chấm. / Tổng còn nợ các tháng đã chốt. | Khối Học tập |
+| MSG-TC-05 | Nhãn | Buổi đã qua chưa điểm danh · Bài nộp chờ chấm · Lớp chưa chốt học phí tháng `<mm/yyyy>` · Học sinh còn nợ học phí: `<n>` · tổng `<số tiền>` · ... và `<n>` mục khác | Các mục Việc cần làm |
+| MSG-TC-06 | Nhãn | Bình thường / Đã điểm danh (có mặt `<x>`/`<y>`) / Chưa điểm danh / Điểm danh / Xem | Dòng buổi dạy hôm nay |
+| MSG-TC-07 | Nhãn | Lớp đang dạy · Tổng học sinh · Tỷ lệ có mặt · Đã thu / Phải thu | Tóm tắt tháng này |
+| MSG-TC-08 | Nhãn | Sắp hết hạn · Làm bài · Nhận xét: `<nhận xét>` · Xem Học phí của tôi | Khối Học tập |
+| MSG-TC-09 | Thông tin | Buổi học sắp tới · Tỷ lệ có mặt tháng này · Bài chưa nộp · Điểm mới nhất (Chưa có) · Học phí còn nợ · Không có trong 7 ngày tới · Con chưa học lớp nào | Thẻ của từng con |
+| MSG-TC-10 | Nhãn | Đăng ký mới trong 30 ngày · Tính theo ngày tạo tài khoản · Tài khoản mới nhất · Xem tất cả · Chưa có tài khoản nào. | Tổng quan Admin |
 
 ---
 

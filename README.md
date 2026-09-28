@@ -113,3 +113,9 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - Chọn lớp → chọn học sinh (vd Bảo – Toán 8 hè): bảng chuyển sang chi tiết từng tháng.
    - "Tùy chọn": thử Đến ngày trước Từ ngày, hoặc khoảng hơn 12 tháng để xem báo lỗi.
    - Học sinh có tỷ lệ có mặt dưới 80% được tô đỏ (vd Đăng, Na tháng 9).
+
+14. **Trang chủ** (GĐ4):
+   - `lan.nguyen` → khối **Dạy học**: lịch dạy hôm nay, **Việc cần làm** (buổi 26/09 lớp Toán 6 chưa điểm danh, 1 bài chờ chấm, Bảo còn nợ 1.060.000đ), tóm tắt tháng này (khớp trang Báo cáo / Học phí).
+   - `nam.le` → 3 khối: Dạy học (lớp Hóa), Học tập (lớp IELTS), Con của tôi (Na). `thuha.pham` → 2 thẻ con Khang, Vy với link đã chọn sẵn đúng con.
+   - `anhquan` (chưa có quan hệ) → hướng dẫn Tạo lớp hoặc mở link gia sư gửi.
+   - `admin` → Tổng quan: thêm thẻ "Đăng ký mới trong 30 ngày" và bảng "Tài khoản mới nhất".
