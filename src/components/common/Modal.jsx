@@ -1,9 +1,10 @@
 // Hộp thoại nổi dùng chung
 // Cách dùng: <Modal open={open} title="Tiêu đề" onClose={...} footer={<nút/>}>nội dung</Modal>
+// fullScreenMobile: trên điện thoại hiện toàn màn hình (dùng cho hộp thoại dài, vd "Tạo bằng AI")
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
 
-export default function Modal({ open, title, onClose, children, footer, size = 'md' }) {
+export default function Modal({ open, title, onClose, children, footer, size = 'md', fullScreenMobile = false }) {
   // Bấm phím Esc để đóng
   useEffect(() => {
     if (!open) return
@@ -23,7 +24,9 @@ export default function Modal({ open, title, onClose, children, footer, size = '
       <div
         role="dialog"
         aria-modal="true"
-        className={`w-full ${widths[size]} max-h-[90vh] overflow-y-auto rounded-t-2xl bg-white shadow-xl sm:rounded-2xl`}
+        className={`w-full ${widths[size]} bg-white shadow-xl sm:max-h-[90vh] sm:rounded-2xl ${
+          fullScreenMobile ? 'flex h-full flex-col sm:h-auto' : 'max-h-[90vh] overflow-y-auto rounded-t-2xl'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
@@ -32,7 +35,8 @@ export default function Modal({ open, title, onClose, children, footer, size = '
             <X size={18} />
           </button>
         </div>
-        <div className="px-5 py-4">{children}</div>
+        {/* Toàn màn hình: phần nội dung tự cuộn, tiêu đề và nút ở dưới luôn hiện */}
+        <div className={fullScreenMobile ? 'min-h-0 flex-1 overflow-y-auto px-5 py-4' : 'px-5 py-4'}>{children}</div>
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</div>}
       </div>
     </div>

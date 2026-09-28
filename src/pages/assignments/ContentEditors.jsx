@@ -2,6 +2,7 @@
 // - QuizEditor: câu hỏi trắc nghiệm, mỗi câu 2-4 đáp án, chọn đúng 1 đáp án đúng
 // - FlashcardEditor: bộ thẻ mặt trước / mặt sau
 // disabled = true: bài đã có bài nộp -> khóa, chỉ xem.
+// Câu / thẻ lấy từ "Tạo bằng AI" (ai: true) có nhãn nhỏ "AI" – chỉ gia sư thấy trong form.
 import { Plus, Trash2, X } from 'lucide-react'
 import {
   newQuestion, newCard, MIN_OPTIONS, MAX_OPTIONS, QUESTION_MAX, OPTION_MAX, CARD_MAX,
@@ -11,6 +12,15 @@ import TextInput from '../../components/common/TextInput'
 import TextArea from '../../components/common/TextArea'
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D']
+
+// Nhãn nhỏ "AI" cạnh câu hỏi / thẻ / đề bài do AI đề xuất
+export function AiTag() {
+  return (
+    <span className="ml-1.5 inline-flex rounded bg-violet-100 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-violet-700" title="Do AI đề xuất">
+      AI
+    </span>
+  )
+}
 
 // ----- Trắc nghiệm -----
 export function QuizEditor({ questions, onChange, errors = {}, disabled }) {
@@ -38,7 +48,10 @@ export function QuizEditor({ questions, onChange, errors = {}, disabled }) {
       {questions.map((q, qIndex) => (
         <div key={q.id} className={`rounded-lg border p-4 ${errors[q.id] ? 'border-red-300' : 'border-slate-200'}`}>
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-sm font-semibold">Câu {qIndex + 1}</p>
+            <p className="text-sm font-semibold">
+              Câu {qIndex + 1}
+              {q.ai && <AiTag />}
+            </p>
             {!disabled && (
               <button
                 type="button"
@@ -125,7 +138,10 @@ export function FlashcardEditor({ cards, onChange, errors = {}, disabled }) {
       {cards.map((card, index) => (
         <div key={card.id} className={`rounded-lg border p-3 ${errors[card.id] ? 'border-red-300' : 'border-slate-200'}`}>
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-sm font-semibold">Thẻ {index + 1}</p>
+            <p className="text-sm font-semibold">
+              Thẻ {index + 1}
+              {card.ai && <AiTag />}
+            </p>
             {!disabled && (
               <button
                 type="button"

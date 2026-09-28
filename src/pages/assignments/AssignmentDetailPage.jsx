@@ -27,6 +27,8 @@ import ConfirmDialog from '../../components/common/ConfirmDialog'
 import ZaloSendModal from '../../components/common/ZaloSendModal'
 import FileAttachments from './FileAttachments'
 import GradeModal from './GradeModal'
+import { AiBadge } from './AssignmentList'
+import { AI_LEVELS } from '../../utils/ai'
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D']
 
@@ -214,8 +216,18 @@ export default function AssignmentDetailPage() {
               {isDraft ? <Badge color="gray">Nháp</Badge> : expired ? <Badge color="red">Hết hạn</Badge> : <Badge color="green">Đã giao – còn hạn</Badge>}
             </InfoRow>
             <InfoRow label="Loại bài">
-              <Badge color={ASSIGNMENT_TYPES[assignment.type].color}>{ASSIGNMENT_TYPES[assignment.type].label}</Badge>
+              <span className="flex flex-wrap gap-1">
+                <Badge color={ASSIGNMENT_TYPES[assignment.type].color}>{ASSIGNMENT_TYPES[assignment.type].label}</Badge>
+                {assignment.aiGenerated && <AiBadge />}
+              </span>
             </InfoRow>
+            {/* Nguồn AI (chỉ gia sư thấy) */}
+            {assignment.aiSource && (
+              <InfoRow
+                label="Nguồn AI"
+                value={`${assignment.aiSource.docTitle} (${assignment.aiSource.fileName}) – ${assignment.aiSource.sectionTitles.join(', ')} – ${AI_LEVELS[assignment.aiSource.level]}`}
+              />
+            )}
             <InfoRow label="Buổi học">
               {session ? (
                 <Link to={`/day-hoc/buoi/${session.id}`} className="text-brand-700 hover:underline">

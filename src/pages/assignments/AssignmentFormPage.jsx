@@ -4,6 +4,8 @@
 // - Chỉ chọn lớp đang dạy. Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem.
 // - Bài nháp / bài mới: 2 nút "Lưu nháp" và "Giao bài". Bài đã giao: nút "Lưu thay đổi".
 // - Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp; khóa các phần còn lại.
+// - GĐ5e: nút "✨ Tạo bằng AI" ở phần nội dung (UC9 – 9.2) -> hộp thoại AiSuggestModal.
+//   AI chỉ thêm câu / thẻ / đề bài vào form, gia sư tự sửa rồi Lưu nháp / Giao bài (AI không tự giao bài).
 import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, SearchX, School, Lock } from 'lucide-react'
@@ -18,6 +20,7 @@ import {
   ASSIGNMENT_TYPES, TITLE_MAX, DESCRIPTION_MAX, PROMPT_MAX, emptyForm, formFromAssignment, validateAssignmentForm,
   contentFromForm, studentIdsFromForm, activeStudentIds, hasSubmissions, sessionLabel, newId,
 } from '../../utils/assignments'
+import { getLearningReference, suggestTitle } from '../../utils/ai'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
 import Button, { LinkButton } from '../../components/common/Button'
@@ -28,7 +31,16 @@ import Select from '../../components/common/Select'
 import Alert from '../../components/common/Alert'
 import EmptyState from '../../components/common/EmptyState'
 import FileAttachments from './FileAttachments'
-import { QuizEditor, FlashcardEditor } from './ContentEditors'
+import { QuizEditor, FlashcardEditor, AiTag } from './ContentEditors'
+import AiSuggestModal from './AiSuggestModal'
+
+// Câu hỏi / thẻ còn trống hoàn toàn (vd câu mặc định chưa nhập gì) -> bỏ đi khi thêm câu từ AI
+function isBlankQuestion(q) {
+  return !q.text.trim() && q.options.every((o) => !o.trim()) && q.correctIndex === null
+}
+function isBlankCard(c) {
+  return !c.front.trim() && !c.back.trim()
+}
 
 export default function AssignmentFormPage() {
   const { id } = useParams()
@@ -50,6 +62,9 @@ export default function AssignmentFormPage() {
   })
   const [errors, setErrors] = useState({})
   const [saving, setSaving] = useState('') // 'draft' | 'assign' | 'save' | ''
+  const [aiOpen, setAiOpen] = useState(false)
+  // Tài liệu AI đã phân tích: giữ lại cho lần bấm "Tạo bằng AI" sau (trong cùng 1 lần mở form)
+  const [aiAnalysis, setAiAnalysis] = useState(null)
 
   // ----- Không tìm thấy / không được sửa -----
   if (editing && !assignment) {
@@ -121,6 +136,43 @@ export default function AssignmentFormPage() {
     setField('studentIds', ids)
   }
 
+  // ----- Nhận đề xuất từ hộp thoại "Tạo bằng AI" -----
+  function handleAiAdd(result) {
+    const changes = { aiSource: result.aiSource }
+    let message = ''
+    if (form.type === 'quiz') {
+      changes.questions = [...form.questions.filter((q) => !isBlankQuestion(q)), ...result.items]
+      message = `Đã thêm ${result.items.length} câu hỏi do AI đề xuất.`
+    } else if (form.type === 'flashcard') {
+      changes.cards = [...form.cards.filter((c) => !isBlankCard(c)), ...result.items]
+      message = `Đã thêm ${result.items.length} thẻ do AI đề xuất.`
+    } else if (form.type === 'essay') {
+      changes.prompt = result.text
+      changes.promptAi = true
+      message = 'Đã điền đề bài do AI đề xuất.'
+    } else {
+      changes.instructions = result.text
+      changes.instructionsAi = true
+      message = 'Đã điền hướng dẫn do AI đề xuất.'
+    }
+    // Tiêu đề đang trống -> điền sẵn "Luyện tập: <tên các phần> - <mức độ>"
+    if (!form.title.trim()) changes.title = suggestTitle(result.aiSource.sectionTitles, result.level).slice(0, TITLE_MAX)
+    setForm((old) => ({ ...old, ...changes }))
+    setErrors((old) => ({ ...old, questions: '', cards: '', content: '', prompt: '', instructions: '', title: '' }))
+    setAiOpen(false)
+    showToast(message)
+  }
+
+  // Tham khảo kết quả học tập cho AI: 1 học sinh (nếu chỉ giao 1 em) hoặc cả lớp
+  function aiReference() {
+    const inClass = activeStudentIds(db, form.classId)
+    if (form.assignTo === 'students' && form.studentIds.length === 1) {
+      const profile = db.studentProfiles.find((p) => p.id === form.studentIds[0])
+      return { label: `Học sinh ${profile.fullName}`, data: getLearningReference(db, form.classId, [profile.id]) }
+    }
+    return { label: `Cả lớp (${inClass.length} học sinh)`, data: getLearningReference(db, form.classId, inClass) }
+  }
+
   // action: 'draft' (Lưu nháp) | 'assign' (Giao bài) | 'save' (Lưu thay đổi bài đã giao)
   async function handleSubmit(action) {
     // Hạn nộp phải sau hiện tại khi: tạo mới, đổi hạn nộp, hoặc giao bài
@@ -165,6 +217,8 @@ export default function AssignmentFormPage() {
         studentIds: action === 'draft' ? (form.assignTo === 'students' ? form.studentIds : []) : studentIds,
         attachments: form.attachments,
         content: contentFromForm(form),
+        aiGenerated: !!form.aiSource, // có dùng "Tạo bằng AI"
+        aiSource: form.aiSource,
         createdAt: assignment?.createdAt || nowLocal(),
       }
     }
@@ -234,7 +288,7 @@ export default function AssignmentFormPage() {
                 {Object.entries(ASSIGNMENT_TYPES).map(([value, t]) => (
                   <label
                     key={value}
-                    className={`flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2 text-center text-sm font-medium ${
+                    className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border px-3 py-2 text-center text-sm font-medium ${
                       form.type === value ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-300 hover:bg-slate-50'
                     } ${locked ? 'cursor-not-allowed opacity-60' : ''}`}
                   >
@@ -249,6 +303,8 @@ export default function AssignmentFormPage() {
                       className="sr-only"
                     />
                     {t.label}
+                    {/* Cách chấm của loại bài */}
+                    <span className="mt-0.5 text-xs font-normal text-slate-500">{t.grading}</span>
                   </label>
                 ))}
               </div>
@@ -288,7 +344,18 @@ export default function AssignmentFormPage() {
         </Card>
 
         {/* ----- Nội dung theo loại bài ----- */}
-        <Card title={`Nội dung – ${ASSIGNMENT_TYPES[form.type].label}`}>
+        <Card
+          title={`Nội dung – ${ASSIGNMENT_TYPES[form.type].label}`}
+          actions={
+            // Chỉ hiện khi đã chọn lớp; ẩn khi bài đã có bài nộp (nội dung đang bị khóa)
+            classItem &&
+            !locked && (
+              <Button variant="secondary" className="px-3 py-1.5" onClick={() => setAiOpen(true)}>
+                ✨ Tạo bằng AI
+              </Button>
+            )
+          }
+        >
           {form.type === 'quiz' && (
             <QuizEditor
               questions={form.questions}
@@ -306,7 +373,7 @@ export default function AssignmentFormPage() {
             />
           )}
           {form.type === 'essay' && (
-            <FormField label="Đề bài" htmlFor="prompt" required error={errors.prompt}>
+            <FormField label={<>Đề bài{form.promptAi && <AiTag />}</>} htmlFor="prompt" required error={errors.prompt}>
               <TextArea
                 id="prompt"
                 rows={5}
@@ -320,7 +387,7 @@ export default function AssignmentFormPage() {
           )}
           {form.type === 'file' && (
             <FormField
-              label="Hướng dẫn nộp bài"
+              label={<>Hướng dẫn nộp bài{form.instructionsAi && <AiTag />}</>}
               htmlFor="instructions"
               required
               error={errors.instructions}
@@ -410,6 +477,20 @@ export default function AssignmentFormPage() {
           )}
         </div>
       </form>
+
+      {aiOpen && classItem && (
+        <AiSuggestModal
+          type={form.type}
+          classItem={classItem}
+          reference={aiReference().data}
+          referenceLabel={aiReference().label}
+          analysis={aiAnalysis}
+          onAnalyzed={setAiAnalysis}
+          currentText={form.type === 'essay' ? form.prompt : form.instructions}
+          onAdd={handleAiAdd}
+          onClose={() => setAiOpen(false)}
+        />
+      )}
     </>
   )
 }

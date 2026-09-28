@@ -21,7 +21,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BH | Buổi học: chi tiết buổi, nội dung đã dạy, tài liệu, nhận xét theo buổi | GĐ5c |
 | DD | Điểm danh | GĐ5c |
 | HT | Học tập (học sinh) và Con của tôi (phụ huynh): lớp, lịch, quá trình học – chỉ xem | GĐ5c |
-| BT | Bài tập: tạo, giao, sửa, xóa, theo dõi nộp, nhắc nộp, chấm (gia sư); làm, nộp, sửa bài nộp (học sinh); xem bài tập của con (phụ huynh) | GĐ5d |
+| BT | Bài tập: tạo, giao, sửa, xóa, theo dõi nộp, nhắc nộp, chấm (gia sư); làm, nộp, sửa bài nộp (học sinh); xem bài tập của con (phụ huynh); AI đề xuất bài tập trong form (GĐ5e) | GĐ5d, GĐ5e |
 
 ---
 
@@ -208,6 +208,17 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-BT-20 | UC10 Làm bài tập | "Bài tập của con": phụ huynh chỉ xem, có bộ chọn con (BR-HT-05). Danh sách như BR-BT-14 kèm nhận xét của gia sư; không mở làm bài, không sửa. | Bài tập của con (`/con/bai-tap`) |
 | BR-BT-21 | UC9, UC10 | Quyền: gia sư chỉ thấy bài của lớp mình; học sinh chỉ thấy bài giao cho mình; phụ huynh chỉ thấy bài của con đã liên kết. Mở id không thuộc quyền → "không tìm thấy" (BR-CHUNG-09). | Mọi trang Bài tập |
 | BR-BT-22 | UC9, UC10 | Lớp đã kết thúc: không tạo bài mới, không sửa / xóa / giao / nhắc nộp; bài cũ vẫn xem được (MSG-BT-04); gia sư vẫn chấm được bài đã nộp. | Bài tập, Chi tiết bài tập, Làm bài tập |
+| BR-BT-23 | UC9 (9.2 Đề xuất bằng AI) | AI là một phần của hệ thống (tự huấn luyện), không phải actor bên ngoài; bản prototype chỉ MÔ PHỎNG, không gọi API thật. AI nằm ngay trong form Tạo / Sửa bài tập (không có màn hình riêng): nút "✨ Tạo bằng AI" ở khung Nội dung, chỉ hiện khi đã chọn Lớp (loại bài luôn có mặc định), ẩn khi bài đã có bài nộp. Chỉ gia sư, chỉ lớp mình đang dạy. Chỉ dùng cho 4 loại bài đã có, loại bài lấy theo form. | Tạo / Sửa bài tập |
+| BR-BT-24 | UC9 (9.2) | Bước 1 – Tải tài liệu: bắt buộc 1 tệp PDF, DOCX hoặc TXT, tối đa 20 MB; hiện tên tệp, dung lượng, nút "Chọn file khác". "Phân tích tài liệu" chờ 2 giây (MSG-BT-70). Mô phỏng: lấy tài liệu mẫu theo MÔN của lớp; môn chưa có tài liệu mẫu → MSG-BT-71. Tệp tải lên không được lưu. Trong cùng 1 lần mở form, lần bấm "Tạo bằng AI" sau giữ lại tài liệu đã phân tích (cùng môn) và vào thẳng bước 2, có nút "Đổi tài liệu". | Hộp thoại Tạo bằng AI |
+| BR-BT-25 | UC9 (9.2) | Bước 2 – Chọn phần: ô đánh dấu các phần của tài liệu, chọn ít nhất 1; bấm tên phần để xem trước nội dung. | Hộp thoại Tạo bằng AI |
+| BR-BT-26 | UC9 (9.2) | Bước 3 – Yêu cầu: Mức độ Dễ / Trung bình / Khó (bắt buộc, không chọn sẵn); Số câu (Trắc nghiệm) / Số thẻ (Flashcard) 1-20, mặc định 5; Tự luận, Nộp file không có số câu. | Hộp thoại Tạo bằng AI |
+| BR-BT-27 | UC9 (9.2) | Tham khảo kết quả học tập: đối tượng là học sinh được giao nếu form đang "Chọn học sinh" đúng 1 em, còn lại là cả lớp (học sinh đang trong lớp). Lấy 3 bài tập (đã giao, của lớp) được chấm gần nhất có điểm (flashcard không có điểm nên không tính): điểm TB từng bài và điểm TB chung, làm tròn 1 chữ số. Gợi ý: TB < 5 → Dễ; 5 đến < 8 → Trung bình; ≥ 8 → Khó; chưa có điểm → MSG-BT-77. Nút "Dùng gợi ý" chọn sẵn mức độ gợi ý. | Hộp thoại Tạo bằng AI |
+| BR-BT-28 | UC9 (9.2) | "Đề xuất" chờ 2,5 giây (MSG-BT-78). Lấy câu / thẻ / đề từ bộ câu hỏi soạn sẵn theo phần + mức độ + loại bài. Trắc nghiệm, Flashcard: chia đều số câu giữa các phần đã chọn (phần dư chia cho các phần đầu); phần không đủ câu → lấy thêm ở mức gần nhất của cùng phần (Dễ → Trung bình → Khó; Trung bình → Dễ → Khó; Khó → Trung bình → Dễ), vẫn thiếu thì bù từ phần khác; ít hơn số yêu cầu ở đúng mức độ → MSG-BT-79. Tự luận, Nộp file: đề xuất 1 đề bài / hướng dẫn. | Hộp thoại Tạo bằng AI |
+| BR-BT-29 | UC9 (9.2) | Kết quả: Trắc nghiệm, Flashcard – danh sách đề xuất, mặc định tick hết, bỏ tick được, mỗi câu hiện đáp án đúng, tên phần và mức độ (mức khác mức đã chọn tô vàng). Tự luận, Nộp file – hiện đề bài / hướng dẫn đề xuất. Nút: "Thêm vào bài", "Tạo lại" (tránh trùng các câu vừa đưa nếu còn câu khác), "Quay lại" (về bước 3), "Bỏ qua" (đóng, không thêm gì; đã có kết quả → MSG-BT-82). | Hộp thoại Tạo bằng AI |
+| BR-BT-30 | UC9 (9.2) | "Thêm vào bài": Trắc nghiệm, Flashcard – thêm các câu / thẻ đã tick vào CUỐI danh sách của form (phải tick ít nhất 1; câu / thẻ hoàn toàn trống trong form được bỏ đi). Tự luận, Nộp file – điền vào ô Đề bài / Hướng dẫn; ô đang có chữ → MSG-BT-81. Tiêu đề đang trống → điền sẵn "Luyện tập: `<tên các phần>` - `<mức độ>`". AI KHÔNG tự lưu, KHÔNG tự giao bài: gia sư chỉnh sửa rồi bấm Lưu nháp / Giao bài như bình thường. | Tạo / Sửa bài tập |
+| BR-BT-31 | UC9 (9.2) | Câu hỏi / thẻ / đề bài thêm từ AI có nhãn nhỏ "AI" trong form, sửa / xóa như câu tự soạn. Bài có dùng AI: lưu aiGenerated = true và aiSource {fileName, docTitle, sectionTitles, level} (lần dùng AI gần nhất); hiện badge "✨ AI đề xuất" ở danh sách và chi tiết bài tập, dòng "Nguồn AI" ở chi tiết. Nhãn và badge AI chỉ gia sư thấy; học sinh, phụ huynh không thấy. | Tạo / Sửa bài tập, Bài tập, Chi tiết bài tập |
+| BR-BT-32 | UC9 (9.1 Tạo bài tập) | Cạnh tên loại bài trong form hiện cách chấm: Trắc nghiệm "Tự động chấm"; Tự luận, Nộp bằng file "Gia sư chấm"; Flashcard "Không chấm điểm". | Tạo / Sửa bài tập |
+| BR-BT-33 | UC9 (9.2) | Hộp thoại "Tạo bằng AI" có thanh tiến trình 3 bước; trên điện thoại hiện toàn màn hình (nội dung tự cuộn, nút luôn ở dưới), trên máy tính là hộp thoại giữa màn hình. Đang phân tích / đang tạo câu hỏi thì không đóng được hộp thoại. | Hộp thoại Tạo bằng AI |
 
 ---
 
@@ -479,6 +490,30 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BT-62 | Thông tin | Đúng `<x>`/`<y>` câu · (đã chọn) · (đáp án đúng) · Không trả lời | Xem bài trắc nghiệm đã nộp / nội dung bài của gia sư |
 | MSG-BT-63 | Thông tin | Đã thuộc `<x>`/`<y>` thẻ (`<phần trăm>`%) / Thuộc `<x>`/`<y>` thẻ | Xem bài flashcard / cột Điểm |
 | MSG-BT-64 | Thông tin | Đã rời lớp | Học sinh được giao bài nhưng sau đó bị gỡ khỏi lớp |
+| MSG-BT-65 | Nhãn | Tự động chấm / Gia sư chấm / Không chấm điểm | Cạnh tên loại bài trong form (BR-BT-32) |
+| MSG-BT-66 | Nút | ✨ Tạo bằng AI | Khung Nội dung của form bài tập (BR-BT-23) |
+| MSG-BT-67 | Lỗi | Chỉ nhận tài liệu PDF, DOCX, TXT. | Tạo bằng AI – chọn tệp sai định dạng |
+| MSG-BT-68 | Lỗi | Tài liệu vượt quá 20 MB. | Tạo bằng AI – tệp lớn hơn 20 MB |
+| MSG-BT-69 | Lỗi | Vui lòng chọn tài liệu. | Bấm "Phân tích tài liệu" khi chưa chọn tệp |
+| MSG-BT-70 | Đang tải | Đang phân tích tài liệu... | Sau khi bấm "Phân tích tài liệu" (2 giây) |
+| MSG-BT-71 | Lỗi | Chưa hỗ trợ phân tích tài liệu cho môn này. | Môn của lớp không có tài liệu mẫu |
+| MSG-BT-72 | Thông tin | Tài liệu: `<tên tệp>` – `<tên tài liệu>` (nút "Đổi tài liệu") | Bước 2, bước 3, kết quả của Tạo bằng AI |
+| MSG-BT-73 | Lỗi | Vui lòng chọn ít nhất 1 phần. | Bước 2: chưa chọn phần nào |
+| MSG-BT-74 | Lỗi | Vui lòng chọn mức độ. | Bước 3: chưa chọn mức độ |
+| MSG-BT-75 | Lỗi | Số câu phải từ 1 đến 20. / Số thẻ phải từ 1 đến 20. | Bước 3: số câu / số thẻ sai |
+| MSG-BT-76 | Thông tin | Tham khảo kết quả học tập – `<Cả lớp (n học sinh) / Học sinh <tên>>` · Điểm trung bình `<n>` bài gần nhất: `<điểm>`/10 · `<tên bài>`: `<điểm>`/10 · Gợi ý mức độ: `<mức độ>` (nút "Dùng gợi ý") | Bước 3 khi có bài đã chấm điểm |
+| MSG-BT-77 | Thông tin | Chưa đủ dữ liệu (chưa có bài nào được chấm điểm). | Bước 3 khi chưa có bài nào được chấm điểm |
+| MSG-BT-78 | Đang tải | AI đang tạo câu hỏi từ tài liệu... | Sau khi bấm "Đề xuất" / "Tạo lại" (2,5 giây) |
+| MSG-BT-79 | Cảnh báo | Chỉ tìm được `<X>` câu phù hợp. Đã lấy thêm `<Y>` câu ở mức độ gần nhất. (Flashcard: "thẻ") | Kết quả ít hơn số yêu cầu ở đúng mức độ (câu thứ hai chỉ có khi Y > 0) |
+| MSG-BT-80 | Lỗi | Vui lòng chọn ít nhất 1 câu. / Vui lòng chọn ít nhất 1 thẻ. | "Thêm vào bài" khi bỏ tick hết |
+| MSG-BT-81 | Xác nhận | Thay nội dung hiện tại bằng đề xuất của AI? | "Thêm vào bài" (Tự luận / Nộp file) khi ô Đề bài / Hướng dẫn đang có chữ |
+| MSG-BT-82 | Xác nhận | Bỏ đề xuất này? | "Bỏ qua" / đóng hộp thoại khi đã có kết quả đề xuất |
+| MSG-BT-83 | Toast | Đã thêm `<n>` câu hỏi do AI đề xuất. / Đã thêm `<n>` thẻ do AI đề xuất. / Đã điền đề bài do AI đề xuất. / Đã điền hướng dẫn do AI đề xuất. | Thêm đề xuất vào form thành công |
+| MSG-BT-84 | Nhãn | AI | Câu hỏi / thẻ / ô Đề bài / Hướng dẫn lấy từ AI trong form |
+| MSG-BT-85 | Nhãn | ✨ AI đề xuất | Bài có dùng AI – danh sách và chi tiết bài tập (gia sư) |
+| MSG-BT-86 | Thông tin | Nguồn AI: `<tên tài liệu>` (`<tên tệp>`) – `<các phần>` – `<mức độ>` | Chi tiết bài có dùng AI (gia sư) |
+| MSG-BT-87 | Gợi ý | Luyện tập: `<tên các phần>` - `<mức độ>` | Tiêu đề được điền sẵn khi thêm đề xuất lúc tiêu đề đang trống |
+| MSG-BT-88 | Thông tin | Không tìm được câu phù hợp. / Không tìm được thẻ phù hợp. | Kết quả đề xuất rỗng |
 
 `<hạn nộp>` có dạng `Thứ 4, 30/09/2026 21:00`.
 
@@ -627,7 +662,7 @@ Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác
 | Giao cho | Có | Chọn: Cả lớp / Chọn học sinh (mặc định Cả lớp) | BR-BT-04 |
 | Học sinh được giao | Có (khi Chọn học sinh, ≥ 1) | Ô đánh dấu các học sinh đang trong lớp | BR-BT-04 |
 
-Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp – BR-BT-07.
+Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp – BR-BT-07. Nút "✨ Tạo bằng AI" điền câu hỏi / thẻ / đề bài vào các ô nội dung – xem 3.17 và BR-BT-23 đến BR-BT-31.
 
 ### 3.15. Làm bài tập (`/hoc-tap/bai-tap/:id`)
 
@@ -645,3 +680,13 @@ Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp – BR-
 |---|---|---|---|
 | Điểm | Có (Trắc nghiệm, Tự luận, Nộp bằng file); không có (Flashcard) | Số 0-10, tối đa 1 chữ số thập phân (vd 8 hoặc 8.5); trắc nghiệm điền sẵn điểm tự tính | BR-BT-12, BR-BT-13 |
 | Nhận xét | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-BT-12, BR-CHUNG-05 |
+
+### 3.17. Tạo bằng AI (hộp thoại trong form Tạo / Sửa bài tập)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Tài liệu (bước 1) | Có | 1 tệp PDF, DOCX hoặc TXT, tối đa 20 MB (không lưu lại) | BR-BT-24 |
+| Phần nội dung (bước 2) | Có (≥ 1 phần) | Ô đánh dấu các phần của tài liệu | BR-BT-25 |
+| Mức độ (bước 3) | Có | Chọn: Dễ / Trung bình / Khó (không chọn sẵn; có nút "Dùng gợi ý") | BR-BT-26, BR-BT-27 |
+| Số câu / Số thẻ (bước 3) | Có (chỉ Trắc nghiệm, Flashcard) | Số nguyên 1-20, mặc định 5 | BR-BT-26 |
+| Câu / thẻ đề xuất (kết quả) | Có (≥ 1, chỉ Trắc nghiệm, Flashcard) | Ô đánh dấu, mặc định chọn hết | BR-BT-29, BR-BT-30 |

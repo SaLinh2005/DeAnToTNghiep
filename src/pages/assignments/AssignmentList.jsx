@@ -14,6 +14,15 @@ import Select from '../../components/common/Select'
 import Badge from '../../components/common/Badge'
 import EmptyState from '../../components/common/EmptyState'
 
+// Badge "AI đề xuất" – bài có dùng "Tạo bằng AI" (chỉ hiện ở trang của gia sư)
+export function AiBadge() {
+  return (
+    <span className="inline-flex items-center rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-medium text-violet-700 ring-1 ring-violet-200 ring-inset">
+      ✨ AI đề xuất
+    </span>
+  )
+}
+
 // Nhóm của 1 bài: 'draft' (Nháp) | 'open' (Còn hạn) | 'expired' (Hết hạn)
 function groupOf(assignment) {
   if (assignment.status === 'draft') return 'draft'
@@ -99,6 +108,7 @@ export default function AssignmentList({ assignments, showClassFilter = false })
                     <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
                       <Badge color={ASSIGNMENT_TYPES[a.type].color}>{ASSIGNMENT_TYPES[a.type].label}</Badge>
                       {a.status === 'draft' && <Badge color="gray">Nháp</Badge>}
+                      {a.aiGenerated && <AiBadge />}
                       <span>{classItem?.name}</span>
                       <span>· Hạn nộp: {formatDue(a)}</span>
                     </div>

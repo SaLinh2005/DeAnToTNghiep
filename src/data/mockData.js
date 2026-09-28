@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 6
+export const DATA_VERSION = 7
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -339,8 +339,12 @@ const doc4 = 'PHIẾU BÀI TẬP – THỨ TỰ THỰC HIỆN PHÉP TÍNH\nBài 
 // Ảnh PNG rất nhỏ làm bài nộp mẫu
 const samplePng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
 
+// aiGenerated / aiSource: bài có dùng "Tạo bằng AI" (GĐ5e), mặc định không dùng
 function assignment(fields) {
-  return { sessionId: null, description: null, status: 'assigned', assignTo: 'class', attachments: [], ...fields }
+  return {
+    sessionId: null, description: null, status: 'assigned', assignTo: 'class', attachments: [],
+    aiGenerated: false, aiSource: null, ...fields,
+  }
 }
 
 const assignments = [
@@ -366,13 +370,18 @@ const assignments = [
       prompt: 'Một ô tô đi từ A đến B với vận tốc 40 km/h, lúc về đi với vận tốc 50 km/h nên thời gian về ít hơn thời gian đi 30 phút. Tính quãng đường AB.',
     },
   }),
+  // Bài nháp tạo bằng AI (câu hỏi lấy từ phần "Hàm số bậc nhất" – mức Dễ, gia sư đã sửa lại)
   assignment({
     id: 'as3', tutorId: 'u2', classId: 'c1', type: 'quiz', status: 'draft',
-    title: 'Kiểm tra 15 phút – Hàm số bậc nhất', dueAt: dueIn(9, '21:00'), studentIds: [], createdAt: '2026-09-25T21:00',
+    title: 'Luyện tập: Hàm số bậc nhất - Dễ', dueAt: dueIn(9, '21:00'), studentIds: [], createdAt: '2026-09-25T21:00',
+    aiGenerated: true,
+    aiSource: { fileName: 'Toan9-Chuong2-Ham-so-bac-nhat.pdf', docTitle: 'Toán 9 – Căn bậc hai, hàm số bậc nhất và hệ phương trình', sectionTitles: ['Hàm số bậc nhất'], level: 'easy' },
     content: {
       questions: [
-        { id: 'q1', text: 'Hàm số y = 2x + 1 đồng biến hay nghịch biến?', options: ['Đồng biến', 'Nghịch biến'], correctIndex: 0 },
-        { id: 'q2', text: 'Đồ thị hàm số y = -x + 3 cắt trục tung tại điểm nào?', options: ['(0; 3)', '(3; 0)', '(0; -3)'], correctIndex: 0 },
+        { id: 'q1', text: 'Hàm số nào là hàm số bậc nhất?', options: ['y = x² + 1', 'y = 2x + 1', 'y = 1/x', 'y = 3'], correctIndex: 1, ai: true },
+        { id: 'q2', text: 'Hàm số y = -3x + 2 là hàm số:', options: ['đồng biến', 'nghịch biến', 'không đổi', 'không xác định'], correctIndex: 1, ai: true },
+        { id: 'q3', text: 'Đồ thị hàm số y = 2x + 1 cắt trục tung tại điểm:', options: ['(0; 1)', '(1; 0)', '(0; 2)', '(2; 0)'], correctIndex: 0, ai: true },
+        { id: 'q4', text: 'Đồ thị hàm số y = -x + 3 cắt trục tung tại điểm nào?', options: ['(0; 3)', '(3; 0)', '(0; -3)'], correctIndex: 0 },
       ],
     },
   }),

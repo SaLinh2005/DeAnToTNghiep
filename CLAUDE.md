@@ -25,6 +25,8 @@ Màu: brand-* (xanh bảng đen), chalk-* (vàng phấn), ink, paper – khai b�
 
 ```
 src/data/mockData.js        Mock data gốc (tăng DATA_VERSION khi đổi cấu trúc)
+src/data/aiSampleDocs.js    Tài liệu mẫu theo môn cho "Tạo bằng AI" (GĐ5e): Tiếng Anh, Toán, Hóa học
+src/data/aiQuestionBank.js  Bộ câu hỏi soạn sẵn theo phần × mức độ × loại bài (GĐ5e)
 src/utils/storage.js        LocalStorage
 src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent }; getChildren(db, parentUserId) -> danh sách con
 src/utils/format.js         formatDate, todayISO, normalizeText, formatMoney, formatFee, dayLabel, formatSchedule
@@ -36,6 +38,7 @@ src/utils/sessions.js       Buổi học: suy ra buổi theo lịch, dời/hủy
 src/utils/download.js       downloadText (tải tệp .txt về máy)
 src/utils/assignments.js    Bài tập (GĐ5d): trạng thái, hạn nộp, kiểm tra form, tự chấm trắc nghiệm, nộp bài, SĐT nhắc nộp, nội dung Zalo
 src/utils/files.js          Tệp tải lên của bài tập: kiểm tra định dạng / dung lượng, đọc thành dataUrl
+src/utils/ai.js             AI đề xuất (mô phỏng): kiểm tra tài liệu, phân tích theo môn, tham khảo kết quả, sinh đề xuất
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
@@ -152,7 +155,20 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Nộp xong học sinh thấy điểm; trắc nghiệm thấy đáp án đúng và đáp án đã chọn.
 - Nhắc nộp qua Zalo (mô phỏng): gửi tới SĐT học sinh, không có thì SĐT phụ huynh đã liên kết, không có SĐT nào thì báo lỗi.
 - Phụ huynh chỉ xem (bộ chọn con). Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem (gia sư vẫn chấm được bài đã nộp).
-- AI đề xuất (mô phỏng, GĐ5e): dựa trên kết quả, lịch sử, chủ đề, mức độ. Luồng: yêu cầu → xem đề xuất → chỉnh sửa → Lưu/Giao hoặc Bỏ qua. AI KHÔNG tự giao bài.
+
+## AI đề xuất bài tập (UC9 – 9.2, GĐ5e)
+
+- AI là một phần của hệ thống (hệ thống tự huấn luyện), KHÔNG phải actor bên ngoài. Front-end chỉ MÔ PHỎNG, không gọi API thật.
+- AI nằm NGAY TRONG form Tạo/Sửa bài tập (nút "✨ Tạo bằng AI" ở phần nội dung), không có màn hình riêng.
+  Nút chỉ hiện khi đã chọn Lớp và Loại bài; ẩn khi bài đã có bài nộp (nội dung bị khóa).
+- Luồng (Modal 3 bước): tải tài liệu (PDF, DOCX, TXT, tối đa 20 MB) → phân tích → chọn phần nội dung → chọn mức độ
+  (Dễ / Trung bình / Khó), số câu / số thẻ (1-20) → AI đề xuất → gia sư chọn câu muốn lấy → thêm vào form → chỉnh sửa
+  → Lưu nháp / Giao bài. AI KHÔNG tự giao bài. Có khung tham khảo kết quả học tập để gợi ý mức độ.
+- Chỉ áp dụng cho 4 loại bài đã có (Trắc nghiệm, Tự luận, Flashcard, Nộp file). Không thêm loại bài mới.
+- Mô phỏng: tài liệu tải lên được "phân tích" bằng cách lấy tài liệu mẫu theo môn của lớp (src/data/aiSampleDocs.js);
+  câu hỏi lấy từ bộ câu hỏi soạn sẵn theo từng phần và mức độ (src/data/aiQuestionBank.js). Tệp tải lên không được lưu.
+- Câu / thẻ / đề bài thêm từ AI có nhãn nhỏ "AI" trong form; bài có dùng AI lưu aiGenerated = true + aiSource,
+  hiện badge "AI đề xuất" ở danh sách và chi tiết bài tập. Chỉ gia sư thấy; học sinh, phụ huynh không thấy.
 
 ## Học phí
 
@@ -194,7 +210,7 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ5b: Lớp học (UC4), hồ sơ học sinh (UC5), liên kết bằng link (UC2). Bảng inviteLinks thay invitations, zaloMessages, bỏ type lớp và confirmed của classMembers.
 - [x] GĐ5c: Lịch dạy (UC6), buổi học (UC7), điểm danh (UC8), nhận xét buổi; Lớp tôi học, Lịch học, Lịch học của con, Quá trình học tập. Bảng sessions, attendance, sessionComments, sessionDocuments (DATA_VERSION 5).
 - [x] GĐ5d: Bài tập 4 loại (UC9, UC10): tạo/sửa/xóa/giao, nháp, theo dõi nộp, nhắc nộp Zalo, chấm; học sinh làm/nộp/sửa bài nộp; phụ huynh xem. Bảng assignments, submissions (DATA_VERSION 6).
-- [ ] GĐ5e: AI đề xuất bài tập.
+- [x] GĐ5e: AI đề xuất bài tập (UC9 9.2) ngay trong form bài tập: hộp thoại "Tạo bằng AI" 3 bước, tài liệu mẫu + bộ câu hỏi soạn sẵn, gợi ý mức độ theo kết quả học tập, nhãn/badge AI. assignments thêm aiGenerated, aiSource (DATA_VERSION 7).
 - [ ] GĐ5f: Học phí.
 - [ ] GĐ5g: Nhận xét giai đoạn, Gửi Zalo.
 - [ ] GĐ5h: Báo cáo thống kê.

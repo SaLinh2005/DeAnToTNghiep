@@ -8,6 +8,8 @@
 //   - assignTo: 'class' (cả lớp) | 'students' (chọn từng học sinh)
 //   - studentIds: hồ sơ được giao. Giao cả lớp -> lấy các học sinh đang trong lớp LÚC GIAO.
 //   - dueAt, createdAt: 'YYYY-MM-DDTHH:mm' (giờ máy)
+//   - aiGenerated: true nếu có dùng "Tạo bằng AI" (GĐ5e); aiSource: { fileName, docTitle, sectionTitles, level } hoặc null
+//   - Câu hỏi / thẻ / đề bài thêm từ AI có thêm ai: true (hiện nhãn "AI" trong form – chỉ gia sư thấy)
 //   - content theo loại:
 //       quiz:      { questions: [{ id, text, options: [2-4 đáp án], correctIndex }] }
 //       essay:     { prompt }
@@ -23,11 +25,12 @@
 import { nowLocal, formatDateTime, formatDayDate } from './dates'
 import { getSessionNumbers, formatSessionTime } from './sessions'
 
+// grading: cách chấm, hiện cạnh tên loại bài trong form (GĐ5e)
 export const ASSIGNMENT_TYPES = {
-  quiz: { label: 'Trắc nghiệm', color: 'blue' },
-  essay: { label: 'Tự luận', color: 'green' },
-  flashcard: { label: 'Flashcard', color: 'yellow' },
-  file: { label: 'Nộp bằng file', color: 'gray' },
+  quiz: { label: 'Trắc nghiệm', color: 'blue', grading: 'Tự động chấm' },
+  essay: { label: 'Tự luận', color: 'green', grading: 'Gia sư chấm' },
+  flashcard: { label: 'Flashcard', color: 'yellow', grading: 'Không chấm điểm' },
+  file: { label: 'Nộp bằng file', color: 'gray', grading: 'Gia sư chấm' },
 }
 
 // Trạng thái bài làm của 1 học sinh
@@ -165,6 +168,9 @@ export function emptyForm(classId = '', sessionId = '') {
     prompt: '',
     cards: [newCard()],
     instructions: '',
+    promptAi: false, // đề bài tự luận lấy từ AI
+    instructionsAi: false, // hướng dẫn nộp file lấy từ AI
+    aiSource: null, // nguồn AI lần dùng gần nhất (null = chưa dùng AI)
   }
 }
 
@@ -183,6 +189,9 @@ export function formFromAssignment(a) {
     prompt: a.type === 'essay' ? a.content.prompt : '',
     cards: a.type === 'flashcard' ? a.content.cards : [newCard()],
     instructions: a.type === 'file' ? a.content.instructions : '',
+    promptAi: a.type === 'essay' && !!a.content.ai,
+    instructionsAi: a.type === 'file' && !!a.content.ai,
+    aiSource: a.aiSource || null,
   }
 }
 
@@ -236,14 +245,17 @@ export function contentFromForm(form) {
         text: q.text.trim(),
         options: q.options.map((o) => o.trim()),
         correctIndex: q.correctIndex,
+        ...(q.ai ? { ai: true } : {}), // câu lấy từ AI
       })),
     }
   }
-  if (form.type === 'essay') return { prompt: form.prompt.trim() }
+  if (form.type === 'essay') return { prompt: form.prompt.trim(), ...(form.promptAi ? { ai: true } : {}) }
   if (form.type === 'flashcard') {
-    return { cards: form.cards.map((c) => ({ id: c.id, front: c.front.trim(), back: c.back.trim() })) }
+    return {
+      cards: form.cards.map((c) => ({ id: c.id, front: c.front.trim(), back: c.back.trim(), ...(c.ai ? { ai: true } : {}) })),
+    }
   }
-  return { instructions: form.instructions.trim() }
+  return { instructions: form.instructions.trim(), ...(form.instructionsAi ? { ai: true } : {}) }
 }
 
 // Hồ sơ học sinh đang trong lớp
