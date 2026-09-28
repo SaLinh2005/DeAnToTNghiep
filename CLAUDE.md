@@ -20,7 +20,7 @@ Luôn trả lời người dùng bằng tiếng Việt, ngắn gọn, trực ti�
 
 ## Công nghệ và cấu trúc
 
-React 18 + Vite 5 + React Router 6 + Tailwind CSS 4 (plugin @tailwindcss/vite) + lucide-react. Font Be Vietnam Pro.
+React 18 + Vite 5 + React Router 6 + Tailwind CSS 4 (plugin @tailwindcss/vite) + lucide-react + recharts (biểu đồ, GĐ5h). Font Be Vietnam Pro.
 Màu: brand-* (xanh bảng đen), chalk-* (vàng phấn), ink, paper – khai báo trong src/index.css.
 
 ```
@@ -40,6 +40,7 @@ src/utils/assignments.js    Bài tập (GĐ5d): trạng thái, hạn nộp, ki�
 src/utils/files.js          Tệp tải lên của bài tập: kiểm tra định dạng / dung lượng, đọc thành dataUrl
 src/utils/fee.js            Học phí (GĐ5f): tính 1 học sinh / 1 lớp / 1 tháng, chốt, kiểm tra form điều chỉnh / thanh toán, nhắc Zalo
 src/utils/comments.js       Nhận xét (GĐ5g): tóm tắt giai đoạn, kiểm tra form, lưu nhận xét giai đoạn, danh sách nhận xét
+src/utils/report.js         Báo cáo thống kê (GĐ5h): chuyên cần, học phí, kết quả học tập theo phạm vi lớp / học sinh / khoảng thời gian
 src/utils/ai.js             AI đề xuất (mô phỏng): kiểm tra tài liệu, phân tích theo môn, tham khảo kết quả, sinh đề xuất
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
@@ -49,7 +50,7 @@ src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState
                             ZaloSendModal + ZaloComposer (GĐ5g: chọn người nhận, ghi chú, xem trước, gửi – dùng chung)
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); pages/comments/ (GĐ5g: nhận xét); pages/zalo/ (GĐ5g: Gửi qua Zalo); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); pages/comments/ (GĐ5g: nhận xét); pages/zalo/ (GĐ5g: Gửi qua Zalo); pages/reports/ (GĐ5h: Báo cáo thống kê, tải riêng bằng React.lazy); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -73,7 +74,8 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - UC17 Theo dõi học phí (học sinh, phụ huynh: chỉ xem)
 - UC13 Đánh giá nhận xét học sinh (13.1 Nhận xét theo buổi – GĐ5c, 13.2 Nhận xét giai đoạn, 13.3 Cập nhật nhận xét, 13.4 Tải nhận xét)
 - UC14 (14.4 Xem nhận xét của gia sư – học sinh, phụ huynh) – CHƯA CÓ TÊN UC
-- UC12, UC15: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
+- UC12 Xem báo cáo thống kê (gia sư: chuyên cần, học phí, kết quả học tập)
+- UC15: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
 
 ## Actor
 
@@ -232,7 +234,23 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
   link mời, dời/hủy/thêm buổi, giao bài, nhắc nộp, nhắc học phí, nhận xét – điền sẵn mẫu và đối tượng.
   Link lớp (học sinh mới chưa ở trong lớp) và link của 1 hồ sơ cho nhập thêm "SĐT khác".
 - Không có Zalo: nút "Sao chép link" để gia sư tự gửi qua Messenger, SMS... Chưa đăng nhập mà mở link → đăng nhập/đăng ký xong quay lại đúng link.
-- Báo cáo: chuyên cần, học phí, kết quả học tập; lọc theo lớp, học sinh, khoảng thời gian.
+
+## Báo cáo thống kê (UC12 Xem báo cáo thống kê, GĐ5h)
+
+- Trang /day-hoc/bao-cao: chỉ gia sư, chỉ số liệu các lớp mình dạy. Biểu đồ vẽ bằng recharts. Tính toán ở src/utils/report.js
+  (không thêm bảng mới; tính từ buổi học, điểm danh, bài tập, bài nộp, học phí), dùng useMemo.
+- Bộ lọc áp dụng cho cả 3 tab: Lớp ("Tất cả lớp" hoặc 1 lớp, gồm cả lớp đã kết thúc); Học sinh (không bắt buộc, chỉ hiện khi
+  đã chọn 1 lớp); Khoảng thời gian: Tháng này (mặc định) / Tháng trước / 3 tháng gần nhất / 6 tháng / 12 tháng / Tùy chọn
+  (Từ ngày, Đến ngày >= Từ ngày, tối đa 12 tháng). Đổi bộ lọc thì cập nhật ngay, có Loading ngắn.
+- Tab Chuyên cần: 4 thẻ số (Số buổi đã điểm danh, Tỷ lệ có mặt %, Vắng có phép, Vắng không phép); biểu đồ đường tỷ lệ có mặt
+  theo tháng; bảng theo học sinh (tỷ lệ < 80% tô cảnh báo). Buổi hủy và buổi chưa điểm danh không tính (ghi chú số buổi chưa điểm danh).
+- Tab Học phí (dùng src/utils/fee.js): 4 thẻ số (Phải thu, Đã thu, Còn nợ, Tỷ lệ đã thu %); biểu đồ cột Phải thu / Đã thu theo tháng;
+  bảng theo học sinh (còn nợ nhiều nhất lên đầu), tháng chưa chốt gắn nhãn "Tạm tính".
+- Tab Kết quả học tập (bài đã giao có hạn nộp trong khoảng): 4 thẻ số (Số bài đã giao, Tỷ lệ nộp bài %, Điểm trung bình – chỉ bài
+  đã chấm có điểm, Số bài quá hạn chưa nộp); biểu đồ đường điểm TB theo tháng; biểu đồ cột phân bố điểm (< 5 / 5 đến < 6,5 /
+  6,5 đến < 8 / >= 8); bảng theo học sinh có tỷ lệ hoàn thành flashcard. Flashcard không tính vào điểm trung bình.
+- Chọn 1 học sinh: cả 3 tab chỉ tính của học sinh đó; bảng hiện chi tiết từng tháng thay cho danh sách học sinh.
+- Không có dữ liệu: EmptyState "Không có dữ liệu trong khoảng thời gian này". Tiền dạng 1.200.000đ; phần trăm làm tròn 1 chữ số.
 
 ## Ngoài phạm vi (không làm)
 
@@ -258,6 +276,6 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ5e: AI đề xuất bài tập (UC9 9.2) ngay trong form bài tập: hộp thoại "Tạo bằng AI" 3 bước, tài liệu mẫu + bộ câu hỏi soạn sẵn, gợi ý mức độ theo kết quả học tập, nhãn/badge AI. assignments thêm aiGenerated, aiSource (DATA_VERSION 7).
 - [x] GĐ5f: Học phí (UC11, UC17): tính theo tháng, chốt / mở chốt, mức phí riêng, điều chỉnh, ghi nhận / xóa thanh toán, nhắc Zalo; HS/PH chỉ xem. Bảng feeAdjustments, feeClosings, payments; classMembers thêm removedAt; sinh buổi + điểm danh lớp hè c5 (DATA_VERSION 8).
 - [x] GĐ5g: Nhận xét (UC13, 14.4): danh sách, nhận xét giai đoạn + tóm tắt, sửa (không xóa), phiếu in; HS/PH xem. Gửi qua Zalo (UC16): 6 mẫu, trang 3 bước + lịch sử, hộp thoại dùng chung thay mọi nút gửi cũ. Bảng periodComments; zaloMessages thêm classId, template, recipientType (DATA_VERSION 9).
-- [ ] GĐ5h: Báo cáo thống kê.
+- [x] GĐ5h: Báo cáo thống kê (UC12): bộ lọc lớp / học sinh / khoảng thời gian, 3 tab Chuyên cần, Học phí, Kết quả học tập với thẻ số, biểu đồ recharts, bảng; utils/report.js. Bổ sung buổi + điểm danh lớp Toán 6 tháng 8, bài tập tháng 7–8 (DATA_VERSION 10).
 - [ ] GĐ4: Dashboard (Trang chủ gộp + Admin). Làm SAU các GĐ5 vì Trang chủ cần dữ liệu của GĐ5.
 - [ ] GĐ6: Rà soát validation, trạng thái giao diện, responsive, quyền.

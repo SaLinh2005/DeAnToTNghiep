@@ -32,7 +32,7 @@ export const userMenu = [
       { path: '/day-hoc/hoc-phi', label: 'Học phí', icon: Wallet },
       { path: '/day-hoc/nhan-xet', label: 'Nhận xét', icon: MessageSquareText },
       { path: '/day-hoc/gui-zalo', label: 'Gửi qua Zalo', icon: Send },
-      { path: '/day-hoc/bao-cao', label: 'Báo cáo thống kê', icon: BarChart3, phase: '5h' },
+      { path: '/day-hoc/bao-cao', label: 'Báo cáo thống kê', icon: BarChart3 },
     ],
   },
   {

@@ -77,7 +77,7 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - `thuha.pham` → **Lịch học của con**, **Quá trình học tập** (bộ chọn 2 con: Khang, Vy).
    - `minh.tran` → lớp IELTS có **Link học online** (nút "Vào học online" ở phía học sinh `nam.le`).
 
-9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 9).
+9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 10).
    - `lan.nguyen` → **Bài tập**: tab Còn hạn / Hết hạn / Nháp, lọc theo lớp, loại bài. Bài "Trình bày lời giải bài toán chuyển động" (hết hạn) có Khang chờ chấm → **Chấm bài**; Đăng quá hạn.
    - Bài "Trắc nghiệm hệ phương trình" → **Nhắc nộp**: Khang gửi SĐT của Khang; Đăng không có SĐT, không có phụ huynh liên kết → báo lỗi. Bài đã có bài nộp: không xóa được, chỉ sửa Tiêu đề / Mô tả / Hạn nộp.
    - Bài nháp "Kiểm tra 15 phút" → **Sửa** → **Giao bài** → hộp Gửi qua Zalo hiện ra.
@@ -107,3 +107,9 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - **Gửi qua Zalo** → tab Gửi thông báo: chọn mẫu → lớp → đối tượng → tick Học sinh / Phụ huynh → xem trước, ghi chú → Gửi. Tab **Lịch sử gửi**: lọc lớp, mẫu, khoảng ngày; bấm "Xem" để đọc toàn văn.
    - Mọi nút "Gửi qua Zalo" cũ (link, dời / hủy / bù buổi, giao bài, nhắc nộp, nhắc học phí, nhận xét) giờ mở cùng một hộp thoại chọn người nhận.
    - `giabao2011` → Lớp tôi học → Toán 9: phần **Nhận xét giai đoạn**; `minh.tran` → **Quá trình học tập** (xem của con).
+
+13. **Báo cáo thống kê** (GĐ5h):
+   - `lan.nguyen` → **Báo cáo thống kê**: tab Chuyên cần / Học phí / Kết quả học tập. Chọn "3 tháng gần nhất" để thấy biểu đồ nhiều tháng (lớp Toán 8 hè tháng 6–8, lớp Toán 6 tháng 8–9, Toán 9 tháng 9).
+   - Chọn lớp → chọn học sinh (vd Bảo – Toán 8 hè): bảng chuyển sang chi tiết từng tháng.
+   - "Tùy chọn": thử Đến ngày trước Từ ngày, hoặc khoảng hơn 12 tháng để xem báo lỗi.
+   - Học sinh có tỷ lệ có mặt dưới 80% được tô đỏ (vd Đăng, Na tháng 9).

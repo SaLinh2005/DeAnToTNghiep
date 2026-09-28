@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 9
+export const DATA_VERSION = 10
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -307,6 +307,20 @@ for (let date = '2026-06-01'; date <= '2026-08-15'; date = addDays(date, 1)) {
   c5Attendance.push(...attend(id, { p1: status }))
 }
 
+// Lớp c2 – Toán 6 (Thứ 7, 09:00-10:30) tháng 8/2026 (GĐ5h – để báo cáo có dữ liệu nhiều tháng): sinh buổi và điểm danh
+// của Na (p4). Buổi 22/08 gia sư nghỉ (đã hủy) – khớp khoản trừ học phí tháng 8 của Na. Vắng có phép 15/08.
+const c2Sessions = []
+const c2Attendance = []
+for (let date = '2026-08-01'; date <= '2026-08-31'; date = addDays(date, 7)) {
+  const id = `s2_${date.replaceAll('-', '')}`
+  if (date === '2026-08-22') {
+    c2Sessions.push(regular(id, 'c2', date, '09:00', '10:30', null, { status: 'cancelled', note: 'Gia sư bận việc gia đình' }))
+    continue
+  }
+  c2Sessions.push(regular(id, 'c2', date, '09:00', '10:30', 'Ôn tập số tự nhiên và các phép tính (lớp 6).'))
+  c2Attendance.push(...attend(id, { p4: date === '2026-08-15' ? E : P }))
+}
+
 // ---------------------------------------------------------------------
 // 10. NHẬN XÉT THEO BUỔI (mỗi học sinh 1 nhận xét / buổi). createdAt / updatedAt: 'YYYY-MM-DDTHH:mm'
 //     updatedAt khác createdAt = đã sửa (hiện "Đã sửa lúc ..."). Không có chức năng xóa nhận xét.
@@ -435,6 +449,50 @@ const assignments = [
     content: { prompt: 'Some people think that university students should study whatever they like. Others believe they should only study subjects useful for the future. Write an introduction for this topic.' },
   }),
 
+  // Bài tập tháng 7, 8 (GĐ5h – để báo cáo kết quả học tập có dữ liệu nhiều tháng)
+  // Cô Lan – lớp Toán 8 hè (c5: p1 Bảo)
+  assignment({
+    id: 'as11', tutorId: 'u2', classId: 'c5', type: 'quiz',
+    title: 'Trắc nghiệm hằng đẳng thức đáng nhớ', dueAt: '2026-07-15T21:00', studentIds: ['p1'], createdAt: '2026-07-10T09:30',
+    content: {
+      questions: [
+        { id: 'q1', text: '(a + b)² bằng:', options: ['a² + 2ab + b²', 'a² + b²', 'a² - 2ab + b²', '2a + 2b'], correctIndex: 0 },
+        { id: 'q2', text: '(a - b)(a + b) bằng:', options: ['a² + b²', 'a² - b²', '(a - b)²', 'a² - 2ab'], correctIndex: 1 },
+        { id: 'q3', text: 'Khai triển (x - 3)² được:', options: ['x² - 9', 'x² - 6x + 9', 'x² + 6x + 9', 'x² - 3x + 9'], correctIndex: 1 },
+        { id: 'q4', text: '(a + b)³ bằng:', options: ['a³ + b³', 'a³ + 3a²b + 3ab² + b³', 'a³ + 3ab + b³', '(a + b)(a² + b²)'], correctIndex: 1 },
+      ],
+    },
+  }),
+  assignment({
+    id: 'as13', tutorId: 'u2', classId: 'c5', type: 'file',
+    title: 'Nộp bài làm phân tích đa thức thành nhân tử', dueAt: '2026-07-29T21:00', studentIds: ['p1'], createdAt: '2026-07-24T09:30',
+    content: { instructions: 'Làm 5 bài phân tích đa thức thành nhân tử trong phiếu, chụp ảnh bài làm nộp JPG, PNG hoặc PDF.' },
+  }),
+  assignment({
+    id: 'as12', tutorId: 'u2', classId: 'c5', type: 'essay',
+    title: 'Trình bày lời giải phương trình tích', dueAt: '2026-08-07T21:00', studentIds: ['p1'], createdAt: '2026-08-03T09:30',
+    content: { prompt: 'Giải phương trình (x - 2)(2x + 6) = 0 và x² - 4x = 0. Trình bày đầy đủ các bước.' },
+  }),
+  // Cô Lan – lớp Toán 6 (c2: p4 Na)
+  assignment({
+    id: 'as9', tutorId: 'u2', classId: 'c2', sessionId: 's2_20260808', type: 'essay',
+    title: 'Viết tập hợp bằng hai cách', dueAt: '2026-08-14T20:00', studentIds: ['p4'], createdAt: '2026-08-08T11:00',
+    content: { prompt: 'Viết tập hợp A các số tự nhiên lớn hơn 3 và nhỏ hơn 10 bằng hai cách: liệt kê phần tử và chỉ ra tính chất đặc trưng.' },
+  }),
+  assignment({
+    id: 'as10', tutorId: 'u2', classId: 'c2', type: 'flashcard',
+    title: 'Thuật ngữ về tập hợp', dueAt: '2026-08-28T20:00', studentIds: ['p4'], createdAt: '2026-08-15T11:00',
+    content: {
+      cards: [
+        { id: 't1', front: 'Tập hợp', back: 'Nhóm các đối tượng xác định' },
+        { id: 't2', front: 'Phần tử', back: 'Mỗi đối tượng trong tập hợp' },
+        { id: 't3', front: 'Kí hiệu ∈', back: 'Thuộc' },
+        { id: 't4', front: 'Kí hiệu ∉', back: 'Không thuộc' },
+        { id: 't5', front: 'Tập hợp ℕ', back: 'Tập hợp các số tự nhiên' },
+      ],
+    },
+  }),
+
   // Thầy Nam – lớp Hóa 10 (c4: p8 Thư, p9 Kiệt – chưa có tài khoản)
   assignment({
     id: 'as8', tutorId: 'u4', classId: 'c4', sessionId: 's22', type: 'essay', assignTo: 'students',
@@ -477,6 +535,25 @@ const submissions = [
   submission({
     id: 'b5', assignmentId: 'as5', studentId: 'p5', submittedAt: '2026-09-24T15:00',
     remembered: ['t1', 't2', 't3', 't5', 't6'], gradedAt: '2026-09-24T15:00',
+  }),
+  // Bài nộp tháng 7, 8 (GĐ5h). Bảo không nộp as13 -> quá hạn
+  submission({
+    id: 'b9', assignmentId: 'as11', studentId: 'p1', submittedAt: '2026-07-14T20:00',
+    answers: { q1: 0, q2: 1, q3: 0, q4: 1 }, score: 7.5, gradedAt: '2026-07-14T20:00',
+  }),
+  submission({
+    id: 'b10', assignmentId: 'as12', studentId: 'p1', submittedAt: '2026-08-06T20:00',
+    answers: '(x - 2)(2x + 6) = 0 nên x = 2 hoặc x = -3. x² - 4x = 0 nên x(x - 4) = 0, suy ra x = 0 hoặc x = 4.',
+    score: 8, comment: 'Đúng, trình bày rõ ràng.', gradedAt: '2026-08-08T09:00',
+  }),
+  submission({
+    id: 'b7', assignmentId: 'as9', studentId: 'p4', submittedAt: '2026-08-13T19:00',
+    answers: 'Cách 1: A = {4; 5; 6; 7; 8; 9}. Cách 2: A = {x ∈ ℕ | 3 < x < 10}.',
+    score: 7, comment: 'Đúng nhưng cần viết dấu ngoặc nhọn cẩn thận hơn.', gradedAt: '2026-08-15T10:00',
+  }),
+  submission({
+    id: 'b8', assignmentId: 'as10', studentId: 'p4', submittedAt: '2026-08-27T18:00',
+    remembered: ['t1', 't2', 't3', 't5'], gradedAt: '2026-08-27T18:00',
   }),
   // as6 tự luận CÒN HẠN, CHƯA CHẤM: Nam đã nộp -> thử chức năng "Sửa bài nộp" (đăng nhập nam.le)
   submission({
@@ -609,8 +686,8 @@ export const initialData = {
   parentLinks,
   inviteLinks,
   zaloMessages,
-  sessions: [...sessions, ...c5Sessions],
-  attendance: [...attendance, ...c5Attendance],
+  sessions: [...sessions, ...c5Sessions, ...c2Sessions],
+  attendance: [...attendance, ...c5Attendance, ...c2Attendance],
   sessionComments,
   sessionDocuments,
   assignments,

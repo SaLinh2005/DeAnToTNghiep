@@ -24,6 +24,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BT | Bài tập: tạo, giao, sửa, xóa, theo dõi nộp, nhắc nộp, chấm (gia sư); làm, nộp, sửa bài nộp (học sinh); xem bài tập của con (phụ huynh); AI đề xuất bài tập trong form (GĐ5e) | GĐ5d, GĐ5e |
 | HP | Học phí: tính theo tháng, chốt, điều chỉnh, mức phí riêng, ghi nhận thanh toán, nhắc học phí (gia sư); xem học phí (học sinh, phụ huynh) | GĐ5f |
 | NX | Nhận xét: danh sách nhận xét, nhận xét giai đoạn, cập nhật, tải (in) nhận xét; học sinh / phụ huynh xem nhận xét giai đoạn | GĐ5g |
+| BC | Báo cáo thống kê: chuyên cần, học phí, kết quả học tập (gia sư) | GĐ5h |
 
 ---
 
@@ -263,6 +264,23 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-NX-08 | UC13 (13.4 Tải nhận xét) | "Tải nhận xét" mở trang in phiếu nhận xét và tự gọi hộp thoại in của trình duyệt (window.print). Phiếu gồm: tên gia sư, lớp, học sinh, giai đoạn, tóm tắt giai đoạn, nội dung, điểm mạnh, cần cải thiện, ngày lập. Khi in, CSS @media print ẩn menu, header và các nút; trang có hướng dẫn MSG-NX-14 và nút "In / Lưu PDF". | Phiếu nhận xét (`/day-hoc/nhan-xet/:id/in`) |
 | BR-NX-09 | UC14 (14.4 Xem nhận xét của gia sư) | Học sinh (Chi tiết lớp tôi học) và phụ huynh (Quá trình học tập, có bộ chọn con) xem phần "Nhận xét giai đoạn" của CHÍNH học sinh đó trong lớp đang xem, mới nhất trước, chỉ xem. | Chi tiết lớp tôi học (`/hoc-tap/lop/:id`), Quá trình học tập (`/con/qua-trinh`) |
 | BR-NX-10 | UC13, UC14 | Gia sư chỉ thấy nhận xét các lớp mình dạy; mở nhận xét không thuộc quyền → "không tìm thấy" (MSG-NX-11). Học sinh chỉ thấy của mình; phụ huynh chỉ thấy của con đã liên kết. | Mọi màn hình Nhận xét |
+
+### 1.15. BR-BC – Báo cáo thống kê
+
+| Mã | Use Case | Quy tắc | Màn hình áp dụng |
+|---|---|---|---|
+| BR-BC-01 | UC12 Xem báo cáo thống kê | Chỉ gia sư xem; chỉ số liệu các lớp mình dạy (tài khoản chưa dạy lớp nào → trang 403 như nhóm Dạy học). Không có bảng dữ liệu riêng: tính trực tiếp từ buổi học, điểm danh, bài tập, bài nộp, học phí (src/utils/report.js). Có 3 tab: Chuyên cần, Học phí, Kết quả học tập. | Báo cáo thống kê (`/day-hoc/bao-cao`) |
+| BR-BC-02 | UC12 | Bộ lọc dùng chung cho 3 tab: Lớp ("Tất cả lớp" hoặc 1 lớp, gồm cả lớp đã kết thúc); Học sinh (không bắt buộc, chỉ hiện khi đã chọn 1 lớp, liệt kê mọi học sinh từng ở trong lớp, ghi "(đã rời lớp)" nếu đã bị gỡ); Khoảng thời gian. Đổi bộ lọc thì số liệu cập nhật ngay, có Loading ngắn (MSG-BC-03). Dòng dưới bộ lọc ghi khoảng ngày đang xem (MSG-BC-04). | Báo cáo thống kê |
+| BR-BC-03 | UC12 | Khoảng thời gian tính TRỌN THÁNG: Tháng này (mặc định, ngày 1 → cuối tháng hiện tại) / Tháng trước / 3 tháng gần nhất / 6 tháng / 12 tháng (tính cả tháng hiện tại, từ ngày 1 của tháng đầu tới cuối tháng hiện tại) / Tùy chọn (Từ ngày, Đến ngày bắt buộc, Đến ngày ≥ Từ ngày, tối đa 12 tháng theo lịch – MSG-BC-01, MSG-BC-02). Khoảng sai thì không tính số liệu. | Báo cáo thống kê |
+| BR-BC-04 | UC12 | Chuyên cần – cách tính: chỉ các buổi CHƯA HỦY đã điểm danh, có ngày trong khoảng. Số buổi đã điểm danh = số buổi khác nhau có điểm danh; Có mặt / Vắng có phép / Vắng không phép = số lượt điểm danh theo trạng thái; Tỷ lệ có mặt = Có mặt / tổng lượt điểm danh × 100 (làm tròn 1 chữ số). Buổi đã tới ngày nhưng chưa điểm danh không tính, ghi chú số buổi (MSG-BC-06). | Báo cáo – tab Chuyên cần |
+| BR-BC-05 | UC12 | Chuyên cần – hiển thị: 4 thẻ số (Số buổi đã điểm danh, Tỷ lệ có mặt, Vắng có phép, Vắng không phép); biểu đồ đường tỷ lệ có mặt theo từng tháng (tháng không có điểm danh để trống); bảng theo học sinh (Học sinh, Lớp, Số buổi, Có mặt, Vắng có phép, Vắng không phép, Tỷ lệ có mặt), tỷ lệ thấp nhất lên đầu; tỷ lệ < 80% tô màu cảnh báo. | Báo cáo – tab Chuyên cần |
+| BR-BC-06 | UC12, UC11 | Học phí – cách tính: dùng hàm tính học phí của GĐ5f (calcMonthFee) cho từng học sinh, từng lớp, từng tháng trong khoảng (chỉ tháng có phát sinh học phí). Tháng đã chốt lấy số đã chốt; tháng chưa chốt là tạm tính. Phải thu, Đã thu, Còn nợ = cộng các tháng; Tỷ lệ đã thu = Đã thu / Phải thu × 100. Trạng thái 1 học sinh: xét các tháng đã chốt (Đã đóng đủ / Đóng một phần / Chưa đóng), có tháng chưa chốt thì gắn thêm nhãn "Tạm tính"; chỉ có tháng chưa chốt → "Tạm tính". | Báo cáo – tab Học phí |
+| BR-BC-07 | UC12 | Học phí – hiển thị: 4 thẻ số (Phải thu, Đã thu, Còn nợ, Tỷ lệ đã thu); biểu đồ cột Phải thu và Đã thu theo từng tháng; bảng theo học sinh (Học sinh, Lớp, Phải thu, Đã thu, Còn nợ, Trạng thái), còn nợ nhiều nhất lên đầu. | Báo cáo – tab Học phí |
+| BR-BC-08 | UC12, UC9 | Kết quả học tập – cách tính: bài ĐÃ GIAO có hạn nộp trong khoảng; mỗi cặp (bài, học sinh được giao) là 1 lượt. Số bài đã giao = số bài khác nhau; Tỷ lệ nộp bài = lượt đã nộp / tổng lượt × 100; Điểm trung bình = trung bình điểm các bài đã chấm CÓ ĐIỂM (flashcard không có điểm nên không tính); Số bài quá hạn chưa nộp = lượt có trạng thái Quá hạn; Tỷ lệ hoàn thành flashcard = trung bình tỷ lệ thẻ đã thuộc của các bài flashcard đã nộp. Tháng của bài = tháng của hạn nộp. | Báo cáo – tab Kết quả học tập |
+| BR-BC-09 | UC12 | Kết quả học tập – hiển thị: 4 thẻ số (Số bài đã giao, Tỷ lệ nộp bài, Điểm trung bình, Số bài quá hạn chưa nộp); biểu đồ đường điểm trung bình theo từng tháng; biểu đồ cột phân bố điểm các bài đã chấm: < 5 / 5 – < 6,5 / 6,5 – < 8 / ≥ 8; bảng theo học sinh (Học sinh, Lớp, Số bài được giao, Đã nộp, Quá hạn, Điểm TB, Hoàn thành flashcard). | Báo cáo – tab Kết quả học tập |
+| BR-BC-10 | UC12 | Chọn 1 học sinh: cả 3 tab chỉ tính số liệu của học sinh đó (chuyên cần: buổi chưa điểm danh chỉ đếm từ ngày học sinh vào lớp); bảng hiện "Chi tiết từng tháng" (Tháng + các cột số liệu) thay cho danh sách học sinh. | Báo cáo thống kê |
+| BR-BC-11 | UC12 | Không có dữ liệu trong khoảng: tab hiện MSG-BC-05 (tab Chuyên cần vẫn ghi chú số buổi chưa điểm danh nếu có). | Báo cáo thống kê |
+| BR-BC-12 | UC12 | Tiền dạng `1.200.000đ` (trục biểu đồ viết gọn `1,2tr`, `150k`); phần trăm làm tròn 1 chữ số; điểm dạng `7.8/10`; không có số liệu hiện "—". Biểu đồ tự co giãn theo bề rộng; điện thoại: thẻ số 2 cột, bảng chuyển dạng thẻ. Số liệu tính trong useMemo (chỉ tính lại khi dữ liệu hoặc bộ lọc đổi); trang Báo cáo tải riêng khi mở (thư viện biểu đồ recharts). | Báo cáo thống kê |
 
 ---
 
@@ -649,6 +667,24 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-NX-15 | Nội dung phiếu | Sổ Gia Sư · PHIẾU NHẬN XÉT GIAI ĐOẠN · Gia sư / Lớp / Học sinh / Giai đoạn · Tóm tắt giai đoạn · Nhận xét · Điểm mạnh · Cần cải thiện (trống: —) · Ngày lập: `<dd/mm/yyyy>` · Gia sư `<tên>` | Phiếu nhận xét khi in |
 | MSG-NX-16 | Thông tin | Chưa có nhận xét giai đoạn. | Học sinh / phụ huynh: lớp chưa có nhận xét giai đoạn |
 
+### 2.15. MSG-BC – Báo cáo thống kê
+
+| Mã | Loại | Nội dung | Khi nào hiển thị |
+|---|---|---|---|
+| MSG-BC-01 | Lỗi | Vui lòng chọn Từ ngày và Đến ngày. / Đến ngày phải bằng hoặc sau Từ ngày. | Khoảng tùy chọn thiếu ngày / sai thứ tự |
+| MSG-BC-02 | Lỗi | Khoảng thời gian tối đa 12 tháng. | Khoảng tùy chọn dài hơn 12 tháng |
+| MSG-BC-03 | Đang tải | Đang tính số liệu... | Ngay sau khi đổi bộ lọc |
+| MSG-BC-04 | Thông tin | Từ `<dd/mm/yyyy>` đến `<dd/mm/yyyy>` · Học sinh: `<tên>` | Dưới bộ lọc (phần Học sinh chỉ có khi chọn 1 học sinh) |
+| MSG-BC-05 | Trống | Không có dữ liệu trong khoảng thời gian này | Tab không có số liệu |
+| MSG-BC-06 | Cảnh báo | Có `<n>` buổi đã tới ngày nhưng chưa điểm danh, không tính vào báo cáo. | Tab Chuyên cần khi có buổi chưa điểm danh |
+| MSG-BC-07 | Nhãn | Số buổi đã điểm danh · Tỷ lệ có mặt · Vắng có phép · Vắng không phép | 4 thẻ số tab Chuyên cần |
+| MSG-BC-08 | Thông tin | Tỷ lệ có mặt dưới 80% được tô màu cảnh báo. Buổi bị hủy không tính. | Dưới bảng tab Chuyên cần |
+| MSG-BC-09 | Nhãn | Phải thu · Đã thu · Còn nợ · Tỷ lệ đã thu | 4 thẻ số tab Học phí |
+| MSG-BC-10 | Thông tin | Tháng chưa chốt là số tạm tính, có thể thay đổi. Tháng đã chốt lấy số tiền đã chốt. / Tạm tính | Dưới bảng tab Học phí / nhãn trạng thái |
+| MSG-BC-11 | Nhãn | Số bài đã giao · Tỷ lệ nộp bài · Điểm trung bình · Số bài quá hạn chưa nộp | 4 thẻ số tab Kết quả học tập |
+| MSG-BC-12 | Thông tin | Điểm trung bình chỉ tính bài đã chấm có điểm; flashcard không tính điểm, "Hoàn thành flashcard" là tỷ lệ thẻ đã thuộc trung bình của các bài flashcard đã nộp. | Dưới bảng tab Kết quả học tập |
+| MSG-BC-13 | Tiêu đề | Tỷ lệ có mặt theo tháng (%) · Phải thu và Đã thu theo tháng · Điểm trung bình theo tháng · Phân bố điểm (số bài đã chấm) · Theo học sinh · Theo học sinh (còn nợ nhiều nhất lên đầu) · Chi tiết từng tháng · Chi tiết từng tháng (theo hạn nộp) | Tiêu đề biểu đồ và bảng |
+
 ---
 
 ## 3. Trường dữ liệu các form
@@ -869,3 +905,13 @@ Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp – BR-
 | Đối tượng (bước 1) | Có | Chọn theo mẫu: buổi đã dời / hủy / bù, bài tập, tháng học phí, nhận xét, loại link | BR-ZL-08 |
 | Người nhận, SĐT khác (bước 2) | Như 3.9 | Như 3.9 | BR-ZL-03 đến BR-ZL-05 |
 | Ghi chú thêm (bước 3) | Không | Chữ nhiều dòng, tối đa 200 ký tự | BR-ZL-02 |
+
+### 3.23. Bộ lọc Báo cáo thống kê (`/day-hoc/bao-cao`)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Lớp | Không (mặc định Tất cả lớp) | Chọn: Tất cả lớp / 1 lớp của gia sư (gồm lớp đã kết thúc) | BR-BC-02 |
+| Học sinh | Không (chỉ hiện khi đã chọn 1 lớp) | Chọn: Tất cả học sinh của lớp / 1 học sinh từng ở trong lớp | BR-BC-02, BR-BC-10 |
+| Khoảng thời gian | Có (mặc định Tháng này) | Chọn: Tháng này / Tháng trước / 3 tháng gần nhất / 6 tháng / 12 tháng / Tùy chọn | BR-BC-03 |
+| Từ ngày | Có (khi Tùy chọn) | Ngày (mặc định ngày 1 tháng hiện tại) | BR-BC-03 |
+| Đến ngày | Có (khi Tùy chọn) | Ngày (mặc định cuối tháng hiện tại) | ≥ Từ ngày, khoảng tối đa 12 tháng – BR-BC-03 |

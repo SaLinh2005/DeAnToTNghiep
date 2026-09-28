@@ -1,4 +1,5 @@
 // Khai báo toàn bộ đường dẫn (route) của website
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { userMenu, adminMenu } from './components/layout/menuConfig'
 import UserLayout from './components/layout/UserLayout'
@@ -46,6 +47,10 @@ import PeriodCommentFormPage from './pages/comments/PeriodCommentFormPage'
 import PeriodCommentDetailPage from './pages/comments/PeriodCommentDetailPage'
 import PeriodCommentPrintPage from './pages/comments/PeriodCommentPrintPage'
 import ZaloPage from './pages/zalo/ZaloPage'
+import Loading from './components/common/Loading'
+
+// Trang Báo cáo (GĐ5h) dùng thư viện biểu đồ recharts khá nặng -> chỉ tải khi mở trang
+const ReportPage = lazy(() => import('./pages/reports/ReportPage'))
 
 // Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
 function placeholderRoutes(menu) {
@@ -161,6 +166,16 @@ export default function App() {
         <Route path="/day-hoc/nhan-xet/:id/sua" element={tutorOnly(<PeriodCommentFormPage key="edit" />)} />
         <Route path="/day-hoc/nhan-xet/:id/in" element={tutorOnly(<PeriodCommentPrintPage />)} />
         <Route path="/day-hoc/gui-zalo" element={tutorOnly(<ZaloPage />)} />
+
+        {/* Dạy học – Báo cáo thống kê (UC12) */}
+        <Route
+          path="/day-hoc/bao-cao"
+          element={tutorOnly(
+            <Suspense fallback={<Loading />}>
+              <ReportPage />
+            </Suspense>
+          )}
+        />
 
         {/* Học tập – phía học sinh */}
         <Route path="/hoc-tap/lop" element={studentOnly(<MyClassesPage />)} />
