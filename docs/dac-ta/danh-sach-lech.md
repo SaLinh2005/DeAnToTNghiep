@@ -28,3 +28,14 @@ Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không 
 | 9.1 | 4, 7i | Trắc nghiệm có ô Thời gian làm bài 1–180 phút (BR-BT-34, MSG-BT-89). | Chưa có ô này. | src/pages/assignments/AssignmentFormPage.jsx, src/utils/assignments.js |
 | 10.3 | 3b | Bài có thời gian: nút “Bắt đầu làm bài”, đồng hồ đếm ngược, hết giờ tự nộp (MSG-BT-90, 91, 92), cảnh báo khi bắt đầu sát hạn nộp (MSG-BT-93). | Chưa có; chỉ kiểm tra hạn nộp. | src/pages/assignments/DoAssignmentPage.jsx, src/pages/assignments/WorkForms.jsx, src/utils/assignments.js |
 | 16 | 10a | Zalo báo lỗi → không lưu lịch sử tin lỗi, báo MSG-ZL-24. | Không có trường hợp lỗi (không kết nối Zalo, mọi tin đều lưu). | src/components/common/ZaloComposer.jsx, src/utils/zalo.js |
+
+## Lần 2 – Phụ lục UC1-UC7 (docs/dac-ta/phu-luc-1.html)
+
+| Mã UC | Bước | Đặc tả ghi | Code đang làm | File code liên quan |
+|---|---|---|---|---|
+| 1.1, 1.3, 1.5, 1.6 | NFR | Mật khẩu được mã hóa khi lưu, đăng nhập so với bản đã mã hóa. | Mật khẩu lưu dạng chữ thường trong dữ liệu trình duyệt. | src/data/mockData.js, src/utils/auth.js, src/pages/auth/RegisterPage.jsx, src/pages/account/ChangePasswordPage.jsx |
+| 1.5 | 6–7, 5a1 | Hệ thống tạo mã 6 chữ số, gửi yêu cầu tới Dịch vụ SMS; Dịch vụ SMS gửi mã tới SĐT. | Không gửi tin nhắn; mã cố định 123456 (DEMO_OTP). | src/utils/auth.js, src/pages/auth/ForgotPasswordPage.jsx |
+| 1.5 | 9a | Gửi lại mã: tạo mã mới, gửi qua Dịch vụ SMS, mã cũ hết tác dụng. | Chỉ hiện thông báo MSG-TK-29, mã vẫn là 123456. | src/pages/auth/ForgotPasswordPage.jsx |
+| 3.1 | 5 | Khóa tài khoản kết thúc phiên đăng nhập trên mọi thiết bị. | Chỉ đăng xuất các tab của cùng trình duyệt (dữ liệu không dùng chung giữa các máy). | src/context/AuthContext.jsx, src/utils/storage.js |
+| 4.7, 5.4, 6.3, 6.4 | Gửi Zalo | Hệ thống gửi yêu cầu tới Zalo; Zalo gửi thông báo tới SĐT người nhận; Zalo báo lỗi → MSG-ZL-24. | Không kết nối Zalo; chỉ lưu lịch sử gửi (zaloMessages); không có trường hợp lỗi. | src/components/common/ZaloComposer.jsx, src/utils/zalo.js |
+| 7.3 | 4a, NFR | Tệp lưu trên máy chủ; giới hạn dung lượng thật chờ xác nhận. | Tệp đọc thành dataUrl lưu trong trình duyệt, tối đa 1 MB, báo MSG-BH-09 (thông báo có chữ "Bản demo"). | src/utils/sessions.js (MAX_DOCUMENT_SIZE), src/pages/sessions/SessionDocuments.jsx |

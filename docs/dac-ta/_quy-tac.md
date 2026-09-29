@@ -32,7 +32,7 @@ File mẫu cũ `_mau.md` (lần đặc tả UC1) vẫn giữ để tham khảo c
 
 - Main flow đánh số 1, 2, 3...; mỗi bước bắt đầu bằng tên actor ("Gia sư ...", "Học sinh ...") hoặc "Hệ thống ...".
 - Alternative / Exception flows đánh mã theo bước của Main flow (vd `3a`, `3a1`, `5b`).
-- Include / extend ghi rõ, vd: "(extend UC16 Gửi thông báo qua Zalo)", "(include UC1.2 Đăng nhập)".
+- Include / extend ghi rõ, vd: "(extend UC16 Gửi thông báo qua Zalo)", "(include UC1.3 Đăng nhập)".
 
 ## 4. Thông báo và quy tắc
 

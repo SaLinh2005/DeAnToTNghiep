@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặc tả UC phụ lục 1</title>
+<style>
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.15; color: #000; background: #fff; max-width: 900px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 15pt; text-align: center; margin: 0 0 20px; }
+  h2 { font-size: 13pt; margin: 28px 0 8px; }
+  p.caption { font-weight: bold; margin: 18px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 16px; }
+  td { border: 1px solid #000; padding: 4px 8px; vertical-align: top; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.15; }
+  td.k { width: 25%; font-weight: bold; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  ul.ma { list-style-type: none; padding-left: 0; }
+  ul.ma ul.ma { padding-left: 22px; }
+  li { margin: 1px 0; }
+  p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<h1>Phụ lục 1 – Đặc tả các Use Case UC1 đến UC7</h1>
+
+<!-- ======================================================================= UC1 ======================================================================= -->
+<h2>UC1. Quản lý tài khoản cá nhân</h2>
+
+<!-- ---------- 1.1 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 1.1 Đăng ký tài khoản</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.1</td></tr>
+<tr><td class="k">Use case name</td><td>Đăng ký tài khoản</td></tr>
+<tr><td class="k">Description</td><td>Là một người chưa có tài khoản (gia sư, học sinh hoặc phụ huynh), tôi muốn đăng ký một tài khoản để dùng chung cho việc dạy, học hoặc theo dõi việc học của con.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh (người chưa có tài khoản).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm “Đăng ký” (dòng “Chưa có tài khoản? Đăng ký”) trên trang Đăng nhập.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng chưa đăng nhập.</li>
+  <li>Người dùng chưa có tài khoản trong hệ thống.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Tài khoản mới được tạo với trạng thái Hoạt động, là tài khoản người dùng thường (tài khoản Admin do hệ thống tạo sẵn, không đăng ký được).</li>
+  <li>Số điện thoại bỏ trống được lưu là chưa cập nhật.</li>
+  <li>Người dùng phải đăng nhập (UC1.3) để bắt đầu sử dụng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm “Đăng ký” trên trang Đăng nhập.</li>
+  <li>Hệ thống hiển thị trang “Tạo tài khoản” gồm các ô: Họ tên (*), Tên đăng nhập (*), Số điện thoại, Mật khẩu (*), Nhập lại mật khẩu (*) và nút “Đăng ký”.</li>
+  <li>Người dùng nhập Họ tên, Tên đăng nhập, Số điện thoại, Mật khẩu và Nhập lại mật khẩu.</li>
+  <li>Người dùng bấm “Đăng ký”.</li>
+  <li>Hệ thống kiểm tra dữ liệu của tất cả các ô.</li>
+  <li>Hệ thống tạo tài khoản mới với trạng thái Hoạt động.</li>
+  <li>Hệ thống chuyển tới trang Đăng nhập, điền sẵn tên đăng nhập và hiển thị thông báo “Đăng ký thành công! Vui lòng đăng nhập để bắt đầu sử dụng.” (MSG-TK-07).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Người dùng để trống Số điện thoại:
+    <ul class="ma">
+      <li>3a1. Hệ thống hiển thị cảnh báo “Nếu không nhập số điện thoại, sau này bạn chỉ khôi phục được mật khẩu qua số điện thoại của phụ huynh đã liên kết.” (MSG-TK-06).</li>
+      <li>3a2. Người dùng vẫn tiếp tục bước 4; tài khoản được tạo không có số điện thoại.</li>
+    </ul>
+  </li>
+  <li>3b. Người dùng bấm “Đăng nhập” (dòng “Đã có tài khoản? Đăng nhập”): hệ thống chuyển tới trang Đăng nhập, use case kết thúc.</li>
+  <li>7a. Người dùng đến trang Đăng ký trong lúc đang mở link liên kết (UC2.2):
+    <ul class="ma">
+      <li>7a1. Hệ thống ghi nhớ link đang mở khi chuyển tới trang Đăng nhập.</li>
+      <li>7a2. Sau khi người dùng đăng nhập thành công (UC1.3), hệ thống quay lại đúng link liên kết đó.</li>
+    </ul>
+  </li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu người dùng đang đăng nhập thì hệ thống không mở trang Đăng ký mà chuyển vào trang bên trong.</li>
+  <li>5a. Nếu Họ tên bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập họ tên.” (MSG-TK-16).</li>
+  <li>5b. Nếu Họ tên dài hơn 50 ký tự thì hệ thống hiển thị thông báo “Họ tên tối đa 50 ký tự.” (MSG-TK-17).</li>
+  <li>5c. Nếu Tên đăng nhập bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên đăng nhập.” (MSG-TK-18).</li>
+  <li>5d. Nếu Tên đăng nhập sai định dạng thì hệ thống hiển thị thông báo “Tên đăng nhập 4-30 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm (.) và gạch dưới (_).” (MSG-TK-19).</li>
+  <li>5e. Nếu Tên đăng nhập đã có tài khoản khác dùng thì hệ thống hiển thị thông báo “Tên đăng nhập đã được sử dụng.” (MSG-TK-03).</li>
+  <li>5f. Nếu Số điện thoại có nhập nhưng sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-TK-24).</li>
+  <li>5g. Nếu Số điện thoại đã được tài khoản khác dùng thì hệ thống hiển thị thông báo “Số điện thoại đã được sử dụng bởi tài khoản khác.” (MSG-TK-04).</li>
+  <li>5h. Nếu Mật khẩu bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
+  <li>5i. Nếu Mật khẩu ít hơn 8 ký tự hoặc không có cả chữ và số thì hệ thống hiển thị thông báo “Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.” (MSG-TK-21).</li>
+  <li>5j. Nếu Nhập lại mật khẩu bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập lại mật khẩu.” (MSG-TK-22).</li>
+  <li>5k. Nếu Nhập lại mật khẩu khác Mật khẩu thì hệ thống hiển thị thông báo “Mật khẩu nhập lại không khớp.” (MSG-TK-23).</li>
+  <li>Với 5a–5k: lỗi hiển thị ngay dưới ô tương ứng, hệ thống không tạo tài khoản, giữ nguyên dữ liệu đã nhập; người dùng sửa và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-01: Họ tên bắt buộc, tối đa 50 ký tự.</li>
+  <li>BR-TK-02: Tên đăng nhập bắt buộc, 4–30 ký tự, chữ thường không dấu, số, dấu chấm, gạch dưới; không trùng; không sửa sau khi tạo.</li>
+  <li>BR-TK-03: Mật khẩu ≥ 8 ký tự, có cả chữ và số; nhập lại phải khớp.</li>
+  <li>BR-TK-04: Số điện thoại không bắt buộc; nếu nhập: 10 số, bắt đầu bằng 0, không trùng.</li>
+  <li>BR-TK-05: Tài khoản không có Email.</li>
+  <li>BR-TK-06: Bỏ trống Số điện thoại thì hiện cảnh báo MSG-TK-06.</li>
+  <li>BR-TK-07: Đang mở link liên kết thì đăng ký, đăng nhập xong quay lại đúng link.</li>
+  <li>BR-TK-13: Đã đăng nhập thì không vào lại trang Đăng ký.</li>
+  <li>BR-CHUNG-05, BR-CHUNG-06: Trường không bắt buộc bỏ trống hiển thị “Chưa cập nhật”; có nhập thì phải đúng định dạng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: mật khẩu được mã hóa khi lưu; ô Mật khẩu và Nhập lại mật khẩu ẩn ký tự, có nút hiện/ẩn.</li>
+  <li>Validation: kiểm tra toàn bộ các ô khi bấm “Đăng ký”, lỗi hiển thị dưới từng ô; ô bắt buộc có dấu (*).</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây; khi đang xử lý nút “Đăng ký” không bấm lại được.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 1.2 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 1.2 Đăng xuất</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.2</td></tr>
+<tr><td class="k">Use case name</td><td>Đăng xuất</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng đã đăng nhập (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đăng xuất khỏi hệ thống để người khác dùng chung thiết bị không truy cập được tài khoản của tôi.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm avatar trên header rồi chọn “Đăng xuất”.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng đã đăng nhập.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Phiên đăng nhập kết thúc; hệ thống hiển thị trang Đăng nhập.</li>
+  <li>Người dùng không vào được các trang bên trong cho tới khi đăng nhập lại.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm avatar trên header.</li>
+  <li>Hệ thống hiển thị menu tài khoản gồm họ tên, @tên đăng nhập, “Thông tin cá nhân”, “Đổi mật khẩu” và “Đăng xuất”.</li>
+  <li>Người dùng bấm “Đăng xuất”.</li>
+  <li>Hệ thống kết thúc phiên đăng nhập, chuyển tới trang Đăng nhập và hiển thị thông báo “Bạn đã đăng xuất” (MSG-TK-31).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Tài khoản bị Admin khóa (UC3.1) trong lúc đang đăng nhập: hệ thống tự kết thúc phiên đăng nhập (kể cả ở tab trình duyệt khác), người dùng không thao tác tiếp được.</li>
+  <li>3a. Người dùng bấm ra ngoài menu hoặc nhấn phím Esc: hệ thống đóng menu, không đăng xuất, use case kết thúc.</li>
+  <li>3b. Trên trang mở link liên kết, người dùng bấm “Không phải bạn?” (UC2.2): hệ thống đăng xuất và chuyển tới trang Đăng nhập, ghi nhớ link đang mở.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>Không có.</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-13: Chưa đăng nhập thì không vào được trang bên trong.</li>
+  <li>BR-TK-14: Tài khoản bị khóa trong lúc đang đăng nhập thì coi như đã đăng xuất.</li>
+  <li>BR-TK-15: Đăng xuất nằm trong menu khi bấm avatar trên header.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: sau khi đăng xuất, mở lại trang bên trong (kể cả bấm Quay lại của trình duyệt) đều bị chuyển về trang Đăng nhập.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: menu avatar dùng được trên điện thoại (≥ 360px) và máy tính; đóng được bằng cách bấm ra ngoài hoặc nhấn Esc.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 1.3 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 1.3 Đăng nhập</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.3</td></tr>
+<tr><td class="k">Use case name</td><td>Đăng nhập</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng đã có tài khoản (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đăng nhập bằng tên đăng nhập hoặc số điện thoại và mật khẩu để sử dụng các chức năng của hệ thống theo quyền của mình.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng mở hệ thống khi chưa đăng nhập, mở một trang bên trong hoặc mở link liên kết; hệ thống hiển thị trang Đăng nhập.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng đã có tài khoản (đã đăng ký, hoặc tài khoản Admin do hệ thống tạo sẵn).</li>
+  <li>Người dùng chưa đăng nhập.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Thành công: hệ thống ghi nhận phiên đăng nhập và chuyển tới trang phù hợp; menu hiển thị theo quyền và quan hệ của tài khoản (Dạy học / Học tập / Con của tôi).</li>
+  <li>Thất bại: người dùng vẫn ở trang Đăng nhập.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng truy cập hệ thống khi chưa đăng nhập.</li>
+  <li>Hệ thống hiển thị trang “Đăng nhập” gồm ô “Tên đăng nhập hoặc số điện thoại”, ô “Mật khẩu”, liên kết “Quên mật khẩu?”, nút “Đăng nhập” và liên kết “Đăng ký”.</li>
+  <li>Người dùng nhập tên đăng nhập hoặc số điện thoại và mật khẩu.</li>
+  <li>Người dùng bấm “Đăng nhập”.</li>
+  <li>Hệ thống kiểm tra các ô bắt buộc.</li>
+  <li>Hệ thống tìm tài khoản theo tên đăng nhập (không phân biệt chữ hoa, chữ thường) hoặc số điện thoại và kiểm tra mật khẩu.</li>
+  <li>Hệ thống kiểm tra trạng thái tài khoản.</li>
+  <li>Hệ thống ghi nhận đăng nhập và chuyển trang: Admin vào trang quản trị, người dùng thường vào Trang chủ.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Người dùng bị chuyển tới trang Đăng nhập khi đang mở một trang bên trong (khác Trang chủ): hệ thống ghi nhớ trang đó và hiển thị “Vui lòng đăng nhập để tiếp tục.” (MSG-TK-32).</li>
+  <li>2b. Người dùng bị chuyển tới khi đang mở link liên kết: hệ thống ghi nhớ link và hiển thị “Vui lòng đăng nhập (hoặc đăng ký tài khoản) để mở link liên kết.” (MSG-TK-32).</li>
+  <li>2c. Người dùng được chuyển tới từ trang Đăng ký hoặc Quên mật khẩu: hệ thống điền sẵn tên đăng nhập và hiển thị “Đăng ký thành công! Vui lòng đăng nhập để bắt đầu sử dụng.” (MSG-TK-07) hoặc “Đặt lại mật khẩu thành công. Vui lòng đăng nhập bằng mật khẩu mới.” (MSG-TK-11).</li>
+  <li>3a. Người dùng bấm “Quên mật khẩu?”: chuyển sang UC1.5.</li>
+  <li>3b. Người dùng bấm “Đăng ký”: chuyển sang UC1.1.</li>
+  <li>8a. Trước đó người dùng đang mở link liên kết: hệ thống quay lại đúng link đó (mọi tài khoản).</li>
+  <li>8b. Trước đó người dùng đang mở một trang bên trong khác: nếu trang thuộc đúng khu vực của tài khoản (Admin – trang quản trị, người dùng thường – trang người dùng) thì hệ thống quay lại trang đó; nếu không thì chuyển như bước 8.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>5a. Nếu ô “Tên đăng nhập hoặc số điện thoại” bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên đăng nhập hoặc số điện thoại.” (MSG-TK-26).</li>
+  <li>5b. Nếu ô “Mật khẩu” bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
+  <li>6a. Nếu không tìm thấy tài khoản hoặc mật khẩu không đúng thì hệ thống hiển thị thông báo “Tên đăng nhập/SĐT hoặc mật khẩu không đúng.” (MSG-TK-01).</li>
+  <li>7a. Nếu mật khẩu đúng nhưng tài khoản đã bị khóa thì hệ thống hiển thị thông báo “Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn.” (MSG-TK-02).</li>
+  <li>Với 5a–7a: hệ thống không đăng nhập; người dùng nhập lại và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-07: Đăng nhập bằng tên đăng nhập hoặc SĐT + mật khẩu; quy tắc chuyển trang sau khi đăng nhập.</li>
+  <li>BR-TK-08: Tài khoản bị khóa không đăng nhập được.</li>
+  <li>BR-TK-13: Chưa đăng nhập thì không vào trang bên trong; đã đăng nhập thì không vào lại trang Đăng nhập.</li>
+  <li>BR-TK-14: Tài khoản bị khóa trong lúc đang đăng nhập thì coi như đã đăng xuất.</li>
+  <li>BR-CHUNG-01: Menu tự hiện theo quan hệ, không có nút chuyển vai trò.</li>
+  <li>BR-CHUNG-04: Admin có giao diện quản trị riêng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: mật khẩu được kiểm tra với bản đã mã hóa; ô Mật khẩu ẩn ký tự, có nút hiện/ẩn; thông báo lỗi không cho biết sai tên đăng nhập hay sai mật khẩu.</li>
+  <li>Validation: kiểm tra ô bỏ trống trước khi kiểm tra tài khoản, lỗi hiển thị dưới từng ô.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây; khi đang xử lý nút “Đăng nhập” không bấm lại được.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 1.4 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 1.4 Cập nhật thông tin cá nhân</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.4</td></tr>
+<tr><td class="k">Use case name</td><td>Cập nhật thông tin cá nhân</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng đã đăng nhập (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn xem và cập nhật họ tên, số điện thoại của mình để thông tin tài khoản luôn chính xác và khôi phục được mật khẩu khi cần.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm avatar trên header rồi chọn “Thông tin cá nhân”, hoặc bấm mục “Thông tin cá nhân” trong nhóm menu “Tài khoản”.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng đã đăng nhập, tài khoản đang Hoạt động.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Họ tên, Số điện thoại mới được lưu; số điện thoại mới dùng được ngay để đăng nhập và khôi phục mật khẩu.</li>
+  <li>Tên đăng nhập không thay đổi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm “Thông tin cá nhân”.</li>
+  <li>Hệ thống hiển thị trang “Thông tin cá nhân” ở chế độ xem: Họ tên, Tên đăng nhập (kèm ghi chú “Tên đăng nhập không thể thay đổi.”), Số điện thoại, Ngày tạo tài khoản; trường trống hiển thị “Chưa cập nhật”.</li>
+  <li>Người dùng bấm “Chỉnh sửa”.</li>
+  <li>Hệ thống hiển thị form gồm ô Họ tên (*), ô Tên đăng nhập (khóa, không sửa được), ô Số điện thoại, nút “Hủy” và “Lưu thay đổi”.</li>
+  <li>Người dùng sửa Họ tên và/hoặc Số điện thoại.</li>
+  <li>Người dùng bấm “Lưu thay đổi”.</li>
+  <li>Hệ thống kiểm tra dữ liệu.</li>
+  <li>Hệ thống lưu thông tin, trở về chế độ xem và hiển thị thông báo “Đã lưu thông tin cá nhân” (MSG-TK-12).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Người dùng là Admin: hệ thống mở trang Thông tin cá nhân trong giao diện quản trị; các bước tiếp theo giống luồng chính.</li>
+  <li>3a. Người dùng chỉ xem, không bấm “Chỉnh sửa”: use case kết thúc ở bước 2.</li>
+  <li>5a. Người dùng để trống Số điện thoại: hệ thống hiển thị cảnh báo “Nếu không nhập số điện thoại, sau này bạn chỉ khôi phục được mật khẩu qua số điện thoại của phụ huynh đã liên kết.” (MSG-TK-06); người dùng vẫn lưu được.</li>
+  <li>5b. Người dùng đổi Số điện thoại: hệ thống lưu khi bấm “Lưu thay đổi”, không yêu cầu mã xác thực.</li>
+  <li>6a. Người dùng bấm “Hủy”: hệ thống trả lại giá trị cũ, trở về chế độ xem, không lưu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>7a. Nếu Họ tên bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập họ tên.” (MSG-TK-16).</li>
+  <li>7b. Nếu Họ tên dài hơn 50 ký tự thì hệ thống hiển thị thông báo “Họ tên tối đa 50 ký tự.” (MSG-TK-17).</li>
+  <li>7c. Nếu Số điện thoại có nhập nhưng sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-TK-24).</li>
+  <li>7d. Nếu Số điện thoại đã được tài khoản khác dùng thì hệ thống hiển thị thông báo “Số điện thoại đã được sử dụng bởi tài khoản khác.” (MSG-TK-04).</li>
+  <li>Với 7a–7d: lỗi hiển thị dưới ô tương ứng, hệ thống không lưu; người dùng sửa và quay lại bước 6.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-01: Họ tên bắt buộc, tối đa 50 ký tự.</li>
+  <li>BR-TK-02: Tên đăng nhập không được sửa sau khi tạo.</li>
+  <li>BR-TK-04: Số điện thoại không bắt buộc; nếu nhập: 10 số, bắt đầu bằng 0, không trùng.</li>
+  <li>BR-TK-06: Bỏ trống Số điện thoại thì hiện cảnh báo MSG-TK-06.</li>
+  <li>BR-TK-11: Áp dụng cho mọi tài khoản kể cả Admin; kiểm tra trùng bỏ qua chính tài khoản đang sửa; đổi SĐT không cần mã xác thực; “Hủy” trả lại giá trị cũ.</li>
+  <li>BR-CHUNG-05: Trường không bắt buộc bỏ trống hiển thị “Chưa cập nhật”.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: chỉ xem và sửa được thông tin của chính tài khoản đang đăng nhập.</li>
+  <li>Validation: lỗi hiển thị dưới từng ô; ô Họ tên giới hạn 50 ký tự, ô Số điện thoại giới hạn 10 ký tự.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây; khi đang lưu nút “Lưu thay đổi” không bấm lại được.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 1.5 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 1.5 Quên mật khẩu</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.5</td></tr>
+<tr><td class="k">Use case name</td><td>Quên mật khẩu</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng quên mật khẩu (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đặt lại mật khẩu bằng mã xác thực gửi tới số điện thoại để lấy lại quyền đăng nhập vào tài khoản.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin; Dịch vụ SMS (hệ thống bên ngoài gửi mã xác thực).</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm “Quên mật khẩu?” trên trang Đăng nhập.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng chưa đăng nhập.</li>
+  <li>Tài khoản tồn tại, không bị khóa, có số điện thoại hoặc đã liên kết với phụ huynh có số điện thoại.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Mật khẩu mới thay thế mật khẩu cũ.</li>
+  <li>Hệ thống chuyển tới trang Đăng nhập, điền sẵn tên đăng nhập; người dùng đăng nhập bằng mật khẩu mới.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm “Quên mật khẩu?” trên trang Đăng nhập.</li>
+  <li>Hệ thống hiển thị trang “Quên mật khẩu” gồm thanh 3 bước (1. Tài khoản, 2. Mã xác thực, 3. Mật khẩu mới); bước 1 có ô “Tên đăng nhập hoặc số điện thoại” và nút “Gửi mã xác thực”.</li>
+  <li>Người dùng nhập tên đăng nhập hoặc số điện thoại và bấm “Gửi mã xác thực”.</li>
+  <li>Hệ thống tìm tài khoản và kiểm tra trạng thái tài khoản.</li>
+  <li>Hệ thống xác định số điện thoại nhận mã: số điện thoại của tài khoản.</li>
+  <li>Hệ thống tạo mã xác thực 6 chữ số và gửi yêu cầu tới Dịch vụ SMS.</li>
+  <li>Dịch vụ SMS gửi mã xác thực qua tin nhắn tới SĐT của tài khoản.</li>
+  <li>Hệ thống chuyển sang bước 2, hiển thị “Mã xác thực đã được gửi tới số &lt;SĐT che&gt;.” (MSG-TK-08), số điện thoại được che bớt (vd 0935***333).</li>
+  <li>Người dùng nhập mã xác thực nhận được và bấm “Xác nhận”.</li>
+  <li>Hệ thống kiểm tra mã xác thực.</li>
+  <li>Hệ thống chuyển sang bước 3, hiển thị “Đặt mật khẩu mới cho tài khoản &lt;tên đăng nhập&gt;.” cùng ô Mật khẩu mới (*) và Nhập lại mật khẩu mới (*).</li>
+  <li>Người dùng nhập mật khẩu mới, nhập lại và bấm “Đặt lại mật khẩu”.</li>
+  <li>Hệ thống kiểm tra mật khẩu mới.</li>
+  <li>Hệ thống lưu mật khẩu mới, chuyển tới trang Đăng nhập, điền sẵn tên đăng nhập và hiển thị “Đặt lại mật khẩu thành công. Vui lòng đăng nhập bằng mật khẩu mới.” (MSG-TK-11).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Ở bất kỳ bước nào, người dùng bấm “Quay lại đăng nhập”: hệ thống chuyển về trang Đăng nhập, mật khẩu không đổi, use case kết thúc.</li>
+  <li>5a. Tài khoản không có số điện thoại nhưng đã liên kết với phụ huynh có số điện thoại:
+    <ul class="ma">
+      <li>5a1. Hệ thống gửi yêu cầu tới Dịch vụ SMS; Dịch vụ SMS gửi mã xác thực qua tin nhắn tới SĐT của phụ huynh.</li>
+      <li>5a2. Hệ thống hiển thị “Mã xác thực đã được gửi tới số &lt;SĐT che&gt; (số của phụ huynh &lt;tên&gt;).” (MSG-TK-08), tiếp tục bước 9.</li>
+    </ul>
+  </li>
+  <li>9a. Người dùng bấm “Gửi lại mã”:
+    <ul class="ma">
+      <li>9a1. Hệ thống tạo mã mới, gửi yêu cầu tới Dịch vụ SMS; Dịch vụ SMS gửi mã xác thực qua tin nhắn tới cùng SĐT.</li>
+      <li>9a2. Hệ thống xóa mã đã nhập và hiển thị “Đã gửi lại mã xác thực tới số &lt;SĐT che&gt;.” (MSG-TK-29); quay lại bước 9.</li>
+    </ul>
+  </li>
+  <li>9b. Người dùng bấm “Nhập tài khoản khác”: hệ thống xóa mã đã nhập và quay lại bước 2.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>3a. Nếu ô “Tên đăng nhập hoặc số điện thoại” bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên đăng nhập hoặc số điện thoại.” (MSG-TK-26).</li>
+  <li>4a. Nếu không tìm thấy tài khoản thì hệ thống hiển thị thông báo “Không tìm thấy tài khoản với tên đăng nhập/SĐT này.” (MSG-TK-27).</li>
+  <li>4b. Nếu tài khoản đã bị khóa thì hệ thống hiển thị thông báo “Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn.” (MSG-TK-02).</li>
+  <li>5b. Nếu tài khoản không có số điện thoại và không có phụ huynh đã liên kết nào có số điện thoại thì hệ thống hiển thị thông báo “Không thể khôi phục mật khẩu: tài khoản chưa có số điện thoại và chưa liên kết với phụ huynh nào có số điện thoại.” (MSG-TK-10); không gửi mã.</li>
+  <li>10a. Nếu mã xác thực chưa đủ 6 chữ số thì hệ thống hiển thị thông báo “Vui lòng nhập đủ 6 chữ số.” (MSG-TK-28).</li>
+  <li>10b. Nếu mã xác thực không đúng thì hệ thống hiển thị thông báo “Mã xác thực không đúng.” (MSG-TK-09).</li>
+  <li>13a. Nếu Mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
+  <li>13b. Nếu Mật khẩu mới ít hơn 8 ký tự hoặc không có cả chữ và số thì hệ thống hiển thị thông báo “Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.” (MSG-TK-21).</li>
+  <li>13c. Nếu Nhập lại mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập lại mật khẩu.” (MSG-TK-22).</li>
+  <li>13d. Nếu Nhập lại mật khẩu mới khác Mật khẩu mới thì hệ thống hiển thị thông báo “Mật khẩu nhập lại không khớp.” (MSG-TK-23).</li>
+  <li>Với 3a–4b, 10a–13d: hệ thống ở lại bước hiện tại để người dùng nhập lại. Với 5b: người dùng không tự khôi phục mật khẩu được.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-03: Mật khẩu mới ≥ 8 ký tự, có cả chữ và số; nhập lại phải khớp.</li>
+  <li>BR-TK-08: Tài khoản bị khóa không khôi phục mật khẩu được.</li>
+  <li>BR-TK-09: Mã gửi về SĐT tài khoản; không có thì SĐT phụ huynh đã liên kết; không có cả hai thì không thể khôi phục.</li>
+  <li>BR-TK-10: Mã xác thực không hiển thị trên giao diện; chỉ hiện SĐT đã che.</li>
+  <li>BR-TK-13: Đã đăng nhập thì không vào trang Quên mật khẩu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Tích hợp: mã xác thực gửi qua Dịch vụ SMS; mỗi lần gửi (kể cả gửi lại) tạo mã mới, mã cũ hết tác dụng.</li>
+  <li>Bảo mật: số điện thoại nhận mã luôn được che bớt; mã không hiển thị trên màn hình; mật khẩu mới được mã hóa khi lưu.</li>
+  <li>Validation: ô mã xác thực chỉ nhận chữ số, tối đa 6 ký tự.</li>
+  <li>Khả dụng: thanh 3 bước cho biết đang ở bước nào.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây (không tính thời gian tin nhắn tới điện thoại).</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 1.6 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 1.6 Đổi mật khẩu</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>1.6</td></tr>
+<tr><td class="k">Use case name</td><td>Đổi mật khẩu</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng đã đăng nhập (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đổi mật khẩu để bảo vệ tài khoản của mình.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm avatar trên header rồi chọn “Đổi mật khẩu”, hoặc bấm mục “Đổi mật khẩu” trong nhóm menu “Tài khoản”.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Người dùng đã đăng nhập và biết mật khẩu hiện tại.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Mật khẩu mới thay thế mật khẩu cũ; lần đăng nhập sau phải dùng mật khẩu mới.</li>
+  <li>Người dùng vẫn giữ trạng thái đăng nhập; form được xóa trắng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người dùng bấm “Đổi mật khẩu”.</li>
+  <li>Hệ thống hiển thị trang “Đổi mật khẩu” gồm ô Mật khẩu hiện tại (*), Mật khẩu mới (*) (gợi ý “Ít nhất 8 ký tự, gồm cả chữ và số, khác mật khẩu hiện tại.”), Nhập lại mật khẩu mới (*) và nút “Đổi mật khẩu”.</li>
+  <li>Người dùng nhập mật khẩu hiện tại, mật khẩu mới và nhập lại mật khẩu mới.</li>
+  <li>Người dùng bấm “Đổi mật khẩu”.</li>
+  <li>Hệ thống kiểm tra mật khẩu hiện tại và mật khẩu mới.</li>
+  <li>Hệ thống lưu mật khẩu mới, xóa trắng form và hiển thị thông báo “Đã đổi mật khẩu” (MSG-TK-15).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Người dùng là Admin: hệ thống mở trang Đổi mật khẩu trong giao diện quản trị; các bước tiếp theo giống luồng chính.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>5a. Nếu Mật khẩu hiện tại bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu hiện tại.” (MSG-TK-30).</li>
+  <li>5b. Nếu Mật khẩu hiện tại không đúng thì hệ thống hiển thị thông báo “Mật khẩu hiện tại không đúng.” (MSG-TK-13).</li>
+  <li>5c. Nếu Mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
+  <li>5d. Nếu Mật khẩu mới ít hơn 8 ký tự hoặc không có cả chữ và số thì hệ thống hiển thị thông báo “Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.” (MSG-TK-21).</li>
+  <li>5e. Nếu Mật khẩu mới trùng mật khẩu hiện tại thì hệ thống hiển thị thông báo “Mật khẩu mới phải khác mật khẩu hiện tại.” (MSG-TK-14).</li>
+  <li>5f. Nếu Nhập lại mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập lại mật khẩu.” (MSG-TK-22).</li>
+  <li>5g. Nếu Nhập lại mật khẩu mới khác Mật khẩu mới thì hệ thống hiển thị thông báo “Mật khẩu nhập lại không khớp.” (MSG-TK-23).</li>
+  <li>Với 5a–5g: lỗi hiển thị dưới ô tương ứng, hệ thống không lưu; người dùng sửa và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-TK-03: Mật khẩu mới ≥ 8 ký tự, có cả chữ và số; nhập lại phải khớp.</li>
+  <li>BR-TK-12: Áp dụng cho mọi tài khoản kể cả Admin; mật khẩu hiện tại phải đúng; mật khẩu mới khác mật khẩu hiện tại; đổi xong vẫn giữ đăng nhập, xóa trắng form.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: phải nhập đúng mật khẩu hiện tại; mật khẩu mới được mã hóa khi lưu; các ô mật khẩu ẩn ký tự, có nút hiện/ẩn.</li>
+  <li>Validation: kiểm tra toàn bộ các ô khi bấm “Đổi mật khẩu”, lỗi hiển thị dưới từng ô.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây; khi đang lưu nút “Đổi mật khẩu” không bấm lại được.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ======================================================================= UC3 ======================================================================= -->
+<h2>UC3. Quản lý tài khoản người dùng</h2>
+
+<!-- ---------- 3.1 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 3.1 Khóa tài khoản</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>3.1</td></tr>
+<tr><td class="k">Use case name</td><td>Khóa tài khoản</td></tr>
+<tr><td class="k">Description</td><td>Là một Admin, tôi muốn khóa tài khoản người dùng vi phạm để tài khoản đó không đăng nhập và sử dụng hệ thống được nữa.</td></tr>
+<tr><td class="k">Actors</td><td>Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Admin bấm “Khóa” ở dòng tài khoản trong danh sách Quản lý tài khoản, hoặc bấm “Khóa tài khoản” ở trang Chi tiết tài khoản.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Admin đã đăng nhập.</li>
+  <li>Tài khoản cần khóa là tài khoản người dùng thường, đang ở trạng thái Đang hoạt động.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Tài khoản chuyển sang trạng thái Đã khóa; khóa toàn bộ tài khoản (mọi quan hệ dạy, học, phụ huynh).</li>
+  <li>Dữ liệu lớp học, học sinh, học phí... của tài khoản không bị xóa.</li>
+  <li>Nếu tài khoản đang đăng nhập thì bị đăng xuất; tài khoản không đăng nhập và không khôi phục mật khẩu được.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Admin bấm “Khóa” (danh sách) hoặc “Khóa tài khoản” (chi tiết).</li>
+  <li>Hệ thống hiển thị hộp xác nhận “Khóa tài khoản &lt;tên&gt;? Người dùng sẽ không đăng nhập được cho tới khi được mở khóa.” (MSG-QT-01).</li>
+  <li>Admin bấm xác nhận.</li>
+  <li>Hệ thống đổi trạng thái tài khoản thành Đã khóa.</li>
+  <li>Hệ thống kết thúc mọi phiên đăng nhập đang mở của tài khoản đó.</li>
+  <li>Hệ thống hiển thị thông báo “Đã khóa tài khoản” (MSG-QT-03), cập nhật trạng thái và nút thành “Mở khóa”.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Admin bấm hủy trong hộp xác nhận: hệ thống đóng hộp, không thay đổi gì.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu mở Chi tiết tài khoản với mã không tồn tại hoặc là tài khoản Admin thì hệ thống hiển thị “Không tìm thấy tài khoản” kèm “Tài khoản không tồn tại hoặc đường dẫn không đúng.” (MSG-QT-06).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-QT-01: Chỉ Admin truy cập được.</li>
+  <li>BR-QT-07: Khóa phải qua hộp xác nhận; làm được ở danh sách và chi tiết.</li>
+  <li>BR-QT-08: Khóa toàn bộ tài khoản, chỉ đổi trạng thái, không xóa dữ liệu.</li>
+  <li>BR-QT-09, BR-TK-14: Tài khoản bị khóa đang đăng nhập thì bị đăng xuất.</li>
+  <li>BR-TK-08: Tài khoản bị khóa không đăng nhập, không khôi phục mật khẩu được.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: chỉ tài khoản Admin thực hiện được; khóa có hiệu lực ngay trên mọi thiết bị đang đăng nhập.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: nút Khóa dùng được ở dạng bảng (máy tính) và dạng thẻ (điện thoại ≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 3.2 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 3.2 Mở khóa tài khoản</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>3.2</td></tr>
+<tr><td class="k">Use case name</td><td>Mở khóa tài khoản</td></tr>
+<tr><td class="k">Description</td><td>Là một Admin, tôi muốn mở khóa tài khoản đã bị khóa để người dùng đăng nhập và sử dụng lại hệ thống.</td></tr>
+<tr><td class="k">Actors</td><td>Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Admin bấm “Mở khóa” ở dòng tài khoản trong danh sách, hoặc “Mở khóa tài khoản” ở trang Chi tiết tài khoản.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Admin đã đăng nhập; tài khoản đang ở trạng thái Đã khóa.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Tài khoản chuyển về Đang hoạt động; người dùng đăng nhập lại được bằng mật khẩu cũ và thấy lại toàn bộ dữ liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Admin bấm “Mở khóa” (danh sách) hoặc “Mở khóa tài khoản” (chi tiết).</li>
+  <li>Hệ thống hiển thị hộp xác nhận “Mở khóa tài khoản &lt;tên&gt;? Người dùng sẽ đăng nhập lại được.” (MSG-QT-02).</li>
+  <li>Admin bấm xác nhận.</li>
+  <li>Hệ thống đổi trạng thái tài khoản thành Đang hoạt động.</li>
+  <li>Hệ thống hiển thị thông báo “Đã mở khóa tài khoản” (MSG-QT-04), cập nhật trạng thái và nút thành “Khóa”.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Admin bấm hủy trong hộp xác nhận: hệ thống đóng hộp, không thay đổi gì.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu mở Chi tiết tài khoản với mã không tồn tại hoặc là tài khoản Admin thì hệ thống hiển thị “Không tìm thấy tài khoản” kèm “Tài khoản không tồn tại hoặc đường dẫn không đúng.” (MSG-QT-06).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-QT-07: Mở khóa phải qua hộp xác nhận; làm được ở danh sách và chi tiết.</li>
+  <li>BR-QT-09: Mở khóa → đăng nhập lại được bằng mật khẩu cũ.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: chỉ tài khoản Admin thực hiện được.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 3.3 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 3.3 Tìm tài khoản</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>3.3</td></tr>
+<tr><td class="k">Use case name</td><td>Tìm tài khoản</td></tr>
+<tr><td class="k">Description</td><td>Là một Admin, tôi muốn tìm và lọc tài khoản người dùng theo họ tên, tên đăng nhập, số điện thoại và trạng thái để nhanh chóng tra cứu tài khoản cần xử lý.</td></tr>
+<tr><td class="k">Actors</td><td>Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Admin mở mục “Quản lý tài khoản”, hoặc bấm một trong 3 số (Tổng tài khoản / Đang hoạt động / Đã khóa) ở trang Tổng quan.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Admin đã đăng nhập.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Danh sách chỉ hiện các tài khoản khớp từ khóa và bộ lọc; không thay đổi dữ liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Admin mở “Quản lý tài khoản”.</li>
+  <li>Hệ thống hiển thị danh sách mọi tài khoản trừ Admin, mới tạo xếp trước, 10 tài khoản mỗi trang; cột Họ tên, Tên đăng nhập, SĐT, Ngày tạo, Trạng thái, Thao tác; SĐT trống hiện “Chưa cập nhật”.</li>
+  <li>Admin nhập từ khóa vào ô “Tìm họ tên, tên đăng nhập, SĐT” và/hoặc chọn trạng thái (Tất cả / Đang hoạt động / Đã khóa).</li>
+  <li>Hệ thống lọc danh sách theo từ khóa (không phân biệt hoa thường, bỏ dấu tiếng Việt khi so sánh) và trạng thái, đưa về trang 1.</li>
+  <li>Admin bấm “Trang trước” / “Trang sau” hoặc số trang để xem tiếp.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Admin bấm một số ở trang Tổng quan: hệ thống mở danh sách đã chọn sẵn trạng thái tương ứng.</li>
+  <li>5a. Admin bấm vào một tài khoản: chuyển sang UC3.4 Xem tài khoản.</li>
+  <li>5b. Admin bấm “Khóa” / “Mở khóa” trên dòng: chuyển sang UC3.1 / UC3.2.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>4a. Nếu không có tài khoản nào khớp thì hệ thống hiển thị “Không tìm thấy tài khoản phù hợp” kèm “Thử đổi từ khóa tìm kiếm hoặc bộ lọc trạng thái.” (MSG-QT-05).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-QT-02: Danh sách trừ Admin, mới tạo trước; các cột; bảng trên máy tính, thẻ trên điện thoại.</li>
+  <li>BR-QT-03: Tìm theo họ tên, tên đăng nhập, SĐT; không phân biệt hoa thường, bỏ dấu.</li>
+  <li>BR-QT-04: Lọc trạng thái; phân trang 10 tài khoản/trang.</li>
+  <li>BR-QT-10: Bấm số ở Tổng quan mở danh sách đã lọc.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Hiệu năng: kết quả tìm kiếm hiển thị trong ≤ 2 giây với danh sách đến vài nghìn tài khoản.</li>
+  <li>Khả dụng: kết quả cập nhật ngay khi gõ, không cần bấm nút tìm.</li>
+  <li>Giao diện: máy tính dạng bảng, điện thoại (&lt; 768px) dạng thẻ.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 3.4 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 3.4 Xem tài khoản</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>3.4</td></tr>
+<tr><td class="k">Use case name</td><td>Xem tài khoản</td></tr>
+<tr><td class="k">Description</td><td>Là một Admin, tôi muốn xem thông tin chi tiết của một tài khoản để kiểm tra trước khi khóa hoặc mở khóa.</td></tr>
+<tr><td class="k">Actors</td><td>Admin.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Admin bấm vào một tài khoản trong danh sách Quản lý tài khoản (hoặc trong mục tài khoản mới nhất ở Tổng quan).</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Admin đã đăng nhập.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Thông tin tài khoản được hiển thị; không thay đổi dữ liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Admin bấm vào một tài khoản.</li>
+  <li>Hệ thống hiển thị trang Chi tiết tài khoản: họ tên, @tên đăng nhập, khung “Thông tin tài khoản” gồm Họ tên, Tên đăng nhập, Số điện thoại, Ngày tạo, Trạng thái; nút “Khóa tài khoản” hoặc “Mở khóa tài khoản”; ghi chú Admin không xem dữ liệu nghiệp vụ và khóa không xóa dữ liệu.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Admin bấm “Khóa tài khoản” / “Mở khóa tài khoản”: chuyển sang UC3.1 / UC3.2.</li>
+  <li>2b. Admin bấm “Về danh sách tài khoản”: hệ thống quay lại danh sách.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2c. Nếu mã tài khoản không tồn tại hoặc là tài khoản Admin thì hệ thống hiển thị “Không tìm thấy tài khoản” kèm “Tài khoản không tồn tại hoặc đường dẫn không đúng.” (MSG-QT-06).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-QT-05: Chỉ hiện thông tin tài khoản; Admin không xem dữ liệu nghiệp vụ (lớp, học sinh, học phí...).</li>
+  <li>BR-QT-06: Mã không tồn tại hoặc là Admin → MSG-QT-06.</li>
+  <li>BR-CHUNG-05: SĐT trống hiển thị “Chưa cập nhật”.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: không hiển thị mật khẩu và dữ liệu nghiệp vụ của người dùng.</li>
+  <li>Hiệu năng: phản hồi ≤ 2 giây.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ======================================================================= UC4 ======================================================================= -->
+<h2>UC4. Quản lý lớp học</h2>
+
+<!-- ---------- 4.2 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 4.2 Xem lớp học</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>4.2</td></tr>
+<tr><td class="k">Use case name</td><td>Xem lớp học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem danh sách các lớp tôi dạy và chi tiết từng lớp (thông tin, học sinh, buổi học, bài tập, học phí) để nắm tình hình từng lớp.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Lớp tôi dạy” trong menu Dạy học, hoặc bấm vào một lớp ở Trang chủ.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và đã tạo ít nhất 1 lớp (menu Dạy học hiện).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Thông tin lớp được hiển thị; không thay đổi dữ liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Lớp tôi dạy”.</li>
+  <li>Hệ thống hiển thị danh sách lớp với 2 tab “Đang dạy” / “Đã kết thúc” và ô “Tìm theo tên lớp, môn”; mỗi lớp hiện Tên, Môn, Lịch cố định (vd “Thứ 3, Thứ 5 | 18:00-19:30”), Số học sinh đang trong lớp, Hình thức và mức học phí (vd “150.000đ/buổi”).</li>
+  <li>Gia sư bấm vào một lớp.</li>
+  <li>Hệ thống hiển thị trang Chi tiết lớp: khung “Thông tin lớp” (Môn học, Lịch cố định, Học phí, Tính phí khi vắng – lớp theo buổi, Ngày bắt đầu, Kết thúc dự kiến, Link học online dạng link bấm được, Ghi chú, trạng thái Đang dạy / Đã kết thúc); khung “Link tham gia lớp” (lớp đang dạy); 4 tab Học sinh / Buổi học / Bài tập / Học phí.</li>
+  <li>Gia sư chọn tab để xem:
+    <ul>
+      <li>Học sinh: học sinh đang trong lớp kèm badge “Đã liên kết” / “Chưa liên kết tài khoản”, mục “Đã gỡ khỏi lớp” thu gọn được.</li>
+      <li>Buổi học: các buổi theo tháng, mới nhất trước, mỗi buổi ghi “Buổi &lt;số&gt;” và “Có mặt &lt;số&gt;/&lt;tổng&gt;” / “Chưa điểm danh” / “Sắp tới” (MSG-LD-14).</li>
+      <li>Bài tập, Học phí: danh sách bài tập và học phí của lớp.</li>
+    </ul>
+  </li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Gia sư gõ từ khóa: hệ thống lọc danh sách theo tên lớp, môn (không phân biệt hoa thường, bỏ dấu).</li>
+  <li>4a. Lớp đã kết thúc: hệ thống hiển thị thêm Ngày kết thúc và “Lớp đã kết thúc nên chỉ xem được. Bấm "Mở lại lớp" nếu muốn tiếp tục dạy.” (MSG-LH-19); ẩn khung link và các nút sửa, thêm, gỡ.</li>
+  <li>5a. Gia sư bấm một buổi học: chuyển sang UC7.1 Xem chi tiết buổi học.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2b. Nếu tab không có lớp nào thì hệ thống hiển thị “Chưa có lớp đang dạy” kèm “Tạo lớp để bắt đầu quản lý học sinh, lịch dạy và học phí.” / “Chưa có lớp đã kết thúc” (MSG-LH-20).</li>
+  <li>2c. Nếu tìm không có kết quả thì hệ thống hiển thị “Không tìm thấy lớp phù hợp” kèm “Thử đổi từ khóa tìm kiếm.” (MSG-LH-21).</li>
+  <li>4b. Nếu lớp không tồn tại hoặc của gia sư khác thì hệ thống hiển thị “Không tìm thấy lớp học” kèm “Lớp không tồn tại hoặc không thuộc về bạn.” (MSG-LH-12).</li>
+  <li>5b. Nếu lớp chưa có học sinh thì tab Học sinh hiển thị “Lớp chưa có học sinh” kèm “Gửi link tham gia lớp, hoặc thêm học sinh từ hồ sơ có sẵn / tạo hồ sơ mới.” (MSG-LH-23); tháng không có buổi thì tab Buổi học hiển thị “Tháng này lớp không có buổi học nào.” (MSG-LD-13).</li>
+  <li>1a. Nếu tài khoản chưa tạo lớp nào mà mở trang Dạy học thì hệ thống hiển thị trang “Bạn không có quyền truy cập trang này” (MSG-CHUNG-01).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LH-02: Gia sư chỉ xem lớp do mình tạo.</li>
+  <li>BR-LH-10: Danh sách 2 tab, tìm theo tên lớp, môn; thông tin mỗi lớp.</li>
+  <li>BR-LH-11: Lớp đã kết thúc chỉ xem được.</li>
+  <li>BR-LH-14: Badge tài khoản của học sinh trong lớp.</li>
+  <li>BR-LH-17: Link học online hiện dạng link bấm được.</li>
+  <li>BR-LD-10: Tab Buổi học theo tháng, giảm dần, ghi số buổi.</li>
+  <li>BR-CHUNG-03, BR-CHUNG-09: Không có quan hệ → 403; bản ghi của người khác → không tìm thấy.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: không lộ dữ liệu lớp của gia sư khác (kể cả khi sửa đường dẫn).</li>
+  <li>Hiệu năng: mở danh sách và chi tiết lớp trong ≤ 2 giây.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính; tab chuyển được bằng một lần bấm.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 4.3 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 4.3 Cập nhật lớp học</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>4.3</td></tr>
+<tr><td class="k">Use case name</td><td>Cập nhật lớp học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn sửa thông tin, lịch cố định và học phí của lớp để lớp luôn đúng với thực tế dạy.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Sửa” ở trang Chi tiết lớp.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập, là gia sư của lớp; lớp đang dạy.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Thông tin lớp mới được lưu; buổi học theo lịch cố định mới được hệ thống tự suy ra lại.</li>
+  <li>Mức phí, hình thức học phí mới chỉ ảnh hưởng các tháng chưa chốt học phí.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Sửa”.</li>
+  <li>Hệ thống hiển thị form Sửa lớp với dữ liệu hiện tại (các ô giống form Tạo lớp – UC4.1).</li>
+  <li>Gia sư sửa thông tin cần đổi.</li>
+  <li>Gia sư bấm “Lưu thay đổi”.</li>
+  <li>Hệ thống kiểm tra dữ liệu các ô và các dòng lịch cố định.</li>
+  <li>Hệ thống kiểm tra lịch cố định không trùng giờ với các lớp đang dạy khác của gia sư.</li>
+  <li>Hệ thống lưu, hiển thị thông báo “Đã lưu thay đổi lớp &lt;tên lớp&gt;” (MSG-LH-11) và chuyển về Chi tiết lớp.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư đổi hình thức học phí sang Theo tháng / Theo khóa: hệ thống ẩn phần quy tắc tính phí khi vắng và không lưu quy tắc này.</li>
+  <li>4a. Gia sư bấm “Hủy”: hệ thống quay lại Chi tiết lớp, không lưu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu lớp đã kết thúc thì hệ thống không hiển thị nút “Sửa”; mở trang Sửa bằng đường dẫn thì hiển thị “Lớp đã kết thúc” kèm “Lớp đã kết thúc chỉ xem được. Mở lại lớp nếu muốn sửa.” (MSG-LH-13).</li>
+  <li>1b. Nếu lớp không tồn tại hoặc của gia sư khác thì hệ thống hiển thị “Không tìm thấy lớp học” kèm “Lớp không tồn tại hoặc không thuộc về bạn.” (MSG-LH-12).</li>
+  <li>5a. Lỗi dữ liệu các ô: hệ thống hiển thị MSG-LH-01 đến MSG-LH-08, MSG-LH-10, MSG-LH-30 như UC4.1 (vd “Vui lòng nhập tên lớp.”, “Ngày kết thúc dự kiến phải từ ngày bắt đầu trở đi.”, “Vui lòng thêm ít nhất 1 buổi trong lịch cố định.”).</li>
+  <li>6a. Nếu lịch cố định trùng giờ với lớp đang dạy khác thì hệ thống hiển thị thông báo “Trùng lịch với lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LH-09).</li>
+  <li>Với 5a, 6a: hệ thống không lưu, giữ dữ liệu đã nhập; gia sư sửa và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LH-02: Chỉ sửa lớp do mình tạo.</li>
+  <li>BR-LH-04 đến BR-LH-09, BR-LH-17: Quy tắc các ô, lịch cố định, trùng lịch, tính phí khi vắng, link học online (như UC4.1).</li>
+  <li>BR-LH-11: Lớp đã kết thúc không sửa được.</li>
+  <li>BR-HP-06, BR-HP-08: Thay đổi mức phí chỉ ảnh hưởng tháng chưa chốt.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Toàn vẹn dữ liệu: tháng đã chốt học phí không đổi khi sửa mức phí, hình thức học phí.</li>
+  <li>Hiệu năng: lưu và kiểm tra trùng lịch trong ≤ 3 giây.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 4.4 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 4.4 Gỡ học sinh ra khỏi lớp</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>4.4</td></tr>
+<tr><td class="k">Use case name</td><td>Gỡ học sinh ra khỏi lớp</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn gỡ học sinh đã nghỉ ra khỏi lớp (vẫn giữ dữ liệu cũ) để học sinh không còn được điểm danh, giao bài và tính học phí từ tháng sau.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Gỡ khỏi lớp” ở một học sinh trong tab Học sinh của Chi tiết lớp.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp; lớp đang dạy; học sinh đang ở trong lớp.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Học sinh chuyển sang trạng thái đã gỡ, lưu ngày gỡ; dữ liệu điểm danh, bài tập, học phí cũ vẫn được giữ.</li>
+  <li>Học sinh không có trong danh sách điểm danh các buổi sau, không được giao bài mới; không phát sinh học phí từ tháng sau tháng gỡ.</li>
+  <li>Tài khoản học sinh (nếu có) không còn thấy lớp này trong “Lớp tôi học”.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Gỡ khỏi lớp” ở học sinh cần gỡ.</li>
+  <li>Hệ thống hiển thị hộp xác nhận “Gỡ học sinh khỏi lớp” với nội dung “Gỡ &lt;tên học sinh&gt; khỏi lớp &lt;tên lớp&gt;? Dữ liệu của học sinh vẫn được giữ lại, bạn có thể thêm lại sau.” (MSG-LH-26).</li>
+  <li>Gia sư bấm “Gỡ khỏi lớp”.</li>
+  <li>Hệ thống đổi trạng thái học sinh trong lớp thành đã gỡ và lưu ngày gỡ.</li>
+  <li>Hệ thống hiển thị thông báo “Đã gỡ &lt;tên học sinh&gt; khỏi lớp” (MSG-LH-27) và chuyển học sinh xuống mục “Đã gỡ khỏi lớp”.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư bấm hủy trong hộp xác nhận: hệ thống đóng hộp, không thay đổi gì.</li>
+  <li>5a. Thêm lại học sinh đã gỡ: gia sư bấm “Thêm lại” ở mục “Đã gỡ khỏi lớp”; hệ thống đưa học sinh về trạng thái đang học, xóa ngày gỡ, hiển thị “Đã thêm lại &lt;tên học sinh&gt; vào lớp” (MSG-LH-28); học phí tính tiếp từ tháng thêm lại.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu lớp đã kết thúc thì hệ thống không hiển thị nút “Gỡ khỏi lớp” và “Thêm lại”.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LH-15: Gỡ phải qua hộp xác nhận, chỉ đổi trạng thái, không xóa; có nút “Thêm lại”.</li>
+  <li>BR-HP-05: Gỡ khỏi lớp không phát sinh học phí từ tháng sau; thêm lại thì tính tiếp.</li>
+  <li>BR-CHUNG-08: Không có chức năng xóa hồ sơ học sinh.</li>
+  <li>BR-LH-11: Lớp đã kết thúc không gỡ, không thêm lại được.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Toàn vẹn dữ liệu: không xóa bất kỳ dữ liệu cũ nào của học sinh khi gỡ.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: nút “Gỡ khỏi lớp” có màu cảnh báo; dùng tốt trên điện thoại (≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 4.5 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 4.5 Thêm học sinh vào lớp</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>4.5</td></tr>
+<tr><td class="k">Use case name</td><td>Thêm học sinh vào lớp</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn thêm học sinh vào lớp từ hồ sơ có sẵn hoặc tạo hồ sơ mới ngay tại lớp để điểm danh, giao bài và tính học phí cho cả học sinh chưa có tài khoản.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm học sinh” ở tab Học sinh của Chi tiết lớp.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp; lớp đang dạy.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Các học sinh được chọn / hồ sơ mới vào lớp NGAY, có trong danh sách điểm danh, được giao bài và tính học phí từ tháng vào lớp.</li>
+  <li>Hồ sơ mới (nếu có) được tạo kèm link hồ sơ và link phụ huynh.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Thêm học sinh”.</li>
+  <li>Hệ thống hiển thị hộp thoại “Thêm học sinh vào lớp &lt;tên lớp&gt;” với 2 tab “Chọn hồ sơ có sẵn” (kèm số hồ sơ) và “Tạo hồ sơ mới”; tab “Chọn hồ sơ có sẵn” liệt kê hồ sơ của gia sư chưa từng ở trong lớp, mỗi hồ sơ có ô đánh dấu.</li>
+  <li>Gia sư đánh dấu một hoặc nhiều hồ sơ.</li>
+  <li>Gia sư bấm “Thêm &lt;số&gt; học sinh” (nút chỉ bấm được khi đã chọn ít nhất 1 hồ sơ).</li>
+  <li>Hệ thống kiểm tra các hồ sơ được chọn chưa ở trong lớp.</li>
+  <li>Hệ thống thêm các hồ sơ vào lớp với trạng thái đang học, đóng hộp thoại và hiển thị “Đã thêm &lt;N&gt; học sinh vào lớp.” (MSG-LH-24).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Tạo hồ sơ mới (extend UC5.1 Thêm hồ sơ học sinh):
+    <ul class="ma">
+      <li>3a1. Gia sư chọn tab “Tạo hồ sơ mới”; hệ thống hiển thị form rút gọn: Họ tên học sinh (*), Lớp/khối, SĐT học sinh, Tên phụ huynh, SĐT phụ huynh.</li>
+      <li>3a2. Gia sư nhập thông tin và bấm “Tạo hồ sơ và thêm vào lớp”.</li>
+      <li>3a3. Hệ thống kiểm tra dữ liệu, tạo hồ sơ (kèm link hồ sơ, link phụ huynh), thêm vào lớp và hiển thị “Đã thêm 1 học sinh vào lớp.” (MSG-LH-24).</li>
+    </ul>
+  </li>
+  <li>3b. Học sinh đã có tài khoản: gia sư gửi Link tham gia lớp (UC4.7) để học sinh tự vào lớp (UC2.2), không cần thêm thủ công.</li>
+  <li>3c. Học sinh từng bị gỡ khỏi lớp: không nằm trong danh sách chọn; gia sư dùng nút “Thêm lại” (UC4.4 – 5a).</li>
+  <li>4a. Gia sư bấm “Hủy”: hệ thống đóng hộp thoại, không thêm ai.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2a. Nếu mọi hồ sơ của gia sư đã ở trong lớp thì tab “Chọn hồ sơ có sẵn” hiển thị “Không còn hồ sơ nào để thêm. Hãy chuyển sang "Tạo hồ sơ mới".” (MSG-LH-25).</li>
+  <li>3a3a. Nếu Họ tên bỏ trống / dài hơn 50 ký tự thì hệ thống hiển thị “Vui lòng nhập họ tên.” (MSG-TK-16) / “Họ tên tối đa 50 ký tự.” (MSG-TK-17); SĐT học sinh hoặc SĐT phụ huynh sai định dạng thì hiển thị “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-TK-24). Hệ thống không lưu.</li>
+  <li>1a. Nếu lớp đã kết thúc thì hệ thống không hiển thị nút “Thêm học sinh”.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LH-13: Chọn nhiều hồ sơ có sẵn (ẩn hồ sơ đã từng ở trong lớp) hoặc tạo hồ sơ mới (chỉ bắt buộc Họ tên); học sinh vào lớp ngay; học sinh có tài khoản tự vào bằng link lớp.</li>
+  <li>BR-LH-16: Hồ sơ chưa liên kết tài khoản vẫn điểm danh, tính học phí được.</li>
+  <li>BR-HS-02, BR-HS-03: Quy tắc các ô hồ sơ; tạo hồ sơ xong tự tạo link.</li>
+  <li>BR-HP-05: Học phí phát sinh từ tháng vào lớp.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Khả dụng: chọn được nhiều hồ sơ một lần; hiện số hồ sơ còn chọn được trên tab.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: hộp thoại dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 4.6 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 4.6 Kết thúc / Mở lại lớp học</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>4.6</td></tr>
+<tr><td class="k">Use case name</td><td>Kết thúc / Mở lại lớp học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn kết thúc lớp đã dạy xong (và mở lại khi cần) để lớp chỉ còn để xem, không phát sinh buổi học và học phí mới.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Kết thúc lớp” (lớp đang dạy) hoặc “Mở lại lớp” (lớp đã kết thúc) ở Chi tiết lớp.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Kết thúc: lớp “Đã kết thúc”, ngày kết thúc = hôm nay; lớp chỉ xem được; link lớp không dùng được; không có buổi học theo lịch sau ngày kết thúc; không phát sinh học phí từ tháng sau.</li>
+  <li>Mở lại: lớp “Đang dạy”, ngày kết thúc để trống; link lớp dùng lại được; buổi học và học phí tính tiếp.</li>
+  <li>Dữ liệu cũ của lớp không bị xóa.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Kết thúc lớp”.</li>
+  <li>Hệ thống hiển thị hộp xác nhận “Kết thúc lớp &lt;tên lớp&gt;? Lớp sẽ chỉ xem được, không sửa, thêm hay gỡ học sinh được nữa. Bạn có thể mở lại lớp sau.” (MSG-LH-14).</li>
+  <li>Gia sư bấm “Kết thúc lớp”.</li>
+  <li>Hệ thống đổi trạng thái lớp thành Đã kết thúc, ghi ngày kết thúc = hôm nay.</li>
+  <li>Hệ thống hiển thị thông báo “Đã kết thúc lớp &lt;tên lớp&gt;” (MSG-LH-15), dòng “Lớp đã kết thúc nên chỉ xem được. Bấm "Mở lại lớp" nếu muốn tiếp tục dạy.” (MSG-LH-19) và nút “Mở lại lớp”.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Mở lại lớp:
+    <ul class="ma">
+      <li>1a1. Gia sư bấm “Mở lại lớp”; hệ thống hiển thị hộp xác nhận “Mở lại lớp &lt;tên lớp&gt;? Lớp sẽ trở lại trạng thái đang dạy.” (MSG-LH-16).</li>
+      <li>1a2. Gia sư bấm “Mở lại lớp”; hệ thống kiểm tra lịch cố định của lớp không trùng giờ với lớp đang dạy khác.</li>
+      <li>1a3. Hệ thống đổi trạng thái thành Đang dạy, xóa ngày kết thúc và hiển thị “Đã mở lại lớp &lt;tên lớp&gt;” (MSG-LH-18).</li>
+    </ul>
+  </li>
+  <li>3a. Gia sư bấm hủy trong hộp xác nhận: hệ thống đóng hộp, không thay đổi gì.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a2a. Nếu lịch của lớp trùng lớp đang dạy khác thì hệ thống hiển thị thông báo “Không thể mở lại lớp. &lt;nội dung MSG-LH-09&gt; Hãy sửa lịch của lớp đang dạy bị trùng trước.” (MSG-LH-17); lớp vẫn Đã kết thúc.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LH-11: Kết thúc qua hộp xác nhận, ngày kết thúc = hôm nay; lớp chỉ xem được; link lớp không dùng được.</li>
+  <li>BR-LH-12: Mở lại qua hộp xác nhận, kiểm tra trùng lịch; hợp lệ → Đang dạy, ngày kết thúc trống.</li>
+  <li>BR-LH-08: Lịch các lớp đang dạy không được trùng giờ.</li>
+  <li>BR-LD-01: Lớp đã kết thúc chỉ có buổi học tới ngày kết thúc.</li>
+  <li>BR-HP-05: Kết thúc lớp không phát sinh học phí từ tháng sau; mở lại thì tính tiếp.</li>
+  <li>BR-CHUNG-08: Không có chức năng xóa lớp.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Toàn vẹn dữ liệu: kết thúc / mở lại không xóa dữ liệu buổi học, bài tập, học phí.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: nút “Kết thúc lớp” có màu cảnh báo; dùng tốt trên điện thoại (≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 4.7 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 4.7 Tạo link tham gia lớp</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>4.7</td></tr>
+<tr><td class="k">Use case name</td><td>Tạo link tham gia lớp</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn lấy link tham gia lớp và gửi cho học sinh để học sinh đã có tài khoản tự vào lớp mà tôi không phải nhập tay.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi link – extend UC16).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư mở Chi tiết lớp đang dạy, khu vực “Link tham gia lớp”.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp; lớp đang dạy.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Lớp có đúng 1 link tham gia (dạng /lien-ket/&lt;mã 8 ký tự&gt;), dùng nhiều lần, không hết hạn.</li>
+  <li>Nếu gửi qua Zalo: người nhận được tin chứa link; tin lưu vào lịch sử gửi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư mở Chi tiết lớp.</li>
+  <li>Hệ thống hiển thị khu vực “Link tham gia lớp” với hướng dẫn, ô hiện link (link được hệ thống tự tạo khi tạo lớp – UC4.1), nút “Sao chép link” và “Gửi qua Zalo”.</li>
+  <li>Gia sư bấm “Gửi qua Zalo”.</li>
+  <li>Hệ thống mở hộp “Gửi qua Zalo” mẫu Link liên kết – Link tham gia lớp (extend UC16), có ô “SĐT khác (không bắt buộc)” với gợi ý “Dùng khi người nhận chưa có trong danh sách, vd học sinh mới.” (MSG-ZL-23).</li>
+  <li>Gia sư chọn người nhận và/hoặc nhập SĐT khác, xem trước nội dung “gia sư &lt;tên gia sư&gt; mời bạn tham gia lớp "&lt;tên lớp&gt;" (&lt;môn&gt;, &lt;lịch cố định&gt;). Bấm link để đăng nhập và xác nhận: &lt;link&gt;” (MSG-ZL-16) rồi bấm “Gửi qua Zalo”.</li>
+  <li>Hệ thống gửi yêu cầu tới Zalo; Zalo gửi thông báo tới SĐT của từng người nhận.</li>
+  <li>Hệ thống lưu lịch sử gửi và hiển thị “Đã gửi &lt;X&gt; thông báo qua Zalo” (MSG-ZL-07).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Lớp chưa có link: hệ thống hiển thị “Chưa có link.” (MSG-LK-17) và nút “Tạo link”; gia sư bấm “Tạo link”, hệ thống tạo link 1 lần và hiển thị “Đã tạo link” (MSG-LK-16), tiếp tục bước 2.</li>
+  <li>3a. Gia sư bấm “Sao chép link”: hệ thống chép link và hiển thị “Đã sao chép link” (MSG-LK-18); gia sư tự gửi qua Messenger, SMS...; use case kết thúc.</li>
+  <li>3b. Gia sư gửi link từ trang Gửi qua Zalo (UC16), mẫu Link liên kết – Link tham gia lớp.</li>
+  <li>5a. Gia sư bấm đóng hộp Gửi qua Zalo: không gửi, use case kết thúc.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu lớp đã kết thúc thì hệ thống không hiển thị khu vực link; link lớp không dùng được (UC2.2 – MSG-LK-01).</li>
+  <li>3c. Nếu trình duyệt không cho sao chép thì hệ thống hiển thị “Không sao chép được. Vui lòng thử lại.” (MSG-LK-19).</li>
+  <li>5b. Nếu chưa chọn người nhận nào và không nhập SĐT khác thì hệ thống hiển thị “Vui lòng chọn ít nhất 1 người nhận.” (MSG-ZL-03); SĐT khác sai định dạng thì hiển thị “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-ZL-02).</li>
+  <li>6a. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LH-01: Tạo lớp xong tự tạo Link tham gia lớp.</li>
+  <li>BR-LK-02, BR-LK-03: Mỗi lớp 1 link, dùng nhiều lần, không hết hạn, không tạo lại; lớp chưa có link thì có nút “Tạo link” (1 lần).</li>
+  <li>BR-LK-04: Khu vực link có Sao chép link, Gửi qua Zalo.</li>
+  <li>BR-LH-11: Lớp đã kết thúc ẩn khu vực link, link không dùng được.</li>
+  <li>BR-ZL-05: Link tham gia lớp cho nhập “SĐT khác”.</li>
+  <li>BR-ZL-07, BR-ZL-11: Hộp Gửi qua Zalo dùng chung; Zalo báo lỗi thì báo tên người nhận.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: mã link ngẫu nhiên 8 ký tự, khó đoán; link không cấp quyền cho tới khi người nhận đăng nhập và bấm Xác nhận.</li>
+  <li>Tích hợp: gửi qua Zalo theo UC16.</li>
+  <li>Hiệu năng: sao chép link tức thì; gửi Zalo ≤ 5 giây.</li>
+  <li>Giao diện: ô link hiển thị đầy đủ, xuống dòng trên điện thoại (≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ======================================================================= UC5 ======================================================================= -->
+<h2>UC5. Quản lý thông tin học sinh</h2>
+
+<!-- ---------- 5.1 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 5.1 Thêm hồ sơ học sinh</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>5.1</td></tr>
+<tr><td class="k">Use case name</td><td>Thêm hồ sơ học sinh</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn tạo hồ sơ cho học sinh (kể cả học sinh chưa có tài khoản) để đưa vào lớp, điểm danh và tính học phí.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm hồ sơ” ở trang Học sinh (hoặc tab “Tạo hồ sơ mới” trong hộp Thêm học sinh – UC4.5).</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và có menu Dạy học.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Hồ sơ học sinh mới thuộc riêng gia sư, chưa liên kết tài khoản.</li>
+  <li>Hệ thống tự tạo link hồ sơ (Link liên kết tài khoản) và link phụ huynh cho hồ sơ.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Thêm hồ sơ”.</li>
+  <li>Hệ thống hiển thị form “Thêm hồ sơ học sinh”: Họ tên học sinh (*), Năm sinh, Trường, Lớp/khối, SĐT học sinh, Tên phụ huynh, SĐT phụ huynh, Ghi chú.</li>
+  <li>Gia sư nhập thông tin.</li>
+  <li>Gia sư bấm “Thêm hồ sơ”.</li>
+  <li>Hệ thống kiểm tra dữ liệu.</li>
+  <li>Hệ thống lưu hồ sơ, tạo link hồ sơ và link phụ huynh.</li>
+  <li>Hệ thống hiển thị thông báo “Đã thêm hồ sơ học sinh” (MSG-HS-02) và chuyển tới Chi tiết hồ sơ.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư để trống các ô không bắt buộc: hệ thống lưu là chưa cập nhật (hiển thị “Chưa cập nhật”).</li>
+  <li>4a. Gia sư bấm “Hủy”: hệ thống quay lại trang trước, không lưu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>5a. Nếu Họ tên bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập họ tên.” (MSG-TK-16).</li>
+  <li>5b. Nếu Họ tên dài hơn 50 ký tự thì hệ thống hiển thị thông báo “Họ tên tối đa 50 ký tự.” (MSG-TK-17).</li>
+  <li>5c. Nếu Năm sinh ngoài khoảng cho phép thì hệ thống hiển thị thông báo “Năm sinh phải từ 1950 đến &lt;năm hiện tại&gt;.” (MSG-HS-01).</li>
+  <li>5d. Nếu SĐT học sinh hoặc SĐT phụ huynh sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-TK-24).</li>
+  <li>Với 5a–5d: hệ thống không lưu; gia sư sửa và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-HS-01: Hồ sơ thuộc riêng gia sư tạo.</li>
+  <li>BR-HS-02: Chỉ Họ tên bắt buộc; Năm sinh 1950 đến năm hiện tại; tạo xong tự tạo link hồ sơ và link phụ huynh.</li>
+  <li>BR-HS-03: SĐT đúng định dạng, không kiểm tra trùng.</li>
+  <li>BR-HS-07: Tên / SĐT phụ huynh trong hồ sơ chỉ là thông tin ghi lại, không phải liên kết tài khoản phụ huynh.</li>
+  <li>BR-CHUNG-12: Giới hạn độ dài (Trường 100, Lớp/khối 30, Tên phụ huynh 50, Ghi chú 500 ký tự).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Validation: lỗi hiển thị dưới từng ô; ô chữ không nhập quá giới hạn.</li>
+  <li>Bảo mật: gia sư khác không xem được hồ sơ.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 5.2 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 5.2 Xem hồ sơ học sinh</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>5.2</td></tr>
+<tr><td class="k">Use case name</td><td>Xem hồ sơ học sinh</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem danh sách và chi tiết hồ sơ học sinh để biết các em đang học lớp nào, đã liên kết tài khoản và phụ huynh chưa.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Học sinh” trong menu Dạy học, hoặc bấm tên học sinh ở tab Học sinh của lớp.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và có menu Dạy học.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Thông tin hồ sơ được hiển thị; không thay đổi dữ liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Học sinh”.</li>
+  <li>Hệ thống hiển thị danh sách hồ sơ của gia sư với ô “Tìm theo họ tên, số điện thoại”, bộ lọc lớp; cột Họ tên, Lớp/khối, Các lớp đang học, Tài khoản, Số phụ huynh đã liên kết.</li>
+  <li>Gia sư bấm vào một hồ sơ.</li>
+  <li>Hệ thống hiển thị Chi tiết hồ sơ: “Thông tin hồ sơ”; “Lớp học” (Đang học / Đã gỡ khỏi lớp); “Tài khoản học sinh” (tên đăng nhập đã liên kết, hoặc chưa liên kết kèm link liên kết tài khoản); “Phụ huynh đã liên kết” (họ tên, tên đăng nhập); khu vực “Link cho phụ huynh”.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Gia sư gõ từ khóa hoặc chọn lớp: hệ thống lọc theo họ tên, SĐT học sinh hoặc phụ huynh (không phân biệt hoa thường, bỏ dấu) và theo lớp.</li>
+  <li>4a. Gia sư bấm “Sửa hồ sơ”: chuyển sang UC5.3. Bấm “Thêm nhận xét giai đoạn”: chuyển sang UC13.2.</li>
+  <li>4b. Gia sư xem / gửi link liên kết tài khoản hoặc link phụ huynh: chuyển sang UC5.4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2b. Nếu chưa có hồ sơ nào thì hệ thống hiển thị “Chưa có hồ sơ học sinh” kèm “Thêm hồ sơ học sinh để đưa vào lớp, điểm danh và tính học phí.” (MSG-HS-04).</li>
+  <li>2c. Nếu tìm / lọc không có kết quả thì hệ thống hiển thị “Không tìm thấy học sinh phù hợp” kèm “Thử đổi từ khóa hoặc bộ lọc lớp.” (MSG-HS-06).</li>
+  <li>4c. Nếu hồ sơ không tồn tại hoặc của gia sư khác thì hệ thống hiển thị “Không tìm thấy hồ sơ học sinh” kèm “Hồ sơ không tồn tại hoặc không thuộc về bạn.” (MSG-HS-05).</li>
+  <li>4d. Nếu chưa có phụ huynh liên kết thì hệ thống hiển thị “Chưa có phụ huynh nào liên kết.” (MSG-HS-07).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-HS-01: Gia sư chỉ thấy hồ sơ của mình.</li>
+  <li>BR-HS-04: Danh sách, tìm kiếm, lọc lớp, các cột; bảng trên máy tính, thẻ trên điện thoại.</li>
+  <li>BR-HS-05: Nội dung chi tiết hồ sơ.</li>
+  <li>BR-HS-06: Một hồ sơ nhiều phụ huynh; một phụ huynh nhiều con.</li>
+  <li>BR-CHUNG-05: Trường trống hiển thị “Chưa cập nhật”.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: không lộ hồ sơ của gia sư khác (kể cả khi sửa đường dẫn).</li>
+  <li>Hiệu năng: tìm kiếm cập nhật ngay khi gõ; mở chi tiết ≤ 2 giây.</li>
+  <li>Giao diện: máy tính dạng bảng, điện thoại dạng thẻ.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 5.3 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 5.3 Cập nhật hồ sơ</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>5.3</td></tr>
+<tr><td class="k">Use case name</td><td>Cập nhật hồ sơ</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn sửa thông tin hồ sơ học sinh để thông tin liên hệ và học tập luôn đúng.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Sửa hồ sơ” ở Chi tiết hồ sơ.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là người tạo hồ sơ.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Thông tin hồ sơ mới được lưu; tên mới hiển thị ở mọi lớp, điểm danh, học phí của hồ sơ.</li>
+  <li>Liên kết tài khoản, phụ huynh không thay đổi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Sửa hồ sơ”.</li>
+  <li>Hệ thống hiển thị form “Sửa hồ sơ học sinh” với dữ liệu hiện tại (các ô như UC5.1).</li>
+  <li>Gia sư sửa thông tin.</li>
+  <li>Gia sư bấm “Lưu thay đổi”.</li>
+  <li>Hệ thống kiểm tra dữ liệu.</li>
+  <li>Hệ thống lưu, hiển thị thông báo “Đã lưu hồ sơ học sinh” (MSG-HS-03) và chuyển về Chi tiết hồ sơ.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>4a. Gia sư bấm “Hủy”: hệ thống quay lại Chi tiết hồ sơ, không lưu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu hồ sơ không tồn tại hoặc của gia sư khác thì hệ thống hiển thị “Không tìm thấy hồ sơ học sinh” kèm “Hồ sơ không tồn tại hoặc không thuộc về bạn.” (MSG-HS-05).</li>
+  <li>5a. Lỗi dữ liệu: hệ thống hiển thị “Vui lòng nhập họ tên.” (MSG-TK-16), “Họ tên tối đa 50 ký tự.” (MSG-TK-17), “Năm sinh phải từ 1950 đến &lt;năm hiện tại&gt;.” (MSG-HS-01), “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-TK-24) như UC5.1; không lưu, gia sư sửa và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-HS-01: Chỉ sửa hồ sơ của mình.</li>
+  <li>BR-HS-02, BR-HS-03: Quy tắc các ô (như UC5.1).</li>
+  <li>BR-CHUNG-08: Không có chức năng xóa hồ sơ học sinh.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Toàn vẹn dữ liệu: sửa hồ sơ không làm mất liên kết tài khoản, phụ huynh, dữ liệu lớp học.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 5.4 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 5.4 Tạo link liên kết</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>5.4</td></tr>
+<tr><td class="k">Use case name</td><td>Tạo link liên kết</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn lấy link liên kết của hồ sơ học sinh (cho học sinh gắn tài khoản, cho phụ huynh theo dõi) và gửi cho họ để học sinh, phụ huynh xem được lịch học, bài tập, học phí.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi link – extend UC16).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư mở Chi tiết hồ sơ (khu vực “Tài khoản học sinh”, “Link cho phụ huynh”), hoặc bấm “Link liên kết tài khoản” ở học sinh chưa liên kết trong tab Học sinh của lớp.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là người tạo hồ sơ.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Mỗi hồ sơ có 1 link hồ sơ (khi chưa liên kết tài khoản) và 1 link phụ huynh, dùng nhiều lần, không hết hạn.</li>
+  <li>Nếu gửi qua Zalo: người nhận được tin chứa link; tin lưu vào lịch sử gửi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư mở Chi tiết hồ sơ.</li>
+  <li>Hệ thống hiển thị:
+    <ul>
+      <li>Khu vực “Tài khoản học sinh”: nếu hồ sơ chưa liên kết tài khoản thì có “Gửi link cho học sinh để gắn tài khoản vào đúng hồ sơ này.” (MSG-HS-08) và nút mở “Link liên kết tài khoản – &lt;tên hồ sơ&gt;”.</li>
+      <li>Khu vực “Link cho phụ huynh”.</li>
+    </ul>
+    Mỗi khu vực link có ô hiện link (link được hệ thống tự tạo khi tạo hồ sơ – UC5.1), nút “Sao chép link” và “Gửi qua Zalo”.
+  </li>
+  <li>Gia sư bấm “Gửi qua Zalo” ở link cần gửi.</li>
+  <li>Hệ thống mở hộp “Gửi qua Zalo” mẫu Link liên kết (extend UC16), điền sẵn học sinh của hồ sơ; người nhận mặc định: link hồ sơ – học sinh, link phụ huynh – phụ huynh; có ô “SĐT khác (không bắt buộc)”.</li>
+  <li>Gia sư chọn người nhận, xem trước nội dung (MSG-ZL-16: “gia sư &lt;tên gia sư&gt; mời em &lt;tên&gt; liên kết tài khoản Sổ Gia Sư với hồ sơ học sinh của mình...” / “gia sư &lt;tên gia sư&gt; mời phụ huynh liên kết để theo dõi việc học của em &lt;tên&gt;...”) và bấm “Gửi qua Zalo”.</li>
+  <li>Hệ thống gửi yêu cầu tới Zalo; Zalo gửi thông báo tới SĐT của từng người nhận.</li>
+  <li>Hệ thống lưu lịch sử gửi và hiển thị “Đã gửi &lt;X&gt; thông báo qua Zalo” (MSG-ZL-07).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Gia sư bấm “Link liên kết tài khoản” ở tab Học sinh của lớp: hệ thống mở hộp “Link liên kết tài khoản – &lt;tên hồ sơ&gt;” với link hồ sơ; tiếp tục bước 3.</li>
+  <li>2a. Hồ sơ đã liên kết tài khoản: khu vực Tài khoản học sinh hiển thị tên đăng nhập đã liên kết, không còn link hồ sơ; link phụ huynh vẫn dùng được.</li>
+  <li>2b. Hồ sơ chưa có link: hệ thống hiển thị “Chưa có link.” (MSG-LK-17) và nút “Tạo link”; gia sư bấm, hệ thống tạo link 1 lần và hiển thị “Đã tạo link” (MSG-LK-16).</li>
+  <li>3a. Gia sư bấm “Sao chép link”: hệ thống hiển thị “Đã sao chép link” (MSG-LK-18); gia sư tự gửi qua kênh khác.</li>
+  <li>3b. Gia sư gửi từ trang Gửi qua Zalo (UC16), mẫu Link liên kết – Link liên kết tài khoản / Link cho phụ huynh.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>3c. Nếu trình duyệt không cho sao chép thì hệ thống hiển thị “Không sao chép được. Vui lòng thử lại.” (MSG-LK-19).</li>
+  <li>5a. Nếu chưa chọn người nhận thì hệ thống hiển thị “Vui lòng chọn ít nhất 1 người nhận.” (MSG-ZL-03); SĐT khác sai định dạng thì hiển thị “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-ZL-02).</li>
+  <li>6a. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LK-01: Liên kết chỉ bằng link.</li>
+  <li>BR-LK-02, BR-LK-03: Link hồ sơ và link phụ huynh, mỗi loại 1 link / hồ sơ, dùng nhiều lần, không hết hạn, không tạo lại; link hồ sơ hết tác dụng khi hồ sơ đã gắn tài khoản.</li>
+  <li>BR-LK-04: Khu vực link có Sao chép link, Gửi qua Zalo.</li>
+  <li>BR-HS-02: Tạo hồ sơ xong tự tạo link hồ sơ và link phụ huynh.</li>
+  <li>BR-LH-14: Học sinh chưa liên kết có nút “Link liên kết tài khoản” ở tab Học sinh.</li>
+  <li>BR-ZL-03, BR-ZL-05, BR-ZL-11: Người nhận mặc định, SĐT khác, Zalo báo lỗi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: mã link ngẫu nhiên 8 ký tự; link không cấp quyền cho tới khi người nhận đăng nhập và bấm Xác nhận (UC2.2).</li>
+  <li>Tích hợp: gửi qua Zalo theo UC16.</li>
+  <li>Hiệu năng: gửi Zalo ≤ 5 giây.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ======================================================================= UC6 ======================================================================= -->
+<h2>UC6. Quản lý lịch dạy</h2>
+
+<!-- ---------- 6.1 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 6.1 Xem lịch dạy</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>6.1</td></tr>
+<tr><td class="k">Use case name</td><td>Xem lịch dạy</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem lịch dạy tổng hợp các lớp theo tuần để biết hôm nào dạy lớp nào, buổi nào đã dời, hủy hay học bù.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Lịch dạy” trong menu Dạy học.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và có menu Dạy học.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Lịch dạy của tuần được hiển thị; không thay đổi dữ liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Lịch dạy”.</li>
+  <li>Hệ thống suy ra các buổi học của tuần hiện tại từ lịch cố định của mọi lớp (từ ngày bắt đầu lớp; lớp đã kết thúc thì tới ngày kết thúc), gộp các buổi đã dời, hủy, học bù.</li>
+  <li>Hệ thống hiển thị trang “Lịch dạy”: khoảng ngày của tuần (Thứ 2 – Chủ nhật), nút chuyển tuần trước / tuần sau / “Tuần này”, bộ lọc lớp, nút “Thêm buổi học bù”.
+    <ul>
+      <li>Máy tính: lưới giờ 7 cột ngày, mỗi buổi là 1 ô đặt đúng giờ, mỗi lớp 1 màu (có chú thích màu), buổi hủy màu xám gạch ngang, buổi bù viền nét đứt, đường đỏ giờ hiện tại.</li>
+      <li>Điện thoại: danh sách buổi theo ngày.</li>
+    </ul>
+    Mỗi buổi hiện tên lớp, giờ, “Buổi &lt;số&gt;” và nhãn Đã dời / Đã hủy / Học bù.
+  </li>
+  <li>Gia sư chuyển tuần hoặc chọn lớp để lọc; hệ thống hiển thị lại lịch.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>4a. Gia sư bấm một buổi: chuyển sang UC7.1 Xem chi tiết buổi học.</li>
+  <li>4b. Gia sư bấm “Thêm buổi học bù”: chuyển sang UC6.4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>3a. Nếu tuần không có buổi nào thì hệ thống hiển thị “Tuần này không có buổi dạy nào.” (MSG-LD-12).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LD-01: Buổi học tự suy ra từ lịch cố định; không thiết lập lịch cố định ở màn hình Lịch.</li>
+  <li>BR-LD-02: Lịch tuần, lọc lớp; lưới giờ trên máy tính, danh sách trên điện thoại; màu, nhãn.</li>
+  <li>BR-LD-08: Học sinh / phụ huynh chỉ xem lịch trong phạm vi của mình.</li>
+  <li>BR-LD-09: Đánh số buổi theo thời gian, buổi hủy không đánh số.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Hiệu năng: hiển thị lịch một tuần ≤ 2 giây; chuyển tuần không tải lại cả trang.</li>
+  <li>Khả dụng: phân biệt lớp bằng màu, buổi hủy / học bù bằng kiểu hiển thị riêng.</li>
+  <li>Giao diện: lưới tuần trên máy tính (≥ 768px), danh sách trên điện thoại (≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 6.3 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 6.3 Hủy buổi học</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>6.3</td></tr>
+<tr><td class="k">Use case name</td><td>Hủy buổi học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn hủy một buổi học không dạy được và báo cho học sinh, phụ huynh để buổi đó không điểm danh, không tính học phí.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Hủy buổi” ở trang Chi tiết buổi học.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp; lớp đang dạy; buổi chưa hủy và chưa điểm danh.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Buổi học ở trạng thái Đã hủy (lưu lý do nếu có): không điểm danh, không tính học phí, không hoàn tác; các buổi sau được đánh số lại.</li>
+  <li>Nếu gia sư gửi thông báo: người nhận được tin qua Zalo; tin lưu vào lịch sử gửi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Hủy buổi”.</li>
+  <li>Hệ thống hiển thị hộp “Hủy buổi học” với câu xác nhận “Hủy buổi học &lt;thời gian buổi&gt; của lớp &lt;tên lớp&gt;? Buổi đã hủy không tính học phí và không điểm danh được. Thao tác này không hoàn tác được.” (MSG-LD-07) và ô “Lý do hủy” (không bắt buộc, tối đa 200 ký tự).</li>
+  <li>Gia sư nhập lý do (nếu có) và bấm “Hủy buổi học”.</li>
+  <li>Hệ thống lưu buổi học ở trạng thái Đã hủy và hiển thị thông báo “Đã hủy buổi học” (MSG-LD-06).</li>
+  <li>Hệ thống mở hộp “Gửi qua Zalo” với lời dẫn “Đã hủy buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-LD-08), mẫu Thay đổi lịch học đã điền sẵn buổi vừa hủy (extend UC16).</li>
+  <li>Gia sư chọn người nhận và bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo “lớp "&lt;tên lớp&gt;" hủy buổi học &lt;thời gian&gt;. Lý do: &lt;lý do&gt;.” (MSG-ZL-11) tới SĐT của từng người nhận.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư bấm “Không hủy”: hệ thống đóng hộp, buổi giữ nguyên.</li>
+  <li>6a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; buổi vẫn đã hủy.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu buổi đã hủy, đã điểm danh hoặc lớp đã kết thúc thì hệ thống không hiển thị nút “Hủy buổi”; buổi đã điểm danh hiện “Buổi học đã điểm danh nên không dời / hủy được nữa.” (MSG-BH-05).</li>
+  <li>6b. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LD-04: Chỉ hủy buổi chưa hủy, chưa điểm danh của lớp đang dạy; qua hộp xác nhận; lý do không bắt buộc; không điểm danh, không tính học phí, không hoàn tác.</li>
+  <li>BR-LD-07: Sau khi hủy mở hộp Gửi qua Zalo, có thể “Không gửi”.</li>
+  <li>BR-LD-09: Buổi hủy không đánh số.</li>
+  <li>BR-HP-02: Buổi hủy không tính học phí.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Tính nhất quán: buổi đã hủy hiển thị ngay ở lịch dạy, lịch học của học sinh / phụ huynh và không còn trong tính học phí.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: nút “Hủy buổi học” có màu cảnh báo; dùng tốt trên điện thoại (≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 6.4 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 6.4 Thêm buổi học bù</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>6.4</td></tr>
+<tr><td class="k">Use case name</td><td>Thêm buổi học bù</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn thêm buổi học bù ngoài lịch cố định và báo cho học sinh, phụ huynh để bù lại buổi đã nghỉ.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm buổi học bù” ở trang Lịch dạy hoặc tab Buổi học của Chi tiết lớp.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư có ít nhất 1 lớp đang dạy.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Buổi học bù được lưu với nhãn “Học bù”, được đánh số, điểm danh và tính học phí như buổi thường.</li>
+  <li>Nếu gia sư gửi thông báo: người nhận được tin qua Zalo; tin lưu vào lịch sử gửi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Thêm buổi học bù” ở Lịch dạy.</li>
+  <li>Hệ thống hiển thị hộp thoại “Thêm buổi học bù” gồm Lớp (*, các lớp đang dạy), Ngày học (*, mặc định hôm nay), Giờ bắt đầu (*), Giờ kết thúc (*), Ghi chú (không bắt buộc, tối đa 200 ký tự).</li>
+  <li>Gia sư chọn lớp, nhập ngày giờ, ghi chú và bấm “Thêm buổi bù”.</li>
+  <li>Hệ thống kiểm tra ngày giờ.</li>
+  <li>Hệ thống kiểm tra không trùng giờ buổi học chưa hủy khác của gia sư.</li>
+  <li>Hệ thống lưu buổi học bù và hiển thị thông báo “Đã thêm buổi học bù” (MSG-LD-06).</li>
+  <li>Hệ thống mở hộp “Gửi qua Zalo” với lời dẫn “Đã thêm buổi học bù. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-LD-08), mẫu Thay đổi lịch học đã điền sẵn buổi vừa thêm (extend UC16).</li>
+  <li>Gia sư chọn người nhận và bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo “lớp "&lt;tên lớp&gt;" có buổi học bù vào &lt;thời gian&gt;. (&lt;ghi chú buổi bù&gt;) Link học online: &lt;link&gt;” (MSG-ZL-11) tới SĐT của từng người nhận.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Gia sư bấm “Thêm buổi học bù” ở tab Buổi học của lớp: hệ thống chọn sẵn lớp đó, không hiện ô Lớp; tiếp tục bước 3.</li>
+  <li>3a. Gia sư bấm “Hủy”: hệ thống đóng hộp thoại, không lưu.</li>
+  <li>8a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; buổi bù vẫn đã được thêm.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>4a. Nếu Ngày học bỏ trống thì hệ thống hiển thị thông báo “Vui lòng chọn ngày học.” (MSG-LD-01).</li>
+  <li>4b. Nếu Ngày học trước ngày bắt đầu lớp thì hệ thống hiển thị thông báo “Ngày học không được trước ngày bắt đầu lớp (&lt;dd/mm/yyyy&gt;).” (MSG-LD-02).</li>
+  <li>4c. Nếu thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu thì hệ thống hiển thị thông báo “Vui lòng chọn giờ bắt đầu và giờ kết thúc.” / “Giờ kết thúc phải sau giờ bắt đầu.” (MSG-LD-03).</li>
+  <li>5a. Nếu trùng giờ buổi học chưa hủy khác của gia sư thì hệ thống hiển thị thông báo “Trùng giờ với buổi học lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;dd/mm/yyyy&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LD-05).</li>
+  <li>Với 4a–5a: hệ thống không lưu; gia sư sửa và quay lại bước 3.</li>
+  <li>1b. Nếu lớp đã kết thúc thì tab Buổi học của lớp không có nút “Thêm buổi học bù”; ô Lớp ở Lịch dạy chỉ liệt kê lớp đang dạy.</li>
+  <li>8b. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LD-05: Thêm buổi bù cho lớp đang dạy; ngày, giờ bắt buộc, ghi chú không bắt buộc; tính học phí theo điểm danh như buổi thường.</li>
+  <li>BR-LD-06: Không trước ngày bắt đầu lớp; giờ kết thúc sau giờ bắt đầu; không trùng giờ buổi khác của gia sư.</li>
+  <li>BR-LD-07: Sau khi thêm mở hộp Gửi qua Zalo, có thể “Không gửi”.</li>
+  <li>BR-LD-09: Buổi bù được đánh số theo thời gian.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Tính nhất quán: buổi bù hiển thị ngay ở lịch dạy, tab Buổi học, lịch học của học sinh / phụ huynh.</li>
+  <li>Hiệu năng: kiểm tra trùng giờ và lưu ≤ 3 giây.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ======================================================================= UC7 ======================================================================= -->
+<h2>UC7. Quản lý buổi học</h2>
+
+<!-- ---------- 7.1 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 7.1 Xem chi tiết buổi học</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>7.1</td></tr>
+<tr><td class="k">Use case name</td><td>Xem chi tiết buổi học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem toàn bộ thông tin của một buổi học (thời gian, điểm danh, nội dung, tài liệu, nhận xét, bài tập) để quản lý buổi dạy ở một nơi.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm một buổi ở Lịch dạy, tab Buổi học của lớp hoặc Lịch dạy hôm nay ở Trang chủ.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp có buổi học.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Thông tin buổi được hiển thị; không thay đổi dữ liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm vào một buổi học.</li>
+  <li>Hệ thống hiển thị trang Chi tiết buổi học: tiêu đề &lt;thứ, ngày&gt; · &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;, “Buổi &lt;số&gt;”, tên lớp, nhãn Đã dời (kèm “Dời từ &lt;ngày giờ gốc&gt;”) / Đã hủy / Học bù, link học online; nút “Dời buổi”, “Hủy buổi”.</li>
+  <li>Hệ thống hiển thị các khung: “Điểm danh” (UC8.1), “Nội dung đã dạy” (UC7.2), “Tài liệu” (UC7.3, 7.4), “Nhận xét theo buổi” (UC13.1), “Bài tập gắn buổi”.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư bấm “Tạo bài tập” ở khung “Bài tập gắn buổi” (extend UC9.1 Tạo bài tập): hệ thống mở form Tạo bài tập với lớp và buổi học đã chọn sẵn.</li>
+  <li>3b. Gia sư bấm “Dời buổi” / “Hủy buổi”: chuyển sang UC6.2 / UC6.3.</li>
+  <li>3c. Gia sư bấm “Về lịch dạy”: hệ thống quay lại Lịch dạy.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2a. Nếu buổi không tồn tại hoặc thuộc lớp của gia sư khác thì hệ thống hiển thị “Không tìm thấy buổi học” kèm “Buổi học không tồn tại hoặc không thuộc lớp của bạn.” (MSG-BH-01).</li>
+  <li>2b. Nếu lớp đã kết thúc thì hệ thống hiển thị “Lớp đã kết thúc nên buổi học chỉ xem được.” (MSG-BH-02); ẩn các nút thao tác.</li>
+  <li>2c. Nếu buổi đã hủy thì hệ thống hiển thị “Buổi học đã hủy – lý do: &lt;lý do&gt;. Buổi đã hủy không tính học phí.” (MSG-BH-03); buổi chỉ xem.</li>
+  <li>2d. Nếu buổi chưa tới ngày học thì hệ thống hiển thị “Buổi học chưa diễn ra. Điểm danh, ghi nội dung và nhận xét được từ ngày học trở đi.” (MSG-BH-04).</li>
+  <li>2e. Nếu buổi đã điểm danh thì hệ thống ẩn nút Dời / Hủy và hiển thị “Buổi học đã điểm danh nên không dời / hủy được nữa.” (MSG-BH-05).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-BH-01: Nội dung chi tiết buổi; chỉ xem buổi của lớp mình.</li>
+  <li>BR-BH-02: Lớp đã kết thúc hoặc buổi đã hủy chỉ xem; chưa tới ngày học thì chưa điểm danh, ghi nội dung, nhận xét.</li>
+  <li>BR-BT-35: Tạo bài từ Chi tiết buổi học, lớp và buổi chọn sẵn.</li>
+  <li>BR-LD-03, BR-LD-09: Hiển thị “Dời từ ...”, số buổi.</li>
+  <li>BR-DD-04: Buổi đã điểm danh không dời / hủy được.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: không lộ buổi học của gia sư khác (kể cả khi sửa đường dẫn).</li>
+  <li>Hiệu năng: mở chi tiết buổi ≤ 2 giây.</li>
+  <li>Giao diện: các khung xếp một cột trên điện thoại (≥ 360px), hai cột trên máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 7.2 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 7.2 Cập nhật nội dung buổi học</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>7.2</td></tr>
+<tr><td class="k">Use case name</td><td>Cập nhật nội dung buổi học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn ghi lại nội dung đã dạy trong buổi để học sinh, phụ huynh theo dõi và tôi tiện chuẩn bị buổi sau.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư nhập vào ô “Nội dung đã dạy” ở Chi tiết buổi học.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp; lớp đang dạy; buổi chưa hủy và đã tới ngày học.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Nội dung đã dạy được lưu; học sinh, phụ huynh của lớp xem được ở Quá trình học tập.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư mở Chi tiết buổi học.</li>
+  <li>Hệ thống hiển thị khung “Nội dung đã dạy” với ô nhập (tối đa 2000 ký tự) và nút “Lưu nội dung”.</li>
+  <li>Gia sư nhập hoặc sửa nội dung.</li>
+  <li>Gia sư bấm “Lưu nội dung”.</li>
+  <li>Hệ thống lưu nội dung và hiển thị thông báo “Đã lưu nội dung buổi học” (MSG-BH-06).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư xóa hết nội dung rồi lưu: hệ thống lưu là chưa có nội dung, khung hiển thị “Chưa ghi nội dung.” (MSG-BH-07).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2a. Nếu buổi chưa tới ngày học thì hệ thống hiển thị “Buổi học chưa diễn ra. Điểm danh, ghi nội dung và nhận xét được từ ngày học trở đi.” (MSG-BH-04); không cho nhập.</li>
+  <li>2b. Nếu buổi đã hủy hoặc lớp đã kết thúc thì nội dung chỉ xem (MSG-BH-03 / MSG-BH-02); chưa có nội dung thì hiển thị “Chưa ghi nội dung.” (MSG-BH-07).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-BH-02: Chỉ ghi nội dung khi đã tới ngày học, buổi chưa hủy, lớp đang dạy.</li>
+  <li>BR-BH-03: Nội dung đã dạy không bắt buộc, tối đa 2000 ký tự.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Validation: ô không nhập / dán quá 2000 ký tự.</li>
+  <li>Hiệu năng: lưu ≤ 3 giây.</li>
+  <li>Giao diện: ô nhập nhiều dòng, dùng tốt trên điện thoại (≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 7.3 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 7.3 Đăng tài liệu</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>7.3</td></tr>
+<tr><td class="k">Use case name</td><td>Đăng tài liệu</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn tải tài liệu lên buổi học để học sinh, phụ huynh tải về ôn tập.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Tải lên tài liệu” ở khung “Tài liệu” của Chi tiết buổi học.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp; lớp đang dạy; buổi chưa hủy (được tải lên trước ngày học).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Tài liệu được lưu vào buổi (tên tệp, dung lượng); mọi người xem được buổi (gia sư, học sinh, phụ huynh của lớp) đều tải xuống được.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Tải lên tài liệu”.</li>
+  <li>Hệ thống mở hộp chọn tệp của thiết bị.</li>
+  <li>Gia sư chọn 1 tệp.</li>
+  <li>Hệ thống kiểm tra dung lượng tệp.</li>
+  <li>Hệ thống lưu tệp vào buổi học và hiển thị thông báo “Đã tải lên tài liệu” (MSG-BH-11); tệp xuất hiện trong danh sách tài liệu kèm nút “Tải xuống”, “Xóa”.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư đóng hộp chọn tệp mà không chọn: không có thay đổi.</li>
+  <li>5a. Gia sư (hoặc học sinh, phụ huynh) bấm “Tải xuống”: hệ thống tải tệp về thiết bị.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>4a. Nếu tệp vượt quá dung lượng cho phép thì hệ thống báo lỗi và không lưu tệp (giới hạn dung lượng và nội dung thông báo: xem Điểm cần xác nhận 1).</li>
+  <li>4b. Nếu không đọc được tệp thì hệ thống hiển thị “Không đọc được tệp. Vui lòng thử lại.” (MSG-BH-10).</li>
+  <li>1a. Nếu buổi đã hủy hoặc lớp đã kết thúc thì hệ thống không hiển thị nút “Tải lên tài liệu”; buổi chưa có tài liệu hiển thị “Chưa có tài liệu.” (MSG-BH-08).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-BH-02: Được tải tài liệu lên trước ngày học; lớp đã kết thúc hoặc buổi đã hủy chỉ xem.</li>
+  <li>BR-BH-04: Mỗi lần tải 1 tệp; mọi người xem được buổi đều tải xuống được.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Lưu trữ: tệp lưu trên máy chủ, tải xuống được trên mọi thiết bị.</li>
+  <li>Bảo mật: chỉ gia sư, học sinh, phụ huynh của lớp tải được tài liệu.</li>
+  <li>Hiệu năng: có trạng thái đang tải lên; lưu ≤ 3 giây sau khi tải tệp xong.</li>
+  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ---------- 7.4 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 7.4 Xóa tài liệu</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>7.4</td></tr>
+<tr><td class="k">Use case name</td><td>Xóa tài liệu</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xóa tài liệu đăng nhầm hoặc không còn dùng để học sinh, phụ huynh không tải nhầm tài liệu.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Trung bình</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Xóa” ở một tài liệu trong khung “Tài liệu” của Chi tiết buổi học.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư là gia sư của lớp; lớp đang dạy; buổi chưa hủy; buổi có tài liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Tài liệu bị xóa khỏi buổi; học sinh, phụ huynh không tải được nữa.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Xóa” ở tài liệu.</li>
+  <li>Hệ thống hiển thị hộp xác nhận “Xóa tài liệu” với nội dung “Xóa tài liệu "&lt;tên tệp&gt;"? Học sinh và phụ huynh sẽ không tải được tài liệu này nữa.” (MSG-BH-12).</li>
+  <li>Gia sư bấm “Xóa”.</li>
+  <li>Hệ thống xóa tài liệu và hiển thị thông báo “Đã xóa tài liệu” (MSG-BH-11).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư bấm hủy trong hộp xác nhận: hệ thống đóng hộp, tài liệu giữ nguyên.</li>
+  <li>4a. Xóa tài liệu cuối cùng: khung hiển thị “Chưa có tài liệu.” (MSG-BH-08).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu buổi đã hủy hoặc lớp đã kết thúc thì hệ thống không hiển thị nút “Xóa”.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-BH-05: Xóa tài liệu phải qua hộp xác nhận.</li>
+  <li>BR-BH-02: Lớp đã kết thúc hoặc buổi đã hủy chỉ xem.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Toàn vẹn dữ liệu: tệp bị xóa khỏi nơi lưu trữ, không còn tải được bằng đường dẫn cũ.</li>
+  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
+  <li>Giao diện: nút “Xóa” có màu cảnh báo; dùng tốt trên điện thoại (≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- ======================================================================= ĐIỂM CẦN XÁC NHẬN ======================================================================= -->
+<h2>Điểm cần xác nhận</h2>
+<ol>
+  <li><b>Dung lượng tài liệu buổi học (UC7.3):</b> BR-BH-04 chỉ ghi giới hạn 1 MB của bản chạy thử, chưa có giới hạn thật. Đề xuất 20 MB mỗi tệp (giống file bài tập) và dùng thông báo “Tệp vượt quá 20 MB.”. Cũng cần chốt có giới hạn định dạng tệp không.</li>
+  <li><b>Tên UC6, UC7:</b> CLAUDE.md ghi UC6, UC7 “chưa có tên UC”. Phụ lục tạm dùng tiêu đề nhóm “Quản lý lịch dạy”, “Quản lý buổi học” – cần xác nhận tên chính thức.</li>
+  <li><b>Đánh số UC1:</b> phụ lục dùng 1.1 Đăng ký, 1.2 Đăng xuất, 1.3 Đăng nhập, 1.4 Cập nhật thông tin cá nhân, 1.5 Quên mật khẩu, 1.6 Đổi mật khẩu (khác file UC1.html cũ). Đã sửa tham chiếu trong trong-tam.html theo cách đánh số này. Cần xác nhận bỏ file UC1.html cũ hay giữ.</li>
+  <li><b>Thêm buổi học bù vào ngày đã qua (UC6.4):</b> quy tắc “không trước hôm nay” hiện chỉ áp dụng khi dời buổi. Cần xác nhận buổi bù có được chọn ngày đã qua không (vd ghi nhận buổi đã học bù thực tế).</li>
+  <li><b>Mã xác thực (UC1.5):</b> chưa quy định thời hạn hiệu lực của mã, số lần nhập sai tối đa, số lần “Gửi lại mã”, và cách xử lý khi Dịch vụ SMS báo lỗi. Cần xác nhận.</li>
+  <li><b>Nhiều phụ huynh có số điện thoại (UC1.5):</b> BR-TK-09 chưa nói gửi mã tới phụ huynh nào. Đề xuất: phụ huynh liên kết sớm nhất.</li>
+  <li><b>Admin quên mật khẩu (UC1.5):</b> tài khoản Admin cần có số điện thoại để dùng được chức năng này (Admin không liên kết phụ huynh). Cần xác nhận.</li>
+  <li><b>Email trong MSG-TK-02:</b> thông báo có địa chỉ admin@sogiasu.vn trong khi tài khoản không có Email. Cần xác nhận giữ địa chỉ liên hệ này.</li>
+  <li><b>Đổi số điện thoại không cần mã xác thực (UC1.4):</b> theo BR-TK-11; số điện thoại lại là kênh khôi phục mật khẩu. Cần xác nhận giữ quy tắc này.</li>
+  <li><b>Sửa lịch cố định khi đã có buổi trong tương lai được dời / có tài liệu (UC4.3):</b> nghiệp vụ chưa nói các buổi đã lưu (có tài liệu, đã dời) của lịch cũ xử lý thế nào khi đổi lịch cố định. Đề xuất: giữ nguyên các buổi đã lưu.</li>
+</ol>
+
+</body>
+</html>
