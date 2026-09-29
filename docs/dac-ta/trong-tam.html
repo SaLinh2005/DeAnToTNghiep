@@ -69,7 +69,7 @@
       <li>Link phụ huynh: thêm liên kết phụ huynh – học sinh.</li>
     </ul>
   </li>
-  <li>Hệ thống hiển thị thông báo “Đã tham gia lớp &lt;tên lớp&gt;” / “Đã liên kết tài khoản với hồ sơ học sinh &lt;tên hồ sơ&gt;” / “Đã liên kết với học sinh &lt;tên học sinh&gt;” (MSG-LK-14) và chuyển trang: link lớp tới “Lớp tôi học”; link hồ sơ tới “Lớp tôi học” (nếu hồ sơ đang học lớp nào) hoặc Trang chủ; link phụ huynh tới Trang chủ. Menu tự hiện nhóm tương ứng.</li>
+  <li>Hệ thống hiển thị thông báo “Đã tham gia lớp &lt;tên lớp&gt;” / “Đã liên kết tài khoản với hồ sơ học sinh &lt;tên hồ sơ&gt;” / “Đã liên kết với học sinh &lt;tên học sinh&gt;” (MSG-LK-14) và chuyển trang: link lớp tới “Lớp tôi học”; link hồ sơ tới “Lớp tôi học” (nếu hồ sơ đang học lớp nào) hoặc Trang chủ; link phụ huynh tới Trang chủ (khối Con của tôi) để xem thông tin của con. Menu tự hiện nhóm tương ứng.</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
@@ -112,7 +112,7 @@
   <li>BR-LK-02, BR-LK-03: 3 loại link (lớp, hồ sơ, phụ huynh); mỗi lớp / hồ sơ 1 link, dùng nhiều lần, không hết hạn, không tạo lại; link hồ sơ hết tác dụng khi hồ sơ đã gắn tài khoản.</li>
   <li>BR-LK-05: Link lớp – điều kiện chặn, dùng lại / tạo hồ sơ, thêm vào lớp, chuyển tới Lớp tôi học.</li>
   <li>BR-LK-06: Link hồ sơ – điều kiện chặn, gắn tài khoản vào hồ sơ.</li>
-  <li>BR-LK-07: Link phụ huynh – điều kiện chặn, thêm liên kết phụ huynh – học sinh.</li>
+  <li>BR-LK-07: Link phụ huynh – điều kiện chặn, thêm liên kết phụ huynh – học sinh, xác nhận xong chuyển tới Trang chủ (khối Con của tôi).</li>
   <li>BR-LK-08: Link sai / hết hiệu lực / lớp đã kết thúc → MSG-LK-01; Admin → MSG-LK-02.</li>
   <li>BR-LK-09: Phải đăng nhập; đăng nhập / đăng ký xong quay lại đúng link; phải bấm Xác nhận mới liên kết; “Hủy” không thay đổi gì.</li>
   <li>BR-LK-10: Link không cấp quyền gì cho tới khi người dùng đăng nhập và bấm Xác nhận.</li>
@@ -263,14 +263,15 @@
   <li>4b. Nếu Ngày học mới trước ngày bắt đầu lớp thì hệ thống hiển thị thông báo “Ngày học không được trước ngày bắt đầu lớp (&lt;dd/mm/yyyy&gt;).” (MSG-LD-02).</li>
   <li>4c. Nếu thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu thì hệ thống hiển thị thông báo “Vui lòng chọn giờ bắt đầu và giờ kết thúc.” / “Giờ kết thúc phải sau giờ bắt đầu.” (MSG-LD-03).</li>
   <li>4d. Nếu ngày giờ mới giống thời gian hiện tại của buổi thì hệ thống hiển thị thông báo “Thời gian mới đang trùng với thời gian hiện tại của buổi học.” (MSG-LD-04).</li>
+  <li>4e. Nếu Ngày học mới trước hôm nay thì hệ thống hiển thị thông báo “Ngày học mới không được trước hôm nay.” (MSG-LD-15).</li>
   <li>5a. Nếu ngày giờ mới trùng buổi học chưa hủy khác của gia sư thì hệ thống hiển thị thông báo “Trùng giờ với buổi học lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;dd/mm/yyyy&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LD-05).</li>
-  <li>Với 4a–5a: hệ thống không lưu; gia sư sửa và quay lại bước 3.</li>
+  <li>Với 4a–4e, 5a: hệ thống không lưu; gia sư sửa và quay lại bước 3.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-LD-03: Chỉ dời buổi chưa hủy, chưa điểm danh của lớp đang dạy; ngày, giờ bắt đầu, giờ kết thúc bắt buộc, lý do không bắt buộc; thời gian mới phải khác thời gian hiện tại; hiện “Dời từ &lt;ngày giờ gốc&gt;”.</li>
-  <li>BR-LD-06: Ngày học không trước ngày bắt đầu lớp; giờ kết thúc sau giờ bắt đầu; không trùng giờ buổi chưa hủy khác của gia sư.</li>
+  <li>BR-LD-06: Ngày học không trước ngày bắt đầu lớp; ngày học mới khi dời không trước hôm nay; giờ kết thúc sau giờ bắt đầu; không trùng giờ buổi chưa hủy khác của gia sư.</li>
   <li>BR-LD-07: Sau khi dời mở hộp Gửi qua Zalo (mẫu Thay đổi lịch học), có thể “Không gửi”.</li>
   <li>BR-LD-09: Số buổi đánh theo thứ tự thời gian, buổi hủy không đánh số.</li>
   <li>BR-DD-04: Buổi đã điểm danh không dời / hủy được nữa.</li>
@@ -382,11 +383,11 @@
 <tr><td class="k">Main flow</td><td>
 <ol>
   <li>Gia sư bấm “Tạo bài tập”.</li>
-  <li>Hệ thống hiển thị form gồm: Lớp (*, chỉ lớp đang dạy), Buổi học (không bắt buộc, buổi chưa hủy của lớp đã chọn), Tiêu đề (*), Loại bài (*: Trắc nghiệm “Tự động chấm” / Tự luận “Gia sư chấm” / Flashcard “Không chấm điểm” / Nộp bằng file “Gia sư chấm”), Mô tả, Hạn nộp (*), File đính kèm, phần Nội dung theo loại bài và phần Giao cho (Cả lớp / Chọn học sinh). Mở từ lớp / buổi học thì lớp, buổi được chọn sẵn.</li>
+  <li>Hệ thống hiển thị form gồm: Lớp (*, chỉ lớp đang dạy), Buổi học (không bắt buộc, buổi chưa hủy của lớp đã chọn), Tiêu đề (*), Loại bài (*: Trắc nghiệm “Tự động chấm” / Tự luận “Gia sư chấm” / Flashcard “Không chấm điểm” / Nộp bằng file “Gia sư chấm”), Mô tả, Hạn nộp (*), File đính kèm (nhiều tệp, mỗi tệp tối đa 20 MB), phần Nội dung theo loại bài và phần Giao cho (Cả lớp / Chọn học sinh). Mở từ Chi tiết lớp thì lớp được chọn sẵn.</li>
   <li>Gia sư chọn lớp, nhập tiêu đề, chọn loại bài, hạn nộp và các thông tin không bắt buộc.</li>
   <li>Gia sư nhập nội dung theo loại bài:
     <ul>
-      <li>Trắc nghiệm: thêm các câu hỏi, mỗi câu 2–4 đáp án và chọn đúng 1 đáp án đúng (nút “Thêm đáp án” ẩn khi đủ 4).</li>
+      <li>Trắc nghiệm: thêm các câu hỏi, mỗi câu 2–4 đáp án và chọn đúng 1 đáp án đúng (nút “Thêm đáp án” ẩn khi đủ 4); có thể nhập Thời gian làm bài (phút, 1–180; để trống = không giới hạn).</li>
       <li>Tự luận: nhập đề bài.</li>
       <li>Flashcard: thêm các thẻ, mỗi thẻ có mặt trước và mặt sau.</li>
       <li>Nộp bằng file: nhập hướng dẫn nộp bài.</li>
@@ -402,6 +403,8 @@
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
+  <li>1a. Tạo bài gắn buổi học: gia sư mở Chi tiết buổi học và bấm “Tạo bài tập” ở mục “Bài tập gắn buổi”; hệ thống mở form với lớp và buổi học đó đã chọn sẵn, tiếp tục bước 3.</li>
+  <li>3a. Gia sư đính kèm file cho đề: hệ thống nhận mọi định dạng, mỗi tệp tối đa 20 MB.</li>
   <li>4a. Đề xuất nội dung bằng AI (9.2) – gia sư bấm “✨ Tạo bằng AI” (chỉ hiện khi đã chọn lớp):
     <ul class="ma">
       <li>4a1. Hệ thống mở hộp thoại 3 bước với loại bài lấy theo form. Bước 1: gia sư tải lên 1 tài liệu bài giảng (PDF, DOCX, TXT, tối đa 20 MB) và bấm “Phân tích tài liệu”.</li>
@@ -426,6 +429,7 @@
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
   <li>1a. Nếu gia sư không có lớp đang dạy nào thì hệ thống hiển thị “Bạn chưa có lớp đang dạy nào” kèm “Lớp đã kết thúc không tạo được bài tập mới. Hãy tạo lớp hoặc mở lại lớp trước.” (MSG-BT-05).</li>
+  <li>3a1. Nếu file đính kèm của đề vượt quá 20 MB thì hệ thống hiển thị thông báo “Tệp vượt quá 20 MB.” (MSG-BT-42); không đọc được tệp thì hiển thị “Không đọc được tệp. Vui lòng thử lại.” (MSG-BT-44). Tệp không được thêm.</li>
   <li>7a. Nếu chưa chọn lớp thì hệ thống hiển thị thông báo “Vui lòng chọn lớp.” (MSG-BT-06).</li>
   <li>7b. Nếu Tiêu đề bỏ trống / dài hơn 150 ký tự thì hệ thống hiển thị thông báo “Vui lòng nhập tiêu đề.” (MSG-BT-07) / “Tiêu đề tối đa 150 ký tự.” (MSG-BT-08).</li>
   <li>7c. Nếu Hạn nộp bỏ trống / không sau thời điểm hiện tại thì hệ thống hiển thị thông báo “Vui lòng chọn hạn nộp.” (MSG-BT-09) / “Hạn nộp phải sau thời điểm hiện tại.” (MSG-BT-10).</li>
@@ -434,7 +438,8 @@
   <li>7f. Flashcard: nếu không có thẻ / thẻ thiếu mặt thì hệ thống hiển thị “Vui lòng thêm ít nhất 1 thẻ.” (MSG-BT-16) / “Vui lòng nhập đủ mặt trước và mặt sau.” (MSG-BT-17).</li>
   <li>7g. Nộp bằng file: nếu Hướng dẫn nộp bài bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập hướng dẫn nộp bài.” (MSG-BT-18).</li>
   <li>7h. Nếu chọn “Chọn học sinh” mà chưa chọn ai thì hệ thống hiển thị thông báo “Vui lòng chọn ít nhất 1 học sinh.” (MSG-BT-19); nếu giao cả lớp khi lớp chưa có học sinh thì hiển thị “Lớp chưa có học sinh nào để giao bài.” (MSG-BT-20).</li>
-  <li>Với 7a–7h: hệ thống hiển thị thêm “Vui lòng kiểm tra lại các ô được báo lỗi.” (MSG-BT-21), không lưu; gia sư sửa và quay lại bước 6.</li>
+  <li>7i. Trắc nghiệm: nếu Thời gian làm bài không phải số nguyên từ 1 đến 180 thì hệ thống hiển thị thông báo “Thời gian làm bài phải là số nguyên từ 1 đến 180 phút.” (MSG-BT-89).</li>
+  <li>Với 7a–7i: hệ thống hiển thị thêm “Vui lòng kiểm tra lại các ô được báo lỗi.” (MSG-BT-21), không lưu; gia sư sửa và quay lại bước 6.</li>
   <li>4a1a. Nếu tài liệu sai định dạng / quá 20 MB / chưa chọn tài liệu thì hệ thống hiển thị “Chỉ nhận tài liệu PDF, DOCX, TXT.” (MSG-BT-67) / “Tài liệu vượt quá 20 MB.” (MSG-BT-68) / “Vui lòng chọn tài liệu.” (MSG-BT-69).</li>
   <li>4a2a. Nếu hệ thống chưa hỗ trợ phân tích tài liệu cho môn học của lớp thì hiển thị thông báo “Chưa hỗ trợ phân tích tài liệu cho môn này.” (MSG-BT-71).</li>
   <li>4a3a. Nếu chưa chọn phần nào thì hệ thống hiển thị thông báo “Vui lòng chọn ít nhất 1 phần.” (MSG-BT-73).</li>
@@ -446,7 +451,9 @@
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-BT-01: 4 loại bài; bài thuộc 1 lớp, gắn buổi không bắt buộc; chỉ lớp đang dạy.</li>
-  <li>BR-BT-02: Trường bắt buộc / không bắt buộc; hạn nộp sau thời điểm hiện tại.</li>
+  <li>BR-BT-02: Trường bắt buộc / không bắt buộc; hạn nộp sau thời điểm hiện tại; file đính kèm mỗi tệp tối đa 20 MB.</li>
+  <li>BR-BT-34: Trắc nghiệm có thể đặt thời gian làm bài 1–180 phút; hết giờ hệ thống tự nộp.</li>
+  <li>BR-BT-35: Gắn buổi bằng cách tạo bài từ Chi tiết buổi học, lớp và buổi được chọn sẵn.</li>
   <li>BR-BT-03: Nội dung bắt buộc theo từng loại bài.</li>
   <li>BR-BT-04: Giao cả lớp (học sinh trong lớp lúc giao) hoặc chọn học sinh (≥ 1).</li>
   <li>BR-BT-05: Trạng thái Nháp / Đã giao; học sinh chỉ thấy bài đã giao cho mình.</li>
@@ -592,6 +599,14 @@
   <li>1b. Bài đã được chấm: hệ thống hiển thị điểm, “Nhận xét của gia sư” (chưa có thì “Chưa có nhận xét.” – MSG-BT-61) và khóa sửa với “Gia sư đã chấm bài nên bạn không sửa bài nộp được nữa.” (MSG-BT-59).</li>
   <li>1c. Đã hết hạn nộp mà đã nộp (Tự luận, Nộp file chưa chấm): hệ thống chỉ cho xem, hiển thị “Đã hết hạn nộp nên bạn không sửa bài nộp được nữa.” (MSG-BT-59).</li>
   <li>3a. Trắc nghiệm, Flashcard nộp 1 lần, không sửa được sau khi nộp.</li>
+  <li>3b. Bài trắc nghiệm có thời gian làm bài:
+    <ul class="ma">
+      <li>3b1. Hệ thống hiển thị “Thời gian làm bài: &lt;số&gt; phút. Giờ bắt đầu tính khi bấm "Bắt đầu làm bài".” (MSG-BT-90) và nút “Bắt đầu làm bài”; chưa hiện câu hỏi.</li>
+      <li>3b2. Học sinh bấm “Bắt đầu làm bài”; hệ thống ghi giờ bắt đầu, hiện câu hỏi và đồng hồ “Còn lại &lt;mm:ss&gt;” (MSG-BT-91). Rời trang không dừng giờ; mở lại bài thì đồng hồ tính tiếp.</li>
+      <li>3b3. Học sinh bấm “Nộp bài” trước khi hết giờ: tiếp tục bước 5.</li>
+      <li>3b4. Hết giờ (hoặc tới hạn nộp trước khi hết giờ): hệ thống tự nộp các đáp án đã chọn, không hỏi xác nhận, tự chấm như bước 7 và hiển thị “Đã hết giờ làm bài. Hệ thống đã tự nộp bài.” (MSG-BT-92); tiếp tục bước 8.</li>
+    </ul>
+  </li>
   <li>6a. Học sinh bấm hủy trong hộp xác nhận: hệ thống giữ nguyên bài đang làm, chưa nộp.</li>
 </ul>
 </td></tr>
@@ -615,13 +630,14 @@
   <li>BR-BT-17: Nộp qua hộp xác nhận; quá hạn hoặc lớp đã kết thúc không nộp được.</li>
   <li>BR-BT-18: Trắc nghiệm, Flashcard nộp 1 lần; Tự luận, Nộp file sửa được khi chưa đến hạn và gia sư chưa chấm, ghi đè bài cũ, hiện “Đã sửa lúc ...”.</li>
   <li>BR-BT-13: Trắc nghiệm tự chấm; Trắc nghiệm, Flashcard chuyển thẳng sang Đã chấm.</li>
+  <li>BR-BT-34: Trắc nghiệm có thời gian: bấm “Bắt đầu làm bài” mới tính giờ, rời trang không dừng giờ, hết giờ hệ thống tự nộp.</li>
   <li>BR-BT-19: Nộp xong thấy điểm / số thẻ đã thuộc và nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn.</li>
   <li>BR-BT-21: Học sinh chỉ thấy bài giao cho mình.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
-  <li>Toàn vẹn dữ liệu: hạn nộp được kiểm tra lại tại thời điểm lưu (không chỉ lúc mở bài); bài trắc nghiệm, flashcard không nộp được lần 2.</li>
+  <li>Toàn vẹn dữ liệu: hạn nộp được kiểm tra lại tại thời điểm lưu (không chỉ lúc mở bài); bài trắc nghiệm, flashcard không nộp được lần 2; giờ bắt đầu và đáp án đang chọn của bài có thời gian được lưu trên máy chủ để tự nộp đúng giờ kể cả khi học sinh đóng trang.</li>
   <li>Hiệu năng: nộp bài (kể cả tải tệp đến 20 MB) có trạng thái đang xử lý; lưu bài trong ≤ 3 giây sau khi tải tệp xong.</li>
   <li>Khả dụng: thẻ flashcard lật bằng 1 lần bấm; bài sắp hết hạn được nhắc ở Trang chủ.</li>
   <li>Giao diện: làm bài tốt trên điện thoại (≥ 360px) – học sinh thường làm bài bằng điện thoại.</li>
@@ -680,12 +696,12 @@
   <li>2b. Lớp theo buổi có buổi đã tới ngày chưa điểm danh: hệ thống chưa tính tiền buổi đó và hiển thị “Có buổi đã tới ngày nhưng chưa điểm danh, chưa được tính tiền.” (MSG-HP-05).</li>
   <li>5a. Còn buổi chưa điểm danh khi chốt: hộp xác nhận thêm “Còn &lt;n&gt; buổi chưa điểm danh, chưa được tính tiền. Bạn vẫn có thể chốt.” (MSG-HP-07); gia sư vẫn chốt được.</li>
   <li>7a. Chốt riêng 1 học sinh: ở Chi tiết học phí tháng chưa chốt, gia sư bấm “Chốt học phí tháng này”, xác nhận MSG-HP-20; hệ thống chốt và hiển thị “Đã chốt học phí tháng &lt;mm/yyyy&gt;” (MSG-HP-08).</li>
-  <li>7b. Đặt mức phí riêng: gia sư bấm “Đặt mức phí riêng”, nhập số nguyên ≥ 0 (để trống = dùng mức lớp), bấm Lưu; hệ thống lưu và hiển thị “Đã lưu mức phí riêng” / “Đã bỏ mức phí riêng, dùng mức phí của lớp” (MSG-HP-29). Chỉ ảnh hưởng các tháng chưa chốt.</li>
+  <li>7b. Đặt mức phí riêng: gia sư bấm “Đặt mức phí riêng”, nhập số nguyên ≥ 0 (để trống = dùng mức lớp), bấm Lưu; hệ thống lưu và hiển thị “Đã lưu mức phí riêng” / “Đã bỏ mức phí riêng, dùng mức phí của lớp” (MSG-HP-29). Chỉ ảnh hưởng các tháng chưa chốt. Lớp theo khóa có học sinh vào giữa khóa: gia sư dùng mức phí riêng để giảm học phí cho học sinh đó (hệ thống không tự giảm).</li>
   <li>7c. Thêm điều chỉnh (tháng chưa chốt): gia sư bấm “Thêm điều chỉnh”, nhập số tiền khác 0 (số âm là khoản trừ) và lý do; hệ thống lưu và hiển thị “Đã thêm điều chỉnh” (MSG-HP-34). Xóa điều chỉnh: xác nhận “Xóa điều chỉnh &lt;±số tiền&gt; (&lt;lý do&gt;)?” (MSG-HP-26), hệ thống hiển thị “Đã xóa điều chỉnh” (MSG-HP-27).</li>
   <li>10a. Thanh toán từng phần: số tiền nhỏ hơn số còn nợ → trạng thái “Đóng một phần”; gia sư ghi nhận tiếp các lần sau (lặp lại bước 8–11) cho tới khi “Đã đóng đủ”. Lớp theo khóa đóng nhiều đợt cho cùng tháng vào lớp.</li>
   <li>11a. Nhập nhầm khoản thu: gia sư bấm “Xóa” ở dòng lịch sử thanh toán, xác nhận “Xóa khoản thu &lt;số tiền&gt; ngày &lt;dd/mm/yyyy&gt;? Thao tác này không hoàn tác được.” (MSG-HP-24); hệ thống xóa và hiển thị “Đã xóa khoản thu” (MSG-HP-25).</li>
   <li>11b. Mở chốt (tháng đã chốt chưa có khoản thu): gia sư bấm “Mở chốt”, xác nhận MSG-HP-21; hệ thống xóa bản chốt, tháng quay về Tạm tính, hiển thị “Đã mở chốt học phí tháng &lt;mm/yyyy&gt;” (MSG-HP-22).</li>
-  <li>11c. Nhắc học phí (tháng đã chốt còn nợ): gia sư bấm “Nhắc học phí qua Zalo” (1 học sinh) hoặc “Nhắc tất cả học sinh còn nợ” (theo lớp) – extend UC16, mẫu Nhắc học phí, mặc định gửi phụ huynh; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo tới SĐT người nhận.</li>
+  <li>11c. Nhắc học phí (tháng đã chốt còn nợ): gia sư bấm “Nhắc học phí qua Zalo” (1 học sinh) hoặc “Nhắc tất cả học sinh còn nợ” (theo lớp) – extend UC16, mẫu Nhắc học phí; với mỗi học sinh, hệ thống chọn sẵn SĐT phụ huynh, không có SĐT phụ huynh thì chọn SĐT học sinh; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo tới SĐT người nhận.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
@@ -707,7 +723,7 @@
   <li>BR-HP-02, BR-HP-03: Cách tính theo buổi; buổi chưa điểm danh chưa tính và có cảnh báo.</li>
   <li>BR-HP-04: Theo tháng tính đủ tháng; theo khóa tính 1 lần vào tháng vào lớp, đóng nhiều đợt.</li>
   <li>BR-HP-05: Phát sinh từ tháng vào lớp; gỡ khỏi lớp / kết thúc lớp không phát sinh từ tháng sau.</li>
-  <li>BR-HP-06: Mức phí riêng thay mức lớp, chỉ ảnh hưởng tháng chưa chốt.</li>
+  <li>BR-HP-06: Mức phí riêng thay mức lớp, chỉ ảnh hưởng tháng chưa chốt; dùng để giảm học phí khi học sinh vào lớp theo khóa giữa khóa.</li>
   <li>BR-HP-07: Điều chỉnh cộng / trừ theo tháng chưa chốt, bắt buộc lý do, phải thu không âm.</li>
   <li>BR-HP-08, BR-HP-09: Chốt theo lớp hoặc từng học sinh; chốt lưu cố định số tiền; mở chốt khi chưa có khoản thu.</li>
   <li>BR-HP-10: Ghi nhận thanh toán chỉ cho tháng đã chốt còn nợ; số tiền &gt; 0 và ≤ còn nợ; ngày đóng không sau hôm nay; đóng nhiều lần; xóa khoản thu có xác nhận.</li>
@@ -788,6 +804,7 @@
   <li>5d. Nếu học sinh / phụ huynh không có SĐT thì ô tương ứng hiển thị “Không có SĐT” và không đánh dấu được.</li>
   <li>6b. Nếu chưa chọn người nhận nào thì hệ thống hiển thị thông báo “Vui lòng chọn ít nhất 1 người nhận.” (MSG-ZL-03).</li>
   <li>6c. Nếu “SĐT khác” sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-ZL-02).</li>
+  <li>10a. Nếu Zalo báo lỗi khi gửi cho một hoặc nhiều người nhận thì hệ thống không lưu lịch sử của các tin đó và hiển thị thông báo “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24); tin gửi thành công vẫn được lưu; gia sư có thể chọn lại người nhận bị lỗi và gửi lại.</li>
   <li>11a. Nếu trong danh sách có học sinh không có SĐT học sinh lẫn phụ huynh thì hệ thống hiển thị thêm “Không gửi được cho: &lt;tên, ...&gt; (không có SĐT).” (MSG-ZL-08).</li>
   <li>12b. Lịch sử gửi: nếu khoảng ngày lọc sai thì hệ thống hiển thị “Đến ngày phải bằng hoặc sau Từ ngày.” (MSG-ZL-21); không có tin thì hiển thị “Chưa có tin nào đã gửi.” (MSG-ZL-20).</li>
 </ul>
@@ -804,6 +821,7 @@
   <li>BR-ZL-08: Trang Gửi qua Zalo 3 bước; đối tượng và học sinh nhận theo từng mẫu.</li>
   <li>BR-ZL-09: Lịch sử gửi và bộ lọc.</li>
   <li>BR-ZL-10: Chỉ gia sư dùng; chỉ lớp mình dạy và tin mình đã gửi.</li>
+  <li>BR-ZL-11: Zalo báo lỗi thì tin đó không lưu lịch sử, báo tên người nhận bị lỗi, gia sư gửi lại được.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
@@ -819,15 +837,11 @@
 <!-- =========================================================== ĐIỂM CẦN XÁC NHẬN =========================================================== -->
 <h2>Điểm cần xác nhận</h2>
 <ol>
-  <li><b>Gửi Zalo thất bại (UC16):</b> nghiệp vụ chưa có quy tắc khi Zalo trả lỗi (SĐT chưa dùng Zalo, Zalo không phản hồi). Đề xuất: lịch sử gửi có cột Trạng thái (Đã gửi / Gửi thất bại) và toast “Không gửi được cho: &lt;tên&gt; (Zalo báo lỗi).”; cần thêm MSG tương ứng.</li>
-  <li><b>Dung lượng file đính kèm của đề (UC9.1):</b> BR-BT-02 ghi “mỗi tệp tối đa 1 MB”, trong khi file bài làm của học sinh là 20 MB (BR-BT-16). Cần chốt giới hạn thật cho file đính kèm của đề (đề xuất 20 MB cho đồng nhất).</li>
-  <li><b>Dời buổi về ngày đã qua (UC6.2):</b> BR-LD-06 chỉ chặn ngày trước ngày bắt đầu lớp, nên vẫn dời được sang một ngày đã qua. Cần xác nhận có cho phép không (đề xuất: chỉ cho dời sang hôm nay trở đi).</li>
-  <li><b>Chọn buổi học gắn bài tập (UC9.1):</b> BR-BT-01 chỉ ghi “buổi chưa hủy của lớp đã chọn”, chưa nói phạm vi thời gian (buổi đã qua, buổi tương lai tới khi nào).</li>
-  <li><b>Chuyển trang sau khi xác nhận link phụ huynh (UC2.2):</b> BR-LK-07 chỉ ghi “menu Con của tôi tự hiện”, chưa ghi chuyển tới trang nào (đề xuất: tới “Quá trình học tập” đã chọn sẵn con vừa liên kết).</li>
-  <li><b>Lớp theo khóa, học sinh vào giữa khóa (UC11):</b> BR-HP-04 tính đủ mức phí khóa 1 lần; cần xác nhận có giảm theo số buổi còn lại hay gia sư tự điều chỉnh bằng khoản trừ.</li>
-  <li><b>Nhắc học phí gửi tới ai (UC11, UC16):</b> mặc định phụ huynh (BR-ZL-03), nhưng học sinh là người đi làm (không có phụ huynh) thì hệ thống tự chọn học sinh. Cần xác nhận quy tắc ưu tiên này.</li>
-  <li><b>Thời gian làm bài trắc nghiệm (UC10.3):</b> nghiệp vụ chưa có giới hạn thời gian làm bài (chỉ có hạn nộp). Cần xác nhận không cần tính giờ.</li>
+  <li><b>Giới hạn thời gian làm bài trắc nghiệm (UC9.1, UC10.3):</b> đề xuất ô “Thời gian làm bài” nhận 1–180 phút; nếu hạn nộp đến trước khi hết giờ thì hệ thống tự nộp tại hạn nộp. Cần xác nhận hai con số / cách xử lý này.</li>
+  <li><b>Học sinh bấm “Bắt đầu làm bài” sát hạn nộp (UC10.3):</b> hệ thống có cảnh báo “thời gian còn lại ít hơn thời gian làm bài” trước khi bắt đầu không? Hiện đặc tả chưa có cảnh báo.</li>
 </ol>
+
+<p><b>Đã xác nhận (29/09/2026):</b> Zalo báo lỗi → thông báo ngắn MSG-ZL-24; file đính kèm của đề tối đa 20 MB; không dời buổi về ngày trước hôm nay (MSG-LD-15); gắn buổi bằng cách tạo bài từ Chi tiết buổi học; xác nhận link phụ huynh → Trang chủ; học sinh vào giữa khóa → gia sư đặt mức phí riêng; nhắc học phí gửi phụ huynh, không có SĐT phụ huynh thì gửi học sinh; trắc nghiệm có thời gian làm bài, hết giờ tự nộp.</p>
 
 </body>
 </html>

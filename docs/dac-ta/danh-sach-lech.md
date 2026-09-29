@@ -17,3 +17,14 @@ Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không 
 | 9.1 | 2 | Buổi học: buổi chưa hủy của lớp đã chọn (BR-BT-01). | Chỉ liệt kê buổi từ ngày bắt đầu lớp tới hôm nay + 30 ngày. | src/pages/assignments/AssignmentFormPage.jsx |
 | 10.3 | 3, 3b | File bài làm tối đa 20 MB (BR-BT-16, MSG-BT-42). | Nhận tối đa 1 MB mỗi tệp, báo MSG-BT-43 (tệp lưu dạng dataUrl trong trình duyệt). | src/utils/files.js |
 | 10.3 | NFR | Tải tệp đến 20 MB lên máy chủ. | Tệp được đọc thành dataUrl và lưu cùng dữ liệu trong trình duyệt. | src/utils/files.js, src/utils/storage.js |
+
+## Sau khi xác nhận "Điểm cần xác nhận" lần 1 (29/09/2026)
+
+| Mã UC | Bước | Đặc tả ghi | Code đang làm | File code liên quan |
+|---|---|---|---|---|
+| 6.2 | 4e | Ngày học mới không được trước hôm nay (MSG-LD-15). | Chỉ chặn ngày trước ngày bắt đầu lớp; vẫn dời được sang ngày đã qua. | src/utils/sessions.js, src/pages/sessions/SessionTimeModal.jsx |
+| 9.1 | 3a, 3a1 | File đính kèm của đề tối đa 20 MB mỗi tệp (BR-BT-02). | Nhận tối đa 1 MB, báo MSG-BT-43. | src/utils/files.js |
+| 9.1 | 1a, 2 | Gắn buổi bằng cách tạo bài từ Chi tiết buổi học (BR-BT-35). | Có làm như vậy, nhưng form vẫn có ô chọn Buổi học (buổi từ ngày bắt đầu lớp tới hôm nay + 30 ngày). | src/pages/assignments/AssignmentFormPage.jsx |
+| 9.1 | 4, 7i | Trắc nghiệm có ô Thời gian làm bài 1–180 phút (BR-BT-34, MSG-BT-89). | Chưa có ô này. | src/pages/assignments/AssignmentFormPage.jsx, src/utils/assignments.js |
+| 10.3 | 3b | Bài có thời gian: nút “Bắt đầu làm bài”, đồng hồ đếm ngược, hết giờ tự nộp (MSG-BT-90, 91, 92). | Chưa có; chỉ kiểm tra hạn nộp. | src/pages/assignments/DoAssignmentPage.jsx, src/pages/assignments/WorkForms.jsx, src/utils/assignments.js |
+| 16 | 10a | Zalo báo lỗi → không lưu lịch sử tin lỗi, báo MSG-ZL-24. | Không có trường hợp lỗi (không kết nối Zalo, mọi tin đều lưu). | src/components/common/ZaloComposer.jsx, src/utils/zalo.js |

@@ -132,6 +132,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
   (dời, hủy, điểm danh, nội dung, tài liệu, nhận xét). Buổi học bù luôn lưu (type 'makeup'). Xem utils/sessions.js.
 - Dời / hủy: chỉ buổi chưa hủy, chưa điểm danh, lớp đang dạy. Dời / bù không được trùng giờ với buổi khác của gia sư.
   Hủy không hoàn tác. Sau dời / hủy / bù hiện hộp Gửi qua Zalo (có thể "Không gửi").
+  Dời không được sang ngày trước hôm nay (chốt 29/09/2026 – code chưa làm, xem docs/dac-ta/danh-sach-lech.md).
 
 ## Buổi học, điểm danh, nhận xét
 
@@ -175,7 +176,10 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Sửa bài đã nộp: Trắc nghiệm, Flashcard nộp 1 lần, không sửa được. Tự luận, Nộp file được sửa khi CHƯA ĐẾN HẠN NỘP
   VÀ GIA SƯ CHƯA CHẤM (ghi đè bài cũ, hiện "Đã sửa lúc ...").
 - Bài đã có bài nộp: không xóa được; chỉ sửa được Tiêu đề, Mô tả, Hạn nộp. Chưa ai nộp thì sửa và xóa thoải mái.
-- Nút tải file đính kèm của đề chỉ hiện khi bài có file đính kèm.
+- Nút tải file đính kèm của đề chỉ hiện khi bài có file đính kèm. File đính kèm của đề tối đa 20 MB/tệp (bản demo 1 MB).
+- Gắn buổi: tạo bài từ Chi tiết buổi học (lớp, buổi chọn sẵn).
+- Trắc nghiệm có thể đặt Thời gian làm bài (phút); học sinh bấm "Bắt đầu làm bài" mới tính giờ, hết giờ tự nộp
+  (chốt 29/09/2026 – code chưa làm, xem docs/dac-ta/danh-sach-lech.md).
 - Nộp xong học sinh thấy điểm; trắc nghiệm thấy đáp án đúng và đáp án đã chọn.
 - Nhắc nộp qua Zalo (mô phỏng): mở hộp thoại Gửi qua Zalo dùng chung (mẫu Nhắc nộp bài), chọn gửi học sinh / phụ huynh.
 - Phụ huynh chỉ xem (bộ chọn con). Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem (gia sư vẫn chấm được bài đã nộp).
@@ -208,6 +212,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Gỡ khỏi lớp / kết thúc lớp: không phát sinh học phí từ tháng sau thời điểm đó (classMembers thêm removedAt).
   Mở lại lớp / thêm lại học sinh thì tính tiếp.
 - Mức phí riêng từng học sinh (classMembers.customFee) thay mức phí lớp, chỉ ảnh hưởng các tháng chưa chốt.
+  Lớp theo khóa, học sinh vào giữa khóa: gia sư tự đặt mức phí riêng (hệ thống không tự giảm).
   Điều chỉnh cộng / trừ theo tháng (feeAdjustments), bắt buộc lý do.
 - Chốt học phí tháng (feeClosings), gia sư chốt theo lớp:
   - Chưa chốt = Tạm tính (tính trực tiếp từ điểm danh, mức phí, điều chỉnh).
@@ -234,6 +239,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Component dùng chung ZaloSendModal (chọn người nhận + xem trước + ghi chú) thay mọi nút "Gửi qua Zalo" ở các giai đoạn trước:
   link mời, dời/hủy/thêm buổi, giao bài, nhắc nộp, nhắc học phí, nhận xét – điền sẵn mẫu và đối tượng.
   Link lớp (học sinh mới chưa ở trong lớp) và link của 1 hồ sơ cho nhập thêm "SĐT khác".
+- Nhắc học phí: gửi SĐT phụ huynh, không có thì gửi SĐT học sinh. Zalo báo lỗi → báo ngắn "Gửi thất bại cho: ..." (MSG-ZL-24).
 - Không có Zalo: nút "Sao chép link" để gia sư tự gửi qua Messenger, SMS... Chưa đăng nhập mà mở link → đăng nhập/đăng ký xong quay lại đúng link.
 
 ## Báo cáo thống kê (UC12 Xem báo cáo thống kê, GĐ5h)

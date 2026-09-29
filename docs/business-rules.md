@@ -129,7 +129,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-LK-04 | UC5 Quản lý thông tin học sinh | Mỗi khu vực link có: ô hiện link, nút "Sao chép link", "Gửi qua Zalo" (BR-ZL). | Khu vực link |
 | BR-LK-05 | UC2 Xác nhận liên kết | Link lớp: hiện "`<Gia sư>` mời bạn tham gia lớp `<tên lớp>`" + môn, lịch. Chặn khi: chính gia sư của lớp mở; tài khoản đã là học sinh đang học lớp này. Xác nhận → dùng lại hồ sơ của tài khoản với gia sư này (nếu có), chưa có thì tạo hồ sơ mới từ tài khoản (họ tên, SĐT); đang bị gỡ khỏi lớp thì thêm lại; chưa ở trong lớp thì thêm vào. Chuyển tới "Lớp tôi học"; menu "Học tập" tự hiện. | Mở link (`/lien-ket/:code`) |
 | BR-LK-06 | UC2 Xác nhận liên kết | Link hồ sơ: hiện "`<Gia sư>` mời bạn liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>`" + các lớp đang học của hồ sơ. Chặn khi: chính gia sư mở; hồ sơ đã liên kết (với tài khoản này hoặc tài khoản khác); tài khoản đã có hồ sơ khác với gia sư này. Xác nhận → gắn tài khoản vào hồ sơ, link hồ sơ tự hết hiệu lực; tài khoản xem được mọi lớp đang học của hồ sơ. | Mở link |
-| BR-LK-07 | UC2 Xác nhận liên kết | Link phụ huynh: hiện "Liên kết để theo dõi việc học của `<tên học sinh>` (gia sư `<tên>`)". Chặn khi: tài khoản chính là học sinh của hồ sơ; đã liên kết với hồ sơ này rồi. Xác nhận → thêm liên kết phụ huynh – học sinh; menu "Con của tôi" tự hiện. | Mở link |
+| BR-LK-07 | UC2 Xác nhận liên kết | Link phụ huynh: hiện "Liên kết để theo dõi việc học của `<tên học sinh>` (gia sư `<tên>`)". Chặn khi: tài khoản chính là học sinh của hồ sơ; đã liên kết với hồ sơ này rồi. Xác nhận → thêm liên kết phụ huynh – học sinh; menu "Con của tôi" tự hiện; chuyển tới Trang chủ (khối Con của tôi) để xem thông tin của con. | Mở link |
 | BR-LK-08 | UC2 Xác nhận liên kết | Link không tồn tại / link hồ sơ đã dùng xong / link lớp của lớp đã kết thúc → MSG-LK-01. Tài khoản Admin mở link → MSG-LK-02 (không dùng được). | Mở link |
 | BR-LK-09 | UC2 Xác nhận liên kết | Người mở link phải đăng nhập; chưa đăng nhập → chuyển tới Đăng nhập, đăng nhập (hoặc đăng ký rồi đăng nhập) xong quay lại đúng link (BR-TK-07). Trang có "Không phải bạn?" để đăng xuất và đăng nhập tài khoản khác. Phải bấm Xác nhận mới liên kết; "Hủy" về Trang chủ, không thay đổi gì. | Mở link, Đăng nhập, Đăng ký |
 | BR-LK-10 | UC2 Xác nhận liên kết | Link không cấp quyền gì cho tới khi người dùng đăng nhập và bấm Xác nhận. (Prototype lưu dữ liệu trong trình duyệt nên link chỉ mở được trên cùng máy, cùng trình duyệt.) | Mở link |
@@ -148,6 +148,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-ZL-08 | UC16 Gửi thông báo qua Zalo | Trang Gửi qua Zalo, tab "Gửi thông báo" 3 bước: (1) chọn Mẫu, Lớp (các lớp của gia sư), Đối tượng; (2) chọn người nhận; (3) ghi chú thêm, xem trước, Gửi. Đối tượng và học sinh nhận theo mẫu: Thay đổi lịch học – buổi đã dời / hủy / học bù của lớp, gửi học sinh đang trong lớp; Giao bài tập – bài đã giao, gửi học sinh được giao; Nhắc nộp bài – bài còn hạn còn học sinh chưa nộp, gửi học sinh Chưa nộp; Nhắc học phí – tháng đã chốt còn nợ, gửi học sinh còn nợ tháng đó; Gửi nhận xét – nhận xét theo buổi / giai đoạn, gửi học sinh của nhận xét; Link liên kết – Link tham gia lớp (chỉ lớp đang dạy, nhập SĐT khác), Link liên kết tài khoản (học sinh có hồ sơ chưa liên kết tài khoản), Link cho phụ huynh (học sinh đang trong lớp). Gửi xong quay về bước 1. | Gửi qua Zalo (`/day-hoc/gui-zalo`) – tab Gửi thông báo |
 | BR-ZL-09 | UC16 Gửi thông báo qua Zalo | Tab "Lịch sử gửi": các tin gia sư đã gửi, mới nhất trước; cột Thời gian, Lớp, Mẫu, Người nhận (Học sinh / Phụ huynh), SĐT đã che, Nội dung (nút "Xem" mở toàn văn); lọc theo lớp, mẫu, khoảng ngày (Đến ngày ≥ Từ ngày). Tin cũ trước GĐ5g (chỉ có trường type) được quy về mẫu tương ứng. | Gửi qua Zalo – tab Lịch sử gửi |
 | BR-ZL-10 | UC16 Gửi thông báo qua Zalo | Chỉ gia sư dùng; chỉ thấy lớp mình dạy và tin mình đã gửi. | Gửi qua Zalo |
+| BR-ZL-11 | UC16 Gửi thông báo qua Zalo | Zalo báo lỗi khi gửi cho người nhận nào thì tin đó không lưu vào lịch sử gửi; hệ thống báo ngắn gọn tên người nhận bị lỗi (MSG-ZL-24). Gia sư gửi lại được. | Hộp thoại Gửi qua Zalo, trang Gửi qua Zalo – bước 3 |
 
 ### 1.8. BR-LD – Lịch dạy (buổi học theo lịch, dời, hủy, học bù)
 
@@ -159,7 +160,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-LD-03 | UC6 (6.2 Dời buổi học) | Chỉ dời được buổi chưa hủy, chưa điểm danh, của lớp đang dạy. Nhập ngày mới, giờ bắt đầu, giờ kết thúc (bắt buộc), lý do (không bắt buộc). Thời gian mới phải khác thời gian hiện tại. Buổi đã dời hiện "Dời từ `<ngày giờ gốc>`". | Chi tiết buổi (`/day-hoc/buoi/:id`) |
 | BR-LD-04 | UC6 (6.3 Hủy lịch học) | Chỉ hủy được buổi chưa hủy, chưa điểm danh, của lớp đang dạy; phải qua hộp xác nhận, lý do không bắt buộc. Buổi đã hủy: không điểm danh, không tính học phí, không hoàn tác. | Chi tiết buổi |
 | BR-LD-05 | UC6 (6.4 Thêm buổi học) | Thêm buổi học bù cho lớp đang dạy: chọn lớp (ở Lịch dạy), ngày, giờ bắt đầu, giờ kết thúc (bắt buộc), ghi chú (không bắt buộc). Buổi bù tính học phí theo điểm danh như buổi thường. | Lịch dạy, Chi tiết lớp – tab Buổi học |
-| BR-LD-06 | UC6 (6.2, 6.4) | Ngày học (dời / bù) không được trước ngày bắt đầu lớp; giờ kết thúc phải sau giờ bắt đầu; không được trùng giờ với buổi học chưa hủy khác của cùng gia sư trong ngày đó (MSG-LD-05). | Hộp thoại Dời buổi / Thêm buổi học bù |
+| BR-LD-06 | UC6 (6.2, 6.4) | Ngày học (dời / bù) không được trước ngày bắt đầu lớp; ngày học mới khi dời không được trước hôm nay (MSG-LD-15); giờ kết thúc phải sau giờ bắt đầu; không được trùng giờ với buổi học chưa hủy khác của cùng gia sư trong ngày đó (MSG-LD-05). | Hộp thoại Dời buổi / Thêm buổi học bù |
 | BR-LD-07 | UC16 Gửi thông báo qua Zalo | Sau khi dời / hủy / thêm buổi bù: mở hộp "Gửi qua Zalo" dùng chung (mẫu Thay đổi lịch học – BR-ZL-07) có lời dẫn MSG-LD-08, người nhận là học sinh / phụ huynh của lớp; gia sư có thể "Không gửi". | Hộp thoại sau khi dời / hủy / thêm buổi bù |
 | BR-LD-08 | UC6 (6.1 Xem lịch dạy) | Lịch học của học sinh / phụ huynh chỉ gồm các lớp trong phạm vi của mình, có hiện buổi dời / hủy / học bù (BR-HT). | Lịch học, Lịch học của con |
 | BR-LD-09 | UC6 (6.1 Xem lịch dạy) | Số buổi ("Buổi 1, Buổi 2...") đánh theo thứ tự thời gian từ ngày bắt đầu lớp, tính cả buổi học bù; buổi đã hủy KHÔNG được đánh số (các buổi sau lùi số lại). Số buổi hiện ở lịch dạy, tab Buổi học, chi tiết buổi, quá trình học. | Lịch dạy, Chi tiết lớp, Chi tiết buổi, Xem buổi (HS/PH) |
@@ -201,7 +202,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | Mã | Use Case | Quy tắc | Màn hình áp dụng |
 |---|---|---|---|
 | BR-BT-01 | UC9 Quản lý bài tập (9.1 Tạo bài tập) | 4 loại bài: Trắc nghiệm, Tự luận, Flashcard, Nộp bằng file; mỗi loại có giao diện tạo và làm riêng. Bài tập thuộc 1 lớp; gắn buổi học là tùy chọn (chỉ buổi chưa hủy của lớp đã chọn). Chỉ chọn được lớp đang dạy; lớp đã kết thúc không tạo bài mới (MSG-BT-05). Tạo từ tab Bài tập của lớp / Chi tiết buổi thì lớp, buổi được chọn sẵn. | Tạo bài tập (`/day-hoc/bai-tap/moi`) |
-| BR-BT-02 | UC9 (9.1 Tạo bài tập) | Bắt buộc: Lớp, Tiêu đề (tối đa 150 ký tự), Loại bài, Hạn nộp (ngày giờ, phải sau thời điểm hiện tại), nội dung theo loại. Không bắt buộc: Buổi học, Mô tả (tối đa 1000 ký tự), File đính kèm (nhiều tệp, mỗi tệp tối đa 1 MB như tài liệu buổi học – BR-BH-04). Hạn nộp chỉ kiểm tra "sau hiện tại" khi tạo mới, khi đổi hạn nộp hoặc khi bấm "Giao bài". | Tạo / Sửa bài tập |
+| BR-BT-02 | UC9 (9.1 Tạo bài tập) | Bắt buộc: Lớp, Tiêu đề (tối đa 150 ký tự), Loại bài, Hạn nộp (ngày giờ, phải sau thời điểm hiện tại), nội dung theo loại. Không bắt buộc: Buổi học, Mô tả (tối đa 1000 ký tự), File đính kèm (nhiều tệp, mọi định dạng, mỗi tệp tối đa 20 MB – MSG-BT-42). Hạn nộp chỉ kiểm tra "sau hiện tại" khi tạo mới, khi đổi hạn nộp hoặc khi bấm "Giao bài". | Tạo / Sửa bài tập |
 | BR-BT-03 | UC9 (9.1 Tạo bài tập) | Nội dung theo loại: Trắc nghiệm – ít nhất 1 câu, mỗi câu có nội dung, 2-4 đáp án không để trống (nút "Thêm đáp án" ẩn khi đủ 4), chọn đúng 1 đáp án đúng. Tự luận – đề bài bắt buộc. Flashcard – ít nhất 1 thẻ, mỗi thẻ đủ mặt trước và mặt sau. Nộp bằng file – hướng dẫn nộp bài bắt buộc. | Tạo / Sửa bài tập |
 | BR-BT-04 | UC9 (9.6 Giao bài tập) | Giao cho: Cả lớp (= các học sinh ĐANG TRONG LỚP LÚC GIAO; học sinh vào lớp sau không có bài) hoặc Chọn học sinh (ô đánh dấu các học sinh đang trong lớp, chọn ít nhất 1). Giao cả lớp khi lớp chưa có học sinh → MSG-BT-20. | Tạo / Sửa bài tập |
 | BR-BT-05 | UC9 (9.6 Giao bài tập) | Trạng thái bài: Nháp / Đã giao. Bài mới và bài nháp có 2 nút "Lưu nháp" và "Giao bài"; bài đã giao chỉ có "Lưu thay đổi" (không quay về Nháp). Học sinh chỉ thấy bài đã giao cho chính mình. | Tạo / Sửa bài tập, Chi tiết bài tập |
@@ -233,6 +234,8 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-BT-31 | UC9 (9.2) | Câu hỏi / thẻ / đề bài thêm từ AI có nhãn nhỏ "AI" trong form, sửa / xóa như câu tự soạn. Bài có dùng AI: lưu aiGenerated = true và aiSource {fileName, docTitle, sectionTitles, level} (lần dùng AI gần nhất); hiện badge "✨ AI đề xuất" ở danh sách và chi tiết bài tập, dòng "Nguồn AI" ở chi tiết. Nhãn và badge AI chỉ gia sư thấy; học sinh, phụ huynh không thấy. | Tạo / Sửa bài tập, Bài tập, Chi tiết bài tập |
 | BR-BT-32 | UC9 (9.1 Tạo bài tập) | Cạnh tên loại bài trong form hiện cách chấm: Trắc nghiệm "Tự động chấm"; Tự luận, Nộp bằng file "Gia sư chấm"; Flashcard "Không chấm điểm". | Tạo / Sửa bài tập |
 | BR-BT-33 | UC9 (9.2) | Hộp thoại "Tạo bằng AI" có thanh tiến trình 3 bước; trên điện thoại hiện toàn màn hình (nội dung tự cuộn, nút luôn ở dưới), trên máy tính là hộp thoại giữa màn hình. Đang phân tích / đang tạo câu hỏi thì không đóng được hộp thoại. | Hộp thoại Tạo bằng AI |
+| BR-BT-34 | UC9 (9.1), UC10 Làm bài tập | Trắc nghiệm có thể đặt "Thời gian làm bài (phút)" (không bắt buộc, 1-180). Học sinh bấm "Bắt đầu làm bài" thì hệ thống ghi giờ bắt đầu và đếm ngược "Còn lại `<mm:ss>`"; rời trang không dừng giờ. Hết giờ (hoặc tới hạn nộp trước khi hết giờ) → hệ thống tự nộp các đáp án đã chọn (MSG-BT-92). Bài không đặt thời gian làm như cũ. | Tạo / Sửa bài tập, Làm bài tập |
+| BR-BT-35 | UC9 (9.1 Tạo bài tập) | Gắn bài với buổi học: gia sư tạo bài từ mục "Bài tập gắn buổi" của Chi tiết buổi học, hệ thống chọn sẵn lớp và buổi đó. | Chi tiết buổi học, Tạo bài tập |
 
 ### 1.13. BR-HP – Học phí
 
@@ -243,7 +246,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-HP-03 | UC11 Quản lý học phí | Buổi đã tới ngày mà chưa điểm danh: CHƯA tính tiền, hiện cảnh báo (MSG-HP-05, MSG-HP-18). Buổi chưa tới ngày không tính, không cảnh báo. Buổi đã điểm danh nhưng không có học sinh đó (chưa vào lớp / đã rời lớp) bỏ qua. | Học phí, Chi tiết học phí |
 | BR-HP-04 | UC11 Quản lý học phí | Lớp theo tháng: mỗi tháng học sinh còn trong lớp tính đủ 1 tháng (kể cả vào lớp giữa tháng), vắng không tự trừ. Lớp theo khóa: tính 1 lần vào tháng học sinh vào lớp (tháng muộn hơn giữa ngày vào lớp và ngày bắt đầu lớp); đóng được nhiều đợt cho tháng đó. | Học phí, Chi tiết học phí |
 | BR-HP-05 | UC11 Quản lý học phí | Học phí phát sinh từ tháng học sinh vào lớp đến tháng hiện tại. Gỡ khỏi lớp: không phát sinh từ tháng sau tháng bị gỡ (lưu ngày gỡ removedAt). Kết thúc lớp: không phát sinh từ tháng sau tháng kết thúc. Mở lại lớp / thêm lại học sinh thì tính tiếp. | Học phí, Chi tiết học phí, Học phí của tôi / của con |
-| BR-HP-06 | UC11 Quản lý học phí | Mức phí riêng từng học sinh (số nguyên ≥ 0; để trống = dùng mức phí lớp) thay mức phí của lớp, chỉ ảnh hưởng các tháng chưa chốt. | Chi tiết học phí – hộp thoại Mức phí riêng |
+| BR-HP-06 | UC11 Quản lý học phí | Mức phí riêng từng học sinh (số nguyên ≥ 0; để trống = dùng mức phí lớp) thay mức phí của lớp, chỉ ảnh hưởng các tháng chưa chốt. Lớp theo khóa có học sinh vào giữa khóa: gia sư tự đặt mức phí riêng thấp hơn (hệ thống không tự giảm). | Chi tiết học phí – hộp thoại Mức phí riêng |
 | BR-HP-07 | UC11 Quản lý học phí | Điều chỉnh theo tháng (chỉ tháng chưa chốt): số tiền nguyên khác 0 (dương = cộng, âm = trừ), lý do bắt buộc (tối đa 200 ký tự); phải thu sau điều chỉnh không được âm. Xóa được điều chỉnh của tháng chưa chốt (có xác nhận). Học sinh, phụ huynh thấy điều chỉnh kèm lý do. | Chi tiết học phí – hộp thoại Thêm điều chỉnh |
 | BR-HP-08 | UC11 Quản lý học phí | Chốt học phí tháng: nút "Chốt học phí tháng" theo lớp ở trang Học phí / tab Học phí (chốt mọi học sinh chưa chốt của lớp trong tháng), hoặc "Chốt học phí tháng này" ở Chi tiết học phí (1 học sinh). Hộp xác nhận hiện danh sách số tiền sẽ chốt; còn buổi chưa điểm danh thì cảnh báo nhưng vẫn cho chốt. Chỉ chốt được tháng hiện tại hoặc các tháng trước. | Học phí, Chi tiết lớp – tab Học phí, Chi tiết học phí |
 | BR-HP-09 | UC11 Quản lý học phí | Chưa chốt = Tạm tính (tính trực tiếp từ điểm danh, mức phí, điều chỉnh). Đã chốt = lưu cố định số buổi tính tiền, tiền gốc, tổng điều chỉnh, phải thu (bảng feeClosings); sửa điểm danh hoặc mức phí sau đó KHÔNG làm đổi tháng đã chốt. Mở chốt chỉ khi tháng đó chưa có khoản thu nào (có xác nhận). | Chi tiết học phí |
@@ -462,6 +465,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-ZL-21 | Lỗi | Đến ngày phải bằng hoặc sau Từ ngày. | Lịch sử gửi: lọc khoảng ngày sai |
 | MSG-ZL-22 | Thông tin | Nội dung đã gửi (tiêu đề hộp xem chi tiết) · `<người nhận>` (Học sinh / Phụ huynh) · Không rõ tên | Lịch sử gửi |
 | MSG-ZL-23 | Gợi ý | Dùng khi người nhận chưa có trong danh sách, vd học sinh mới. | Ô "SĐT khác (không bắt buộc)" |
+| MSG-ZL-24 | Lỗi | Gửi thất bại cho: `<tên, ...>`. Vui lòng thử lại. | Zalo báo lỗi khi gửi cho 1 hoặc nhiều người nhận |
 
 ### 2.8. MSG-LD – Lịch dạy
 
@@ -481,6 +485,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-LD-12 | Trống | Tuần này không có buổi dạy nào. | Lịch dạy: tuần không có buổi |
 | MSG-LD-13 | Trống | Tháng này lớp không có buổi học nào. | Tab Buổi học của lớp: tháng không có buổi |
 | MSG-LD-14 | Thông tin | Có mặt `<số>`/`<tổng>` / Chưa điểm danh / Sắp tới | Tab Buổi học của lớp: trạng thái từng buổi |
+| MSG-LD-15 | Lỗi | Ngày học mới không được trước hôm nay. | Dời buổi sang ngày đã qua |
 
 `<thời gian>` có dạng `Thứ 3, 29/09/2026 · 18:00-19:30`.
 
@@ -574,7 +579,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BT-39 | Gợi ý | Điểm hệ thống tự tính: `<điểm>`. Bạn có thể sửa. | Chấm bài trắc nghiệm |
 | MSG-BT-40 | Toast | Đã lưu kết quả chấm bài của `<tên học sinh>` | Lưu chấm bài thành công |
 | MSG-BT-41 | Lỗi | Chỉ nhận tệp PDF, DOCX, XLSX, PPTX, JPG, PNG. | Tải lên file bài làm sai định dạng |
-| MSG-BT-42 | Lỗi | Tệp vượt quá 20 MB. | File bài làm lớn hơn 20 MB |
+| MSG-BT-42 | Lỗi | Tệp vượt quá 20 MB. | File bài làm / file đính kèm của đề lớn hơn 20 MB |
 | MSG-BT-43 | Lỗi | Tệp quá lớn. Bản demo chỉ tải lên được tệp tối đa 1 MB. | Tệp lớn hơn 1 MB (file đính kèm của đề, file bài làm) |
 | MSG-BT-44 | Lỗi | Không đọc được tệp. Vui lòng thử lại. | Lỗi khi đọc tệp tải lên |
 | MSG-BT-45 | Trống | Không có bài tập cần làm. / Chưa có bài tập đã nộp. / Không có bài tập quá hạn. | Bài tập của tôi / Bài tập của con: tab không có bài |
@@ -621,6 +626,10 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BT-86 | Thông tin | Nguồn AI: `<tên tài liệu>` (`<tên tệp>`) – `<các phần>` – `<mức độ>` | Chi tiết bài có dùng AI (gia sư) |
 | MSG-BT-87 | Gợi ý | Luyện tập: `<tên các phần>` - `<mức độ>` | Tiêu đề được điền sẵn khi thêm đề xuất lúc tiêu đề đang trống |
 | MSG-BT-88 | Thông tin | Không tìm được câu phù hợp. / Không tìm được thẻ phù hợp. | Kết quả đề xuất rỗng |
+| MSG-BT-89 | Lỗi | Thời gian làm bài phải là số nguyên từ 1 đến 180 phút. | Tạo / Sửa bài trắc nghiệm: ô thời gian sai |
+| MSG-BT-90 | Thông tin | Thời gian làm bài: `<số>` phút. Giờ bắt đầu tính khi bấm "Bắt đầu làm bài". | Bài trắc nghiệm có thời gian, học sinh chưa bắt đầu |
+| MSG-BT-91 | Thông tin | Còn lại `<mm:ss>` | Đồng hồ đếm ngược khi làm bài trắc nghiệm có thời gian |
+| MSG-BT-92 | Toast | Đã hết giờ làm bài. Hệ thống đã tự nộp bài. | Hết thời gian làm bài (hoặc tới hạn nộp) |
 
 `<hạn nộp>` có dạng `Thứ 4, 30/09/2026 21:00`.
 
@@ -831,7 +840,7 @@ Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác
 | Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
 |---|---|---|---|
 | Lớp | Có (chỉ khi thêm buổi bù ở Lịch dạy) | Chọn trong các lớp đang dạy | BR-LD-05 |
-| Ngày học / Ngày học mới | Có | Ngày (thêm buổi bù: mặc định hôm nay) | BR-LD-06 |
+| Ngày học / Ngày học mới | Có | Ngày (thêm buổi bù: mặc định hôm nay); dời: không trước hôm nay | BR-LD-06 |
 | Giờ bắt đầu | Có | Giờ | BR-LD-06 |
 | Giờ kết thúc | Có | Giờ, sau giờ bắt đầu | BR-LD-06 |
 | Lý do dời / Ghi chú | Không | Chữ, tối đa 200 ký tự | BR-LD-03, BR-LD-05, BR-CHUNG-05 |
@@ -861,7 +870,8 @@ Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác
 | Loại bài | Có | Chọn: Trắc nghiệm / Tự luận / Flashcard / Nộp bằng file (mặc định Trắc nghiệm) | BR-BT-01 |
 | Mô tả | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-BT-02, BR-CHUNG-05 |
 | Hạn nộp | Có | Ngày + giờ | Sau thời điểm hiện tại – BR-BT-02 |
-| File đính kèm | Không | Nhiều tệp, mỗi tệp tối đa 1 MB | BR-BT-02 |
+| File đính kèm | Không | Nhiều tệp, mọi định dạng, mỗi tệp tối đa 20 MB | BR-BT-02 |
+| Thời gian làm bài (Trắc nghiệm) | Không | Số nguyên phút, từ 1 đến 180; để trống = không giới hạn | BR-BT-34 |
 | Câu hỏi (Trắc nghiệm) | Có (≥ 1 câu) | Chữ nhiều dòng, tối đa 500 ký tự | BR-BT-03 |
 | Đáp án (Trắc nghiệm) | Có (2-4 đáp án / câu) | Chữ, tối đa 200 ký tự | BR-BT-03 |
 | Đáp án đúng (Trắc nghiệm) | Có (đúng 1 / câu) | Chọn nút tròn | BR-BT-03 |
