@@ -97,7 +97,7 @@ export default function SessionAttendance({ session, editable }) {
                       role="radio"
                       aria-checked={current === o.value}
                       onClick={() => choose(profile.id, o.value)}
-                      className={`rounded-lg border px-2 py-1.5 text-xs font-medium whitespace-nowrap ${
+                      className={`rounded-lg border px-2 py-1.5 text-xs leading-tight font-medium sm:whitespace-nowrap ${
                         current === o.value ? SELECTED_STYLE[o.value] : 'border-slate-200 text-slate-500 hover:bg-slate-50'
                       }`}
                     >

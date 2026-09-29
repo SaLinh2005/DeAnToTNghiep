@@ -36,15 +36,21 @@ Mở http://localhost:5173 → hệ thống tự chuyển về trang **Đăng nh
 - Mật khẩu mọi tài khoản mẫu: `matkhau123`
 - Admin: `admin` / `admin123`
 - Mã OTP demo (Quên mật khẩu): `123456` – mã KHÔNG hiện trên giao diện.
+- **Muốn thử đủ chức năng bằng 1 tài khoản: đăng nhập `nam.le` / `matkhau123`** – menu có cả 3 nhóm Dạy học, Học tập, Con của tôi:
+  - Dạy học (lớp Hóa 10): lịch dạy, điểm danh buổi 27/09 còn thiếu, chấm bài tự luận Kiệt vừa nộp, bài trắc nghiệm "✨ AI đề xuất",
+    học phí tháng 9 (chốt / ghi nhận thanh toán), nhận xét giai đoạn, Gửi qua Zalo, Báo cáo thống kê.
+  - Học tập (lớp IELTS của thầy Minh): làm bài trắc nghiệm còn hạn, sửa bài tự luận đã nộp, flashcard đã làm, học phí khóa, nhận xét.
+  - Con của tôi (Na – lớp Toán 6 của cô Lan): lịch học, quá trình học tập, bài tập, học phí (tháng 8 đã đóng đủ).
 
 | Tên đăng nhập | SĐT | Họ tên | Quan hệ / tình huống thử |
 |---|---|---|---|
 | admin | – | Quản trị viên | Admin (mật khẩu `admin123`) |
 | lan.nguyen | 0905123456 | Nguyễn Thị Lan | Dạy |
 | minh.tran | 0935222333 | Trần Văn Minh | Dạy + Phụ huynh |
-| nam.le | 0914555666 | Lê Hoàng Nam | Dạy + Học + Phụ huynh |
+| **nam.le** | 0914555666 | Lê Hoàng Nam | **Tài khoản đủ 3 vai trò** – Dạy (lớp Hóa 10) + Học (lớp IELTS) + Phụ huynh (con: Na) |
 | giabao2011 | – | Trần Gia Bảo | Học, không có SĐT → Quên mật khẩu gửi mã tới phụ huynh (0935***333) |
 | thuha.pham | 0987111222 | Phạm Thu Hà | Phụ huynh 2 con |
+| tuankiet | – | Hoàng Tuấn Kiệt | Học lớp Hóa của thầy Nam (đã liên kết hồ sơ) |
 | anhquan | 0903777888 | Đỗ Anh Quân | Chưa có quan hệ; hồ sơ của Quân ở lớp IELTS có link hồ sơ chờ liên kết |
 | tung.vo | 0911000111 | Võ Thanh Tùng | Đã bị khóa → không đăng nhập được |
 
@@ -77,7 +83,7 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - `thuha.pham` → **Lịch học của con**, **Quá trình học tập** (bộ chọn 2 con: Khang, Vy).
    - `minh.tran` → lớp IELTS có **Link học online** (nút "Vào học online" ở phía học sinh `nam.le`).
 
-9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 10).
+9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 11).
    - `lan.nguyen` → **Bài tập**: tab Còn hạn / Hết hạn / Nháp, lọc theo lớp, loại bài. Bài "Trình bày lời giải bài toán chuyển động" (hết hạn) có Khang chờ chấm → **Chấm bài**; Đăng quá hạn.
    - Bài "Trắc nghiệm hệ phương trình" → **Nhắc nộp**: Khang gửi SĐT của Khang; Đăng không có SĐT, không có phụ huynh liên kết → báo lỗi. Bài đã có bài nộp: không xóa được, chỉ sửa Tiêu đề / Mô tả / Hạn nộp.
    - Bài nháp "Kiểm tra 15 phút" → **Sửa** → **Giao bài** → hộp Gửi qua Zalo hiện ra.

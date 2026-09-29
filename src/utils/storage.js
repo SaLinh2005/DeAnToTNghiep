@@ -21,10 +21,17 @@ export function loadDb() {
   }
 }
 
+// Lưu dữ liệu. Lỗi (vd bộ nhớ trình duyệt đầy vì tệp đính kèm lớn) -> phát sự kiện SAVE_ERROR_EVENT
+// để ToastContext hiện thông báo cho người dùng (GĐ6).
+export const SAVE_ERROR_EVENT = 'sogiasu-save-error'
+
 export function saveDb(db) {
   try {
     localStorage.setItem(DB_KEY, JSON.stringify(db))
+    return true
   } catch (error) {
     console.error('Không lưu được dữ liệu vào LocalStorage', error)
+    window.dispatchEvent(new Event(SAVE_ERROR_EVENT))
+    return false
   }
 }

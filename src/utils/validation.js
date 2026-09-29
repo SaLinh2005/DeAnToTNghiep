@@ -11,6 +11,13 @@ export const USERNAME_REGEX = /^[a-z0-9._]{4,30}$/
 export const PHONE_REGEX = /^0\d{9}$/
 
 export const FULL_NAME_MAX = 50
+// Giới hạn độ dài các ô chữ khác (GĐ6 – rà soát): tránh dán đoạn quá dài vào ô ngắn
+export const SUBJECT_MAX = 50 // môn học
+export const SHORT_TEXT_MAX = 100 // trường học
+export const GRADE_MAX = 30 // lớp / khối
+export const LINK_MAX = 300 // link học online
+export const NOTE_MAX = 500 // ghi chú lớp, ghi chú hồ sơ
+export const MONEY_INPUT_MAX = 15 // ô nhập tiền (tối đa 12 chữ số + dấu chấm)
 export const PASSWORD_MIN = 8
 
 // ----- Họ tên -----

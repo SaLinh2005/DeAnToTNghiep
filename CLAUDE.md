@@ -46,7 +46,7 @@ src/utils/ai.js             AI đề xuất (mô phỏng): kiểm tra tài liệ
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
 src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
-src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, Badge, Card, PageHeader,
+src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, ErrorBoundary (GĐ6), Badge, Card, PageHeader,
                             FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton,
                             ZaloSendModal + ZaloComposer (GĐ5g: chọn người nhận, ghi chú, xem trước, gửi – dùng chung)
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
@@ -279,4 +279,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ5g: Nhận xét (UC13, 14.4): danh sách, nhận xét giai đoạn + tóm tắt, sửa (không xóa), phiếu in; HS/PH xem. Gửi qua Zalo (UC16): 6 mẫu, trang 3 bước + lịch sử, hộp thoại dùng chung thay mọi nút gửi cũ. Bảng periodComments; zaloMessages thêm classId, template, recipientType (DATA_VERSION 9).
 - [x] GĐ5h: Báo cáo thống kê (UC12): bộ lọc lớp / học sinh / khoảng thời gian, 3 tab Chuyên cần, Học phí, Kết quả học tập với thẻ số, biểu đồ recharts, bảng; utils/report.js. Bổ sung buổi + điểm danh lớp Toán 6 tháng 8, bài tập tháng 7–8 (DATA_VERSION 10).
 - [x] GĐ4: Dashboard – Trang chủ gộp khối Dạy học (lịch hôm nay, việc cần làm, tóm tắt tháng) / Học tập / Con của tôi theo quan hệ; Tổng quan Admin thêm đăng ký mới 30 ngày + tài khoản mới nhất. utils/dashboard.js dùng lại hàm tính sẵn có; trang Học phí nhận ?thang=&lop=.
-- [ ] GĐ6: Rà soát validation, trạng thái giao diện, responsive, quyền.
+- [x] GĐ6: Rà soát – quét quyền mọi trang × mọi loại tài khoản (không lỗi); ErrorBoundary bọc nội dung trang; toast khi LocalStorage đầy; giới hạn độ dài ô chữ còn thiếu (validation.js); nút điểm danh xuống dòng trên điện thoại. Tài khoản nam.le đủ 3 vai trò + tài khoản tuankiet (DATA_VERSION 11).

@@ -44,6 +44,10 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-CHUNG-07 | Tất cả | Đường dẫn không tồn tại → trang không tìm thấy (MSG-CHUNG-02). | Trang 404 |
 | BR-CHUNG-08 | Tất cả | Không có chức năng xóa lớp, xóa hồ sơ học sinh. "Gỡ" / "Kết thúc" chỉ đổi trạng thái, không xóa dữ liệu. | Lớp học, Hồ sơ học sinh, Link liên kết |
 | BR-CHUNG-09 | Tất cả | Truy cập bản ghi (lớp, hồ sơ học sinh) của người khác qua đường dẫn → hiện "không tìm thấy" ngay trong giao diện (không lộ dữ liệu). | Chi tiết / Sửa lớp, Chi tiết / Sửa hồ sơ học sinh |
+| BR-CHUNG-10 | Tất cả | Trang gặp lỗi khi hiển thị → chỉ phần nội dung trang hiện MSG-CHUNG-03 kèm nút "Thử lại"; menu và header vẫn dùng được; chuyển sang trang khác thì hết lỗi (GĐ6). | Mọi trang có menu (người dùng thường, Admin) |
+| BR-CHUNG-11 | Tất cả | Không lưu được dữ liệu vào trình duyệt (bộ nhớ LocalStorage đầy, thường do tệp đính kèm lớn) → toast MSG-CHUNG-04 (GĐ6). | Mọi thao tác lưu |
+| BR-CHUNG-12 | Tất cả | Mọi ô nhập chữ đều giới hạn độ dài (không nhập / dán quá giới hạn): Môn học 50, Trường 100, Lớp/khối 30, Tên phụ huynh 50, Link học online 300, Ghi chú lớp / hồ sơ 500 ký tự; ô nhập tiền tối đa 15 ký tự (12 chữ số). Các giới hạn khác ghi ở mục 3 (GĐ6). | Mọi form |
+| BR-CHUNG-13 | Tất cả | Rà soát quyền (GĐ6): mọi trang được kiểm tra với khách, Admin, gia sư, học sinh, phụ huynh, tài khoản nhiều vai trò và tài khoản chưa có quan hệ: chưa đăng nhập → Đăng nhập; Admin ↔ người dùng thường không vào khu vực của nhau (BR-CHUNG-03, 04); thiếu quan hệ → 403; mở id không thuộc quyền → "không tìm thấy" (BR-CHUNG-09). | Mọi trang |
 
 ### 1.2. BR-TK – Tài khoản
 
@@ -310,6 +314,8 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 |---|---|---|---|
 | MSG-CHUNG-01 | Trang lỗi | Bạn không có quyền truy cập trang này | Vào trang không đủ quyền (BR-CHUNG-03) |
 | MSG-CHUNG-02 | Trang lỗi | Không tìm thấy trang | Đường dẫn không tồn tại (BR-CHUNG-07) |
+| MSG-CHUNG-03 | Trang lỗi | Đã có lỗi xảy ra (mô tả: Trang gặp lỗi khi hiển thị. Bấm Thử lại hoặc chọn trang khác trên menu.) + nút Thử lại | Trang gặp lỗi khi hiển thị (BR-CHUNG-10) |
+| MSG-CHUNG-04 | Toast lỗi | Không lưu được dữ liệu: bộ nhớ trình duyệt đã đầy. Hãy xóa bớt tệp đính kèm lớn rồi thử lại. | Lưu vào LocalStorage thất bại (BR-CHUNG-11) |
 
 ### 2.2. MSG-TK – Tài khoản
 
@@ -770,11 +776,11 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
 |---|---|---|---|
 | Tên lớp | Có | Chữ, tối đa 100 ký tự | BR-LH-04 |
-| Môn học | Có | Chữ (có gợi ý: Toán, Ngữ văn, Tiếng Anh...) | BR-LH-04 |
+| Môn học | Có | Chữ, tối đa 50 ký tự (có gợi ý: Toán, Ngữ văn, Tiếng Anh...) | BR-LH-04, BR-CHUNG-12 |
 | Ngày bắt đầu | Có | Ngày (mặc định hôm nay) | BR-LH-04 |
 | Ngày kết thúc dự kiến | Không | Ngày | ≥ Ngày bắt đầu – BR-LH-06, BR-CHUNG-05 |
-| Link học online | Không | Địa chỉ web `http(s)://...` | BR-LH-17, BR-CHUNG-05, BR-CHUNG-06 |
-| Ghi chú | Không | Chữ nhiều dòng | BR-CHUNG-05 |
+| Link học online | Không | Địa chỉ web `http(s)://...`, tối đa 300 ký tự | BR-LH-17, BR-CHUNG-05, BR-CHUNG-06, BR-CHUNG-12 |
+| Ghi chú | Không | Chữ nhiều dòng, tối đa 500 ký tự | BR-CHUNG-05, BR-CHUNG-12 |
 | Lịch cố định (danh sách dòng) | Có (≥ 1 dòng) | Mỗi dòng: Thứ + Giờ bắt đầu + Giờ kết thúc | BR-LH-07, BR-LH-08 |
 | Hình thức học phí | Có | Chọn: Theo buổi / Theo tháng / Theo khóa (mặc định Theo buổi) | BR-LH-05 |
 | Mức phí | Có | Số nguyên ≥ 0, hiển thị `150.000` + đ | BR-LH-05 |
@@ -788,21 +794,21 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 |---|---|---|---|
 | Họ tên học sinh | Có | Chữ, tối đa 50 ký tự | BR-HS-02 |
 | Năm sinh | Không | 4 chữ số, 1950 – năm hiện tại | BR-HS-02, BR-CHUNG-05, BR-CHUNG-06 |
-| Trường | Không | Chữ | BR-CHUNG-05 |
-| Lớp/khối | Không | Chữ | BR-CHUNG-05 |
+| Trường | Không | Chữ, tối đa 100 ký tự | BR-CHUNG-05, BR-CHUNG-12 |
+| Lớp/khối | Không | Chữ, tối đa 30 ký tự | BR-CHUNG-05, BR-CHUNG-12 |
 | SĐT học sinh | Không | 10 chữ số, bắt đầu bằng 0 | BR-HS-03, BR-CHUNG-05, BR-CHUNG-06 |
-| Tên phụ huynh | Không | Chữ | BR-HS-07, BR-CHUNG-05 |
+| Tên phụ huynh | Không | Chữ, tối đa 50 ký tự | BR-HS-07, BR-CHUNG-05, BR-CHUNG-12 |
 | SĐT phụ huynh | Không | 10 chữ số, bắt đầu bằng 0 | BR-HS-03, BR-HS-07, BR-CHUNG-05, BR-CHUNG-06 |
-| Ghi chú | Không | Chữ nhiều dòng | BR-CHUNG-05 |
+| Ghi chú | Không | Chữ nhiều dòng, tối đa 500 ký tự | BR-CHUNG-05, BR-CHUNG-12 |
 
 ### 3.8. Thêm học sinh vào lớp – Tạo hồ sơ mới (hộp thoại, bản rút gọn)
 
 | Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
 |---|---|---|---|
 | Họ tên học sinh | Có | Chữ, tối đa 50 ký tự | BR-HS-02, BR-LH-13 |
-| Lớp/khối | Không | Chữ | BR-CHUNG-05 |
+| Lớp/khối | Không | Chữ, tối đa 30 ký tự | BR-CHUNG-05, BR-CHUNG-12 |
 | SĐT học sinh | Không | 10 chữ số, bắt đầu bằng 0 | BR-HS-03 |
-| Tên phụ huynh | Không | Chữ | BR-HS-07 |
+| Tên phụ huynh | Không | Chữ, tối đa 50 ký tự | BR-HS-07, BR-CHUNG-12 |
 | SĐT phụ huynh | Không | 10 chữ số, bắt đầu bằng 0 | BR-HS-03 |
 
 Cách "Chọn hồ sơ có sẵn": chọn ≥ 1 hồ sơ (ô đánh dấu, chọn được nhiều) – BR-LH-13.

@@ -6,7 +6,7 @@ import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
-import { hasErrors, validateOnlineLink } from '../../utils/validation'
+import { hasErrors, validateOnlineLink, SUBJECT_MAX, LINK_MAX, NOTE_MAX } from '../../utils/validation'
 import { formatNumber, formatMoney, FEE_TYPES, WEEK_DAYS, dayLabel, sortSchedule, todayISO } from '../../utils/format'
 import {
   CLASS_NAME_MAX, ABSENCE_MODES, DEFAULT_FEE_RULES, validateScheduleRows, findScheduleConflict,
@@ -270,6 +270,7 @@ export default function ClassFormPage() {
               <TextInput
                 id="subject"
                 name="subject"
+                maxLength={SUBJECT_MAX}
                 list="subject-suggestions"
                 value={form.subject}
                 onChange={handleChange}
@@ -305,6 +306,7 @@ export default function ClassFormPage() {
               <TextInput
                 id="onlineLink"
                 name="onlineLink"
+                maxLength={LINK_MAX}
                 type="url"
                 value={form.onlineLink}
                 onChange={handleChange}
@@ -313,7 +315,7 @@ export default function ClassFormPage() {
               />
             </FormField>
             <FormField label="Ghi chú" htmlFor="note">
-              <TextArea id="note" name="note" value={form.note} onChange={handleChange} placeholder="vd: Học tại nhà cô Lan" />
+              <TextArea id="note" name="note" maxLength={NOTE_MAX} value={form.note} onChange={handleChange} placeholder="vd: Học tại nhà cô Lan" />
             </FormField>
           </div>
         </Card>

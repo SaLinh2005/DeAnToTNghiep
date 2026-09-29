@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 10
+export const DATA_VERSION = 11
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -52,6 +52,9 @@ const users = [
 
   // Tài khoản mới, chưa có quan hệ nào. Hồ sơ p7 (lớp IELTS) có link hồ sơ chờ Quân xác nhận
   { id: 'u10', fullName: 'Đỗ Anh Quân', username: 'anhquan', phone: '0903777888', password: 'matkhau123', isAdmin: false, status: 'active', createdAt: '2026-09-23' },
+
+  // Học sinh lớp Hóa của thầy Nam, đã liên kết hồ sơ p9 bằng link hồ sơ (GĐ6 – để tài khoản nam.le đủ dữ liệu phía gia sư)
+  { id: 'u12', fullName: 'Hoàng Tuấn Kiệt', username: 'tuankiet', phone: null, password: 'matkhau123', isAdmin: false, status: 'active', createdAt: '2026-09-10' },
 
   // Tài khoản bị Admin khóa
   { id: 'u11', fullName: 'Võ Thanh Tùng', username: 'tung.vo', phone: '0911000111', password: 'matkhau123', isAdmin: false, status: 'locked', createdAt: '2026-04-11' },
@@ -124,7 +127,7 @@ const studentProfiles = [
 
   // Hồ sơ của thầy Nam (u4)
   { id: 'p8', tutorId: 'u4', userId: null, fullName: 'Võ Minh Thư', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Võ Văn Hùng', parentPhone: '0909123123', note: null },
-  { id: 'p9', tutorId: 'u4', userId: null, fullName: 'Hoàng Tuấn Kiệt', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Hoàng Văn Sơn', parentPhone: '0935444555', note: null },
+  { id: 'p9', tutorId: 'u4', userId: 'u12', fullName: 'Hoàng Tuấn Kiệt', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Hoàng Văn Sơn', parentPhone: '0935444555', note: null },
 ]
 
 // ---------------------------------------------------------------------
@@ -178,7 +181,7 @@ const inviteLinks = [
   { id: 'k7', code: 'q8d4s1ga', type: 'profile', tutorId: 'u2', classId: null, studentId: 'p3', active: true, createdAt: '2026-09-03' },
   { id: 'k8', code: 'w3e6r9tb', type: 'profile', tutorId: 'u3', classId: null, studentId: 'p7', active: true, createdAt: '2026-09-24' },
   { id: 'k9', code: 'y1u5i2oc', type: 'profile', tutorId: 'u4', classId: null, studentId: 'p8', active: true, createdAt: '2026-09-06' },
-  { id: 'k10', code: 'a6s3d7fh', type: 'profile', tutorId: 'u4', classId: null, studentId: 'p9', active: true, createdAt: '2026-09-06' },
+  { id: 'k10', code: 'a6s3d7fh', type: 'profile', tutorId: 'u4', classId: null, studentId: 'p9', active: false, createdAt: '2026-09-06' }, // Kiệt đã dùng link
 
   // Link phụ huynh (mỗi hồ sơ 1 link)
   { id: 'k11', code: 'ph1bao9x', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p1', active: true, createdAt: '2026-09-01' },
@@ -499,6 +502,40 @@ const assignments = [
     title: 'Viết cấu hình electron 10 nguyên tố đầu', dueAt: dueIn(6, '21:00'), studentIds: ['p8'], createdAt: '2026-09-20T16:00',
     content: { prompt: 'Viết cấu hình electron của các nguyên tố có Z từ 1 đến 10 và cho biết số electron lớp ngoài cùng.' },
   }),
+  // GĐ6: bài còn hạn ở lớp IELTS để nam.le (vai trò học sinh) có bài cần làm
+  assignment({
+    id: 'as16', tutorId: 'u3', classId: 'c3', type: 'quiz',
+    title: 'Trắc nghiệm thì hiện tại hoàn thành', description: 'Chọn 1 đáp án đúng cho mỗi câu.',
+    dueAt: dueIn(3, '22:00'), studentIds: ['p5', 'p6', 'p7'], createdAt: '2026-09-26T21:30',
+    content: {
+      questions: [
+        { id: 'q1', text: 'I ___ this film before.', options: ['has seen', 'have seen', 'see', 'seeing'], correctIndex: 1 },
+        { id: 'q2', text: 'We have lived here ___ 2020.', options: ['since', 'for', 'ago', 'in'], correctIndex: 0 },
+        { id: 'q3', text: 'They have studied English ___ five years.', options: ['since', 'ago', 'for', 'at'], correctIndex: 2 },
+        { id: 'q4', text: '___ you ever ___ to Da Lat?', options: ['Did / went', 'Has / been', 'Have / went', 'Have / been'], correctIndex: 3 },
+      ],
+    },
+  }),
+  // GĐ6: thêm bài cho lớp Hóa để tài khoản nam.le (gia sư + học sinh + phụ huynh) có đủ dữ liệu
+  assignment({
+    id: 'as14', tutorId: 'u4', classId: 'c4', sessionId: 's20', type: 'quiz',
+    title: 'Luyện tập: Thành phần nguyên tử - Dễ', dueAt: '2026-09-19T21:00', studentIds: ['p8', 'p9'], createdAt: '2026-09-13T16:00',
+    aiGenerated: true,
+    aiSource: { fileName: 'Hoa10-Bai1-Thanh-phan-nguyen-tu.pdf', docTitle: 'Hóa học 10 – Cấu tạo nguyên tử', sectionTitles: ['Thành phần nguyên tử'], level: 'easy' },
+    content: {
+      questions: [
+        { id: 'q1', text: 'Hạt mang điện tích âm trong nguyên tử là:', options: ['proton', 'electron', 'neutron', 'hạt nhân'], correctIndex: 1, ai: true },
+        { id: 'q2', text: 'Hạt nhân nguyên tử gồm:', options: ['proton và electron', 'neutron và electron', 'proton và neutron', 'chỉ có proton'], correctIndex: 2, ai: true },
+        { id: 'q3', text: 'Hạt không mang điện là:', options: ['neutron', 'proton', 'electron', 'ion'], correctIndex: 0, ai: true },
+        { id: 'q4', text: 'Số khối A được tính bằng:', options: ['A = Z - N', 'A = Z + E', 'A = N - Z', 'A = Z + N'], correctIndex: 3, ai: true },
+      ],
+    },
+  }),
+  assignment({
+    id: 'as15', tutorId: 'u4', classId: 'c4', sessionId: 's22', type: 'essay',
+    title: 'Xác định số hạt trong nguyên tử', dueAt: dueIn(5, '21:00'), studentIds: ['p8', 'p9'], createdAt: '2026-09-20T16:10',
+    content: { prompt: 'Nguyên tử Al có Z = 13, A = 27. Tính số proton, neutron, electron và tổng số hạt. Trình bày lời giải.' },
+  }),
 ]
 
 // ---------------------------------------------------------------------
@@ -554,6 +591,15 @@ const submissions = [
   submission({
     id: 'b8', assignmentId: 'as10', studentId: 'p4', submittedAt: '2026-08-27T18:00',
     remembered: ['t1', 't2', 't3', 't5'], gradedAt: '2026-08-27T18:00',
+  }),
+  // Lớp Hóa (GĐ6): Kiệt làm trắc nghiệm AI được 7.5, nộp tự luận chờ thầy Nam chấm
+  submission({
+    id: 'b11', assignmentId: 'as14', studentId: 'p9', submittedAt: '2026-09-18T20:00',
+    answers: { q1: 1, q2: 2, q3: 0, q4: 0 }, score: 7.5, comment: 'Xem lại công thức số khối.', gradedAt: '2026-09-18T20:00',
+  }),
+  submission({
+    id: 'b12', assignmentId: 'as15', studentId: 'p9', submittedAt: '2026-09-27T20:30',
+    answers: 'Al có Z = 13 nên có 13 proton và 13 electron. Số neutron N = A - Z = 27 - 13 = 14. Tổng số hạt = 13 + 13 + 14 = 40.',
   }),
   // as6 tự luận CÒN HẠN, CHƯA CHẤM: Nam đã nộp -> thử chức năng "Sửa bài nộp" (đăng nhập nam.le)
   submission({

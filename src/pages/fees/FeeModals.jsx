@@ -11,6 +11,7 @@ import {
   PAYMENT_METHODS, REASON_MAX, PAYMENT_NOTE_MAX, monthLabel, parseMoney, validateCustomFee, validateAdjustment,
   validatePayment, makeAdjustment, makePayment,
 } from '../../utils/fee'
+import { MONEY_INPUT_MAX } from '../../utils/validation'
 import Modal from '../../components/common/Modal'
 import Button from '../../components/common/Button'
 import FormField from '../../components/common/FormField'
@@ -76,6 +77,7 @@ export function CustomFeeModal({ classItem, member, profile, onClose }) {
           <TextInput
             id="customFee"
             inputMode="numeric"
+            maxLength={MONEY_INPUT_MAX}
             value={value}
             onChange={(e) => {
               setValue(e.target.value)
@@ -132,6 +134,7 @@ export function AdjustmentModal({ classItem, member, month, fee, onClose }) {
             id="adjust-amount"
             name="amount"
             inputMode="numeric"
+            maxLength={MONEY_INPUT_MAX}
             value={form.amount}
             onChange={handleChange}
             error={errors.amount}
@@ -190,7 +193,8 @@ export function PaymentModal({ classItem, member, month, fee, onClose }) {
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField label="Số tiền (đồng)" htmlFor="pay-amount" required error={errors.amount}>
-            <TextInput id="pay-amount" name="amount" inputMode="numeric" value={form.amount} onChange={handleChange} error={errors.amount} autoFocus />
+            <TextInput id="pay-amount" name="amount" inputMode="numeric"
+            maxLength={MONEY_INPUT_MAX} value={form.amount} onChange={handleChange} error={errors.amount} autoFocus />
           </FormField>
           <FormField label="Ngày đóng" htmlFor="pay-date" required error={errors.paidAt}>
             <TextInput id="pay-date" name="paidAt" type="date" max={todayISO()} value={form.paidAt} onChange={handleChange} error={errors.paidAt} />

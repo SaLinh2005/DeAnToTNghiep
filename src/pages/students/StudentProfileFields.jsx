@@ -2,7 +2,9 @@
 //   - Trang Thêm / Sửa hồ sơ (đầy đủ)
 //   - Modal "Thêm học sinh" của lớp (rút gọn: compact = true)
 // Chỉ bắt buộc Họ tên. Trường bỏ trống lưu null.
-import { validateFullName, validatePhoneFormat, validateBirthYear, FULL_NAME_MAX } from '../../utils/validation'
+import {
+  validateFullName, validatePhoneFormat, validateBirthYear, FULL_NAME_MAX, SHORT_TEXT_MAX, GRADE_MAX, NOTE_MAX,
+} from '../../utils/validation'
 import FormField from '../../components/common/FormField'
 import TextInput from '../../components/common/TextInput'
 import TextArea from '../../components/common/TextArea'
@@ -90,11 +92,11 @@ export default function StudentProfileFields({ form, errors, onChange, compact =
         )}
         {!compact && (
           <FormField label="Trường" htmlFor="sp-school">
-            <TextInput id="sp-school" name="school" value={form.school} onChange={onChange} placeholder="vd: THCS Nguyễn Huệ" />
+            <TextInput id="sp-school" name="school" maxLength={SHORT_TEXT_MAX} value={form.school} onChange={onChange} placeholder="vd: THCS Nguyễn Huệ" />
           </FormField>
         )}
         <FormField label="Lớp/khối" htmlFor="sp-grade">
-          <TextInput id="sp-grade" name="grade" value={form.grade} onChange={onChange} placeholder="vd: Lớp 9" />
+          <TextInput id="sp-grade" name="grade" maxLength={GRADE_MAX} value={form.grade} onChange={onChange} placeholder="vd: Lớp 9" />
         </FormField>
         <FormField label="SĐT học sinh" htmlFor="sp-phone" error={errors.phone}>
           <TextInput
@@ -110,7 +112,7 @@ export default function StudentProfileFields({ form, errors, onChange, compact =
           />
         </FormField>
         <FormField label="Tên phụ huynh" htmlFor="sp-parentName">
-          <TextInput id="sp-parentName" name="parentName" value={form.parentName} onChange={onChange} placeholder="vd: Nguyễn Văn Tâm" />
+          <TextInput id="sp-parentName" name="parentName" maxLength={FULL_NAME_MAX} value={form.parentName} onChange={onChange} placeholder="vd: Nguyễn Văn Tâm" />
         </FormField>
         <FormField label="SĐT phụ huynh" htmlFor="sp-parentPhone" error={errors.parentPhone}>
           <TextInput
@@ -129,7 +131,7 @@ export default function StudentProfileFields({ form, errors, onChange, compact =
 
       {!compact && (
         <FormField label="Ghi chú" htmlFor="sp-note">
-          <TextArea id="sp-note" name="note" value={form.note} onChange={onChange} placeholder="vd: Hơi yếu phần hình học" />
+          <TextArea id="sp-note" name="note" maxLength={NOTE_MAX} value={form.note} onChange={onChange} placeholder="vd: Hơi yếu phần hình học" />
         </FormField>
       )}
     </div>
