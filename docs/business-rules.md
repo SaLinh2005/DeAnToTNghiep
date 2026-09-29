@@ -234,7 +234,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-BT-31 | UC9 (9.2) | Câu hỏi / thẻ / đề bài thêm từ AI có nhãn nhỏ "AI" trong form, sửa / xóa như câu tự soạn. Bài có dùng AI: lưu aiGenerated = true và aiSource {fileName, docTitle, sectionTitles, level} (lần dùng AI gần nhất); hiện badge "✨ AI đề xuất" ở danh sách và chi tiết bài tập, dòng "Nguồn AI" ở chi tiết. Nhãn và badge AI chỉ gia sư thấy; học sinh, phụ huynh không thấy. | Tạo / Sửa bài tập, Bài tập, Chi tiết bài tập |
 | BR-BT-32 | UC9 (9.1 Tạo bài tập) | Cạnh tên loại bài trong form hiện cách chấm: Trắc nghiệm "Tự động chấm"; Tự luận, Nộp bằng file "Gia sư chấm"; Flashcard "Không chấm điểm". | Tạo / Sửa bài tập |
 | BR-BT-33 | UC9 (9.2) | Hộp thoại "Tạo bằng AI" có thanh tiến trình 3 bước; trên điện thoại hiện toàn màn hình (nội dung tự cuộn, nút luôn ở dưới), trên máy tính là hộp thoại giữa màn hình. Đang phân tích / đang tạo câu hỏi thì không đóng được hộp thoại. | Hộp thoại Tạo bằng AI |
-| BR-BT-34 | UC9 (9.1), UC10 Làm bài tập | Trắc nghiệm có thể đặt "Thời gian làm bài (phút)" (không bắt buộc, 1-180). Học sinh bấm "Bắt đầu làm bài" thì hệ thống ghi giờ bắt đầu và đếm ngược "Còn lại `<mm:ss>`"; rời trang không dừng giờ. Thời gian còn tới hạn nộp ít hơn thời gian làm bài thì bấm "Bắt đầu làm bài" hiện hộp xác nhận cảnh báo (MSG-BT-93). Hết giờ (hoặc tới hạn nộp trước khi hết giờ) → hệ thống tự nộp các đáp án đã chọn đúng lúc đó (MSG-BT-92). Bài không đặt thời gian làm như cũ. | Tạo / Sửa bài tập, Làm bài tập |
+| BR-BT-34 | UC9 (9.1), UC10 Làm bài tập | Trắc nghiệm có thể đặt "Thời gian làm bài (phút)" (không bắt buộc, 1-180). Học sinh bấm "Bắt đầu làm bài" thì hệ thống ghi giờ bắt đầu và đếm ngược "Còn lại `<mm:ss>`"; rời trang không dừng giờ. Thời gian còn tới hạn nộp ít hơn thời gian làm bài thì hiện cảnh báo ngay trên nút "Bắt đầu làm bài" (MSG-BT-93), không cần xác nhận. Hết giờ (hoặc tới hạn nộp trước khi hết giờ) → hệ thống tự nộp các đáp án đã chọn đúng lúc đó (MSG-BT-92). Bài không đặt thời gian làm như cũ. | Tạo / Sửa bài tập, Làm bài tập |
 | BR-BT-35 | UC9 (9.1 Tạo bài tập) | Gắn bài với buổi học: gia sư tạo bài từ mục "Bài tập gắn buổi" của Chi tiết buổi học, hệ thống chọn sẵn lớp và buổi đó. | Chi tiết buổi học, Tạo bài tập |
 
 ### 1.13. BR-HP – Học phí
@@ -630,7 +630,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BT-90 | Thông tin | Thời gian làm bài: `<số>` phút. Giờ bắt đầu tính khi bấm "Bắt đầu làm bài". | Bài trắc nghiệm có thời gian, học sinh chưa bắt đầu |
 | MSG-BT-91 | Thông tin | Còn lại `<mm:ss>` | Đồng hồ đếm ngược khi làm bài trắc nghiệm có thời gian |
 | MSG-BT-92 | Toast | Đã hết giờ làm bài. Hệ thống đã tự nộp bài. | Hết thời gian làm bài (hoặc tới hạn nộp) |
-| MSG-BT-93 | Xác nhận | Chỉ còn `<số>` phút tới hạn nộp, ít hơn thời gian làm bài (`<số>` phút). Hệ thống sẽ tự nộp bài lúc tới hạn. Bắt đầu làm bài? | Bấm "Bắt đầu làm bài" khi thời gian còn tới hạn nộp ít hơn thời gian làm bài |
+| MSG-BT-93 | Cảnh báo | Chỉ còn `<số>` phút tới hạn nộp, ít hơn thời gian làm bài (`<số>` phút). Hệ thống sẽ tự nộp bài lúc tới hạn. | Bài trắc nghiệm có thời gian, chưa bắt đầu, thời gian còn tới hạn nộp ít hơn thời gian làm bài (hiện trên nút "Bắt đầu làm bài") |
 
 `<hạn nộp>` có dạng `Thứ 4, 30/09/2026 21:00`.
 

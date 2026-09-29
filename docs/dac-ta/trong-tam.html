@@ -602,8 +602,8 @@
   <li>3b. Bài trắc nghiệm có thời gian làm bài:
     <ul class="ma">
       <li>3b1. Hệ thống hiển thị “Thời gian làm bài: &lt;số&gt; phút. Giờ bắt đầu tính khi bấm "Bắt đầu làm bài".” (MSG-BT-90) và nút “Bắt đầu làm bài”; chưa hiện câu hỏi.</li>
-      <li>3b1a. Nếu thời gian còn tới hạn nộp ít hơn thời gian làm bài: khi học sinh bấm “Bắt đầu làm bài”, hệ thống hiển thị hộp xác nhận “Chỉ còn &lt;số&gt; phút tới hạn nộp, ít hơn thời gian làm bài (&lt;số&gt; phút). Hệ thống sẽ tự nộp bài lúc tới hạn. Bắt đầu làm bài?” (MSG-BT-93); học sinh đồng ý thì tiếp tục 3b2, hủy thì chưa bắt đầu.</li>
-      <li>3b2. Học sinh bấm “Bắt đầu làm bài” (hoặc đồng ý ở 3b1a); hệ thống ghi giờ bắt đầu, hiện câu hỏi và đồng hồ “Còn lại &lt;mm:ss&gt;” (MSG-BT-91). Rời trang không dừng giờ; mở lại bài thì đồng hồ tính tiếp.</li>
+      <li>3b1a. Nếu thời gian còn tới hạn nộp ít hơn thời gian làm bài thì hệ thống hiển thị thêm cảnh báo “Chỉ còn &lt;số&gt; phút tới hạn nộp, ít hơn thời gian làm bài (&lt;số&gt; phút). Hệ thống sẽ tự nộp bài lúc tới hạn.” (MSG-BT-93) ngay trên nút “Bắt đầu làm bài”; không cần xác nhận.</li>
+      <li>3b2. Học sinh bấm “Bắt đầu làm bài”; hệ thống ghi giờ bắt đầu, hiện câu hỏi và đồng hồ “Còn lại &lt;mm:ss&gt;” (MSG-BT-91). Rời trang không dừng giờ; mở lại bài thì đồng hồ tính tiếp.</li>
       <li>3b3. Học sinh bấm “Nộp bài” trước khi hết giờ: tiếp tục bước 5.</li>
       <li>3b4. Hết giờ (hoặc tới hạn nộp trước khi hết giờ): hệ thống tự nộp các đáp án đã chọn đúng lúc đó, không hỏi xác nhận, tự chấm như bước 7 và hiển thị “Đã hết giờ làm bài. Hệ thống đã tự nộp bài.” (MSG-BT-92); tiếp tục bước 8.</li>
     </ul>
@@ -631,7 +631,7 @@
   <li>BR-BT-17: Nộp qua hộp xác nhận; quá hạn hoặc lớp đã kết thúc không nộp được.</li>
   <li>BR-BT-18: Trắc nghiệm, Flashcard nộp 1 lần; Tự luận, Nộp file sửa được khi chưa đến hạn và gia sư chưa chấm, ghi đè bài cũ, hiện “Đã sửa lúc ...”.</li>
   <li>BR-BT-13: Trắc nghiệm tự chấm; Trắc nghiệm, Flashcard chuyển thẳng sang Đã chấm.</li>
-  <li>BR-BT-34: Trắc nghiệm có thời gian (1–180 phút): bấm “Bắt đầu làm bài” mới tính giờ, sát hạn nộp thì cảnh báo trước khi bắt đầu, rời trang không dừng giờ, hết giờ hoặc tới hạn nộp thì hệ thống tự nộp.</li>
+  <li>BR-BT-34: Trắc nghiệm có thời gian (1–180 phút): bấm “Bắt đầu làm bài” mới tính giờ, sát hạn nộp thì hiện cảnh báo trước khi bắt đầu (không cần xác nhận), rời trang không dừng giờ, hết giờ hoặc tới hạn nộp thì hệ thống tự nộp.</li>
   <li>BR-BT-19: Nộp xong thấy điểm / số thẻ đã thuộc và nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn.</li>
   <li>BR-BT-21: Học sinh chỉ thấy bài giao cho mình.</li>
 </ul>
@@ -839,7 +839,7 @@
 <h2>Điểm cần xác nhận</h2>
 <p>Chưa có.</p>
 
-<p><b>Đã xác nhận (29/09/2026):</b> Zalo báo lỗi → thông báo ngắn MSG-ZL-24; file đính kèm của đề tối đa 20 MB; không dời buổi về ngày trước hôm nay (MSG-LD-15); gắn buổi bằng cách tạo bài từ Chi tiết buổi học; xác nhận link phụ huynh → Trang chủ; học sinh vào giữa khóa → gia sư đặt mức phí riêng; nhắc học phí gửi phụ huynh, không có SĐT phụ huynh thì gửi học sinh; trắc nghiệm có thời gian làm bài 1–180 phút, hết giờ hoặc tới hạn nộp thì tự nộp, sát hạn nộp thì cảnh báo trước khi bắt đầu (MSG-BT-93).</p>
+<p><b>Đã xác nhận (29/09/2026):</b> Zalo báo lỗi → thông báo ngắn MSG-ZL-24; file đính kèm của đề tối đa 20 MB; không dời buổi về ngày trước hôm nay (MSG-LD-15); gắn buổi bằng cách tạo bài từ Chi tiết buổi học; xác nhận link phụ huynh → Trang chủ; học sinh vào giữa khóa → gia sư đặt mức phí riêng; nhắc học phí gửi phụ huynh, không có SĐT phụ huynh thì gửi học sinh; trắc nghiệm có thời gian làm bài 1–180 phút, hết giờ hoặc tới hạn nộp thì tự nộp, sát hạn nộp thì hiện cảnh báo trước khi bắt đầu, không cần xác nhận (MSG-BT-93).</p>
 
 </body>
 </html>
