@@ -26,5 +26,5 @@ Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không 
 | 9.1 | 3a, 3a1 | File đính kèm của đề tối đa 20 MB mỗi tệp (BR-BT-02). | Nhận tối đa 1 MB, báo MSG-BT-43. | src/utils/files.js |
 | 9.1 | 1a, 2 | Gắn buổi bằng cách tạo bài từ Chi tiết buổi học (BR-BT-35). | Có làm như vậy, nhưng form vẫn có ô chọn Buổi học (buổi từ ngày bắt đầu lớp tới hôm nay + 30 ngày). | src/pages/assignments/AssignmentFormPage.jsx |
 | 9.1 | 4, 7i | Trắc nghiệm có ô Thời gian làm bài 1–180 phút (BR-BT-34, MSG-BT-89). | Chưa có ô này. | src/pages/assignments/AssignmentFormPage.jsx, src/utils/assignments.js |
-| 10.3 | 3b | Bài có thời gian: nút “Bắt đầu làm bài”, đồng hồ đếm ngược, hết giờ tự nộp (MSG-BT-90, 91, 92). | Chưa có; chỉ kiểm tra hạn nộp. | src/pages/assignments/DoAssignmentPage.jsx, src/pages/assignments/WorkForms.jsx, src/utils/assignments.js |
+| 10.3 | 3b | Bài có thời gian: nút “Bắt đầu làm bài”, đồng hồ đếm ngược, hết giờ tự nộp (MSG-BT-90, 91, 92), cảnh báo khi bắt đầu sát hạn nộp (MSG-BT-93). | Chưa có; chỉ kiểm tra hạn nộp. | src/pages/assignments/DoAssignmentPage.jsx, src/pages/assignments/WorkForms.jsx, src/utils/assignments.js |
 | 16 | 10a | Zalo báo lỗi → không lưu lịch sử tin lỗi, báo MSG-ZL-24. | Không có trường hợp lỗi (không kết nối Zalo, mọi tin đều lưu). | src/components/common/ZaloComposer.jsx, src/utils/zalo.js |

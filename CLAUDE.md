@@ -178,7 +178,8 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Bài đã có bài nộp: không xóa được; chỉ sửa được Tiêu đề, Mô tả, Hạn nộp. Chưa ai nộp thì sửa và xóa thoải mái.
 - Nút tải file đính kèm của đề chỉ hiện khi bài có file đính kèm. File đính kèm của đề tối đa 20 MB/tệp (bản demo 1 MB).
 - Gắn buổi: tạo bài từ Chi tiết buổi học (lớp, buổi chọn sẵn).
-- Trắc nghiệm có thể đặt Thời gian làm bài (phút); học sinh bấm "Bắt đầu làm bài" mới tính giờ, hết giờ tự nộp
+- Trắc nghiệm có thể đặt Thời gian làm bài (phút); 1-180 phút; học sinh bấm "Bắt đầu làm bài" mới tính giờ (sát hạn nộp thì cảnh báo),
+  hết giờ hoặc tới hạn nộp thì tự nộp
   (chốt 29/09/2026 – code chưa làm, xem docs/dac-ta/danh-sach-lech.md).
 - Nộp xong học sinh thấy điểm; trắc nghiệm thấy đáp án đúng và đáp án đã chọn.
 - Nhắc nộp qua Zalo (mô phỏng): mở hộp thoại Gửi qua Zalo dùng chung (mẫu Nhắc nộp bài), chọn gửi học sinh / phụ huynh.
