@@ -61,7 +61,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-TK-06 | UC1 Quản lý tài khoản cá nhân | Bỏ trống SĐT → hiện cảnh báo vàng MSG-TK-06. | Đăng ký, Thông tin cá nhân (chế độ sửa) |
 | BR-TK-07 | UC1 Quản lý tài khoản cá nhân | Đăng nhập bằng tên đăng nhập HOẶC SĐT + mật khẩu. Đang mở link liên kết `/lien-ket/<mã>` → đăng nhập (hoặc đăng ký rồi đăng nhập) xong quay lại ĐÚNG link đó (mọi tài khoản). Đang mở 1 trang bên trong khác → quay lại trang đó nếu thuộc đúng khu vực của tài khoản. Còn lại: Admin vào `/admin`, người dùng thường vào `/`. | Đăng nhập (`/dang-nhap`), Đăng ký (`/dang-ky`) |
 | BR-TK-08 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa không đăng nhập được và không khôi phục mật khẩu được (MSG-TK-02). | Đăng nhập, Quên mật khẩu |
-| BR-TK-09 | UC1 Quản lý tài khoản cá nhân | Quên mật khẩu: mã gửi về SĐT tài khoản; không có → SĐT phụ huynh đã liên kết; không có cả hai → không thể khôi phục (MSG-TK-10). | Quên mật khẩu (`/quen-mat-khau`) |
+| BR-TK-09 | UC1 Quản lý tài khoản cá nhân | Quên mật khẩu: mã gửi về SĐT tài khoản; không có → SĐT phụ huynh đã liên kết (nhiều phụ huynh có SĐT thì người dùng chọn 1 số đã che – MSG-TK-35); không có cả hai → không thể khôi phục (MSG-TK-10). Tài khoản Admin không dùng chức năng Quên mật khẩu (không cần SĐT). | Quên mật khẩu (`/quen-mat-khau`) |
 | BR-TK-10 | UC1 Quản lý tài khoản cá nhân | Mã OTP mô phỏng KHÔNG hiện trên giao diện; chỉ hiện SĐT đã che (vd `0935***333`). Mã demo cố định `123456`. "Gửi lại mã" chỉ hiện thông báo. | Quên mật khẩu (bước 2) |
 | BR-TK-11 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Sửa Họ tên, SĐT theo BR-TK-01, 04; kiểm tra trùng bỏ qua chính tài khoản đang sửa. Đổi SĐT không cần OTP. "Hủy" trả lại giá trị cũ. | Thông tin cá nhân: `/tai-khoan` (người dùng thường), `/admin/tai-khoan-ca-nhan` (Admin) |
 | BR-TK-12 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Mật khẩu hiện tại phải đúng; mật khẩu mới theo BR-TK-03 và khác mật khẩu hiện tại. Đổi xong vẫn giữ đăng nhập, xóa trắng form. | Đổi mật khẩu: `/doi-mat-khau` (người dùng thường), `/admin/doi-mat-khau` (Admin) |
@@ -358,6 +358,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-TK-32 | Thông tin | Vui lòng đăng nhập để tiếp tục. / Vui lòng đăng nhập (hoặc đăng ký tài khoản) để mở link liên kết. | Trang Đăng nhập khi bị chuyển tới từ 1 trang bên trong (khác Trang chủ) lúc chưa đăng nhập (câu thứ hai khi đang mở link liên kết) |
 | MSG-TK-33 | Lỗi | Mã xác thực đã hết hạn. Vui lòng bấm "Gửi lại mã". | Quên mật khẩu bước 2: nhập mã sau 15 phút |
 | MSG-TK-34 | Lỗi | Không gửi được mã xác thực. Vui lòng thử lại. | Quên mật khẩu: Dịch vụ SMS báo lỗi khi gửi / gửi lại mã |
+| MSG-TK-35 | Thông tin | Chọn số điện thoại của phụ huynh để nhận mã xác thực: | Quên mật khẩu bước 1: tài khoản không có SĐT, có từ 2 phụ huynh đã liên kết có SĐT |
 
 ### 2.3. MSG-QT – Quản trị
 

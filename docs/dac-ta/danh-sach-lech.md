@@ -41,3 +41,4 @@ Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không 
 | 7.3 | 4a, NFR | Tệp lưu trên máy chủ, mọi định dạng, tối đa 20 MB (MSG-BH-20). | Tệp đọc thành dataUrl lưu trong trình duyệt, tối đa 1 MB, báo MSG-BH-09 (thông báo có chữ "Bản demo"). | src/utils/sessions.js (MAX_DOCUMENT_SIZE), src/pages/sessions/SessionDocuments.jsx |
 | 6.4 | 4d | Ngày học bù không được trước hôm nay (MSG-LD-15). | Chỉ chặn ngày trước ngày bắt đầu lớp; vẫn thêm được buổi bù vào ngày đã qua. | src/utils/sessions.js, src/pages/sessions/SessionTimeModal.jsx |
 | 1.5 | 10c, 7a | Mã hết hạn sau 15 phút (MSG-TK-33); Dịch vụ SMS báo lỗi → MSG-TK-34. | Mã không hết hạn; không có trường hợp gửi lỗi. | src/pages/auth/ForgotPasswordPage.jsx, src/utils/auth.js |
+| 1.5 | 5c | Nhiều phụ huynh đã liên kết có SĐT → người dùng chọn số nhận mã (MSG-TK-35). | Tự gửi tới phụ huynh đầu tiên tìm thấy, không cho chọn. | src/utils/auth.js (findRecoveryPhone), src/pages/auth/ForgotPasswordPage.jsx |

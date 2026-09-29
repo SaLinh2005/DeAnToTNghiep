@@ -101,6 +101,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Đăng nhập: tên đăng nhập HOẶC SĐT + mật khẩu. Tài khoản bị khóa không đăng nhập được.
 - Quên mật khẩu: OTP mô phỏng gửi về SĐT của tài khoản; không có SĐT → gửi SĐT phụ huynh đã liên kết; không có cả hai → báo không thể khôi phục. KHÔNG hiện mã OTP trên giao diện (chỉ hiện SĐT đã che, vd 0935***333); mã demo cố định 123456 = DEMO_OTP trong utils/auth.js, ghi trong README.
   Nghiệp vụ thật: mã hiệu lực 15 phút, nhập sai / gửi lại không giới hạn, SMS lỗi thì báo lỗi (BR-TK-16).
+  Nhiều phụ huynh có SĐT → người dùng chọn số nhận mã. Admin không dùng Quên mật khẩu.
 - Có Đổi mật khẩu, xem/cập nhật thông tin cá nhân, đăng xuất.
 - Admin khóa = khóa toàn bộ tài khoản đó.
 

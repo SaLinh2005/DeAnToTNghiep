@@ -321,14 +321,14 @@
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
 <tr><td class="k">Use case ID</td><td>1.5</td></tr>
 <tr><td class="k">Use case name</td><td>Quên mật khẩu</td></tr>
-<tr><td class="k">Description</td><td>Là một người dùng quên mật khẩu (gia sư, học sinh, phụ huynh hoặc Admin), tôi muốn đặt lại mật khẩu bằng mã xác thực gửi tới số điện thoại để lấy lại quyền đăng nhập vào tài khoản.</td></tr>
-<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh, Admin; Dịch vụ SMS (hệ thống bên ngoài gửi mã xác thực).</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng quên mật khẩu (gia sư, học sinh hoặc phụ huynh), tôi muốn đặt lại mật khẩu bằng mã xác thực gửi tới số điện thoại để lấy lại quyền đăng nhập vào tài khoản.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư, Học sinh, Phụ huynh; Dịch vụ SMS (hệ thống bên ngoài gửi mã xác thực).</td></tr>
 <tr><td class="k">Priority</td><td>Trung bình</td></tr>
 <tr><td class="k">Triggers</td><td>Người dùng bấm “Quên mật khẩu?” trên trang Đăng nhập.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
   <li>Người dùng chưa đăng nhập.</li>
-  <li>Tài khoản tồn tại, không bị khóa, có số điện thoại hoặc đã liên kết với phụ huynh có số điện thoại.</li>
+  <li>Tài khoản người dùng thường tồn tại, không bị khóa, có số điện thoại hoặc đã liên kết với phụ huynh có số điện thoại.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
@@ -364,6 +364,12 @@
       <li>5a2. Hệ thống hiển thị “Mã xác thực đã được gửi tới số &lt;SĐT che&gt; (số của phụ huynh &lt;tên&gt;).” (MSG-TK-08), tiếp tục bước 9.</li>
     </ul>
   </li>
+  <li>5c. Tài khoản không có số điện thoại và có từ 2 phụ huynh đã liên kết có số điện thoại:
+    <ul class="ma">
+      <li>5c1. Hệ thống hiển thị “Chọn số điện thoại của phụ huynh để nhận mã xác thực:” (MSG-TK-35) kèm danh sách tên phụ huynh và SĐT đã che.</li>
+      <li>5c2. Người dùng chọn 1 số; hệ thống gửi mã tới số đó như 5a1, 5a2.</li>
+    </ul>
+  </li>
   <li>9a. Người dùng bấm “Gửi lại mã”:
     <ul class="ma">
       <li>9a1. Hệ thống tạo mã mới, gửi yêu cầu tới Dịch vụ SMS; Dịch vụ SMS gửi mã xác thực qua tin nhắn tới cùng SĐT.</li>
@@ -394,7 +400,7 @@
 <ul>
   <li>BR-TK-03: Mật khẩu mới ≥ 8 ký tự, có cả chữ và số; nhập lại phải khớp.</li>
   <li>BR-TK-08: Tài khoản bị khóa không khôi phục mật khẩu được.</li>
-  <li>BR-TK-09: Mã gửi về SĐT tài khoản; không có thì SĐT phụ huynh đã liên kết; không có cả hai thì không thể khôi phục.</li>
+  <li>BR-TK-09: Mã gửi về SĐT tài khoản; không có thì SĐT phụ huynh đã liên kết (nhiều phụ huynh thì người dùng chọn số); không có cả hai thì không thể khôi phục; Admin không dùng chức năng này.</li>
   <li>BR-TK-10: Mã xác thực không hiển thị trên giao diện; chỉ hiện SĐT đã che.</li>
   <li>BR-TK-13: Đã đăng nhập thì không vào trang Quên mật khẩu.</li>
   <li>BR-TK-16: Mã hiệu lực 15 phút; không giới hạn số lần nhập sai và gửi lại; gửi lại tạo mã mới; Dịch vụ SMS báo lỗi thì hiện MSG-TK-34.</li>
@@ -1796,14 +1802,9 @@
 
 <!-- ======================================================================= ĐIỂM CẦN XÁC NHẬN ======================================================================= -->
 <h2>Điểm cần xác nhận</h2>
-<ol>
-  <li><b>Nhiều phụ huynh có số điện thoại (UC1.5):</b> BR-TK-09 chưa nói gửi mã tới phụ huynh nào. Đề xuất: phụ huynh liên kết sớm nhất.</li>
-  <li><b>Admin quên mật khẩu (UC1.5):</b> tài khoản Admin cần có số điện thoại để dùng được chức năng này (Admin không liên kết phụ huynh). Cần xác nhận.</li>
-  <li><b>Email trong MSG-TK-02:</b> thông báo có địa chỉ admin@sogiasu.vn trong khi tài khoản không có Email. Cần xác nhận giữ địa chỉ liên hệ này.</li>
-  <li><b>Đổi số điện thoại không cần mã xác thực (UC1.4):</b> theo BR-TK-11; số điện thoại lại là kênh khôi phục mật khẩu. Cần xác nhận giữ quy tắc này.</li>
-</ol>
+<p>Chưa có.</p>
 
-<p><b>Đã xác nhận (29/09/2026):</b> tài liệu buổi học mọi định dạng, tối đa 20 MB (MSG-BH-20); tên UC6 “Quản lý lịch dạy”, UC7 “Quản lý buổi học” (số thứ tự phụ lục do người viết báo cáo đánh lại); buổi học bù không được chọn ngày trước hôm nay (MSG-LD-15); mã xác thực hiệu lực 15 phút, không giới hạn số lần nhập sai / gửi lại, Dịch vụ SMS báo lỗi thì hiện MSG-TK-34 (BR-TK-16); sửa lịch cố định giữ nguyên các buổi đã lưu (BR-LH-18).</p>
+<p><b>Đã xác nhận (29/09/2026):</b> tài liệu buổi học mọi định dạng, tối đa 20 MB (MSG-BH-20); tên UC6 “Quản lý lịch dạy”, UC7 “Quản lý buổi học” (số thứ tự phụ lục do người viết báo cáo đánh lại); buổi học bù không được chọn ngày trước hôm nay (MSG-LD-15); mã xác thực hiệu lực 15 phút, không giới hạn số lần nhập sai / gửi lại, Dịch vụ SMS báo lỗi thì hiện MSG-TK-34 (BR-TK-16); sửa lịch cố định giữ nguyên các buổi đã lưu (BR-LH-18); nhiều phụ huynh có SĐT thì người dùng chọn số nhận mã (MSG-TK-35); Admin không dùng Quên mật khẩu; giữ địa chỉ admin@sogiasu.vn trong MSG-TK-02; giữ quy tắc đổi SĐT không cần mã xác thực (BR-TK-11).</p>
 
 </body>
 </html>
