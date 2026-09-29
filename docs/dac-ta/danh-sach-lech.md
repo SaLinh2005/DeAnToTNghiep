@@ -1,0 +1,19 @@
+# Danh sách lệch giữa đặc tả và code
+
+Ghi các chỗ code đang làm khác nghiệp vụ đã chốt (đặc tả viết theo nghiệp vụ). **Không sửa code** theo danh sách này khi chưa được xác nhận.
+Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không máy chủ, không kết nối dịch vụ ngoài).
+
+## Lần 1 – UC trọng tâm (docs/dac-ta/trong-tam.html)
+
+| Mã UC | Bước | Đặc tả ghi | Code đang làm | File code liên quan |
+|---|---|---|---|---|
+| Tất cả | – | Dữ liệu lưu trên máy chủ, mọi thiết bị đăng nhập cùng tài khoản thấy cùng dữ liệu. | Dữ liệu lưu trong trình duyệt (mỗi trình duyệt 1 bản riêng). | src/utils/storage.js, src/context/DataContext.jsx |
+| 2.2 | 1–3 | Người nhận mở link trên bất kỳ thiết bị nào, hệ thống kiểm tra link trên máy chủ. | Link chỉ mở đúng khi dùng cùng trình duyệt với gia sư tạo link (dữ liệu không dùng chung giữa các máy). | src/pages/links/JoinLinkPage.jsx, src/utils/inviteLinks.js, src/utils/storage.js |
+| 4.1, 6.2, 8.1, 9.1, 9.8, 10.3, 11.1-11.2 | Bước lưu | Không nêu thời gian chờ cố định; yêu cầu hiệu năng ≤ 3 giây. | Có thời gian chờ cố định (khoảng 400 ms) trước khi lưu để hiện trạng thái đang xử lý. | src/utils/auth.js (hàm wait) và các trang gọi wait |
+| 6.2, 9.1, 11.1-11.2, 16 | Gửi Zalo | Hệ thống gửi yêu cầu tới Zalo; Zalo gửi thông báo tới SĐT người nhận. | Không kết nối Zalo; chỉ lưu bản ghi vào lịch sử gửi (zaloMessages) và hiện toast. | src/components/common/ZaloComposer.jsx, src/components/common/ZaloSendModal.jsx, src/utils/zalo.js |
+| 9.1 (9.2) | 4a2 | Hệ thống phân tích nội dung tài liệu tải lên và chia thành các phần. | Không đọc nội dung tệp; lấy tài liệu mẫu có sẵn theo môn của lớp (Tiếng Anh, Toán, Hóa học). | src/utils/ai.js, src/data/aiSampleDocs.js, src/pages/assignments/AiSuggestModal.jsx |
+| 9.1 (9.2) | 4a5 | Hệ thống tạo câu hỏi / thẻ / đề bài từ các phần đã chọn. | Lấy câu từ bộ câu hỏi soạn sẵn theo phần × mức độ × loại bài. | src/utils/ai.js, src/data/aiQuestionBank.js |
+| 9.1 (9.2) | 4a2, 4a5 | Không nêu thời gian chờ cố định. | Chờ cố định khi "phân tích" và "đề xuất" để hiện trạng thái đang xử lý. | src/pages/assignments/AiSuggestModal.jsx |
+| 9.1 | 2 | Buổi học: buổi chưa hủy của lớp đã chọn (BR-BT-01). | Chỉ liệt kê buổi từ ngày bắt đầu lớp tới hôm nay + 30 ngày. | src/pages/assignments/AssignmentFormPage.jsx |
+| 10.3 | 3, 3b | File bài làm tối đa 20 MB (BR-BT-16, MSG-BT-42). | Nhận tối đa 1 MB mỗi tệp, báo MSG-BT-43 (tệp lưu dạng dataUrl trong trình duyệt). | src/utils/files.js |
+| 10.3 | NFR | Tải tệp đến 20 MB lên máy chủ. | Tệp được đọc thành dataUrl và lưu cùng dữ liệu trong trình duyệt. | src/utils/files.js, src/utils/storage.js |

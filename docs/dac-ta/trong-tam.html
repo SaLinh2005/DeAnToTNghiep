@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặc tả UC trọng tâm</title>
+<style>
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.15; color: #000; background: #fff; max-width: 900px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 15pt; text-align: center; margin: 0 0 20px; }
+  h2 { font-size: 13pt; margin: 24px 0 8px; }
+  p.caption { font-weight: bold; margin: 18px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 16px; }
+  td { border: 1px solid #000; padding: 4px 8px; vertical-align: top; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.15; }
+  td.k { width: 25%; font-weight: bold; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  ul.ma { list-style-type: none; padding-left: 0; }
+  ul.ma ul.ma { padding-left: 22px; }
+  li { margin: 1px 0; }
+  p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<h1>Đặc tả các Use Case trọng tâm – Hệ thống Sổ Gia Sư</h1>
+
+<!-- =========================================================== 2.2 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 2.2 Chấp nhận lời mời liên kết</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>2.2 (gộp 2.1 Xem lời mời liên kết)</td></tr>
+<tr><td class="k">Use case name</td><td>Chấp nhận lời mời liên kết</td></tr>
+<tr><td class="k">Description</td><td>Là một học sinh hoặc phụ huynh nhận được link từ gia sư, tôi muốn xem lời mời và xác nhận liên kết để vào lớp học, gắn tài khoản vào hồ sơ học sinh của mình hoặc theo dõi việc học của con.</td></tr>
+<tr><td class="k">Actors</td><td>Học sinh, Phụ huynh (người nhận link; mọi tài khoản người dùng thường).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Người nhận bấm vào link liên kết (dạng <code>/lien-ket/&lt;mã&gt;</code>) mà gia sư gửi qua Zalo hoặc sao chép gửi qua kênh khác.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã tạo lớp (có Link lớp) hoặc hồ sơ học sinh (có Link hồ sơ, Link phụ huynh) và gửi link cho người nhận.</li>
+  <li>Người nhận có tài khoản người dùng thường đang hoạt động (chưa có thì đăng ký – extend UC1.1).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Link lớp: tài khoản có hồ sơ học sinh với gia sư đó và đang ở trong lớp; menu "Học tập" tự hiện.</li>
+  <li>Link hồ sơ: hồ sơ học sinh được gắn với tài khoản, link hồ sơ hết hiệu lực; tài khoản xem được mọi lớp đang học của hồ sơ.</li>
+  <li>Link phụ huynh: tài khoản được liên kết làm phụ huynh của học sinh; menu "Con của tôi" tự hiện.</li>
+  <li>Bấm "Hủy" hoặc bị chặn: không có thay đổi nào.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Người nhận bấm vào link liên kết.</li>
+  <li>Hệ thống kiểm tra người nhận đã đăng nhập (include UC1.2 Đăng nhập nếu chưa đăng nhập – xem 2a).</li>
+  <li>Hệ thống kiểm tra link: link tồn tại, còn hiệu lực, lớp của link lớp đang dạy.</li>
+  <li>Hệ thống xác định loại link và kiểm tra điều kiện chặn theo loại link (BR-LK-05, BR-LK-06, BR-LK-07).</li>
+  <li>Hệ thống hiển thị lời mời (2.1 Xem lời mời):
+    <ul>
+      <li>Link lớp: “&lt;tên gia sư&gt; mời bạn tham gia lớp &lt;tên lớp&gt;” (MSG-LK-11) kèm môn học, lịch cố định.</li>
+      <li>Link hồ sơ: “&lt;tên gia sư&gt; mời bạn liên kết tài khoản với hồ sơ học sinh &lt;tên hồ sơ&gt;” (MSG-LK-11) kèm các lớp đang học của hồ sơ.</li>
+      <li>Link phụ huynh: “Liên kết để theo dõi việc học của &lt;tên học sinh&gt; (gia sư &lt;tên gia sư&gt;)” (MSG-LK-11) và “Sau khi liên kết, bạn xem được lịch học, bài tập, học phí của học sinh này.” (MSG-LK-12).</li>
+    </ul>
+    Kèm dòng “Bạn đang đăng nhập bằng tài khoản @&lt;tên đăng nhập&gt;. Không phải bạn?” (MSG-LK-13), nút “Xác nhận tham gia” (link lớp) hoặc “Xác nhận” (link hồ sơ, link phụ huynh) và nút “Hủy”.
+  </li>
+  <li>Người nhận bấm “Xác nhận tham gia” / “Xác nhận”.</li>
+  <li>Hệ thống thực hiện liên kết theo loại link:
+    <ul>
+      <li>Link lớp: dùng lại hồ sơ học sinh của tài khoản với gia sư này nếu có, chưa có thì tạo hồ sơ mới từ họ tên, SĐT của tài khoản; đang bị gỡ khỏi lớp thì thêm lại, chưa ở trong lớp thì thêm vào lớp.</li>
+      <li>Link hồ sơ: gắn tài khoản vào hồ sơ học sinh; link hồ sơ hết hiệu lực.</li>
+      <li>Link phụ huynh: thêm liên kết phụ huynh – học sinh.</li>
+    </ul>
+  </li>
+  <li>Hệ thống hiển thị thông báo “Đã tham gia lớp &lt;tên lớp&gt;” / “Đã liên kết tài khoản với hồ sơ học sinh &lt;tên hồ sơ&gt;” / “Đã liên kết với học sinh &lt;tên học sinh&gt;” (MSG-LK-14) và chuyển trang: link lớp tới “Lớp tôi học”; link hồ sơ tới “Lớp tôi học” (nếu hồ sơ đang học lớp nào) hoặc Trang chủ; link phụ huynh tới Trang chủ. Menu tự hiện nhóm tương ứng.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Người nhận chưa đăng nhập:
+    <ul class="ma">
+      <li>2a1. Hệ thống ghi nhớ link, chuyển tới trang Đăng nhập và hiển thị “Vui lòng đăng nhập (hoặc đăng ký tài khoản) để mở link liên kết.” (MSG-TK-32).</li>
+      <li>2a2. Người nhận đăng nhập (include UC1.2 Đăng nhập); hệ thống quay lại đúng link, tiếp tục bước 3.</li>
+    </ul>
+  </li>
+  <li>2b. Người nhận chưa có tài khoản (extend UC1.1 Đăng ký tài khoản):
+    <ul class="ma">
+      <li>2b1. Người nhận bấm “Đăng ký” trên trang Đăng nhập; hệ thống vẫn ghi nhớ link.</li>
+      <li>2b2. Người nhận đăng ký thành công, hệ thống hiển thị “Đăng ký thành công! Vui lòng đăng nhập để bắt đầu sử dụng.” (MSG-TK-07).</li>
+      <li>2b3. Người nhận đăng nhập; hệ thống quay lại đúng link, tiếp tục bước 3.</li>
+    </ul>
+  </li>
+  <li>5a. Người nhận bấm “Không phải bạn?”: hệ thống đăng xuất tài khoản hiện tại, chuyển tới trang Đăng nhập và ghi nhớ link; người nhận đăng nhập tài khoản khác rồi quay lại bước 3.</li>
+  <li>5b. Người nhận bấm “Hủy”: hệ thống chuyển về Trang chủ, không thay đổi dữ liệu, use case kết thúc.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2c. Nếu tài khoản đang đăng nhập là tài khoản quản trị thì hệ thống hiển thị thông báo “Tài khoản quản trị viên không dùng được link liên kết.” (MSG-LK-02); không có nút Xác nhận.</li>
+  <li>3a. Nếu link không tồn tại, link hồ sơ đã dùng xong hoặc link lớp của lớp đã kết thúc thì hệ thống hiển thị thông báo “Link không hợp lệ hoặc đã hết hiệu lực.” kèm “Vui lòng liên hệ gia sư để được gửi lại link đúng.” (MSG-LK-01).</li>
+  <li>4a. Link lớp – nếu người mở là gia sư của lớp thì hệ thống hiển thị thông báo “Bạn là gia sư của lớp này nên không thể tham gia bằng link.” (MSG-LK-03).</li>
+  <li>4b. Link lớp – nếu tài khoản đã là học sinh đang học lớp này thì hệ thống hiển thị thông báo “Bạn đã là học sinh của lớp này.” (MSG-LK-04).</li>
+  <li>4c. Link hồ sơ – nếu người mở là gia sư tạo hồ sơ thì hệ thống hiển thị thông báo “Bạn là gia sư tạo hồ sơ này nên không thể liên kết.” (MSG-LK-05).</li>
+  <li>4d. Link hồ sơ – nếu hồ sơ đã gắn với chính tài khoản này thì hệ thống hiển thị thông báo “Tài khoản của bạn đã liên kết với hồ sơ này rồi.” (MSG-LK-06).</li>
+  <li>4e. Link hồ sơ – nếu hồ sơ đã gắn với tài khoản khác thì hệ thống hiển thị thông báo “Hồ sơ này đã được liên kết với tài khoản khác.” (MSG-LK-07).</li>
+  <li>4f. Link hồ sơ – nếu tài khoản đã có hồ sơ khác với cùng gia sư thì hệ thống hiển thị thông báo “Tài khoản của bạn đã liên kết với hồ sơ học sinh khác của gia sư này (&lt;tên hồ sơ&gt;).” (MSG-LK-08).</li>
+  <li>4g. Link phụ huynh – nếu tài khoản chính là học sinh của hồ sơ thì hệ thống hiển thị thông báo “Bạn chính là học sinh của hồ sơ này nên không thể liên kết làm phụ huynh.” (MSG-LK-09).</li>
+  <li>4h. Link phụ huynh – nếu tài khoản đã liên kết với học sinh này thì hệ thống hiển thị thông báo “Bạn đã liên kết với học sinh này rồi.” (MSG-LK-10).</li>
+  <li>Với 2c, 3a, 4a–4h: hệ thống không hiển thị nút Xác nhận, không thay đổi dữ liệu; người nhận có thể quay về Trang chủ.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LK-01: Liên kết chỉ bằng link; không mời bằng tên đăng nhập / SĐT.</li>
+  <li>BR-LK-02, BR-LK-03: 3 loại link (lớp, hồ sơ, phụ huynh); mỗi lớp / hồ sơ 1 link, dùng nhiều lần, không hết hạn, không tạo lại; link hồ sơ hết tác dụng khi hồ sơ đã gắn tài khoản.</li>
+  <li>BR-LK-05: Link lớp – điều kiện chặn, dùng lại / tạo hồ sơ, thêm vào lớp, chuyển tới Lớp tôi học.</li>
+  <li>BR-LK-06: Link hồ sơ – điều kiện chặn, gắn tài khoản vào hồ sơ.</li>
+  <li>BR-LK-07: Link phụ huynh – điều kiện chặn, thêm liên kết phụ huynh – học sinh.</li>
+  <li>BR-LK-08: Link sai / hết hiệu lực / lớp đã kết thúc → MSG-LK-01; Admin → MSG-LK-02.</li>
+  <li>BR-LK-09: Phải đăng nhập; đăng nhập / đăng ký xong quay lại đúng link; phải bấm Xác nhận mới liên kết; “Hủy” không thay đổi gì.</li>
+  <li>BR-LK-10: Link không cấp quyền gì cho tới khi người dùng đăng nhập và bấm Xác nhận.</li>
+  <li>BR-TK-07: Đang mở link liên kết thì đăng nhập (hoặc đăng ký rồi đăng nhập) xong quay lại đúng link.</li>
+  <li>BR-CHUNG-01: Menu tự hiện theo quan hệ suy ra từ dữ liệu.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Bảo mật: link không cấp quyền khi chưa đăng nhập và chưa bấm Xác nhận; mã link ngẫu nhiên 8 ký tự, khó đoán; mở được trên mọi thiết bị có tài khoản đăng nhập.</li>
+  <li>Hiệu năng: kiểm tra link và thực hiện liên kết trong ≤ 3 giây.</li>
+  <li>Khả dụng: lời mời hiển thị rõ tên gia sư, tên lớp / hồ sơ trước khi xác nhận; có “Không phải bạn?” để đổi tài khoản.</li>
+  <li>Giao diện: hiển thị tốt trên điện thoại (≥ 360px) vì link thường được mở từ Zalo trên điện thoại.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== 4.1 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 4.1 Tạo lớp học</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>4.1</td></tr>
+<tr><td class="k">Use case name</td><td>Tạo lớp học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn tạo lớp học với thông tin học phí và lịch học cố định để quản lý học sinh, buổi học, bài tập và học phí của lớp.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư (mọi tài khoản người dùng thường).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Tạo lớp” (luôn hiện trên menu bên trái và Trang chủ).</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập bằng tài khoản người dùng thường (không phải tài khoản quản trị).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Lớp mới được tạo với trạng thái Đang dạy, thuộc gia sư tạo lớp.</li>
+  <li>Hệ thống tự tạo “Link tham gia lớp” cho lớp.</li>
+  <li>Các buổi học theo lịch cố định được hệ thống tự sinh từ ngày bắt đầu lớp.</li>
+  <li>Nếu đây là lớp đầu tiên, menu “Dạy học” tự hiện.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Tạo lớp”.</li>
+  <li>Hệ thống hiển thị form Tạo lớp gồm: Tên lớp (*), Môn học (*, có gợi ý), Ngày bắt đầu (*, mặc định hôm nay), Ngày kết thúc dự kiến, Link học online, Ghi chú, Lịch cố định (*, mỗi dòng Thứ + Giờ bắt đầu + Giờ kết thúc), Hình thức học phí (*, Theo buổi / Theo tháng / Theo khóa, mặc định Theo buổi), Mức phí (*) và quy tắc tính phí khi vắng.</li>
+  <li>Gia sư nhập thông tin lớp và thêm các dòng lịch cố định.</li>
+  <li>Gia sư chọn hình thức học phí, nhập mức phí; với hình thức Theo buổi, chọn cách tính cho Vắng có phép và Vắng không phép (Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng).</li>
+  <li>Gia sư bấm “Tạo lớp”.</li>
+  <li>Hệ thống kiểm tra dữ liệu các ô và các dòng lịch cố định.</li>
+  <li>Hệ thống kiểm tra lịch cố định không trùng giờ với các lớp đang dạy khác của gia sư.</li>
+  <li>Hệ thống lưu lớp với trạng thái Đang dạy và tạo Link tham gia lớp.</li>
+  <li>Hệ thống hiển thị thông báo “Đã tạo lớp &lt;tên lớp&gt;” (MSG-LH-11) và chuyển tới trang Chi tiết lớp.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>4a. Gia sư chọn hình thức Theo tháng hoặc Theo khóa: hệ thống ẩn phần quy tắc tính phí khi vắng; quy tắc này không được lưu.</li>
+  <li>4b. Gia sư chọn “Chỉ tính khi vượt N buổi trong tháng”: hệ thống hiện ô N để nhập.</li>
+  <li>3a. Gia sư để trống các ô không bắt buộc (Ngày kết thúc dự kiến, Link học online, Ghi chú): hệ thống lưu là chưa cập nhật.</li>
+  <li>5a. Gia sư bấm “Hủy”: hệ thống quay lại trang trước, không tạo lớp.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>6a. Nếu Tên lớp bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên lớp.” (MSG-LH-01).</li>
+  <li>6b. Nếu Tên lớp dài hơn 100 ký tự thì hệ thống hiển thị thông báo “Tên lớp tối đa 100 ký tự.” (MSG-LH-02).</li>
+  <li>6c. Nếu Môn học bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập môn học.” (MSG-LH-03).</li>
+  <li>6d. Nếu Mức phí bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mức phí.” (MSG-LH-04).</li>
+  <li>6e. Nếu Ngày bắt đầu bỏ trống thì hệ thống hiển thị thông báo “Vui lòng chọn ngày bắt đầu.” (MSG-LH-05).</li>
+  <li>6f. Nếu Ngày kết thúc dự kiến trước Ngày bắt đầu thì hệ thống hiển thị thông báo “Ngày kết thúc dự kiến phải từ ngày bắt đầu trở đi.” (MSG-LH-06).</li>
+  <li>6g. Nếu Link học online sai định dạng thì hệ thống hiển thị thông báo “Link học online phải bắt đầu bằng http:// hoặc https:// và không có khoảng trắng.” (MSG-LH-30).</li>
+  <li>6h. Nếu lịch cố định không có dòng nào thì hệ thống hiển thị thông báo “Vui lòng thêm ít nhất 1 buổi trong lịch cố định.” (MSG-LH-07).</li>
+  <li>6i. Nếu 1 dòng lịch thiếu giờ, giờ kết thúc không sau giờ bắt đầu hoặc trùng giờ với dòng khác thì hệ thống hiển thị thông báo “Dòng &lt;số&gt;: Vui lòng chọn giờ bắt đầu và giờ kết thúc.” / “Dòng &lt;số&gt;: Giờ kết thúc phải sau giờ bắt đầu.” / “Dòng &lt;số&gt;: Trùng giờ với dòng &lt;số&gt;.” (MSG-LH-08).</li>
+  <li>6j. Nếu N không phải số nguyên từ 1 đến 31 thì hệ thống hiển thị thông báo “Số buổi N phải là số nguyên từ 1 đến 31.” (MSG-LH-10).</li>
+  <li>7a. Nếu lịch cố định trùng giờ với lớp đang dạy khác của gia sư thì hệ thống hiển thị thông báo “Trùng lịch với lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LH-09).</li>
+  <li>Với 6a–7a: hệ thống không lưu lớp, giữ nguyên dữ liệu đã nhập; gia sư sửa và quay lại bước 5.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LH-01: Mọi người dùng thường tạo được lớp; lớp đầu tiên làm hiện menu “Dạy học”; tạo lớp xong tự tạo Link tham gia lớp.</li>
+  <li>BR-LH-03: Không có loại lớp 1-1 / lớp ghép; lớp thêm bao nhiêu học sinh cũng được.</li>
+  <li>BR-LH-04: Các trường bắt buộc / không bắt buộc của form lớp.</li>
+  <li>BR-LH-05: Hình thức học phí Theo buổi / Theo tháng / Theo khóa; mức phí số nguyên ≥ 0.</li>
+  <li>BR-LH-06: Ngày kết thúc dự kiến ≥ Ngày bắt đầu.</li>
+  <li>BR-LH-07: Lịch cố định ≥ 1 dòng, giờ kết thúc sau giờ bắt đầu, các dòng không trùng giờ.</li>
+  <li>BR-LH-08: Lịch cố định các lớp đang dạy của cùng gia sư không được trùng giờ.</li>
+  <li>BR-LH-09: Quy tắc tính phí khi vắng chỉ áp dụng cho hình thức Theo buổi; mặc định Vắng có phép = Không tính, Vắng không phép = Luôn tính.</li>
+  <li>BR-LH-17: Link học online không bắt buộc, phải bắt đầu bằng http:// hoặc https://.</li>
+  <li>BR-LD-01: Buổi học theo lịch cố định được tự sinh từ ngày bắt đầu lớp.</li>
+  <li>BR-CHUNG-12: Giới hạn độ dài các ô chữ (Môn học 50, Link học online 300, Ghi chú 500 ký tự).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Validation: kiểm tra toàn bộ form khi bấm Tạo lớp, lỗi hiển thị ngay dưới từng ô / từng dòng lịch; mức phí hiển thị dạng 150.000đ khi nhập.</li>
+  <li>Hiệu năng: lưu lớp và kiểm tra trùng lịch trong ≤ 3 giây.</li>
+  <li>Bảo mật: lớp chỉ gia sư tạo lớp xem và sửa được.</li>
+  <li>Giao diện: form hiển thị tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== 6.2 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 6.2 Dời buổi học</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>6.2</td></tr>
+<tr><td class="k">Use case name</td><td>Dời buổi học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn dời một buổi học sang ngày giờ khác và báo cho học sinh, phụ huynh để lịch học luôn đúng khi tôi hoặc học sinh bận đột xuất.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Dời buổi” trên trang Chi tiết buổi học (mở từ Lịch dạy, tab Buổi học của lớp hoặc Trang chủ).</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và là gia sư của lớp.</li>
+  <li>Lớp đang dạy; buổi học chưa hủy và chưa điểm danh.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Buổi học mang ngày giờ mới, giữ ngày giờ gốc và lý do; hiển thị nhãn “Đã dời” và dòng “Dời từ &lt;ngày giờ gốc&gt;” ở lịch dạy, chi tiết buổi, lịch học của học sinh / phụ huynh.</li>
+  <li>Số thứ tự buổi (“Buổi &lt;số&gt;”) được tính lại theo thời gian.</li>
+  <li>Nếu gia sư gửi thông báo: học sinh / phụ huynh được chọn nhận tin qua Zalo; tin được lưu vào lịch sử gửi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư mở trang Chi tiết buổi học và bấm “Dời buổi”.</li>
+  <li>Hệ thống hiển thị hộp thoại “Dời buổi học” với thời gian hiện tại của buổi, các ô Ngày học mới (*), Giờ bắt đầu (*), Giờ kết thúc (*) điền sẵn theo buổi hiện tại và ô Lý do dời (không bắt buộc).</li>
+  <li>Gia sư nhập ngày giờ mới, lý do (nếu có) và bấm “Dời buổi”.</li>
+  <li>Hệ thống kiểm tra ngày giờ mới.</li>
+  <li>Hệ thống kiểm tra ngày giờ mới không trùng buổi học chưa hủy khác của gia sư.</li>
+  <li>Hệ thống lưu thời gian mới cho buổi học, hiển thị thông báo “Đã dời buổi học” (MSG-LD-06).</li>
+  <li>Hệ thống mở hộp “Gửi qua Zalo” với lời dẫn “Đã dời buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-LD-08), mẫu Thay đổi lịch học đã điền sẵn buổi vừa dời (extend UC16 Gửi thông báo qua Zalo).</li>
+  <li>Gia sư chọn người nhận và bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo tới SĐT của từng người nhận (theo UC16).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư bấm “Hủy” trong hộp thoại: hệ thống đóng hộp thoại, không đổi gì, use case kết thúc.</li>
+  <li>8a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; buổi học vẫn đã được dời, use case kết thúc.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu buổi đã hủy, đã điểm danh hoặc lớp đã kết thúc thì hệ thống không hiển thị nút “Dời buổi”; buổi đã điểm danh hiện “Buổi học đã điểm danh nên không dời / hủy được nữa.” (MSG-BH-05).</li>
+  <li>4a. Nếu Ngày học mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng chọn ngày học.” (MSG-LD-01).</li>
+  <li>4b. Nếu Ngày học mới trước ngày bắt đầu lớp thì hệ thống hiển thị thông báo “Ngày học không được trước ngày bắt đầu lớp (&lt;dd/mm/yyyy&gt;).” (MSG-LD-02).</li>
+  <li>4c. Nếu thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu thì hệ thống hiển thị thông báo “Vui lòng chọn giờ bắt đầu và giờ kết thúc.” / “Giờ kết thúc phải sau giờ bắt đầu.” (MSG-LD-03).</li>
+  <li>4d. Nếu ngày giờ mới giống thời gian hiện tại của buổi thì hệ thống hiển thị thông báo “Thời gian mới đang trùng với thời gian hiện tại của buổi học.” (MSG-LD-04).</li>
+  <li>5a. Nếu ngày giờ mới trùng buổi học chưa hủy khác của gia sư thì hệ thống hiển thị thông báo “Trùng giờ với buổi học lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;dd/mm/yyyy&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LD-05).</li>
+  <li>Với 4a–5a: hệ thống không lưu; gia sư sửa và quay lại bước 3.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-LD-03: Chỉ dời buổi chưa hủy, chưa điểm danh của lớp đang dạy; ngày, giờ bắt đầu, giờ kết thúc bắt buộc, lý do không bắt buộc; thời gian mới phải khác thời gian hiện tại; hiện “Dời từ &lt;ngày giờ gốc&gt;”.</li>
+  <li>BR-LD-06: Ngày học không trước ngày bắt đầu lớp; giờ kết thúc sau giờ bắt đầu; không trùng giờ buổi chưa hủy khác của gia sư.</li>
+  <li>BR-LD-07: Sau khi dời mở hộp Gửi qua Zalo (mẫu Thay đổi lịch học), có thể “Không gửi”.</li>
+  <li>BR-LD-09: Số buổi đánh theo thứ tự thời gian, buổi hủy không đánh số.</li>
+  <li>BR-DD-04: Buổi đã điểm danh không dời / hủy được nữa.</li>
+  <li>BR-ZL-07: Hộp Gửi qua Zalo dùng chung, điền sẵn mẫu và đối tượng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Hiệu năng: kiểm tra trùng giờ và lưu trong ≤ 3 giây.</li>
+  <li>Tính nhất quán: buổi đã dời hiển thị đúng ở lịch dạy của gia sư và lịch học của học sinh / phụ huynh ngay sau khi lưu.</li>
+  <li>Khả dụng: ô ngày giờ điền sẵn thời gian hiện tại của buổi để gia sư chỉ sửa phần cần đổi.</li>
+  <li>Giao diện: hộp thoại dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== 8.1 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 8.1 Điểm danh học sinh</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>8.1</td></tr>
+<tr><td class="k">Use case name</td><td>Điểm danh học sinh</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn điểm danh từng học sinh sau mỗi buổi học để theo dõi chuyên cần và làm căn cứ tính học phí theo buổi.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Điểm danh” ở Lịch dạy hôm nay (Trang chủ), hoặc mở Chi tiết buổi học từ Lịch dạy / tab Buổi học của lớp.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và là gia sư của lớp.</li>
+  <li>Lớp đang dạy; buổi học chưa hủy và đã tới ngày học.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Mỗi học sinh trong danh sách có đúng 1 trạng thái điểm danh cho buổi: Có mặt / Vắng có phép / Vắng không phép.</li>
+  <li>Buổi học không dời / hủy được nữa.</li>
+  <li>Học phí tạm tính của lớp theo buổi, số liệu chuyên cần (báo cáo, trang chủ) và lịch học của học sinh / phụ huynh được cập nhật theo điểm danh.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư mở trang Chi tiết buổi học.</li>
+  <li>Hệ thống hiển thị khung “Điểm danh” gồm danh sách học sinh của buổi (học sinh đang trong lớp và học sinh đã được điểm danh ở buổi này), mỗi học sinh có 3 lựa chọn Có mặt / Vắng có phép / Vắng không phép, số lượng từng trạng thái, nút “Tất cả có mặt” và nút “Lưu điểm danh”.</li>
+  <li>Gia sư chọn trạng thái cho từng học sinh.</li>
+  <li>Gia sư bấm “Lưu điểm danh”.</li>
+  <li>Hệ thống kiểm tra mọi học sinh đã có trạng thái.</li>
+  <li>Hệ thống lưu điểm danh của buổi và hiển thị thông báo “Đã lưu điểm danh” (MSG-DD-02).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>3a. Gia sư bấm “Tất cả có mặt”: hệ thống chọn Có mặt cho mọi học sinh; gia sư có thể đổi riêng từng em rồi tiếp tục bước 4.</li>
+  <li>1a. Buổi đã điểm danh trước đó (8.2 Cập nhật điểm danh): hệ thống hiển thị trạng thái đã lưu và nút “Cập nhật điểm danh”; gia sư sửa rồi bấm “Cập nhật điểm danh”, hệ thống lưu đè và hiển thị “Đã cập nhật điểm danh” (MSG-DD-02).</li>
+  <li>2a. Học sinh chưa có hoặc chưa liên kết tài khoản vẫn có trong danh sách và được điểm danh bình thường.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2b. Nếu lớp chưa có học sinh thì hệ thống hiển thị “Lớp chưa có học sinh để điểm danh.” (MSG-DD-04).</li>
+  <li>2c. Nếu buổi chưa tới ngày học thì hệ thống hiển thị thông báo “Buổi học chưa diễn ra. Điểm danh, ghi nội dung và nhận xét được từ ngày học trở đi.” (MSG-BH-04); không cho chọn trạng thái.</li>
+  <li>2d. Nếu buổi đã hủy thì hệ thống hiển thị thông báo “Buổi học đã hủy – lý do: &lt;lý do&gt;. Buổi đã hủy không tính học phí.” (MSG-BH-03); không có khung điểm danh.</li>
+  <li>2e. Nếu lớp đã kết thúc thì hệ thống hiển thị thông báo “Lớp đã kết thúc nên buổi học chỉ xem được.” (MSG-BH-02); điểm danh chỉ xem.</li>
+  <li>5a. Nếu còn học sinh chưa chọn trạng thái thì hệ thống hiển thị thông báo “Vui lòng điểm danh đủ tất cả học sinh.” (MSG-DD-01), không lưu; gia sư chọn tiếp và quay lại bước 4.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-DD-01: 3 trạng thái Có mặt / Vắng có phép / Vắng không phép; chỉ gia sư điểm danh, học sinh / phụ huynh chỉ xem.</li>
+  <li>BR-DD-02: Chỉ điểm danh buổi chưa hủy, đã tới ngày học, của lớp đang dạy; phải điểm danh đủ mọi học sinh mới lưu; có nút “Tất cả có mặt”.</li>
+  <li>BR-DD-03: Danh sách gồm học sinh đang trong lớp và học sinh đã được điểm danh ở buổi; hồ sơ chưa liên kết tài khoản vẫn điểm danh được.</li>
+  <li>BR-DD-04: Sửa được điểm danh đã lưu khi lớp còn đang dạy; buổi đã điểm danh không dời / hủy được.</li>
+  <li>BR-HP-02, BR-HP-03: Học phí theo buổi chỉ tính buổi đã điểm danh; buổi tới ngày chưa điểm danh chưa tính tiền và có cảnh báo.</li>
+  <li>BR-BH-07: Học sinh / phụ huynh chỉ thấy điểm danh của chính học sinh đó.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Hiệu năng: lưu điểm danh cả buổi trong ≤ 3 giây.</li>
+  <li>Khả dụng: điểm danh được bằng 1 lần bấm “Tất cả có mặt”; trạng thái mỗi em có màu phân biệt; hiện số lượng từng trạng thái.</li>
+  <li>Bảo mật: chỉ gia sư của lớp điểm danh được; học sinh / phụ huynh chỉ xem của chính mình.</li>
+  <li>Giao diện: 3 nút trạng thái dùng tốt trên điện thoại (≥ 360px) – nhãn tự xuống dòng khi màn hình hẹp.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== 9.1 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 9.1 Tạo bài tập</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>9.1 (gồm 9.2 Đề xuất bài tập bằng AI, 9.6 Giao bài tập)</td></tr>
+<tr><td class="k">Use case name</td><td>Tạo bài tập</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn tạo bài tập theo 4 loại (có thể nhờ hệ thống đề xuất nội dung từ tài liệu bài giảng), lưu nháp hoặc giao cho học sinh để học sinh luyện tập và tôi theo dõi kết quả.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo giao bài – extend UC16).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Tạo bài tập” ở trang Bài tập, tab Bài tập của Chi tiết lớp hoặc mục “Bài tập gắn buổi” của Chi tiết buổi học.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và có ít nhất 1 lớp đang dạy.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Bài tập được lưu với trạng thái Nháp (học sinh chưa thấy) hoặc Đã giao.</li>
+  <li>Đã giao: danh sách học sinh được giao được chốt (Cả lớp = học sinh đang trong lớp lúc giao); học sinh thấy bài trong “Bài tập của tôi”, phụ huynh thấy trong “Bài tập của con”.</li>
+  <li>Bài có dùng đề xuất của hệ thống được đánh dấu “✨ AI đề xuất” và lưu nguồn đề xuất (chỉ gia sư thấy).</li>
+  <li>Nếu gia sư gửi thông báo: người nhận được tin giao bài qua Zalo; tin lưu vào lịch sử gửi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư bấm “Tạo bài tập”.</li>
+  <li>Hệ thống hiển thị form gồm: Lớp (*, chỉ lớp đang dạy), Buổi học (không bắt buộc, buổi chưa hủy của lớp đã chọn), Tiêu đề (*), Loại bài (*: Trắc nghiệm “Tự động chấm” / Tự luận “Gia sư chấm” / Flashcard “Không chấm điểm” / Nộp bằng file “Gia sư chấm”), Mô tả, Hạn nộp (*), File đính kèm, phần Nội dung theo loại bài và phần Giao cho (Cả lớp / Chọn học sinh). Mở từ lớp / buổi học thì lớp, buổi được chọn sẵn.</li>
+  <li>Gia sư chọn lớp, nhập tiêu đề, chọn loại bài, hạn nộp và các thông tin không bắt buộc.</li>
+  <li>Gia sư nhập nội dung theo loại bài:
+    <ul>
+      <li>Trắc nghiệm: thêm các câu hỏi, mỗi câu 2–4 đáp án và chọn đúng 1 đáp án đúng (nút “Thêm đáp án” ẩn khi đủ 4).</li>
+      <li>Tự luận: nhập đề bài.</li>
+      <li>Flashcard: thêm các thẻ, mỗi thẻ có mặt trước và mặt sau.</li>
+      <li>Nộp bằng file: nhập hướng dẫn nộp bài.</li>
+    </ul>
+  </li>
+  <li>Gia sư chọn Giao cho: Cả lớp, hoặc Chọn học sinh và đánh dấu các học sinh đang trong lớp.</li>
+  <li>Gia sư bấm “Giao bài”.</li>
+  <li>Hệ thống kiểm tra dữ liệu form, hạn nộp sau thời điểm hiện tại và danh sách học sinh được giao.</li>
+  <li>Hệ thống lưu bài tập với trạng thái Đã giao, chốt danh sách học sinh được giao và hiển thị thông báo “Đã giao bài tập” (MSG-BT-24).</li>
+  <li>Hệ thống chuyển tới Chi tiết bài tập và mở hộp “Gửi qua Zalo” với lời dẫn “Đã giao bài tập. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-BT-29), mẫu Giao bài tập (extend UC16).</li>
+  <li>Gia sư chọn người nhận và bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo tới SĐT của từng người nhận (theo UC16).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>4a. Đề xuất nội dung bằng AI (9.2) – gia sư bấm “✨ Tạo bằng AI” (chỉ hiện khi đã chọn lớp):
+    <ul class="ma">
+      <li>4a1. Hệ thống mở hộp thoại 3 bước với loại bài lấy theo form. Bước 1: gia sư tải lên 1 tài liệu bài giảng (PDF, DOCX, TXT, tối đa 20 MB) và bấm “Phân tích tài liệu”.</li>
+      <li>4a2. Hệ thống phân tích nội dung tài liệu (hiển thị “Đang phân tích tài liệu...” – MSG-BT-70) và chia tài liệu thành các phần nội dung. Tài liệu chỉ dùng để phân tích, không được lưu lại.</li>
+      <li>4a3. Bước 2: hệ thống hiển thị các phần nội dung; gia sư bấm tên phần để xem trước và đánh dấu ít nhất 1 phần, bấm “Tiếp tục”.</li>
+      <li>4a4. Bước 3: gia sư chọn Mức độ (Dễ / Trung bình / Khó) và Số câu / Số thẻ (1–20, mặc định 5; chỉ Trắc nghiệm, Flashcard). Hệ thống hiển thị khung “Tham khảo kết quả học tập” của học sinh được giao (1 em) hoặc cả lớp: điểm trung bình 3 bài được chấm gần nhất và gợi ý mức độ (TB &lt; 5 → Dễ; 5 đến &lt; 8 → Trung bình; ≥ 8 → Khó); gia sư có thể bấm “Dùng gợi ý”.</li>
+      <li>4a5. Gia sư bấm “Đề xuất”; hệ thống tạo câu hỏi / thẻ / đề bài từ các phần đã chọn theo mức độ và loại bài, chia đều số câu giữa các phần (hiển thị “AI đang tạo câu hỏi từ tài liệu...” – MSG-BT-78).</li>
+      <li>4a6. Hệ thống hiển thị kết quả: Trắc nghiệm, Flashcard – danh sách đề xuất (mặc định chọn hết, mỗi câu hiện đáp án đúng, tên phần và mức độ); Tự luận, Nộp file – đề bài / hướng dẫn đề xuất.</li>
+      <li>4a7. Gia sư bỏ chọn câu không dùng và bấm “Thêm vào bài”: hệ thống thêm các câu / thẻ đã chọn vào cuối danh sách trong form (hoặc điền đề bài / hướng dẫn), gắn nhãn “AI”, điền sẵn tiêu đề “Luyện tập: &lt;tên các phần&gt; - &lt;mức độ&gt;” nếu tiêu đề đang trống, hiển thị “Đã thêm &lt;n&gt; câu hỏi do AI đề xuất.” / “Đã thêm &lt;n&gt; thẻ do AI đề xuất.” / “Đã điền đề bài do AI đề xuất.” / “Đã điền hướng dẫn do AI đề xuất.” (MSG-BT-83). Gia sư chỉnh sửa như câu tự soạn, tiếp tục bước 5. Hệ thống không tự lưu và không tự giao bài.</li>
+      <li>4a8. Gia sư bấm “Tạo lại”: hệ thống đề xuất bộ khác, tránh trùng các câu vừa đưa nếu còn câu khác. Gia sư bấm “Quay lại”: về bước 3 của hộp thoại.</li>
+      <li>4a9. Gia sư bấm “Bỏ qua”: hệ thống đóng hộp thoại, không thêm gì (đã có kết quả thì hỏi “Bỏ đề xuất này?” – MSG-BT-82).</li>
+      <li>4a10. Lần bấm “✨ Tạo bằng AI” tiếp theo trong cùng lần mở form: hệ thống giữ tài liệu đã phân tích, vào thẳng bước 2 (có nút “Đổi tài liệu”).</li>
+    </ul>
+  </li>
+  <li>4b. Tự luận / Nộp file – thêm đề xuất khi ô Đề bài / Hướng dẫn đang có chữ: hệ thống hỏi “Thay nội dung hiện tại bằng đề xuất của AI?” (MSG-BT-81); gia sư đồng ý thì thay, không thì giữ nguyên.</li>
+  <li>5a. Gia sư chọn “Cả lớp”: hệ thống hiển thị “Giao cho &lt;số&gt; học sinh đang trong lớp lúc giao bài. Học sinh vào lớp sau sẽ không có bài này.” (MSG-BT-23).</li>
+  <li>6a. Gia sư bấm “Lưu nháp”: hệ thống kiểm tra như bước 7 (không bắt buộc danh sách học sinh đã chốt), lưu bài với trạng thái Nháp, hiển thị “Đã lưu nháp” (MSG-BT-24) và chuyển tới Chi tiết bài tập với thông báo “Bài tập đang là bản nháp, học sinh chưa thấy. Bấm "Sửa" rồi "Giao bài" để giao cho học sinh.” (MSG-BT-25). Use case kết thúc (không gửi Zalo).</li>
+  <li>6b. Gia sư bấm “Hủy”: hệ thống quay lại trang trước, không lưu.</li>
+  <li>10a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; bài vẫn đã được giao.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1a. Nếu gia sư không có lớp đang dạy nào thì hệ thống hiển thị “Bạn chưa có lớp đang dạy nào” kèm “Lớp đã kết thúc không tạo được bài tập mới. Hãy tạo lớp hoặc mở lại lớp trước.” (MSG-BT-05).</li>
+  <li>7a. Nếu chưa chọn lớp thì hệ thống hiển thị thông báo “Vui lòng chọn lớp.” (MSG-BT-06).</li>
+  <li>7b. Nếu Tiêu đề bỏ trống / dài hơn 150 ký tự thì hệ thống hiển thị thông báo “Vui lòng nhập tiêu đề.” (MSG-BT-07) / “Tiêu đề tối đa 150 ký tự.” (MSG-BT-08).</li>
+  <li>7c. Nếu Hạn nộp bỏ trống / không sau thời điểm hiện tại thì hệ thống hiển thị thông báo “Vui lòng chọn hạn nộp.” (MSG-BT-09) / “Hạn nộp phải sau thời điểm hiện tại.” (MSG-BT-10).</li>
+  <li>7d. Trắc nghiệm: nếu không có câu hỏi / câu thiếu nội dung / có đáp án trống / chưa chọn đáp án đúng thì hệ thống hiển thị “Vui lòng thêm ít nhất 1 câu hỏi.” (MSG-BT-11) / “Vui lòng nhập nội dung câu hỏi.” (MSG-BT-12) / “Vui lòng nhập đủ nội dung các đáp án.” (MSG-BT-13) / “Vui lòng chọn 1 đáp án đúng.” (MSG-BT-14).</li>
+  <li>7e. Tự luận: nếu Đề bài bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập đề bài.” (MSG-BT-15).</li>
+  <li>7f. Flashcard: nếu không có thẻ / thẻ thiếu mặt thì hệ thống hiển thị “Vui lòng thêm ít nhất 1 thẻ.” (MSG-BT-16) / “Vui lòng nhập đủ mặt trước và mặt sau.” (MSG-BT-17).</li>
+  <li>7g. Nộp bằng file: nếu Hướng dẫn nộp bài bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập hướng dẫn nộp bài.” (MSG-BT-18).</li>
+  <li>7h. Nếu chọn “Chọn học sinh” mà chưa chọn ai thì hệ thống hiển thị thông báo “Vui lòng chọn ít nhất 1 học sinh.” (MSG-BT-19); nếu giao cả lớp khi lớp chưa có học sinh thì hiển thị “Lớp chưa có học sinh nào để giao bài.” (MSG-BT-20).</li>
+  <li>Với 7a–7h: hệ thống hiển thị thêm “Vui lòng kiểm tra lại các ô được báo lỗi.” (MSG-BT-21), không lưu; gia sư sửa và quay lại bước 6.</li>
+  <li>4a1a. Nếu tài liệu sai định dạng / quá 20 MB / chưa chọn tài liệu thì hệ thống hiển thị “Chỉ nhận tài liệu PDF, DOCX, TXT.” (MSG-BT-67) / “Tài liệu vượt quá 20 MB.” (MSG-BT-68) / “Vui lòng chọn tài liệu.” (MSG-BT-69).</li>
+  <li>4a2a. Nếu hệ thống chưa hỗ trợ phân tích tài liệu cho môn học của lớp thì hiển thị thông báo “Chưa hỗ trợ phân tích tài liệu cho môn này.” (MSG-BT-71).</li>
+  <li>4a3a. Nếu chưa chọn phần nào thì hệ thống hiển thị thông báo “Vui lòng chọn ít nhất 1 phần.” (MSG-BT-73).</li>
+  <li>4a4a. Nếu chưa chọn mức độ / số câu sai thì hệ thống hiển thị “Vui lòng chọn mức độ.” (MSG-BT-74) / “Số câu phải từ 1 đến 20.” / “Số thẻ phải từ 1 đến 20.” (MSG-BT-75). Chưa có bài nào được chấm điểm thì khung tham khảo hiển thị “Chưa đủ dữ liệu (chưa có bài nào được chấm điểm).” (MSG-BT-77).</li>
+  <li>4a5a. Nếu số câu phù hợp ở đúng mức độ ít hơn yêu cầu thì hệ thống lấy thêm ở mức gần nhất của cùng phần và hiển thị “Chỉ tìm được &lt;X&gt; câu phù hợp. Đã lấy thêm &lt;Y&gt; câu ở mức độ gần nhất.” (MSG-BT-79); không có câu nào thì hiển thị “Không tìm được câu phù hợp.” / “Không tìm được thẻ phù hợp.” (MSG-BT-88).</li>
+  <li>4a7a. Nếu bỏ chọn hết rồi bấm “Thêm vào bài” thì hệ thống hiển thị “Vui lòng chọn ít nhất 1 câu.” / “Vui lòng chọn ít nhất 1 thẻ.” (MSG-BT-80).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-BT-01: 4 loại bài; bài thuộc 1 lớp, gắn buổi không bắt buộc; chỉ lớp đang dạy.</li>
+  <li>BR-BT-02: Trường bắt buộc / không bắt buộc; hạn nộp sau thời điểm hiện tại.</li>
+  <li>BR-BT-03: Nội dung bắt buộc theo từng loại bài.</li>
+  <li>BR-BT-04: Giao cả lớp (học sinh trong lớp lúc giao) hoặc chọn học sinh (≥ 1).</li>
+  <li>BR-BT-05: Trạng thái Nháp / Đã giao; học sinh chỉ thấy bài đã giao cho mình.</li>
+  <li>BR-BT-06: Giao bài xong mở hộp Gửi qua Zalo (mẫu Giao bài tập), có thể “Không gửi”.</li>
+  <li>BR-BT-23 đến BR-BT-31: Đề xuất bằng AI nằm trong form; 3 bước tài liệu – phần – yêu cầu; tham khảo kết quả học tập; đề xuất theo phần và mức độ; thêm vào cuối danh sách; nhãn “AI”, badge “✨ AI đề xuất” chỉ gia sư thấy; không tự lưu / giao.</li>
+  <li>BR-BT-32: Nhãn cách chấm cạnh loại bài.</li>
+  <li>BR-ZL-07: Hộp Gửi qua Zalo dùng chung, điền sẵn mẫu và đối tượng.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Validation: lỗi hiển thị ngay dưới ô / dưới từng câu hỏi, thẻ; không mất dữ liệu đã nhập khi báo lỗi.</li>
+  <li>Hiệu năng: lưu / giao bài trong ≤ 3 giây; phân tích tài liệu và đề xuất có trạng thái đang xử lý, không khóa cả trang.</li>
+  <li>Bảo mật: tài liệu tải lên để đề xuất không được lưu; nhãn và nguồn AI không hiển thị cho học sinh, phụ huynh.</li>
+  <li>Giao diện: form và hộp thoại đề xuất dùng tốt trên điện thoại (≥ 360px, hộp thoại toàn màn hình) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== 9.8 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 9.8 Chấm và nhận xét bài làm</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>9.8</td></tr>
+<tr><td class="k">Use case name</td><td>Chấm và nhận xét bài làm</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem bài làm học sinh đã nộp, chấm điểm và nhận xét để học sinh, phụ huynh biết kết quả và cách cải thiện.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Chấm bài” (bài chờ chấm) hoặc “Xem / sửa” (bài đã chấm) trong bảng “Theo dõi nộp bài” của Chi tiết bài tập; mở từ trang Bài tập hoặc mục “Bài nộp chờ chấm” ở Trang chủ.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và là gia sư của lớp có bài tập.</li>
+  <li>Học sinh đã nộp bài.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Bài làm có trạng thái Đã chấm, lưu điểm (trừ Flashcard), nhận xét và thời điểm chấm.</li>
+  <li>Học sinh không sửa bài nộp được nữa; học sinh, phụ huynh thấy điểm và nhận xét.</li>
+  <li>Số “Chờ chấm”, điểm trung bình ở danh sách bài tập, trang chủ và báo cáo được cập nhật.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư mở Chi tiết bài tập.</li>
+  <li>Hệ thống hiển thị bảng “Theo dõi nộp bài”: Họ tên, Trạng thái (Chưa nộp / Đã nộp (chờ chấm) / Đã chấm / Quá hạn), Thời gian nộp (kèm “Đã sửa lúc ...” nếu có), Điểm.</li>
+  <li>Gia sư bấm “Chấm bài” ở học sinh có trạng thái Đã nộp (chờ chấm).</li>
+  <li>Hệ thống hiển thị hộp thoại “Chấm bài – &lt;tên học sinh&gt;” với bài làm mới nhất theo loại bài (câu trả lời tự luận kèm file; file bài làm có nút tải xuống), ô Điểm (0-10) và ô Nhận xét.</li>
+  <li>Gia sư nhập điểm (tối đa 1 chữ số thập phân) và nhận xét (không bắt buộc).</li>
+  <li>Gia sư bấm “Lưu”.</li>
+  <li>Hệ thống kiểm tra điểm.</li>
+  <li>Hệ thống lưu kết quả chấm, chuyển trạng thái bài làm sang Đã chấm và hiển thị thông báo “Đã lưu kết quả chấm bài của &lt;tên học sinh&gt;” (MSG-BT-40).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>4a. Bài Trắc nghiệm: hệ thống đã tự chấm khi học sinh nộp (số câu đúng / tổng câu × 10, làm tròn 1 chữ số thập phân), trạng thái đã là Đã chấm. Gia sư bấm “Xem / sửa”; hệ thống hiển thị từng câu với đáp án đã chọn, đáp án đúng, “Đúng &lt;x&gt;/&lt;y&gt; câu” (MSG-BT-62), ô Điểm điền sẵn và gợi ý “Điểm hệ thống tự tính: &lt;điểm&gt;. Bạn có thể sửa.” (MSG-BT-39); gia sư có thể sửa điểm, thêm nhận xét rồi tiếp tục bước 6.</li>
+  <li>4b. Bài Flashcard: hệ thống đã ghi nhận kết quả khi nộp. Hộp thoại hiển thị “Đã thuộc &lt;x&gt;/&lt;y&gt; thẻ (&lt;phần trăm&gt;%)” (MSG-BT-63) và từng thẻ Đã thuộc / Chưa thuộc; không có ô Điểm, gia sư chỉ nhập nhận xét (không bắt buộc) rồi tiếp tục bước 6.</li>
+  <li>3a. Gia sư bấm “Xem / sửa” ở bài đã chấm để sửa điểm / nhận xét: hệ thống điền sẵn kết quả cũ; tiếp tục bước 5.</li>
+  <li>6a. Gia sư bấm “Hủy”: hệ thống đóng hộp thoại, không lưu.</li>
+  <li>2a. Lớp đã kết thúc: gia sư vẫn chấm được bài đã nộp.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>7a. Nếu ô Điểm bỏ trống (Trắc nghiệm, Tự luận, Nộp bằng file) thì hệ thống hiển thị thông báo “Vui lòng nhập điểm.” (MSG-BT-37).</li>
+  <li>7b. Nếu điểm ngoài khoảng 0–10 hoặc quá 1 chữ số thập phân thì hệ thống hiển thị thông báo “Điểm phải từ 0 đến 10, tối đa 1 chữ số thập phân.” (MSG-BT-38).</li>
+  <li>Với 7a, 7b: hệ thống không lưu; gia sư sửa và quay lại bước 6.</li>
+  <li>1a. Nếu bài tập không tồn tại hoặc không thuộc lớp của gia sư thì hệ thống hiển thị “Không tìm thấy bài tập” kèm “Bài tập không tồn tại hoặc không thuộc lớp của bạn.” (MSG-BT-01).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-BT-10: Trạng thái từng học sinh Chưa nộp / Đã nộp (chờ chấm) / Đã chấm / Quá hạn; bảng theo dõi nộp bài.</li>
+  <li>BR-BT-12: Hộp Chấm bài hiện bài làm mới nhất theo loại; điểm 0–10 tối đa 1 chữ số thập phân; Flashcard không có điểm; nhận xét không bắt buộc, tối đa 1000 ký tự; lưu → Đã chấm; lớp đã kết thúc vẫn chấm được.</li>
+  <li>BR-BT-13: Trắc nghiệm tự chấm khi nộp; Trắc nghiệm và Flashcard chuyển thẳng sang Đã chấm, gia sư vẫn sửa điểm / thêm nhận xét được.</li>
+  <li>BR-BT-18: Đã chấm thì học sinh không sửa bài nộp được nữa.</li>
+  <li>BR-BT-21: Gia sư chỉ thấy bài của lớp mình.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Hiệu năng: mở hộp chấm bài và lưu kết quả trong ≤ 3 giây; tệp bài làm tải xuống được ngay trong hộp thoại.</li>
+  <li>Bảo mật: chỉ gia sư của lớp xem bài làm và chấm; học sinh / phụ huynh chỉ thấy kết quả của chính học sinh đó.</li>
+  <li>Khả dụng: bài chờ chấm nổi bật bằng nút “Chấm bài”; nhận ô điểm dạng 8,5 hoặc 8.5.</li>
+  <li>Giao diện: bảng theo dõi nộp bài chuyển dạng thẻ trên điện thoại (≥ 360px).</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== 10.3 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 10.3 Làm và nộp bài</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>10.3</td></tr>
+<tr><td class="k">Use case name</td><td>Làm và nộp bài</td></tr>
+<tr><td class="k">Description</td><td>Là một học sinh, tôi muốn làm bài tập gia sư giao theo từng loại bài và nộp trước hạn (sửa được bài tự luận, nộp file khi chưa đến hạn và gia sư chưa chấm) để luyện tập và nhận kết quả, nhận xét của gia sư.</td></tr>
+<tr><td class="k">Actors</td><td>Học sinh (tài khoản đã liên kết hồ sơ học sinh).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Học sinh mở bài trong “Bài tập của tôi” (tab Cần làm) hoặc bấm “Làm bài” ở Trang chủ.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Học sinh đã đăng nhập; bài tập ở trạng thái Đã giao và được giao cho học sinh.</li>
+  <li>Chưa quá hạn nộp; lớp đang dạy; học sinh chưa nộp bài (hoặc đã nộp bài Tự luận / Nộp file và còn được sửa – xem 1a).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Bài làm được lưu với thời gian nộp; trạng thái Đã nộp (chờ chấm) với Tự luận, Nộp file; Đã chấm với Trắc nghiệm (có điểm tự tính) và Flashcard (có tỷ lệ thẻ đã thuộc).</li>
+  <li>Học sinh xem được bài làm, điểm (nếu có), nhận xét; Trắc nghiệm hiện đáp án đúng và đáp án đã chọn.</li>
+  <li>Gia sư thấy bài trong bảng theo dõi nộp bài và số “Chờ chấm”.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Học sinh mở bài tập.</li>
+  <li>Hệ thống hiển thị khung “Đề bài”: hạn nộp, trạng thái, mô tả, đề bài / hướng dẫn và file đính kèm của đề (nút tải chỉ hiện khi đề có file); khung “Làm bài” theo loại bài.</li>
+  <li>Học sinh làm bài theo loại:
+    <ul>
+      <li>Trắc nghiệm: chọn 1 đáp án cho từng câu; hệ thống hiện số câu đã làm.</li>
+      <li>Tự luận: nhập câu trả lời (bắt buộc) và đính kèm file (không bắt buộc).</li>
+      <li>Flashcard: bấm để lật thẻ, dùng nút Trước / Sau, đánh dấu Đã thuộc / Chưa thuộc từng thẻ; hệ thống hiện thanh tiến độ.</li>
+      <li>Nộp bằng file: tải đề (nếu có) và tải lên file bài làm (bắt buộc; PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB mỗi tệp).</li>
+    </ul>
+  </li>
+  <li>Học sinh bấm “Nộp bài” (Flashcard: “Hoàn thành”).</li>
+  <li>Hệ thống kiểm tra bài làm theo loại và hiển thị hộp xác nhận: Trắc nghiệm – “Bạn còn &lt;số&gt; câu chưa làm. Sau khi nộp sẽ không sửa được.” (MSG-BT-51, câu đầu chỉ có khi còn câu chưa làm); Flashcard – “Bạn đã thuộc &lt;x&gt;/&lt;y&gt; thẻ. Sau khi nộp sẽ không sửa được.” (MSG-BT-52); Tự luận, Nộp file – “Bạn vẫn sửa được trước hạn nộp nếu gia sư chưa chấm.” (MSG-BT-53).</li>
+  <li>Học sinh bấm xác nhận.</li>
+  <li>Hệ thống kiểm tra lại hạn nộp, lưu bài làm; Trắc nghiệm tự chấm (số câu đúng / tổng câu × 10, câu bỏ trống tính sai), Flashcard ghi nhận thẻ đã thuộc.</li>
+  <li>Hệ thống hiển thị thông báo “Đã nộp bài” (MSG-BT-54) và khung “Kết quả”: điểm (Trắc nghiệm) / số thẻ đã thuộc (Flashcard) / “Bài đã nộp, đang chờ gia sư chấm.” (MSG-BT-58, Tự luận, Nộp file) cùng bài làm “Nộp lúc &lt;dd/mm/yyyy HH:mm&gt;” (MSG-BT-60); Trắc nghiệm hiện đáp án đúng và đáp án đã chọn.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Sửa bài đã nộp (chỉ Tự luận, Nộp file; chưa đến hạn và gia sư chưa chấm):
+    <ul class="ma">
+      <li>1a1. Hệ thống hiển thị nút “Sửa bài nộp” ở khung bài làm.</li>
+      <li>1a2. Học sinh bấm “Sửa bài nộp”; hệ thống mở lại bài làm cũ để sửa câu trả lời, thay / xóa / thêm file.</li>
+      <li>1a3. Học sinh bấm “Lưu bài nộp”; hệ thống kiểm tra như bước 5, ghi đè bài cũ, cập nhật thời gian sửa, hiển thị “Đã cập nhật bài nộp” (MSG-BT-56) và dòng “Nộp lúc ... · Đã sửa lúc &lt;dd/mm/yyyy HH:mm&gt;” (MSG-BT-60).</li>
+      <li>1a4. Học sinh bấm “Hủy” khi đang sửa: hệ thống giữ bài cũ.</li>
+    </ul>
+  </li>
+  <li>1b. Bài đã được chấm: hệ thống hiển thị điểm, “Nhận xét của gia sư” (chưa có thì “Chưa có nhận xét.” – MSG-BT-61) và khóa sửa với “Gia sư đã chấm bài nên bạn không sửa bài nộp được nữa.” (MSG-BT-59).</li>
+  <li>1c. Đã hết hạn nộp mà đã nộp (Tự luận, Nộp file chưa chấm): hệ thống chỉ cho xem, hiển thị “Đã hết hạn nộp nên bạn không sửa bài nộp được nữa.” (MSG-BT-59).</li>
+  <li>3a. Trắc nghiệm, Flashcard nộp 1 lần, không sửa được sau khi nộp.</li>
+  <li>6a. Học sinh bấm hủy trong hộp xác nhận: hệ thống giữ nguyên bài đang làm, chưa nộp.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>1d. Nếu bài không tồn tại hoặc chưa được giao cho học sinh thì hệ thống hiển thị “Không tìm thấy bài tập” kèm “Bài tập không tồn tại hoặc chưa được giao cho bạn.” (MSG-BT-46).</li>
+  <li>2a. Nếu đã quá hạn mà chưa nộp thì hệ thống hiển thị thông báo “Đã quá hạn nộp bài. Bạn không làm và nộp bài được nữa.” (MSG-BT-47); không có khung làm bài.</li>
+  <li>2b. Nếu lớp đã kết thúc mà chưa nộp thì hệ thống hiển thị thông báo “Lớp đã kết thúc nên bạn không nộp bài được.” (MSG-BT-48).</li>
+  <li>3b. Nếu tệp tải lên sai định dạng / vượt quá 20 MB / không đọc được thì hệ thống hiển thị “Chỉ nhận tệp PDF, DOCX, XLSX, PPTX, JPG, PNG.” (MSG-BT-41) / “Tệp vượt quá 20 MB.” (MSG-BT-42) / “Không đọc được tệp. Vui lòng thử lại.” (MSG-BT-44); tệp không được thêm.</li>
+  <li>5a. Tự luận: nếu câu trả lời bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập câu trả lời.” (MSG-BT-49).</li>
+  <li>5b. Nộp bằng file: nếu chưa có tệp bài làm thì hệ thống hiển thị thông báo “Vui lòng tải lên file bài làm.” (MSG-BT-50).</li>
+  <li>7a. Nếu đúng lúc bấm nộp thì bài vừa hết hạn thì hệ thống hiển thị thông báo “Đã quá hạn nộp bài. Bạn không nộp được nữa.” (MSG-BT-55), không lưu.</li>
+  <li>1a3a. Nếu lúc lưu bài sửa thì đã hết hạn hoặc gia sư vừa chấm thì hệ thống hiển thị thông báo “Không sửa được: đã hết hạn nộp hoặc gia sư đã chấm bài.” (MSG-BT-57), giữ bài cũ.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-BT-14: Chỉ bài đã giao cho chính mình ở các lớp đang học; tab Cần làm / Đã nộp / Quá hạn.</li>
+  <li>BR-BT-15: Giao diện làm bài riêng cho từng loại; nút tải đề chỉ hiện khi đề có file.</li>
+  <li>BR-BT-16: File bài làm PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB; nộp được nhiều tệp.</li>
+  <li>BR-BT-17: Nộp qua hộp xác nhận; quá hạn hoặc lớp đã kết thúc không nộp được.</li>
+  <li>BR-BT-18: Trắc nghiệm, Flashcard nộp 1 lần; Tự luận, Nộp file sửa được khi chưa đến hạn và gia sư chưa chấm, ghi đè bài cũ, hiện “Đã sửa lúc ...”.</li>
+  <li>BR-BT-13: Trắc nghiệm tự chấm; Trắc nghiệm, Flashcard chuyển thẳng sang Đã chấm.</li>
+  <li>BR-BT-19: Nộp xong thấy điểm / số thẻ đã thuộc và nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn.</li>
+  <li>BR-BT-21: Học sinh chỉ thấy bài giao cho mình.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Toàn vẹn dữ liệu: hạn nộp được kiểm tra lại tại thời điểm lưu (không chỉ lúc mở bài); bài trắc nghiệm, flashcard không nộp được lần 2.</li>
+  <li>Hiệu năng: nộp bài (kể cả tải tệp đến 20 MB) có trạng thái đang xử lý; lưu bài trong ≤ 3 giây sau khi tải tệp xong.</li>
+  <li>Khả dụng: thẻ flashcard lật bằng 1 lần bấm; bài sắp hết hạn được nhắc ở Trang chủ.</li>
+  <li>Giao diện: làm bài tốt trên điện thoại (≥ 360px) – học sinh thường làm bài bằng điện thoại.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== 11.1-11.2 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 11.1-11.2 Xem học phí phát sinh và Ghi nhận học phí</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>11.1-11.2</td></tr>
+<tr><td class="k">Use case name</td><td>Xem học phí phát sinh và Ghi nhận học phí</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem học phí phát sinh theo tháng của từng học sinh, chốt học phí và ghi nhận các khoản học sinh đã đóng (kể cả đóng nhiều lần) để theo dõi công nợ chính xác.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi nhắc học phí – extend UC16).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư mở “Học phí” trên menu Dạy học, tab Học phí của Chi tiết lớp, hoặc mục học phí trong “Việc cần làm” ở Trang chủ.</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và có ít nhất 1 lớp.</li>
+  <li>Học sinh đang / đã ở trong lớp trong tháng xem.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>11.1: Gia sư thấy phải thu, đã thu, còn nợ, trạng thái của từng học sinh theo tháng.</li>
+  <li>Chốt: số tiền tháng được lưu cố định; sửa điểm danh hoặc mức phí sau đó không làm đổi tháng đã chốt.</li>
+  <li>11.2: Khoản thu được lưu; trạng thái tháng chuyển Đóng một phần hoặc Đã đóng đủ; học sinh, phụ huynh thấy khoản đã đóng và số còn nợ.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư mở trang Học phí.</li>
+  <li>Hệ thống hiển thị tháng hiện tại, bộ lọc Lớp, Trạng thái, 4 thẻ số Phải thu / Đã thu / Còn nợ / Số học sinh còn nợ và bảng: Học sinh, Lớp, Số buổi tính tiền (lớp theo buổi), Phải thu, Đã thu, Còn nợ, Trạng thái (Tạm tính / Chưa đóng / Đóng một phần / Đã đóng đủ).</li>
+  <li>Hệ thống tính học phí phát sinh của từng học sinh trong tháng theo hình thức của lớp:
+    <ul>
+      <li>Theo buổi: chỉ tính buổi đã điểm danh; Có mặt luôn tính; Vắng có phép / Vắng không phép theo quy tắc của lớp (Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng – N buổi đầu không tính); buổi hủy không tính; buổi bù tính như buổi thường. Tiền gốc = số buổi tính tiền × đơn giá.</li>
+      <li>Theo tháng: mỗi tháng còn trong lớp tính đủ 1 tháng; vắng không tự trừ.</li>
+      <li>Theo khóa: tính 1 lần vào tháng học sinh vào lớp.</li>
+      <li>Đơn giá là mức phí riêng của học sinh nếu có, không thì mức phí lớp; phải thu = tiền gốc + các khoản điều chỉnh.</li>
+    </ul>
+  </li>
+  <li>Gia sư bấm “Chốt học phí tháng” của một lớp.</li>
+  <li>Hệ thống hiển thị hộp xác nhận “Chốt học phí tháng &lt;mm/yyyy&gt; lớp &lt;tên lớp&gt;? Sau khi chốt, sửa điểm danh hoặc mức phí không làm đổi số tiền của tháng này.” kèm danh sách học sinh – số phải thu (MSG-HP-06).</li>
+  <li>Gia sư bấm “Chốt học phí”; hệ thống lưu cố định số buổi tính tiền, tiền gốc, tổng điều chỉnh, phải thu của từng học sinh chưa chốt và hiển thị “Đã chốt học phí tháng &lt;mm/yyyy&gt; lớp &lt;tên lớp&gt;” (MSG-HP-08); trạng thái chuyển Chưa đóng.</li>
+  <li>Gia sư bấm vào dòng một học sinh; hệ thống hiển thị Chi tiết học phí: mức phí đang áp dụng, tháng đang chọn, bảng điểm danh trong tháng (lớp theo buổi, cột Tính tiền / Không tính), tiền gốc, điều chỉnh (kèm lý do), phải thu, đã thu, còn nợ, lịch sử thanh toán.</li>
+  <li>Gia sư bấm “Ghi nhận thanh toán”.</li>
+  <li>Hệ thống hiển thị hộp thoại với số còn nợ, các ô Số tiền (*, điền sẵn số còn nợ), Ngày đóng (*, mặc định hôm nay), Hình thức (Tiền mặt / Chuyển khoản), Ghi chú.</li>
+  <li>Gia sư nhập số tiền, ngày đóng, hình thức và ghi chú (nếu có), bấm “Lưu”.</li>
+  <li>Hệ thống kiểm tra dữ liệu, lưu khoản thu, hiển thị “Đã ghi nhận thanh toán” (MSG-HP-38) và cập nhật đã thu, còn nợ, trạng thái (Đóng một phần / Đã đóng đủ).</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>2a. Gia sư đổi tháng (nút tháng trước / sau / “Tháng này”), lọc theo lớp hoặc trạng thái: hệ thống tính lại bảng và 4 thẻ số.</li>
+  <li>2b. Lớp theo buổi có buổi đã tới ngày chưa điểm danh: hệ thống chưa tính tiền buổi đó và hiển thị “Có buổi đã tới ngày nhưng chưa điểm danh, chưa được tính tiền.” (MSG-HP-05).</li>
+  <li>5a. Còn buổi chưa điểm danh khi chốt: hộp xác nhận thêm “Còn &lt;n&gt; buổi chưa điểm danh, chưa được tính tiền. Bạn vẫn có thể chốt.” (MSG-HP-07); gia sư vẫn chốt được.</li>
+  <li>7a. Chốt riêng 1 học sinh: ở Chi tiết học phí tháng chưa chốt, gia sư bấm “Chốt học phí tháng này”, xác nhận MSG-HP-20; hệ thống chốt và hiển thị “Đã chốt học phí tháng &lt;mm/yyyy&gt;” (MSG-HP-08).</li>
+  <li>7b. Đặt mức phí riêng: gia sư bấm “Đặt mức phí riêng”, nhập số nguyên ≥ 0 (để trống = dùng mức lớp), bấm Lưu; hệ thống lưu và hiển thị “Đã lưu mức phí riêng” / “Đã bỏ mức phí riêng, dùng mức phí của lớp” (MSG-HP-29). Chỉ ảnh hưởng các tháng chưa chốt.</li>
+  <li>7c. Thêm điều chỉnh (tháng chưa chốt): gia sư bấm “Thêm điều chỉnh”, nhập số tiền khác 0 (số âm là khoản trừ) và lý do; hệ thống lưu và hiển thị “Đã thêm điều chỉnh” (MSG-HP-34). Xóa điều chỉnh: xác nhận “Xóa điều chỉnh &lt;±số tiền&gt; (&lt;lý do&gt;)?” (MSG-HP-26), hệ thống hiển thị “Đã xóa điều chỉnh” (MSG-HP-27).</li>
+  <li>10a. Thanh toán từng phần: số tiền nhỏ hơn số còn nợ → trạng thái “Đóng một phần”; gia sư ghi nhận tiếp các lần sau (lặp lại bước 8–11) cho tới khi “Đã đóng đủ”. Lớp theo khóa đóng nhiều đợt cho cùng tháng vào lớp.</li>
+  <li>11a. Nhập nhầm khoản thu: gia sư bấm “Xóa” ở dòng lịch sử thanh toán, xác nhận “Xóa khoản thu &lt;số tiền&gt; ngày &lt;dd/mm/yyyy&gt;? Thao tác này không hoàn tác được.” (MSG-HP-24); hệ thống xóa và hiển thị “Đã xóa khoản thu” (MSG-HP-25).</li>
+  <li>11b. Mở chốt (tháng đã chốt chưa có khoản thu): gia sư bấm “Mở chốt”, xác nhận MSG-HP-21; hệ thống xóa bản chốt, tháng quay về Tạm tính, hiển thị “Đã mở chốt học phí tháng &lt;mm/yyyy&gt;” (MSG-HP-22).</li>
+  <li>11c. Nhắc học phí (tháng đã chốt còn nợ): gia sư bấm “Nhắc học phí qua Zalo” (1 học sinh) hoặc “Nhắc tất cả học sinh còn nợ” (theo lớp) – extend UC16, mẫu Nhắc học phí, mặc định gửi phụ huynh; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo tới SĐT người nhận.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>2c. Nếu tháng không có học phí nào thì hệ thống hiển thị “Không có học phí nào trong tháng &lt;mm/yyyy&gt;.” (MSG-HP-01).</li>
+  <li>4a. Nếu đang xem tháng sau tháng hiện tại thì hệ thống không có nút chốt và hiển thị “Chưa chốt được học phí của tháng sau tháng hiện tại.” (MSG-HP-04).</li>
+  <li>8a. Nếu tháng chưa chốt thì hệ thống không có nút “Ghi nhận thanh toán” và hiển thị “Tạm tính – chưa chốt. Chỉ ghi nhận thanh toán được sau khi chốt học phí tháng.” (MSG-HP-17).</li>
+  <li>11d. Nếu Số tiền bỏ trống / không phải số nguyên lớn hơn 0 / vượt số còn nợ thì hệ thống hiển thị “Vui lòng nhập số tiền.” (MSG-HP-30) / “Số tiền phải là số nguyên lớn hơn 0.” (MSG-HP-35) / “Số tiền không được vượt số còn nợ (&lt;số tiền&gt;).” (MSG-HP-36).</li>
+  <li>11e. Nếu Ngày đóng bỏ trống / sau hôm nay thì hệ thống hiển thị “Vui lòng chọn ngày đóng.” / “Ngày đóng không được sau hôm nay.” (MSG-HP-37).</li>
+  <li>7b1. Nếu mức phí riêng không phải số nguyên từ 0 trở lên thì hệ thống hiển thị “Mức phí phải là số nguyên từ 0 trở lên.” (MSG-HP-28).</li>
+  <li>7c1. Nếu điều chỉnh bỏ trống số tiền / bằng 0 / làm phải thu âm / thiếu lý do thì hệ thống hiển thị “Vui lòng nhập số tiền.” (MSG-HP-30) / “Số tiền phải là số nguyên khác 0 (số âm là khoản trừ).” (MSG-HP-31) / “Khoản trừ làm phải thu nhỏ hơn 0.” (MSG-HP-32) / “Vui lòng nhập lý do điều chỉnh.” (MSG-HP-33).</li>
+  <li>11b1. Nếu tháng đã có khoản thu thì hệ thống không cho mở chốt và hiển thị “Tháng đã có khoản thu nên không mở chốt được.” (MSG-HP-23).</li>
+  <li>7d. Nếu mở chi tiết học phí không thuộc gia sư thì hệ thống hiển thị “Không tìm thấy học phí” kèm “Học sinh hoặc lớp không tồn tại, hoặc lớp không thuộc về bạn.” (MSG-HP-12).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-HP-01: Kỳ tính phí theo tháng; không có thanh toán online, gia sư tự ghi nhận khoản thu.</li>
+  <li>BR-HP-02, BR-HP-03: Cách tính theo buổi; buổi chưa điểm danh chưa tính và có cảnh báo.</li>
+  <li>BR-HP-04: Theo tháng tính đủ tháng; theo khóa tính 1 lần vào tháng vào lớp, đóng nhiều đợt.</li>
+  <li>BR-HP-05: Phát sinh từ tháng vào lớp; gỡ khỏi lớp / kết thúc lớp không phát sinh từ tháng sau.</li>
+  <li>BR-HP-06: Mức phí riêng thay mức lớp, chỉ ảnh hưởng tháng chưa chốt.</li>
+  <li>BR-HP-07: Điều chỉnh cộng / trừ theo tháng chưa chốt, bắt buộc lý do, phải thu không âm.</li>
+  <li>BR-HP-08, BR-HP-09: Chốt theo lớp hoặc từng học sinh; chốt lưu cố định số tiền; mở chốt khi chưa có khoản thu.</li>
+  <li>BR-HP-10: Ghi nhận thanh toán chỉ cho tháng đã chốt còn nợ; số tiền &gt; 0 và ≤ còn nợ; ngày đóng không sau hôm nay; đóng nhiều lần; xóa khoản thu có xác nhận.</li>
+  <li>BR-HP-11: Trạng thái Tạm tính / Chưa đóng / Đóng một phần / Đã đóng đủ.</li>
+  <li>BR-HP-12, BR-HP-13: Nội dung trang Học phí và Chi tiết học phí.</li>
+  <li>BR-HP-14: Nhắc học phí qua hộp Gửi qua Zalo dùng chung (mẫu Nhắc học phí).</li>
+  <li>BR-HP-16: Tiền dạng 1.200.000đ.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Toàn vẹn dữ liệu: số tiền tháng đã chốt không thay đổi theo điểm danh / mức phí sửa sau đó; mọi số liệu học phí ở trang chủ, báo cáo, trang học sinh / phụ huynh dùng cùng một cách tính.</li>
+  <li>Hiệu năng: tính học phí một tháng của mọi lớp trong ≤ 3 giây.</li>
+  <li>Bảo mật: chỉ gia sư của lớp xem và ghi nhận; học sinh, phụ huynh chỉ xem học phí của chính học sinh đó.</li>
+  <li>Giao diện: bảng học phí chuyển dạng thẻ trên điện thoại (≥ 360px); tiền hiển thị dạng 1.200.000đ.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== 16 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 16 Gửi thông báo qua Zalo</p>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><td class="k">Use case ID</td><td>16</td></tr>
+<tr><td class="k">Use case name</td><td>Gửi thông báo qua Zalo</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn gửi thông báo theo mẫu (thay đổi lịch, giao bài, nhắc nộp bài, nhắc học phí, nhận xét, link liên kết) tới học sinh, phụ huynh qua Zalo để họ nắm thông tin kịp thời mà tôi không phải soạn tin thủ công.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài nhận yêu cầu và gửi thông báo tới người nhận).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>
+<ul>
+  <li>Gia sư mở “Gửi qua Zalo” trên menu Dạy học (tab Gửi thông báo); hoặc</li>
+  <li>Use case khác mở hộp “Gửi qua Zalo” điền sẵn mẫu và đối tượng (extend từ 6.2 Dời buổi học, 6.3 Hủy buổi, 6.4 Thêm buổi học bù, 9.1 Tạo / giao bài tập, nhắc nộp bài, 11 nhắc học phí, gửi nhận xét, khu vực link liên kết).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Pre-conditions</td><td>
+<ul>
+  <li>Gia sư đã đăng nhập và có ít nhất 1 lớp.</li>
+  <li>Có đối tượng phù hợp với mẫu (buổi đã dời / hủy / bù, bài tập đã giao, tháng học phí đã chốt còn nợ, nhận xét, link).</li>
+  <li>Hệ thống đã kết nối với Zalo.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Post-conditions</td><td>
+<ul>
+  <li>Mỗi người nhận được chọn nhận 1 tin nhắn qua Zalo với nội dung riêng theo tên học sinh.</li>
+  <li>Mỗi người nhận được lưu 1 dòng lịch sử gửi (thời gian, lớp, mẫu, người nhận, học sinh / phụ huynh, SĐT, nội dung).</li>
+  <li>Thông báo chỉ gửi một chiều; người nhận không trả lời được trên hệ thống.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Main flow</td><td>
+<ol>
+  <li>Gia sư mở trang Gửi qua Zalo, tab “Gửi thông báo”.</li>
+  <li>Hệ thống hiển thị bước 1 “Chọn mẫu” với 6 mẫu: Thay đổi lịch học / Giao bài tập / Nhắc nộp bài / Nhắc học phí / Gửi nhận xét / Link liên kết (MSG-ZL-01), ô Lớp và dòng “Thông báo chỉ gửi một chiều theo mẫu, người nhận không trả lời được trên hệ thống.” (MSG-ZL-19).</li>
+  <li>Gia sư chọn mẫu, chọn lớp; hệ thống liệt kê đối tượng theo mẫu (buổi đã dời / hủy / học bù; bài đã giao; bài còn hạn còn học sinh chưa nộp; tháng đã chốt còn nợ; nhận xét theo buổi / giai đoạn; loại link).</li>
+  <li>Gia sư chọn đối tượng và bấm “Tiếp tục”.</li>
+  <li>Hệ thống hiển thị bước 2 “Chọn người nhận”: danh sách học sinh theo mẫu, mỗi em có ô “Học sinh” và “Phụ huynh” kèm SĐT đã che (MSG-ZL-04), nút “Chọn tất cả”; tự đánh dấu sẵn người nhận có SĐT (Nhắc học phí, Link cho phụ huynh ưu tiên phụ huynh, các mẫu khác ưu tiên học sinh).</li>
+  <li>Gia sư chọn / bỏ chọn người nhận và bấm “Tiếp tục”.</li>
+  <li>Hệ thống hiển thị bước 3: ô “Ghi chú thêm” (không bắt buộc, tối đa 200 ký tự) và nội dung xem trước đã điền thông tin thật, dạng “[Sổ Gia Sư] &lt;lời chào&gt; &lt;nội dung theo mẫu&gt; Ghi chú: &lt;ghi chú thêm&gt;.” (MSG-ZL-10, nội dung theo mẫu MSG-ZL-11 đến MSG-ZL-16), chọn được người nhận để xem tin gửi cho người đó.</li>
+  <li>Gia sư nhập ghi chú (nếu có) và bấm “Gửi qua Zalo”.</li>
+  <li>Hệ thống gửi yêu cầu tới Zalo cho từng người nhận, kèm SĐT và nội dung riêng.</li>
+  <li>Zalo gửi thông báo tới SĐT của từng người nhận.</li>
+  <li>Hệ thống lưu lịch sử gửi (mỗi người nhận 1 dòng), hiển thị “Đã gửi &lt;X&gt; thông báo qua Zalo” (MSG-ZL-07) và quay về bước 1.</li>
+</ol>
+</td></tr>
+<tr><td class="k">Alternative flows</td><td>
+<ul class="ma">
+  <li>1a. Mở từ use case khác (extend): hệ thống mở hộp “Gửi qua Zalo” đã điền sẵn mẫu, lớp, đối tượng (và học sinh nếu nhắc 1 em), gộp bước 2 và bước 3 trên 1 màn hình; có lời dẫn (vd MSG-LD-08, MSG-BT-29) thì nút đóng là “Không gửi”. Tiếp tục từ bước 6.</li>
+  <li>5a. Mẫu Link liên kết – Link tham gia lớp, hoặc gửi link từ khu vực link của 1 hồ sơ: hệ thống có thêm ô “SĐT khác (không bắt buộc)” với gợi ý “Dùng khi người nhận chưa có trong danh sách, vd học sinh mới.” (MSG-ZL-23); tin gửi SĐT khác của link lớp dùng lời chào “Chào bạn,”.</li>
+  <li>5b. Gia sư bấm “Chọn tất cả” / “Bỏ chọn tất cả”: hệ thống đánh dấu / bỏ mọi ô có SĐT.</li>
+  <li>6a. Gia sư bấm “Quay lại”: hệ thống về bước trước, giữ các lựa chọn.</li>
+  <li>12a. Xem lịch sử gửi – gia sư mở tab “Lịch sử gửi”: hệ thống hiển thị các tin đã gửi (mới nhất trước): Thời gian, Lớp, Mẫu, Người nhận (Học sinh / Phụ huynh), SĐT đã che, Nội dung; lọc theo lớp, mẫu, khoảng ngày; bấm “Xem” để đọc toàn văn.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Exception flows</td><td>
+<ul class="ma">
+  <li>4a. Nếu chưa chọn mẫu / lớp / đối tượng thì hệ thống hiển thị thông báo “Vui lòng chọn mẫu thông báo.” / “Vui lòng chọn lớp.” / “Vui lòng chọn đối tượng.” (MSG-ZL-17).</li>
+  <li>3a. Nếu lớp không có đối tượng phù hợp với mẫu thì hệ thống hiển thị “Lớp này chưa có đối tượng phù hợp với mẫu đã chọn.” (MSG-ZL-18).</li>
+  <li>5c. Nếu không có học sinh phù hợp thì hệ thống hiển thị “Không có học sinh phù hợp để gửi.” (MSG-ZL-06).</li>
+  <li>5d. Nếu học sinh / phụ huynh không có SĐT thì ô tương ứng hiển thị “Không có SĐT” và không đánh dấu được.</li>
+  <li>6b. Nếu chưa chọn người nhận nào thì hệ thống hiển thị thông báo “Vui lòng chọn ít nhất 1 người nhận.” (MSG-ZL-03).</li>
+  <li>6c. Nếu “SĐT khác” sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-ZL-02).</li>
+  <li>11a. Nếu trong danh sách có học sinh không có SĐT học sinh lẫn phụ huynh thì hệ thống hiển thị thêm “Không gửi được cho: &lt;tên, ...&gt; (không có SĐT).” (MSG-ZL-08).</li>
+  <li>12b. Lịch sử gửi: nếu khoảng ngày lọc sai thì hệ thống hiển thị “Đến ngày phải bằng hoặc sau Từ ngày.” (MSG-ZL-21); không có tin thì hiển thị “Chưa có tin nào đã gửi.” (MSG-ZL-20).</li>
+</ul>
+</td></tr>
+<tr><td class="k">Business rules</td><td>
+<ul>
+  <li>BR-ZL-01: Gửi một chiều, không chat.</li>
+  <li>BR-ZL-02: 6 mẫu; nội dung tự điền thông tin thật, lời chào riêng từng người nhận; ghi chú thêm ≤ 200 ký tự.</li>
+  <li>BR-ZL-03: Chọn người nhận Học sinh / Phụ huynh, SĐT đã che, không có SĐT thì không chọn được, chọn tất cả, đánh dấu mặc định; ít nhất 1 người nhận.</li>
+  <li>BR-ZL-04: SĐT học sinh: hồ sơ → tài khoản đã liên kết; SĐT phụ huynh: tài khoản phụ huynh đã liên kết → SĐT phụ huynh trong hồ sơ.</li>
+  <li>BR-ZL-05: “SĐT khác” chỉ khi gửi Link tham gia lớp hoặc link của 1 hồ sơ.</li>
+  <li>BR-ZL-06: Lưu mỗi người nhận 1 dòng lịch sử; báo số tin đã gửi và học sinh không có SĐT.</li>
+  <li>BR-ZL-07: Hộp Gửi qua Zalo dùng chung thay mọi nút gửi ở các chức năng khác.</li>
+  <li>BR-ZL-08: Trang Gửi qua Zalo 3 bước; đối tượng và học sinh nhận theo từng mẫu.</li>
+  <li>BR-ZL-09: Lịch sử gửi và bộ lọc.</li>
+  <li>BR-ZL-10: Chỉ gia sư dùng; chỉ lớp mình dạy và tin mình đã gửi.</li>
+</ul>
+</td></tr>
+<tr><td class="k">Non-functional requirement</td><td>
+<ul>
+  <li>Tích hợp: kết nối Zalo qua kênh chính thức; mỗi người nhận 1 yêu cầu gửi riêng; kết quả gửi được ghi vào lịch sử.</li>
+  <li>Bảo mật: SĐT người nhận luôn hiển thị dạng che (vd 0935***333); chỉ gia sư của lớp gửi được.</li>
+  <li>Hiệu năng: gửi tới một lớp (≤ 30 người nhận) trong ≤ 5 giây; có trạng thái đang gửi, không bấm gửi 2 lần.</li>
+  <li>Giao diện: hộp thoại và trang 3 bước dùng tốt trên điện thoại (≥ 360px, hộp thoại toàn màn hình) và máy tính.</li>
+</ul>
+</td></tr>
+</table>
+
+<!-- =========================================================== ĐIỂM CẦN XÁC NHẬN =========================================================== -->
+<h2>Điểm cần xác nhận</h2>
+<ol>
+  <li><b>Gửi Zalo thất bại (UC16):</b> nghiệp vụ chưa có quy tắc khi Zalo trả lỗi (SĐT chưa dùng Zalo, Zalo không phản hồi). Đề xuất: lịch sử gửi có cột Trạng thái (Đã gửi / Gửi thất bại) và toast “Không gửi được cho: &lt;tên&gt; (Zalo báo lỗi).”; cần thêm MSG tương ứng.</li>
+  <li><b>Dung lượng file đính kèm của đề (UC9.1):</b> BR-BT-02 ghi “mỗi tệp tối đa 1 MB”, trong khi file bài làm của học sinh là 20 MB (BR-BT-16). Cần chốt giới hạn thật cho file đính kèm của đề (đề xuất 20 MB cho đồng nhất).</li>
+  <li><b>Dời buổi về ngày đã qua (UC6.2):</b> BR-LD-06 chỉ chặn ngày trước ngày bắt đầu lớp, nên vẫn dời được sang một ngày đã qua. Cần xác nhận có cho phép không (đề xuất: chỉ cho dời sang hôm nay trở đi).</li>
+  <li><b>Chọn buổi học gắn bài tập (UC9.1):</b> BR-BT-01 chỉ ghi “buổi chưa hủy của lớp đã chọn”, chưa nói phạm vi thời gian (buổi đã qua, buổi tương lai tới khi nào).</li>
+  <li><b>Chuyển trang sau khi xác nhận link phụ huynh (UC2.2):</b> BR-LK-07 chỉ ghi “menu Con của tôi tự hiện”, chưa ghi chuyển tới trang nào (đề xuất: tới “Quá trình học tập” đã chọn sẵn con vừa liên kết).</li>
+  <li><b>Lớp theo khóa, học sinh vào giữa khóa (UC11):</b> BR-HP-04 tính đủ mức phí khóa 1 lần; cần xác nhận có giảm theo số buổi còn lại hay gia sư tự điều chỉnh bằng khoản trừ.</li>
+  <li><b>Nhắc học phí gửi tới ai (UC11, UC16):</b> mặc định phụ huynh (BR-ZL-03), nhưng học sinh là người đi làm (không có phụ huynh) thì hệ thống tự chọn học sinh. Cần xác nhận quy tắc ưu tiên này.</li>
+  <li><b>Thời gian làm bài trắc nghiệm (UC10.3):</b> nghiệp vụ chưa có giới hạn thời gian làm bài (chỉ có hạn nộp). Cần xác nhận không cần tính giờ.</li>
+</ol>
+
+</body>
+</html>
