@@ -378,9 +378,11 @@
   <li>3a. Nếu ô “Tên đăng nhập hoặc số điện thoại” bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên đăng nhập hoặc số điện thoại.” (MSG-TK-26).</li>
   <li>4a. Nếu không tìm thấy tài khoản thì hệ thống hiển thị thông báo “Không tìm thấy tài khoản với tên đăng nhập/SĐT này.” (MSG-TK-27).</li>
   <li>4b. Nếu tài khoản đã bị khóa thì hệ thống hiển thị thông báo “Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn.” (MSG-TK-02).</li>
+  <li>7a. Nếu Dịch vụ SMS báo lỗi khi gửi (hoặc gửi lại) mã thì hệ thống hiển thị thông báo “Không gửi được mã xác thực. Vui lòng thử lại.” (MSG-TK-34) và ở lại bước hiện tại.</li>
   <li>5b. Nếu tài khoản không có số điện thoại và không có phụ huynh đã liên kết nào có số điện thoại thì hệ thống hiển thị thông báo “Không thể khôi phục mật khẩu: tài khoản chưa có số điện thoại và chưa liên kết với phụ huynh nào có số điện thoại.” (MSG-TK-10); không gửi mã.</li>
   <li>10a. Nếu mã xác thực chưa đủ 6 chữ số thì hệ thống hiển thị thông báo “Vui lòng nhập đủ 6 chữ số.” (MSG-TK-28).</li>
-  <li>10b. Nếu mã xác thực không đúng thì hệ thống hiển thị thông báo “Mã xác thực không đúng.” (MSG-TK-09).</li>
+  <li>10b. Nếu mã xác thực không đúng thì hệ thống hiển thị thông báo “Mã xác thực không đúng.” (MSG-TK-09); người dùng nhập lại, không giới hạn số lần.</li>
+  <li>10c. Nếu mã đã quá 15 phút kể từ lúc gửi thì hệ thống hiển thị thông báo “Mã xác thực đã hết hạn. Vui lòng bấm "Gửi lại mã".” (MSG-TK-33).</li>
   <li>13a. Nếu Mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mật khẩu.” (MSG-TK-20).</li>
   <li>13b. Nếu Mật khẩu mới ít hơn 8 ký tự hoặc không có cả chữ và số thì hệ thống hiển thị thông báo “Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.” (MSG-TK-21).</li>
   <li>13c. Nếu Nhập lại mật khẩu mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập lại mật khẩu.” (MSG-TK-22).</li>
@@ -395,11 +397,12 @@
   <li>BR-TK-09: Mã gửi về SĐT tài khoản; không có thì SĐT phụ huynh đã liên kết; không có cả hai thì không thể khôi phục.</li>
   <li>BR-TK-10: Mã xác thực không hiển thị trên giao diện; chỉ hiện SĐT đã che.</li>
   <li>BR-TK-13: Đã đăng nhập thì không vào trang Quên mật khẩu.</li>
+  <li>BR-TK-16: Mã hiệu lực 15 phút; không giới hạn số lần nhập sai và gửi lại; gửi lại tạo mã mới; Dịch vụ SMS báo lỗi thì hiện MSG-TK-34.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
-  <li>Tích hợp: mã xác thực gửi qua Dịch vụ SMS; mỗi lần gửi (kể cả gửi lại) tạo mã mới, mã cũ hết tác dụng.</li>
+  <li>Tích hợp: mã xác thực gửi qua Dịch vụ SMS; mỗi lần gửi (kể cả gửi lại) tạo mã mới, mã cũ hết tác dụng; mã có hiệu lực 15 phút.</li>
   <li>Bảo mật: số điện thoại nhận mã luôn được che bớt; mã không hiển thị trên màn hình; mật khẩu mới được mã hóa khi lưu.</li>
   <li>Validation: ô mã xác thực chỉ nhận chữ số, tối đa 6 ký tự.</li>
   <li>Khả dụng: thanh 3 bước cho biết đang ở bước nào.</li>
@@ -793,7 +796,7 @@
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Thông tin lớp mới được lưu; buổi học theo lịch cố định mới được hệ thống tự suy ra lại.</li>
+  <li>Thông tin lớp mới được lưu; các buổi đã lưu (đã dời, đã hủy, đã điểm danh, có nội dung / tài liệu / nhận xét, học bù) giữ nguyên; các buổi theo lịch chưa có thay đổi được suy ra lại theo lịch mới.</li>
   <li>Mức phí, hình thức học phí mới chỉ ảnh hưởng các tháng chưa chốt học phí.</li>
 </ul>
 </td></tr>
@@ -828,6 +831,7 @@
   <li>BR-LH-02: Chỉ sửa lớp do mình tạo.</li>
   <li>BR-LH-04 đến BR-LH-09, BR-LH-17: Quy tắc các ô, lịch cố định, trùng lịch, tính phí khi vắng, link học online (như UC4.1).</li>
   <li>BR-LH-11: Lớp đã kết thúc không sửa được.</li>
+  <li>BR-LH-18: Sửa lịch cố định giữ nguyên các buổi đã lưu.</li>
   <li>BR-HP-06, BR-HP-08: Thay đổi mức phí chỉ ảnh hưởng tháng chưa chốt.</li>
 </ul>
 </td></tr>
@@ -1535,6 +1539,7 @@
   <li>4a. Nếu Ngày học bỏ trống thì hệ thống hiển thị thông báo “Vui lòng chọn ngày học.” (MSG-LD-01).</li>
   <li>4b. Nếu Ngày học trước ngày bắt đầu lớp thì hệ thống hiển thị thông báo “Ngày học không được trước ngày bắt đầu lớp (&lt;dd/mm/yyyy&gt;).” (MSG-LD-02).</li>
   <li>4c. Nếu thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu thì hệ thống hiển thị thông báo “Vui lòng chọn giờ bắt đầu và giờ kết thúc.” / “Giờ kết thúc phải sau giờ bắt đầu.” (MSG-LD-03).</li>
+  <li>4d. Nếu Ngày học trước hôm nay thì hệ thống hiển thị thông báo “Ngày học không được trước hôm nay.” (MSG-LD-15).</li>
   <li>5a. Nếu trùng giờ buổi học chưa hủy khác của gia sư thì hệ thống hiển thị thông báo “Trùng giờ với buổi học lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;dd/mm/yyyy&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LD-05).</li>
   <li>Với 4a–5a: hệ thống không lưu; gia sư sửa và quay lại bước 3.</li>
   <li>1b. Nếu lớp đã kết thúc thì tab Buổi học của lớp không có nút “Thêm buổi học bù”; ô Lớp ở Lịch dạy chỉ liệt kê lớp đang dạy.</li>
@@ -1544,7 +1549,7 @@
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-LD-05: Thêm buổi bù cho lớp đang dạy; ngày, giờ bắt buộc, ghi chú không bắt buộc; tính học phí theo điểm danh như buổi thường.</li>
-  <li>BR-LD-06: Không trước ngày bắt đầu lớp; giờ kết thúc sau giờ bắt đầu; không trùng giờ buổi khác của gia sư.</li>
+  <li>BR-LD-06: Không trước ngày bắt đầu lớp, không trước hôm nay; giờ kết thúc sau giờ bắt đầu; không trùng giờ buổi khác của gia sư.</li>
   <li>BR-LD-07: Sau khi thêm mở hộp Gửi qua Zalo, có thể “Không gửi”.</li>
   <li>BR-LD-09: Buổi bù được đánh số theo thời gian.</li>
 </ul>
@@ -1701,7 +1706,7 @@
 <ol>
   <li>Gia sư bấm “Tải lên tài liệu”.</li>
   <li>Hệ thống mở hộp chọn tệp của thiết bị.</li>
-  <li>Gia sư chọn 1 tệp.</li>
+  <li>Gia sư chọn 1 tệp (mọi định dạng, tối đa 20 MB).</li>
   <li>Hệ thống kiểm tra dung lượng tệp.</li>
   <li>Hệ thống lưu tệp vào buổi học và hiển thị thông báo “Đã tải lên tài liệu” (MSG-BH-11); tệp xuất hiện trong danh sách tài liệu kèm nút “Tải xuống”, “Xóa”.</li>
 </ol>
@@ -1714,7 +1719,7 @@
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
-  <li>4a. Nếu tệp vượt quá dung lượng cho phép thì hệ thống báo lỗi và không lưu tệp (giới hạn dung lượng và nội dung thông báo: xem Điểm cần xác nhận 1).</li>
+  <li>4a. Nếu tệp vượt quá 20 MB thì hệ thống hiển thị thông báo “Tệp vượt quá 20 MB.” (MSG-BH-20) và không lưu tệp.</li>
   <li>4b. Nếu không đọc được tệp thì hệ thống hiển thị “Không đọc được tệp. Vui lòng thử lại.” (MSG-BH-10).</li>
   <li>1a. Nếu buổi đã hủy hoặc lớp đã kết thúc thì hệ thống không hiển thị nút “Tải lên tài liệu”; buổi chưa có tài liệu hiển thị “Chưa có tài liệu.” (MSG-BH-08).</li>
 </ul>
@@ -1722,7 +1727,7 @@
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-BH-02: Được tải tài liệu lên trước ngày học; lớp đã kết thúc hoặc buổi đã hủy chỉ xem.</li>
-  <li>BR-BH-04: Mỗi lần tải 1 tệp; mọi người xem được buổi đều tải xuống được.</li>
+  <li>BR-BH-04: Mỗi lần tải 1 tệp, mọi định dạng, tối đa 20 MB; mọi người xem được buổi đều tải xuống được.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
@@ -1792,17 +1797,13 @@
 <!-- ======================================================================= ĐIỂM CẦN XÁC NHẬN ======================================================================= -->
 <h2>Điểm cần xác nhận</h2>
 <ol>
-  <li><b>Dung lượng tài liệu buổi học (UC7.3):</b> BR-BH-04 chỉ ghi giới hạn 1 MB của bản chạy thử, chưa có giới hạn thật. Đề xuất 20 MB mỗi tệp (giống file bài tập) và dùng thông báo “Tệp vượt quá 20 MB.”. Cũng cần chốt có giới hạn định dạng tệp không.</li>
-  <li><b>Tên UC6, UC7:</b> CLAUDE.md ghi UC6, UC7 “chưa có tên UC”. Phụ lục tạm dùng tiêu đề nhóm “Quản lý lịch dạy”, “Quản lý buổi học” – cần xác nhận tên chính thức.</li>
-  <li><b>Đánh số UC1:</b> phụ lục dùng 1.1 Đăng ký, 1.2 Đăng xuất, 1.3 Đăng nhập, 1.4 Cập nhật thông tin cá nhân, 1.5 Quên mật khẩu, 1.6 Đổi mật khẩu (khác file UC1.html cũ). Đã sửa tham chiếu trong trong-tam.html theo cách đánh số này. Cần xác nhận bỏ file UC1.html cũ hay giữ.</li>
-  <li><b>Thêm buổi học bù vào ngày đã qua (UC6.4):</b> quy tắc “không trước hôm nay” hiện chỉ áp dụng khi dời buổi. Cần xác nhận buổi bù có được chọn ngày đã qua không (vd ghi nhận buổi đã học bù thực tế).</li>
-  <li><b>Mã xác thực (UC1.5):</b> chưa quy định thời hạn hiệu lực của mã, số lần nhập sai tối đa, số lần “Gửi lại mã”, và cách xử lý khi Dịch vụ SMS báo lỗi. Cần xác nhận.</li>
   <li><b>Nhiều phụ huynh có số điện thoại (UC1.5):</b> BR-TK-09 chưa nói gửi mã tới phụ huynh nào. Đề xuất: phụ huynh liên kết sớm nhất.</li>
   <li><b>Admin quên mật khẩu (UC1.5):</b> tài khoản Admin cần có số điện thoại để dùng được chức năng này (Admin không liên kết phụ huynh). Cần xác nhận.</li>
   <li><b>Email trong MSG-TK-02:</b> thông báo có địa chỉ admin@sogiasu.vn trong khi tài khoản không có Email. Cần xác nhận giữ địa chỉ liên hệ này.</li>
   <li><b>Đổi số điện thoại không cần mã xác thực (UC1.4):</b> theo BR-TK-11; số điện thoại lại là kênh khôi phục mật khẩu. Cần xác nhận giữ quy tắc này.</li>
-  <li><b>Sửa lịch cố định khi đã có buổi trong tương lai được dời / có tài liệu (UC4.3):</b> nghiệp vụ chưa nói các buổi đã lưu (có tài liệu, đã dời) của lịch cũ xử lý thế nào khi đổi lịch cố định. Đề xuất: giữ nguyên các buổi đã lưu.</li>
 </ol>
+
+<p><b>Đã xác nhận (29/09/2026):</b> tài liệu buổi học mọi định dạng, tối đa 20 MB (MSG-BH-20); tên UC6 “Quản lý lịch dạy”, UC7 “Quản lý buổi học” (số thứ tự phụ lục do người viết báo cáo đánh lại); buổi học bù không được chọn ngày trước hôm nay (MSG-LD-15); mã xác thực hiệu lực 15 phút, không giới hạn số lần nhập sai / gửi lại, Dịch vụ SMS báo lỗi thì hiện MSG-TK-34 (BR-TK-16); sửa lịch cố định giữ nguyên các buổi đã lưu (BR-LH-18).</p>
 
 </body>
 </html>

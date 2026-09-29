@@ -68,6 +68,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-TK-13 | UC1 Quản lý tài khoản cá nhân | Chưa đăng nhập → không vào được trang bên trong (chuyển về `/dang-nhap`, hiện MSG-TK-32 và ghi nhớ trang đang mở – BR-TK-07). Đã đăng nhập → không vào lại trang Đăng nhập/Đăng ký/Quên mật khẩu (chuyển vào trong). | Mọi trang |
 | BR-TK-14 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa trong lúc đang đăng nhập → coi như đã đăng xuất (kể cả ở tab trình duyệt khác). | Mọi trang bên trong |
 | BR-TK-15 | UC1 Quản lý tài khoản cá nhân | Đăng xuất nằm trong menu khi bấm avatar trên header. | Header |
+| BR-TK-16 | UC1 Quản lý tài khoản cá nhân | Quên mật khẩu: mã xác thực có hiệu lực 15 phút (hết hạn → MSG-TK-33). Không giới hạn số lần nhập sai và số lần "Gửi lại mã"; mỗi lần gửi lại tạo mã mới, mã cũ hết tác dụng. Dịch vụ SMS báo lỗi → MSG-TK-34, không chuyển sang bước 2. | Quên mật khẩu |
 
 ### 1.3. BR-QT – Quản trị tài khoản
 
@@ -95,6 +96,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-LH-05 | UC4 Quản lý lớp học | Hình thức học phí: Theo buổi / Theo tháng / Theo khóa. Mức phí là số nguyên ≥ 0, hiển thị dạng `150.000đ`. | Tạo / Sửa lớp, Danh sách lớp, Chi tiết lớp |
 | BR-LH-06 | UC4 Quản lý lớp học | Ngày kết thúc dự kiến (nếu nhập) phải ≥ ngày bắt đầu. | Tạo / Sửa lớp |
 | BR-LH-17 | UC4 Quản lý lớp học | Link học online (Google Meet, Zoom...) dành cho học sinh học online: không bắt buộc, chỉ cần dán đường link; nếu nhập phải bắt đầu bằng `http://` hoặc `https://`, không có khoảng trắng. Hiện ở chi tiết lớp dạng link bấm được (mở tab mới). | Tạo / Sửa lớp, Chi tiết lớp |
+| BR-LH-18 | UC4 Quản lý lớp học | Sửa lịch cố định: các buổi đã lưu (đã dời, đã hủy, đã điểm danh, có nội dung / tài liệu / nhận xét, học bù) giữ nguyên; các buổi theo lịch chưa có thay đổi được suy ra lại theo lịch mới. | Sửa lớp |
 | BR-LH-07 | UC4 Quản lý lớp học | Lịch cố định: ít nhất 1 dòng; mỗi dòng gồm Thứ (Thứ 2 … Chủ nhật) + Giờ bắt đầu + Giờ kết thúc; giờ kết thúc phải sau giờ bắt đầu; các dòng trong cùng lớp không trùng giờ. | Tạo / Sửa lớp |
 | BR-LH-08 | UC4 Quản lý lớp học | Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ (cùng thứ và khoảng giờ giao nhau; giờ kết thúc lớp này = giờ bắt đầu lớp kia thì không tính là trùng). Trùng → báo lỗi MSG-LH-09, không lưu. | Tạo / Sửa lớp, Mở lại lớp |
 | BR-LH-09 | UC4 Quản lý lớp học | Quy tắc tính phí khi vắng CHỈ hiện và CHỈ lưu khi hình thức là "Theo buổi". Vắng có phép và Vắng không phép, mỗi loại chọn: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N nguyên 1–31, ô N chỉ hiện khi chọn lựa chọn này). Mặc định: Vắng có phép = Không tính, Vắng không phép = Luôn tính. | Tạo / Sửa lớp, Chi tiết lớp |
@@ -160,7 +162,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-LD-03 | UC6 (6.2 Dời buổi học) | Chỉ dời được buổi chưa hủy, chưa điểm danh, của lớp đang dạy. Nhập ngày mới, giờ bắt đầu, giờ kết thúc (bắt buộc), lý do (không bắt buộc). Thời gian mới phải khác thời gian hiện tại. Buổi đã dời hiện "Dời từ `<ngày giờ gốc>`". | Chi tiết buổi (`/day-hoc/buoi/:id`) |
 | BR-LD-04 | UC6 (6.3 Hủy lịch học) | Chỉ hủy được buổi chưa hủy, chưa điểm danh, của lớp đang dạy; phải qua hộp xác nhận, lý do không bắt buộc. Buổi đã hủy: không điểm danh, không tính học phí, không hoàn tác. | Chi tiết buổi |
 | BR-LD-05 | UC6 (6.4 Thêm buổi học) | Thêm buổi học bù cho lớp đang dạy: chọn lớp (ở Lịch dạy), ngày, giờ bắt đầu, giờ kết thúc (bắt buộc), ghi chú (không bắt buộc). Buổi bù tính học phí theo điểm danh như buổi thường. | Lịch dạy, Chi tiết lớp – tab Buổi học |
-| BR-LD-06 | UC6 (6.2, 6.4) | Ngày học (dời / bù) không được trước ngày bắt đầu lớp; ngày học mới khi dời không được trước hôm nay (MSG-LD-15); giờ kết thúc phải sau giờ bắt đầu; không được trùng giờ với buổi học chưa hủy khác của cùng gia sư trong ngày đó (MSG-LD-05). | Hộp thoại Dời buổi / Thêm buổi học bù |
+| BR-LD-06 | UC6 (6.2, 6.4) | Ngày học (dời / bù) không được trước ngày bắt đầu lớp; ngày học (dời / bù) không được trước hôm nay (MSG-LD-15); giờ kết thúc phải sau giờ bắt đầu; không được trùng giờ với buổi học chưa hủy khác của cùng gia sư trong ngày đó (MSG-LD-05). | Hộp thoại Dời buổi / Thêm buổi học bù |
 | BR-LD-07 | UC16 Gửi thông báo qua Zalo | Sau khi dời / hủy / thêm buổi bù: mở hộp "Gửi qua Zalo" dùng chung (mẫu Thay đổi lịch học – BR-ZL-07) có lời dẫn MSG-LD-08, người nhận là học sinh / phụ huynh của lớp; gia sư có thể "Không gửi". | Hộp thoại sau khi dời / hủy / thêm buổi bù |
 | BR-LD-08 | UC6 (6.1 Xem lịch dạy) | Lịch học của học sinh / phụ huynh chỉ gồm các lớp trong phạm vi của mình, có hiện buổi dời / hủy / học bù (BR-HT). | Lịch học, Lịch học của con |
 | BR-LD-09 | UC6 (6.1 Xem lịch dạy) | Số buổi ("Buổi 1, Buổi 2...") đánh theo thứ tự thời gian từ ngày bắt đầu lớp, tính cả buổi học bù; buổi đã hủy KHÔNG được đánh số (các buổi sau lùi số lại). Số buổi hiện ở lịch dạy, tab Buổi học, chi tiết buổi, quá trình học. | Lịch dạy, Chi tiết lớp, Chi tiết buổi, Xem buổi (HS/PH) |
@@ -172,7 +174,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-BH-01 | UC7 (7.1 Xem chi tiết buổi học) | Chi tiết buổi gồm: thời gian, trạng thái (đã dời / đã hủy / học bù), link học online, điểm danh, nội dung đã dạy, tài liệu, nhận xét theo buổi, bài tập gắn buổi (danh sách bài tập lọc theo buổi – BR-BT-09). Gia sư chỉ xem được buổi của lớp mình; buổi không tồn tại / của gia sư khác → "không tìm thấy". | Chi tiết buổi (`/day-hoc/buoi/:id`) |
 | BR-BH-02 | UC7 (7.1) | Lớp đã kết thúc hoặc buổi đã hủy → chỉ xem. Buổi chưa tới ngày học → chưa được điểm danh, ghi nội dung, nhận xét (vẫn tải tài liệu lên trước được). | Chi tiết buổi |
 | BR-BH-03 | UC7 (7.2 Cập nhật nội dung buổi học) | Ghi / sửa "Nội dung đã dạy" (không bắt buộc, tối đa 2000 ký tự). | Chi tiết buổi |
-| BR-BH-04 | UC7 (7.3 Đăng tài liệu) | Tải lên tài liệu cho buổi, mỗi lần 1 tệp, tối đa 1 MB (bản demo lưu trong trình duyệt). Mọi người xem được buổi đều tải xuống được. | Chi tiết buổi, Xem buổi học (HS/PH) |
+| BR-BH-04 | UC7 (7.3 Đăng tài liệu) | Tải lên tài liệu cho buổi, mỗi lần 1 tệp, mọi định dạng, tối đa 20 MB (MSG-BH-20; bản demo lưu trong trình duyệt nên chỉ nhận 1 MB – MSG-BH-09). Mọi người xem được buổi đều tải xuống được. | Chi tiết buổi, Xem buổi học (HS/PH) |
 | BR-BH-05 | UC7 (7.4 Xóa tài liệu) | Xóa tài liệu phải qua hộp xác nhận. | Chi tiết buổi |
 | BR-BH-06 | UC7 (7.1), UC13 (13.1, 13.3) | Nhận xét theo buổi: mỗi học sinh 1 nhận xét / buổi (tối đa 1000 ký tự); chưa nhập = chưa có nhận xét. Nhận xét đã lưu sửa được (hiện "Đã sửa lúc ..."), KHÔNG xóa được: để trống rồi lưu → MSG-BH-18. Nhận xét đã lưu gửi được qua Zalo (hộp thoại dùng chung, mẫu Gửi nhận xét) hoặc tải về máy (tệp .txt gồm nhận xét cả buổi). | Chi tiết buổi – Nhận xét theo buổi |
 | BR-BH-07 | UC7 (7.1) | Học sinh / phụ huynh chỉ thấy nhận xét và điểm danh của CHÍNH học sinh đó, không thấy của bạn khác. | Xem buổi học (HS/PH) |
@@ -354,6 +356,8 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-TK-30 | Lỗi | Vui lòng nhập mật khẩu hiện tại. | Đổi mật khẩu: bỏ trống mật khẩu hiện tại |
 | MSG-TK-31 | Toast | Bạn đã đăng xuất | Bấm Đăng xuất trong menu avatar |
 | MSG-TK-32 | Thông tin | Vui lòng đăng nhập để tiếp tục. / Vui lòng đăng nhập (hoặc đăng ký tài khoản) để mở link liên kết. | Trang Đăng nhập khi bị chuyển tới từ 1 trang bên trong (khác Trang chủ) lúc chưa đăng nhập (câu thứ hai khi đang mở link liên kết) |
+| MSG-TK-33 | Lỗi | Mã xác thực đã hết hạn. Vui lòng bấm "Gửi lại mã". | Quên mật khẩu bước 2: nhập mã sau 15 phút |
+| MSG-TK-34 | Lỗi | Không gửi được mã xác thực. Vui lòng thử lại. | Quên mật khẩu: Dịch vụ SMS báo lỗi khi gửi / gửi lại mã |
 
 ### 2.3. MSG-QT – Quản trị
 
@@ -485,7 +489,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-LD-12 | Trống | Tuần này không có buổi dạy nào. | Lịch dạy: tuần không có buổi |
 | MSG-LD-13 | Trống | Tháng này lớp không có buổi học nào. | Tab Buổi học của lớp: tháng không có buổi |
 | MSG-LD-14 | Thông tin | Có mặt `<số>`/`<tổng>` / Chưa điểm danh / Sắp tới | Tab Buổi học của lớp: trạng thái từng buổi |
-| MSG-LD-15 | Lỗi | Ngày học mới không được trước hôm nay. | Dời buổi sang ngày đã qua |
+| MSG-LD-15 | Lỗi | Ngày học mới không được trước hôm nay. / Ngày học không được trước hôm nay. | Dời buổi / thêm buổi học bù vào ngày đã qua |
 
 `<thời gian>` có dạng `Thứ 3, 29/09/2026 · 18:00-19:30`.
 
@@ -512,6 +516,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BH-17 | – | (Bỏ từ GĐ5d: mục Bài tập gắn buổi hiện danh sách bài tập thật – xem MSG-BT-02, MSG-BT-03) | – |
 | MSG-BH-18 | Lỗi | Không xóa được nhận xét đã lưu (`<tên, ...>`). Hãy sửa nội dung thay vì để trống. | Lưu nhận xét buổi khi để trống nhận xét đã lưu |
 | MSG-BH-19 | Thông tin | Đã sửa lúc `<dd/mm/yyyy HH:mm>` / (Đã sửa lúc `<dd/mm/yyyy HH:mm>`) | Nhận xét buổi đã được sửa (gia sư / chế độ xem) |
+| MSG-BH-20 | Toast lỗi | Tệp vượt quá 20 MB. | Tải lên tài liệu buổi học lớn hơn 20 MB |
 
 ### 2.10. MSG-DD – Điểm danh
 
@@ -841,7 +846,7 @@ Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác
 | Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
 |---|---|---|---|
 | Lớp | Có (chỉ khi thêm buổi bù ở Lịch dạy) | Chọn trong các lớp đang dạy | BR-LD-05 |
-| Ngày học / Ngày học mới | Có | Ngày (thêm buổi bù: mặc định hôm nay); dời: không trước hôm nay | BR-LD-06 |
+| Ngày học / Ngày học mới | Có | Ngày (thêm buổi bù: mặc định hôm nay); không trước hôm nay | BR-LD-06 |
 | Giờ bắt đầu | Có | Giờ | BR-LD-06 |
 | Giờ kết thúc | Có | Giờ, sau giờ bắt đầu | BR-LD-06 |
 | Lý do dời / Ghi chú | Không | Chữ, tối đa 200 ký tự | BR-LD-03, BR-LD-05, BR-CHUNG-05 |
@@ -858,7 +863,7 @@ Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác
 |---|---|---|---|
 | Điểm danh từng học sinh | Có (đủ mọi học sinh) | Chọn: Có mặt / Vắng có phép / Vắng không phép | BR-DD-01, BR-DD-02 |
 | Nội dung đã dạy | Không | Chữ nhiều dòng, tối đa 2000 ký tự | BR-BH-03, BR-BH-02 |
-| Tài liệu | Không | 1 tệp mỗi lần, tối đa 1 MB | BR-BH-04 |
+| Tài liệu | Không | 1 tệp mỗi lần, mọi định dạng, tối đa 20 MB (bản demo 1 MB) | BR-BH-04 |
 | Nhận xét từng học sinh | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-BH-06, BR-BH-02 |
 
 ### 3.14. Tạo / Sửa bài tập (`/day-hoc/bai-tap/moi`, `/day-hoc/bai-tap/:id/sua`)

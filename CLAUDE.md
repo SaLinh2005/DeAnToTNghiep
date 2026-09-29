@@ -65,8 +65,8 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - UC3 Quản lý tài khoản người dùng (3.1 Khóa, 3.2 Mở khóa, 3.3 Tìm, 3.4 Xem tài khoản)
 - UC4 Quản lý lớp học (4.1 Tạo, 4.2 Xem, 4.3 Cập nhật, 4.4 Gỡ học sinh, 4.5 Thêm học sinh vào lớp, 4.6 Kết thúc lớp)
 - UC5 Quản lý thông tin học sinh (5.1 Thêm hồ sơ, 5.2 Xem hồ sơ, 5.3 Cập nhật hồ sơ, 5.4 Tạo link liên kết)
-- UC6 (6.1 Xem lịch dạy, 6.2 Dời buổi, 6.3 Hủy lịch, 6.4 Thêm buổi học) – CHƯA CÓ TÊN UC
-- UC7 (7.1 Xem chi tiết buổi, 7.2 Cập nhật nội dung buổi, 7.3 Đăng tài liệu, 7.4 Xóa tài liệu) – CHƯA CÓ TÊN UC
+- UC6 Quản lý lịch dạy (6.1 Xem lịch dạy, 6.2 Dời buổi, 6.3 Hủy lịch, 6.4 Thêm buổi học)
+- UC7 Quản lý buổi học (7.1 Xem chi tiết buổi, 7.2 Cập nhật nội dung buổi, 7.3 Đăng tài liệu, 7.4 Xóa tài liệu)
 - UC8 (8.1 Điểm danh, 8.2 Cập nhật điểm danh) – CHƯA CÓ TÊN UC
 - UC9 Quản lý bài tập (9.1 Tạo, 9.2 Đề xuất bằng AI, 9.3 Xem danh sách, 9.4 Cập nhật, 9.5 Xóa, 9.6 Giao, 9.7 Theo dõi nộp, 9.8 Chấm và nhận xét bài tập)
 - UC10 Làm bài tập (học sinh làm, nộp, sửa bài nộp, xem kết quả; phụ huynh xem bài tập của con)
@@ -100,6 +100,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Không nhập SĐT → nhắc: sau này chỉ khôi phục mật khẩu qua phụ huynh đã liên kết.
 - Đăng nhập: tên đăng nhập HOẶC SĐT + mật khẩu. Tài khoản bị khóa không đăng nhập được.
 - Quên mật khẩu: OTP mô phỏng gửi về SĐT của tài khoản; không có SĐT → gửi SĐT phụ huynh đã liên kết; không có cả hai → báo không thể khôi phục. KHÔNG hiện mã OTP trên giao diện (chỉ hiện SĐT đã che, vd 0935***333); mã demo cố định 123456 = DEMO_OTP trong utils/auth.js, ghi trong README.
+  Nghiệp vụ thật: mã hiệu lực 15 phút, nhập sai / gửi lại không giới hạn, SMS lỗi thì báo lỗi (BR-TK-16).
 - Có Đổi mật khẩu, xem/cập nhật thông tin cá nhân, đăng xuất.
 - Admin khóa = khóa toàn bộ tài khoản đó.
 
@@ -132,14 +133,14 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
   (dời, hủy, điểm danh, nội dung, tài liệu, nhận xét). Buổi học bù luôn lưu (type 'makeup'). Xem utils/sessions.js.
 - Dời / hủy: chỉ buổi chưa hủy, chưa điểm danh, lớp đang dạy. Dời / bù không được trùng giờ với buổi khác của gia sư.
   Hủy không hoàn tác. Sau dời / hủy / bù hiện hộp Gửi qua Zalo (có thể "Không gửi").
-  Dời không được sang ngày trước hôm nay (chốt 29/09/2026 – code chưa làm, xem docs/dac-ta/danh-sach-lech.md).
+  Dời / thêm buổi bù không được vào ngày trước hôm nay (chốt 29/09/2026 – code chưa làm, xem docs/dac-ta/danh-sach-lech.md).
 
 ## Buổi học, điểm danh, nhận xét
 
 - Chi tiết buổi: ghi nội dung đã dạy, tải lên/tải xuống/xóa tài liệu, điểm danh, nhận xét theo buổi, bài tập gắn buổi.
 - Điểm danh 3 trạng thái: Có mặt / Vắng có phép / Vắng không phép. Gia sư sửa được; HS/PH chỉ xem.
   Chỉ điểm danh / ghi nội dung / nhận xét khi đã tới ngày học; phải điểm danh đủ mọi học sinh mới lưu.
-- Tài liệu buổi học: lưu dạng dataUrl trong trình duyệt, tối đa 1 MB/tệp (mô phỏng).
+- Tài liệu buổi học: mọi định dạng, tối đa 20 MB/tệp theo nghiệp vụ; bản demo lưu dataUrl trong trình duyệt nên tối đa 1 MB.
 - HS/PH chỉ thấy điểm danh và nhận xét của CHÍNH học sinh đó.
 - Nhận xét theo buổi và tổng kết theo giai đoạn; gửi qua Zalo hoặc tải về máy.
 
