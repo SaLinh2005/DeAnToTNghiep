@@ -1,0 +1,50 @@
+@startuml
+!include _style.iuml
+title UC9 Quản lý bài tập, UC10 Làm bài tập
+
+actor "Gia sư" as GS
+actor "Học sinh" as HS
+actor "Phụ huynh" as PH
+actor "Zalo" as ZL <<Hệ thống ngoài>>
+
+rectangle "Sổ Gia Sư" {
+  package "UC9 Quản lý bài tập" {
+    usecase "9.1 Tạo bài tập\n(Trắc nghiệm, Flashcard, Tự luận)" as U91
+    usecase "9.2 Đề xuất bài tập bằng AI" as U92
+    usecase "9.3 Xem danh sách bài tập" as U93
+    usecase "9.4 Cập nhật bài tập" as U94
+    usecase "9.5 Xóa bài tập" as U95
+    usecase "9.6 Giao bài tập" as U96
+    usecase "9.7 Theo dõi nộp bài" as U97
+    usecase "9.8 Chấm và nhận xét bài làm" as U98
+  }
+  package "UC10 Làm bài tập" {
+    usecase "Xem bài tập của tôi" as U10a
+    usecase "10.3 Làm và nộp bài" as U103
+    usecase "Sửa bài đã nộp (Tự luận)" as U10b
+    usecase "Xem kết quả bài làm" as U10c
+    usecase "Xem bài tập của con" as U10d
+  }
+  usecase "UC16 Gửi thông báo qua Zalo" as U16
+}
+
+GS -- U91
+GS -- U93
+GS -- U94
+GS -- U95
+GS -- U96
+GS -- U97
+GS -- U98
+U92 ..> U91 : <<extend>>
+U92 ..> U94 : <<extend>>
+U96 ..> U91 : <<extend>>
+U16 ..> U96 : <<extend>>
+U16 ..> U97 : <<extend>>
+
+HS -- U10a
+HS -- U103
+HS -- U10b
+HS -- U10c
+PH -- U10d
+U16 -- ZL
+@enduml

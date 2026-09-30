@@ -1,0 +1,20 @@
+@startuml
+!include _style.iuml
+title UC3 Quản lý tài khoản người dùng
+
+actor "Admin" as AD
+
+rectangle "Sổ Gia Sư" {
+  package "UC3 Quản lý tài khoản người dùng" {
+    usecase "3.1 Khóa tài khoản" as U31
+    usecase "3.2 Mở khóa tài khoản" as U32
+    usecase "3.3 Tìm tài khoản" as U33
+    usecase "3.4 Xem tài khoản" as U34
+  }
+}
+
+AD -- U31
+AD -- U32
+AD -- U33
+AD -- U34
+@enduml

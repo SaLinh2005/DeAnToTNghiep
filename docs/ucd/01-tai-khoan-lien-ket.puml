@@ -1,0 +1,38 @@
+@startuml
+!include _style.iuml
+title UC1 Quản lý tài khoản cá nhân, UC2 Xác nhận liên kết
+
+actor "Khách" as Khach
+actor "Người dùng" as ND
+actor "Học sinh" as HS
+actor "Phụ huynh" as PH
+actor "Admin" as AD
+HS -up-|> ND
+PH -up-|> ND
+
+rectangle "Sổ Gia Sư" {
+  package "UC1 Quản lý tài khoản cá nhân" {
+    usecase "1.1 Đăng ký tài khoản" as U11
+    usecase "1.2 Đăng xuất" as U12
+    usecase "1.3 Đăng nhập" as U13
+    usecase "1.4 Cập nhật thông tin cá nhân" as U14
+  }
+  package "UC2 Xác nhận liên kết" {
+    usecase "2.2 Chấp nhận lời mời liên kết\n(gồm 2.1 Xem lời mời;\nlink lớp, link hồ sơ, link phụ huynh)" as U22
+  }
+}
+
+Khach -- U11
+Khach -- U13
+ND -- U12
+ND -- U13
+ND -- U14
+AD -- U12
+AD -- U13
+AD -- U14
+
+HS -- U22
+PH -- U22
+U22 ..> U13 : <<include>>
+U11 ..> U22 : <<extend>>
+@enduml

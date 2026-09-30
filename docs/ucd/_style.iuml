@@ -1,0 +1,13 @@
+' Kiểu chung cho mọi sơ đồ Use Case (đen trắng, hợp in báo cáo)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 14
+skinparam packageStyle rectangle
+skinparam usecase {
+  BorderThickness 1
+}
+skinparam rectangle {
+  BorderThickness 1.5
+}
+left to right direction
