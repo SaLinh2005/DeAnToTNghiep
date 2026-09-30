@@ -89,17 +89,19 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 
 | Mã | Use Case | Quy tắc | Màn hình áp dụng |
 |---|---|---|---|
-| BR-LH-01 | UC4 Quản lý lớp học | Mọi người dùng thường tạo được lớp (nút "Tạo lớp" luôn hiện). Tạo lớp đầu tiên → menu "Dạy học" tự hiện. Tạo lớp xong tự tạo "Link tham gia lớp". | Tạo lớp (`/tao-lop`) |
+| BR-LH-01 | UC4 Quản lý lớp học | Mọi người dùng thường tạo được lớp (nút "Tạo lớp" luôn hiện). Tạo lớp đầu tiên → menu "Dạy học" tự hiện. Tạo lớp xong tự tạo "Link tham gia lớp", hiện toast MSG-LH-11 và chuyển tới Chi tiết lớp. | Tạo lớp (`/tao-lop`) |
 | BR-LH-02 | UC4 Quản lý lớp học | Gia sư chỉ xem/sửa lớp do mình tạo. Lớp của gia sư khác → "không tìm thấy" (MSG-LH-12). | Danh sách, Chi tiết, Sửa lớp |
 | BR-LH-03 | UC4 Quản lý lớp học | KHÔNG có loại lớp 1-1 / lớp ghép; lớp thêm bao nhiêu học sinh cũng được. | Tạo / Sửa lớp |
-| BR-LH-04 | UC4 Quản lý lớp học | Bắt buộc: Tên lớp (tối đa 100 ký tự), Môn, Hình thức học phí, Mức phí, Ngày bắt đầu, Lịch cố định. Không bắt buộc: Ngày kết thúc dự kiến, Link học online, Ghi chú. | Tạo / Sửa lớp |
-| BR-LH-05 | UC4 Quản lý lớp học | Hình thức học phí: Theo buổi / Theo tháng / Theo khóa. Mức phí là số nguyên ≥ 0, hiển thị dạng `150.000đ`. | Tạo / Sửa lớp, Danh sách lớp, Chi tiết lớp |
-| BR-LH-06 | UC4 Quản lý lớp học | Ngày kết thúc dự kiến (nếu nhập) phải ≥ ngày bắt đầu. | Tạo / Sửa lớp |
-| BR-LH-17 | UC4 Quản lý lớp học | Link học online (Google Meet, Zoom...) dành cho học sinh học online: không bắt buộc, chỉ cần dán đường link; nếu nhập phải bắt đầu bằng `http://` hoặc `https://`, không có khoảng trắng. Hiện ở chi tiết lớp dạng link bấm được (mở tab mới). | Tạo / Sửa lớp, Chi tiết lớp |
+| BR-LH-04 | UC4 Quản lý lớp học | CHỈ "Tên lớp" bắt buộc (tối đa 100 ký tự). Không bắt buộc, dùng mặc định: Môn học (trống → lưu null, hiển thị "Chưa cập nhật" / ẩn), Ngày bắt đầu (mặc định hôm nay; để trống → hôm nay), Hình thức học phí (mặc định "Theo buổi"), Mức phí (BR-LH-05), Ngày kết thúc dự kiến, Link học online, Ghi chú, Lịch cố định (BR-LH-07). Lỗi chỉ dùng các câu MSG-LH-01, 02, 06, 09, 10, 30, 31, 32, 33; lỗi hiện dưới ô, không lưu, giữ nguyên dữ liệu đã nhập. | Tạo / Sửa lớp |
+| BR-LH-05 | UC4 Quản lý lớp học | Hình thức học phí: Theo buổi / Theo tháng / Theo khóa. Mức phí không bắt buộc: để trống → lớp chưa phát sinh học phí, hiển thị "Chưa thiết lập học phí" (MSG-LH-36), không có dòng học phí nào (trừ học sinh có mức phí riêng); nếu nhập phải là số nguyên ≥ 0 (MSG-LH-31), hiển thị dạng `150.000đ`. | Tạo / Sửa lớp, Danh sách lớp, Chi tiết lớp |
+| BR-LH-06 | UC4 Quản lý lớp học | Ngày kết thúc dự kiến (nếu nhập) phải ≥ ngày bắt đầu (MSG-LH-06). | Tạo / Sửa lớp |
+| BR-LH-17 | UC4 Quản lý lớp học | Link học online (Google Meet, Zoom...) dành cho học sinh học online: không bắt buộc, chỉ cần dán đường link; nếu nhập phải bắt đầu bằng `http://` hoặc `https://`, không có khoảng trắng (MSG-LH-30). Hiện ở chi tiết lớp dạng link bấm được (mở tab mới). | Tạo / Sửa lớp, Chi tiết lớp |
+| BR-LH-19 | UC4 Quản lý lớp học (4.1, extend 5.1 Thêm hồ sơ học sinh) | Form TẠO lớp có phần "Học sinh" cuối form (không bắt buộc, MSG-LH-41): (a) "Chọn từ hồ sơ có sẵn" – hồ sơ của gia sư, tìm theo họ tên / SĐT (học sinh, phụ huynh), chọn nhiều; (b) "Tạo hồ sơ mới" – Họ tên bắt buộc (MSG-LH-34), SĐT học sinh, Tên phụ huynh, SĐT phụ huynh không bắt buộc, SĐT nếu nhập đúng 10 số bắt đầu bằng 0 (MSG-LH-35); bấm "Thêm" chỉ đưa vào danh sách, CHƯA lưu. Học sinh đã chọn / đã tạo hiện dạng thẻ nhỏ có nút bỏ ra; 1 hồ sơ không chọn được 2 lần. Bấm "Tạo lớp": dữ liệu lớp có lỗi → KHÔNG lưu gì (kể cả hồ sơ mới), giữ nguyên form và danh sách học sinh; hợp lệ → lưu lớp (+ link lớp) → lưu hồ sơ mới (+ link hồ sơ, link phụ huynh) → thêm tất cả vào lớp giống UC 4.5 (vào lớp ngay, giữ trạng thái liên kết tài khoản). Form SỬA lớp không có phần này (thêm / gỡ ở Chi tiết lớp – BR-LH-13, BR-LH-15). | Tạo lớp (`/tao-lop`) |
+| BR-LH-20 | UC4 Quản lý lớp học | Lớp chưa có mức phí / lịch cố định / môn học không gây lỗi ở màn hình khác: danh sách và chi tiết lớp hiện "Chưa thiết lập học phí", "Chưa có lịch cố định"; học phí không phát sinh; lịch dạy, trang chủ, báo cáo không có buổi của lớp đó; tin Zalo link lớp bỏ phần môn học. | Danh sách / Chi tiết lớp, Học phí, Lịch dạy, Trang chủ, Báo cáo, Gửi qua Zalo |
 | BR-LH-18 | UC4 Quản lý lớp học | Sửa lịch cố định: các buổi đã lưu (đã dời, đã hủy, đã điểm danh, có nội dung / tài liệu / nhận xét, học bù) giữ nguyên; các buổi theo lịch chưa có thay đổi được suy ra lại theo lịch mới. | Sửa lớp |
-| BR-LH-07 | UC4 Quản lý lớp học | Lịch cố định: ít nhất 1 dòng; mỗi dòng gồm Thứ (Thứ 2 … Chủ nhật) + Giờ bắt đầu + Giờ kết thúc; giờ kết thúc phải sau giờ bắt đầu; các dòng trong cùng lớp không trùng giờ. | Tạo / Sửa lớp |
+| BR-LH-07 | UC4 Quản lý lớp học | Lịch cố định KHÔNG bắt buộc: có thể không có dòng nào → không sinh buổi học, hiển thị "Chưa có lịch cố định" (MSG-LH-37). Mỗi dòng gồm Thứ (Thứ 2 … Chủ nhật) + Giờ bắt đầu + Giờ kết thúc; dòng chưa chọn giờ nào tự bỏ qua khi lưu; dòng thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu → MSG-LH-32 (dưới dòng đó); các dòng trong cùng lớp trùng giờ → MSG-LH-33. | Tạo / Sửa lớp |
 | BR-LH-08 | UC4 Quản lý lớp học | Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ (cùng thứ và khoảng giờ giao nhau; giờ kết thúc lớp này = giờ bắt đầu lớp kia thì không tính là trùng). Trùng → báo lỗi MSG-LH-09, không lưu. | Tạo / Sửa lớp, Mở lại lớp |
-| BR-LH-09 | UC4 Quản lý lớp học | Quy tắc tính phí khi vắng CHỈ hiện và CHỈ lưu khi hình thức là "Theo buổi". Vắng có phép và Vắng không phép, mỗi loại chọn: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N nguyên 1–31, ô N chỉ hiện khi chọn lựa chọn này). Mặc định: Vắng có phép = Không tính, Vắng không phép = Luôn tính. | Tạo / Sửa lớp, Chi tiết lớp |
+| BR-LH-09 | UC4 Quản lý lớp học | Quy tắc tính phí khi vắng CHỈ hiện và CHỈ lưu khi hình thức là "Theo buổi" (Theo tháng / Theo khóa: ẩn, dưới ô Hình thức hiện gợi ý MSG-LH-38). 2 dòng Vắng có phép và Vắng không phép, mỗi dòng chọn 1 trong 3: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (chọn lựa chọn này thì ô N hiện ngay bên cạnh, N nguyên 1–31 – MSG-LH-10). Mỗi loại vắng có N RIÊNG và ĐẾM RIÊNG số buổi vắng của loại đó trong tháng. Ví dụ: có phép "vượt 2", không phép "Luôn tính"; tháng đó vắng có phép 3 buổi, không phép 1 buổi → tính tiền 1 buổi có phép (buổi thứ 3) + 1 buổi không phép. Mặc định: Vắng có phép = Không tính, Vắng không phép = Luôn tính. | Tạo / Sửa lớp, Chi tiết lớp |
 | BR-LH-10 | UC4 Quản lý lớp học | Danh sách lớp có 2 tab Đang dạy / Đã kết thúc; tìm theo tên lớp, môn. Mỗi lớp hiện: Tên, Môn, Lịch cố định (vd "Thứ 3, Thứ 5 &#124; 18:00-19:30"), Số học sinh đang trong lớp, Hình thức + mức học phí (vd "150.000đ/buổi"). | Lớp tôi dạy (`/day-hoc/lop`) |
 | BR-LH-11 | UC4 Quản lý lớp học | Kết thúc lớp phải qua hộp xác nhận → trạng thái "Đã kết thúc", ngày kết thúc = hôm nay. Lớp đã kết thúc chỉ xem được: ẩn nút Sửa, Thêm học sinh, Gỡ, Thêm lại, khu vực link; link lớp không dùng được. | Chi tiết lớp (`/day-hoc/lop/:id`) |
 | BR-LH-12 | UC4 Quản lý lớp học | Lớp đã kết thúc được MỞ LẠI (qua hộp xác nhận), vẫn kiểm tra trùng lịch theo BR-LH-08; hợp lệ → "Đang dạy", ngày kết thúc = trống, link lớp dùng lại được. | Chi tiết lớp |
@@ -244,7 +246,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | Mã | Use Case | Quy tắc | Màn hình áp dụng |
 |---|---|---|---|
 | BR-HP-01 | UC11 Quản lý học phí | Kỳ tính phí theo THÁNG. KHÔNG có thanh toán online: gia sư tự ghi nhận khoản đã thu. Gia sư chỉ xem / thao tác học phí các lớp mình dạy. | Học phí (`/day-hoc/hoc-phi`), Chi tiết học phí, Chi tiết lớp – tab Học phí |
-| BR-HP-02 | UC11 Quản lý học phí | Lớp theo buổi: chỉ tính các buổi ĐÃ ĐIỂM DANH trong tháng. Có mặt luôn tính. Vắng có phép / Vắng không phép theo quy tắc của lớp (BR-LH-09): Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N buổi vắng đầu tiên của loại đó trong tháng không tính, từ buổi thứ N+1 mới tính). Buổi hủy không tính; buổi học bù tính theo điểm danh như buổi thường. Tiền gốc = số buổi tính tiền × đơn giá. | Chi tiết học phí, Học phí |
+| BR-HP-02 | UC11 Quản lý học phí | Lớp theo buổi: chỉ tính các buổi ĐÃ ĐIỂM DANH trong tháng. Có mặt luôn tính. Vắng có phép / Vắng không phép theo quy tắc của lớp (BR-LH-09): Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N buổi vắng đầu tiên của loại đó trong tháng không tính, từ buổi thứ N+1 mới tính). Buổi hủy không tính; buổi học bù tính theo điểm danh như buổi thường. Tiền gốc = số buổi tính tiền × đơn giá. Mỗi loại vắng đếm riêng theo N riêng. Ví dụ: có phép "vượt 2", không phép "Luôn tính"; tháng đó vắng có phép 3 buổi, không phép 1 buổi → tính tiền 1 buổi có phép (buổi thứ 3) + 1 buổi không phép. Lớp chưa thiết lập mức phí → không phát sinh học phí (BR-LH-05). | Chi tiết học phí, Học phí |
 | BR-HP-03 | UC11 Quản lý học phí | Buổi đã tới ngày mà chưa điểm danh: CHƯA tính tiền, hiện cảnh báo (MSG-HP-05, MSG-HP-18). Buổi chưa tới ngày không tính, không cảnh báo. Buổi đã điểm danh nhưng không có học sinh đó (chưa vào lớp / đã rời lớp) bỏ qua. | Học phí, Chi tiết học phí |
 | BR-HP-04 | UC11 Quản lý học phí | Lớp theo tháng: mỗi tháng học sinh còn trong lớp tính đủ 1 tháng (kể cả vào lớp giữa tháng), vắng không tự trừ. Lớp theo khóa: tính 1 lần vào tháng học sinh vào lớp (tháng muộn hơn giữa ngày vào lớp và ngày bắt đầu lớp); đóng được nhiều đợt cho tháng đó. | Học phí, Chi tiết học phí |
 | BR-HP-05 | UC11 Quản lý học phí | Học phí phát sinh từ tháng học sinh vào lớp đến tháng hiện tại. Gỡ khỏi lớp: không phát sinh từ tháng sau tháng bị gỡ (lưu ngày gỡ removedAt). Kết thúc lớp: không phát sinh từ tháng sau tháng kết thúc. Mở lại lớp / thêm lại học sinh thì tính tiếp. | Học phí, Chi tiết học phí, Học phí của tôi / của con |
@@ -377,16 +379,28 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 |---|---|---|---|
 | MSG-LH-01 | Lỗi | Vui lòng nhập tên lớp. | Tạo / Sửa lớp: bỏ trống Tên lớp |
 | MSG-LH-02 | Lỗi | Tên lớp tối đa 100 ký tự. | Tên lớp dài hơn 100 ký tự |
-| MSG-LH-03 | Lỗi | Vui lòng nhập môn học. | Bỏ trống Môn học |
-| MSG-LH-04 | Lỗi | Vui lòng nhập mức phí. | Bỏ trống Mức phí |
-| MSG-LH-05 | Lỗi | Vui lòng chọn ngày bắt đầu. | Bỏ trống Ngày bắt đầu |
-| MSG-LH-06 | Lỗi | Ngày kết thúc dự kiến phải từ ngày bắt đầu trở đi. | Ngày kết thúc dự kiến < Ngày bắt đầu |
-| MSG-LH-07 | Lỗi | Vui lòng thêm ít nhất 1 buổi trong lịch cố định. | Lịch cố định không có dòng nào |
-| MSG-LH-08 | Lỗi | Dòng `<số>`: Vui lòng chọn giờ bắt đầu và giờ kết thúc. / Dòng `<số>`: Giờ kết thúc phải sau giờ bắt đầu. / Dòng `<số>`: Trùng giờ với dòng `<số>`. | Dòng lịch thiếu giờ / giờ kết thúc không sau giờ bắt đầu / trùng giờ với dòng khác của cùng lớp |
+| MSG-LH-03 | – | (Bỏ 30/09/2026: Môn học không bắt buộc) | – |
+| MSG-LH-04 | – | (Bỏ 30/09/2026: Mức phí không bắt buộc – xem MSG-LH-31) | – |
+| MSG-LH-05 | – | (Bỏ 30/09/2026: Ngày bắt đầu mặc định hôm nay) | – |
+| MSG-LH-06 | Lỗi | Ngày kết thúc phải từ ngày bắt đầu trở đi. | Ngày kết thúc dự kiến < Ngày bắt đầu |
+| MSG-LH-07 | – | (Bỏ 30/09/2026: Lịch cố định không bắt buộc – xem MSG-LH-37) | – |
+| MSG-LH-08 | – | (Bỏ 30/09/2026: thay bằng MSG-LH-32, MSG-LH-33) | – |
 | MSG-LH-09 | Lỗi | Trùng lịch với lớp `<tên lớp>` (`<thứ>`, `<giờ bắt đầu>`-`<giờ kết thúc>`). | Lưu lớp có lịch trùng lớp đang dạy khác của mình |
 | MSG-LH-10 | Lỗi | Số buổi N phải là số nguyên từ 1 đến 31. | Chọn "Chỉ tính khi vượt N buổi trong tháng" nhưng N sai |
-| MSG-LH-30 | Lỗi | Link học online phải bắt đầu bằng http:// hoặc https:// và không có khoảng trắng. | Link học online sai định dạng |
-| MSG-LH-11 | Toast | Đã tạo lớp `<tên lớp>` / Đã lưu thay đổi lớp `<tên lớp>` | Tạo lớp / Sửa lớp thành công |
+| MSG-LH-30 | Lỗi | Link không hợp lệ. | Link học online sai định dạng |
+| MSG-LH-31 | Lỗi | Mức phí phải là số nguyên từ 0 trở lên. | Mức phí có nhập nhưng không phải số nguyên ≥ 0 |
+| MSG-LH-32 | Lỗi | Giờ kết thúc phải sau giờ bắt đầu. | Dòng lịch cố định thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu (hiện dưới dòng đó) |
+| MSG-LH-33 | Lỗi | Các buổi trong lịch cố định bị trùng giờ. | Các dòng lịch của cùng lớp trùng giờ nhau |
+| MSG-LH-34 | Lỗi | Vui lòng nhập họ tên học sinh. | Form Tạo lớp – "Tạo hồ sơ mới": bấm "Thêm" khi bỏ trống Họ tên |
+| MSG-LH-35 | Lỗi | Số điện thoại gồm 10 chữ số và bắt đầu bằng 0. | Form Tạo lớp – "Tạo hồ sơ mới": SĐT học sinh / SĐT phụ huynh sai định dạng |
+| MSG-LH-36 | Thông tin | Chưa thiết lập học phí / (gợi ý ô Mức phí) Để trống nếu chưa thiết lập học phí. | Lớp chưa có mức phí (danh sách, chi tiết lớp, chi tiết học phí); ô Mức phí đang trống |
+| MSG-LH-37 | Thông tin | Chưa có lịch cố định / (trong form) Chưa có lịch cố định. Lớp chưa có buổi học nào cho tới khi thêm lịch. | Lớp chưa có dòng lịch cố định nào |
+| MSG-LH-38 | Gợi ý | Khi học sinh nghỉ, bạn có thể điều chỉnh học phí ở trang Học phí. | Dưới ô Hình thức học phí khi chọn Theo tháng / Theo khóa |
+| MSG-LH-39 | Gợi ý | Chỉ Tên lớp là bắt buộc, các ô khác bổ sung sau cũng được. / (ô Ngày bắt đầu) Mặc định hôm nay. | Đầu form Tạo / Sửa lớp; dưới ô Ngày bắt đầu |
+| MSG-LH-40 | Gợi ý | Có mặt: luôn tính. Buổi bị hủy: không tính. Mỗi loại vắng đếm riêng số buổi trong tháng; "vượt N buổi" nghĩa là N buổi đầu không tính, từ buổi thứ N+1 mới tính. | Khung Quy tắc tính phí khi vắng (Theo buổi) |
+| MSG-LH-41 | Gợi ý | Không bắt buộc. Học sinh chỉ được thêm vào lớp khi bấm "Tạo lớp". Học sinh đã có tài khoản cũng có thể tự vào lớp bằng link tham gia lớp. | Phần Học sinh của form Tạo lớp |
+| MSG-LH-42 | Thông tin | Bạn chưa có hồ sơ học sinh nào. Hãy chuyển sang "Tạo hồ sơ mới". / Không tìm thấy hồ sơ phù hợp. | Phần Học sinh – "Chọn từ hồ sơ có sẵn": chưa có hồ sơ / tìm không có kết quả |
+| MSG-LH-11 | Toast | Đã tạo lớp / Đã tạo lớp và thêm `<n>` học sinh / Đã lưu thay đổi lớp `<tên lớp>` | Tạo lớp (không / có học sinh) / Sửa lớp thành công |
 | MSG-LH-12 | Trống | Không tìm thấy lớp học (mô tả: Lớp không tồn tại hoặc không thuộc về bạn.) | Mở chi tiết / sửa lớp không tồn tại hoặc của gia sư khác |
 | MSG-LH-13 | Trống | Lớp đã kết thúc (mô tả: Lớp đã kết thúc chỉ xem được. Mở lại lớp nếu muốn sửa.) | Vào trang Sửa của lớp đã kết thúc |
 | MSG-LH-14 | Xác nhận | Kết thúc lớp `<tên lớp>`? Lớp sẽ chỉ xem được, không sửa, thêm hay gỡ học sinh được nữa. Bạn có thể mở lại lớp sau. | Bấm "Kết thúc lớp" |
@@ -781,18 +795,22 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 
 | Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
 |---|---|---|---|
-| Tên lớp | Có | Chữ, tối đa 100 ký tự | BR-LH-04 |
-| Môn học | Có | Chữ, tối đa 50 ký tự (có gợi ý: Toán, Ngữ văn, Tiếng Anh...) | BR-LH-04, BR-CHUNG-12 |
-| Ngày bắt đầu | Có | Ngày (mặc định hôm nay) | BR-LH-04 |
-| Ngày kết thúc dự kiến | Không | Ngày | ≥ Ngày bắt đầu – BR-LH-06, BR-CHUNG-05 |
-| Link học online | Không | Địa chỉ web `http(s)://...`, tối đa 300 ký tự | BR-LH-17, BR-CHUNG-05, BR-CHUNG-06, BR-CHUNG-12 |
+| Tên lớp | Có | Chữ, tối đa 100 ký tự | BR-LH-04 (MSG-LH-01, MSG-LH-02) |
+| Môn học | Không | Chữ, tối đa 50 ký tự (có gợi ý: Toán, Ngữ văn, Tiếng Anh...) | BR-LH-04, BR-CHUNG-05, BR-CHUNG-12 |
+| Ngày bắt đầu | Không (mặc định hôm nay) | Ngày | BR-LH-04 |
+| Ngày kết thúc dự kiến | Không | Ngày | ≥ Ngày bắt đầu – BR-LH-06 (MSG-LH-06) |
+| Link học online | Không | Địa chỉ web `http(s)://...`, tối đa 300 ký tự | BR-LH-17 (MSG-LH-30) |
 | Ghi chú | Không | Chữ nhiều dòng, tối đa 500 ký tự | BR-CHUNG-05, BR-CHUNG-12 |
-| Lịch cố định (danh sách dòng) | Có (≥ 1 dòng) | Mỗi dòng: Thứ + Giờ bắt đầu + Giờ kết thúc | BR-LH-07, BR-LH-08 |
-| Hình thức học phí | Có | Chọn: Theo buổi / Theo tháng / Theo khóa (mặc định Theo buổi) | BR-LH-05 |
-| Mức phí | Có | Số nguyên ≥ 0, hiển thị `150.000` + đ | BR-LH-05 |
-| Vắng có phép | Có (khi Theo buổi) | Chọn: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (mặc định Không tính) | BR-LH-09 |
-| Vắng không phép | Có (khi Theo buổi) | Như trên (mặc định Luôn tính) | BR-LH-09 |
-| N (buổi/tháng) | Có (khi chọn "Chỉ tính khi vượt N buổi") | Số nguyên 1–31 | BR-LH-09 |
+| Lịch cố định (danh sách dòng) | Không (có thể 0 dòng) | Mỗi dòng: Thứ + Giờ bắt đầu + Giờ kết thúc; dòng chưa chọn giờ tự bỏ qua | BR-LH-07, BR-LH-08 (MSG-LH-32, 33, 09) |
+| Hình thức học phí | Không (mặc định Theo buổi) | Chọn: Theo buổi / Theo tháng / Theo khóa | BR-LH-05 |
+| Mức phí | Không (trống = chưa thiết lập học phí) | Số nguyên ≥ 0, hiển thị `150.000` + đ | BR-LH-05 (MSG-LH-31) |
+| Vắng có phép | Có (khi Theo buổi, chọn sẵn) | Chọn: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (mặc định Không tính) | BR-LH-09 |
+| Vắng không phép | Có (khi Theo buổi, chọn sẵn) | Như trên (mặc định Luôn tính) | BR-LH-09 |
+| N (buổi/tháng) – riêng cho từng loại vắng | Có (khi chọn "Chỉ tính khi vượt N buổi") | Số nguyên 1–31, ô hiện ngay bên cạnh | BR-LH-09 (MSG-LH-10) |
+| Học sinh – Chọn từ hồ sơ có sẵn (chỉ Tạo lớp) | Không | Ô đánh dấu, chọn nhiều; tìm theo họ tên / SĐT | BR-LH-19 |
+| Học sinh – Tạo hồ sơ mới: Họ tên (chỉ Tạo lớp) | Có (khi bấm "Thêm") | Chữ, tối đa 50 ký tự | BR-LH-19 (MSG-LH-34) |
+| Học sinh – Tạo hồ sơ mới: SĐT học sinh, SĐT phụ huynh | Không | 10 chữ số, bắt đầu bằng 0 | BR-LH-19 (MSG-LH-35) |
+| Học sinh – Tạo hồ sơ mới: Tên phụ huynh | Không | Chữ, tối đa 50 ký tự | BR-LH-19 |
 
 ### 3.7. Thêm / Sửa hồ sơ học sinh (`/day-hoc/hoc-sinh/moi`, `/day-hoc/hoc-sinh/:id/sua`)
 

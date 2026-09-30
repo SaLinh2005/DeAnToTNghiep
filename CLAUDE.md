@@ -124,6 +124,13 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - KHÔNG có chức năng xóa lớp và xóa hồ sơ học sinh.
 - Form lớp: tên, môn, hình thức học phí, mức phí, quy tắc tính phí, ngày bắt đầu, ngày kết thúc dự kiến, LỊCH CỐ ĐỊNH (chọn thứ + giờ cụ thể).
   KHÔNG có loại lớp 1-1/ghép: lớp thêm bao nhiêu học sinh cũng được.
+  CHỈ "Tên lớp" bắt buộc (30/09/2026). Mặc định: ngày bắt đầu hôm nay, hình thức Theo buổi. Môn học trống -> null.
+  Mức phí trống -> feeAmount null = "Chưa thiết lập học phí", không phát sinh học phí (fee.js). Lịch cố định được 0 dòng ->
+  không sinh buổi, "Chưa có lịch cố định"; dòng chưa chọn giờ tự bỏ qua. Quy tắc tính phí khi vắng chỉ với Theo buổi, mỗi loại vắng
+  có N riêng, đếm riêng. Lỗi lớp chỉ dùng MSG-LH-01, 02, 06, 09, 10, 30-33 (xem docs/business-rules.md).
+  Form TẠO lớp có phần "Học sinh" (không bắt buộc): chọn hồ sơ có sẵn / tạo hồ sơ mới (extend 5.1); chỉ lưu khi bấm "Tạo lớp"
+  và lớp hợp lệ, thêm vào lớp giống UC 4.5 (utils/classes.js addMembersToClass). Form SỬA lớp không có phần này.
+  Toast "Đã tạo lớp" / "Đã tạo lớp và thêm <n> học sinh" rồi chuyển Chi tiết lớp.
 - Link học online (không bắt buộc): gia sư dán link Google Meet/Zoom... khi tạo/sửa lớp, cho học sinh học online. Học sinh/phụ huynh xem link này ở màn hình lớp của mình (GĐ5c).
 - Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ → không cho lưu (kiểm tra cả khi mở lại lớp).
 - Màn hình Lịch: dời, hủy, thêm buổi học bù, xem lịch dạy tổng hợp các lớp. (Không thiết lập lịch cố định ở đây.)
@@ -295,3 +302,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ6: Rà soát – quét quyền mọi trang × mọi loại tài khoản (không lỗi); ErrorBoundary bọc nội dung trang; toast khi LocalStorage đầy; giới hạn độ dài ô chữ còn thiếu (validation.js); nút điểm danh xuống dòng trên điện thoại. Tài khoản nam.le đủ 3 vai trò + tài khoản tuankiet (DATA_VERSION 11).
 - [x] Sau GĐ6 (30/09/2026): Bài tập 3 loại (bỏ Nộp bằng file, gộp vào Tự luận), giảm bắt buộc form bài tập, đánh lại mã MSG-BT (DATA_VERSION 12).
 - [x] 30/09/2026: Thời gian làm bài trắc nghiệm (BR-BT-34): ô số phút, nút "Bắt đầu làm bài", đồng hồ đếm ngược, tự nộp; bảng quizAttempts (DATA_VERSION 13).
+- [x] 30/09/2026: Tạo lớp chỉ bắt buộc Tên lớp, mức phí / lịch cố định / môn học được để trống, thêm học sinh ngay trong form tạo lớp.

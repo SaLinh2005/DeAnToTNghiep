@@ -126,4 +126,5 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - `lan.nguyen` → khối **Dạy học**: lịch dạy hôm nay, **Việc cần làm** (buổi 26/09 lớp Toán 6 chưa điểm danh, 1 bài chờ chấm, Bảo còn nợ 1.060.000đ), tóm tắt tháng này (khớp trang Báo cáo / Học phí).
    - `nam.le` → 3 khối: Dạy học (lớp Hóa), Học tập (lớp IELTS), Con của tôi (Na). `thuha.pham` → 2 thẻ con Khang, Vy với link đã chọn sẵn đúng con.
    - `anhquan` (chưa có quan hệ) → hướng dẫn Tạo lớp hoặc mở link gia sư gửi.
+   - **Tạo lớp**: chỉ cần Tên lớp (mức phí trống = "Chưa thiết lập học phí", lịch cố định được để trống); phần **Học sinh** cuối form chọn hồ sơ có sẵn hoặc tạo hồ sơ mới, bấm Tạo lớp thì thêm luôn vào lớp.
    - `admin` → Tổng quan: thêm thẻ "Đăng ký mới trong 30 ngày" và bảng "Tài khoản mới nhất".

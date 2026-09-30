@@ -57,7 +57,7 @@ export default function SessionViewPage({ mode }) {
       </button>
       <PageHeader
         title={`${formatDayDate(session.date)} · ${session.start}-${session.end}`}
-        description={`${sessionNumber ? `Buổi ${sessionNumber} · ` : ''}${classItem.name} – ${classItem.subject}${isParent ? ` · Học sinh: ${profile.fullName}` : ''}`}
+        description={`${sessionNumber ? `Buổi ${sessionNumber} · ` : ''}${classItem.name}${classItem.subject ? ` – ${classItem.subject}` : ''}${isParent ? ` · Học sinh: ${profile.fullName}` : ''}`}
         actions={!cancelled && <OnlineLinkButton classItem={classItem} />}
       />
 

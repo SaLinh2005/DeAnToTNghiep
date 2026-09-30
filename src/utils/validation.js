@@ -98,6 +98,6 @@ export const URL_REGEX = /^https?:\/\/\S+$/
 export function validateOnlineLink(value) {
   const link = value.trim()
   if (!link) return ''
-  if (!URL_REGEX.test(link)) return 'Link học online phải bắt đầu bằng http:// hoặc https:// và không có khoảng trắng.'
+  if (!URL_REGEX.test(link)) return 'Link không hợp lệ.'
   return ''
 }

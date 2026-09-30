@@ -1,7 +1,7 @@
 // =====================================================================
 // CÁC HÀM HỖ TRỢ LỚP HỌC (UC4)
 // =====================================================================
-import { dayLabel } from './format'
+import { dayLabel, todayISO } from './format'
 
 export const CLASS_NAME_MAX = 100
 
@@ -31,20 +31,32 @@ function isTimeOverlap(a, b) {
   return a.start < b.end && b.start < a.end
 }
 
-// Kiểm tra từng dòng lịch trong form. Trả về mảng lỗi, mỗi dòng 1 chuỗi ('' = hợp lệ).
+// Dòng lịch còn trống hoàn toàn (chưa chọn giờ nào) -> bỏ qua khi lưu
+export function isBlankScheduleRow(row) {
+  return !row.start && !row.end
+}
+
+// Kiểm tra các dòng lịch trong form (lịch cố định KHÔNG bắt buộc, dòng trống tự bỏ qua).
+// Trả về { rowErrors: [lỗi từng dòng, '' = hợp lệ], overlapError: lỗi trùng giờ giữa các dòng hoặc '' }
 export function validateScheduleRows(rows) {
-  return rows.map((row, index) => {
-    if (!row.start || !row.end) return 'Vui lòng chọn giờ bắt đầu và giờ kết thúc.'
-    if (row.end <= row.start) return 'Giờ kết thúc phải sau giờ bắt đầu.'
-    // So với các dòng phía trên trong cùng lớp
-    for (let i = 0; i < index; i++) {
-      const other = rows[i]
-      if (Number(other.day) === Number(row.day) && other.start && other.end && isTimeOverlap(row, other)) {
-        return `Trùng giờ với dòng ${i + 1}.`
-      }
-    }
+  const rowErrors = rows.map((row) => {
+    if (isBlankScheduleRow(row)) return ''
+    // Thiếu 1 trong 2 giờ, hoặc giờ kết thúc không sau giờ bắt đầu
+    if (!row.start || !row.end || row.end <= row.start) return 'Giờ kết thúc phải sau giờ bắt đầu.'
     return ''
   })
+  // Trùng giờ giữa các dòng hợp lệ trong cùng lớp
+  let overlapError = ''
+  rows.forEach((row, index) => {
+    if (rowErrors[index] || isBlankScheduleRow(row)) return
+    for (let i = 0; i < index; i++) {
+      const other = rows[i]
+      if (!rowErrors[i] && !isBlankScheduleRow(other) && Number(other.day) === Number(row.day) && isTimeOverlap(row, other)) {
+        overlapError = 'Các buổi trong lịch cố định bị trùng giờ.'
+      }
+    }
+  })
+  return { rowErrors, overlapError }
 }
 
 // Kiểm tra trùng lịch với các lớp ĐANG HOẠT ĐỘNG khác của cùng gia sư.
@@ -75,4 +87,21 @@ export function getTutorClasses(db, tutorId) {
 // Số học sinh đang trong lớp (chưa bị gỡ)
 export function countActiveMembers(db, classId) {
   return db.classMembers.filter((m) => m.classId === classId && m.status === 'active').length
+}
+
+// Thêm các hồ sơ học sinh vào lớp (UC4 – 4.5), dùng chung cho hộp thoại "Thêm học sinh" và form Tạo lớp.
+// Học sinh vào lớp NGAY (đang học, chưa có mức phí riêng). Trả về db mới.
+export function addMembersToClass(db, classId, profileIds) {
+  const today = todayISO()
+  const stamp = Date.now()
+  const newMembers = profileIds.map((studentId, index) => ({
+    id: `m${stamp}_${index}`,
+    classId,
+    studentId,
+    status: 'active',
+    customFee: null,
+    joinedAt: today,
+    removedAt: null,
+  }))
+  return { ...db, classMembers: [...db.classMembers, ...newMembers] }
 }

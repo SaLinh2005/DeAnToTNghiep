@@ -49,7 +49,9 @@ export const FEE_TYPES = {
 }
 
 // Hình thức + mức học phí: ('per_session', 150000) -> '150.000đ/buổi'
+// Mức phí trống (null) -> 'Chưa thiết lập học phí'
 export function formatFee(feeType, amount) {
+  if (amount === null || amount === undefined) return 'Chưa thiết lập học phí'
   const type = FEE_TYPES[feeType]
   return type ? `${formatMoney(amount)}/${type.unit}` : formatMoney(amount)
 }
@@ -78,7 +80,7 @@ export function sortSchedule(schedule) {
 //   [{day:2,18:00-19:30},{day:4,18:00-19:30}] -> 'Thứ 3, Thứ 5 | 18:00-19:30'
 //   Khác giờ thì nối bằng dấu ';' -> 'Thứ 2 | 18:00-19:30; Thứ 7 | 09:00-10:30'
 export function formatSchedule(schedule) {
-  if (!schedule || schedule.length === 0) return 'Chưa có lịch'
+  if (!schedule || schedule.length === 0) return 'Chưa có lịch cố định'
   const groups = [] // mỗi nhóm: { time: '18:00-19:30', days: [2, 4] }
   sortSchedule(schedule).forEach((slot) => {
     const time = `${slot.start}-${slot.end}`

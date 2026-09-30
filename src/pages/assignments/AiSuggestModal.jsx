@@ -254,7 +254,7 @@ export default function AiSuggestModal({
       <Modal open size="lg" fullScreenMobile title="✨ Tạo bằng AI" onClose={busy ? () => {} : handleSkip} footer={footer}>
         <StepBar current={step === 'result' ? 3 : step} />
         <p className="mb-4 text-sm text-slate-500">
-          Loại bài: <strong className="text-ink">{ASSIGNMENT_TYPES[type].label}</strong> · Lớp {classItem.name} ({classItem.subject})
+          Loại bài: <strong className="text-ink">{ASSIGNMENT_TYPES[type].label}</strong> · Lớp {classItem.name}{classItem.subject ? ` (${classItem.subject})` : ''}
         </p>
 
         {/* Tài liệu đang dùng (từ bước 2 trở đi) */}

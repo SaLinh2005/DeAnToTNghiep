@@ -219,7 +219,7 @@ function templateBody(db, { template, classItem, target, profile, tutorName }) {
   // Link liên kết
   if (target.linkType === 'class') {
     const link = getActiveLink(db, 'class', classItem.id)
-    return `gia sư ${tutorName} mời bạn tham gia ${className} (${classItem.subject}, ${formatSchedule(classItem.schedule)}). Bấm link để đăng nhập và xác nhận: ${link ? linkUrl(link.code) : '(chưa có link)'}`
+    return `gia sư ${tutorName} mời bạn tham gia ${className} (${[classItem.subject, formatSchedule(classItem.schedule)].filter(Boolean).join(', ')}). Bấm link để đăng nhập và xác nhận: ${link ? linkUrl(link.code) : '(chưa có link)'}`
   }
   if (!profile) return '' // link hồ sơ / phụ huynh luôn gắn với 1 học sinh
   const link = getActiveLink(db, target.linkType, profile.id)

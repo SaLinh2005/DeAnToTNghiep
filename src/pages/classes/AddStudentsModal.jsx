@@ -11,8 +11,8 @@ import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
 import { hasErrors } from '../../utils/validation'
-import { todayISO } from '../../utils/format'
 import { addProfileWithLinks } from '../../utils/inviteLinks'
+import { addMembersToClass } from '../../utils/classes'
 import Modal from '../../components/common/Modal'
 import Button from '../../components/common/Button'
 import Tabs from '../../components/common/Tabs'
@@ -48,19 +48,9 @@ export default function AddStudentsModal({ classItem, onClose }) {
     setErrors({ ...errors, [name]: '' })
   }
 
-  // Thêm các hồ sơ vào lớp (trả về db mới)
+  // Thêm các hồ sơ vào lớp (trả về db mới) – dùng chung với form Tạo lớp
   function addProfilesToClass(baseDb, profiles) {
-    const today = todayISO()
-    const newMembers = profiles.map((p, index) => ({
-      id: `m${Date.now()}_${index}`,
-      classId: classItem.id,
-      studentId: p.id,
-      status: 'active',
-      customFee: null,
-      joinedAt: today,
-      removedAt: null,
-    }))
-    return { ...baseDb, classMembers: [...baseDb.classMembers, ...newMembers] }
+    return addMembersToClass(baseDb, classItem.id, profiles.map((p) => p.id))
   }
 
   async function handleAddExisting() {

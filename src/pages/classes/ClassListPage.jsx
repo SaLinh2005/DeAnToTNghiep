@@ -24,7 +24,7 @@ export default function ClassListPage() {
   const shown = myClasses.filter(
     (c) =>
       c.status === tab &&
-      (!keyword || normalizeText(c.name).includes(keyword) || normalizeText(c.subject).includes(keyword))
+      (!keyword || normalizeText(c.name).includes(keyword) || normalizeText(c.subject || '').includes(keyword))
   )
 
   const createButton = (
@@ -77,7 +77,7 @@ export default function ClassListPage() {
                 to={`/day-hoc/lop/${c.id}`}
                 className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:border-brand-200 hover:shadow-md"
               >
-                <p className="text-xs font-medium text-brand-600">{c.subject}</p>
+                {c.subject && <p className="text-xs font-medium text-brand-600">{c.subject}</p>}
                 <h2 className="mt-1 font-semibold">{c.name}</h2>
                 <div className="mt-4 space-y-2 text-sm text-slate-600">
                   <p className="flex items-start gap-2">

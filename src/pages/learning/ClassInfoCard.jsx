@@ -29,7 +29,7 @@ export default function ClassInfoCard({ classItem, to }) {
     <>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-brand-600">{classItem.subject}</p>
+          {classItem.subject && <p className="text-xs font-medium text-brand-600">{classItem.subject}</p>}
           <h2 className="font-semibold">{classItem.name}</h2>
         </div>
         {classItem.status === 'ended' && <Badge color="gray">Đã kết thúc</Badge>}

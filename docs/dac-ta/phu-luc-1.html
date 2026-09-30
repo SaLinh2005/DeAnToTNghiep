@@ -791,7 +791,7 @@
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
 <tr><td class="k">Use case ID</td><td>4.3</td></tr>
 <tr><td class="k">Use case name</td><td>Cập nhật lớp học</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn sửa thông tin, lịch cố định và học phí của lớp để lớp luôn đúng với thực tế dạy.</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn sửa thông tin, lịch cố định và học phí của lớp (kể cả bổ sung những gì chưa nhập khi tạo lớp) để lớp luôn đúng với thực tế dạy.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư.</td></tr>
 <tr><td class="k">Priority</td><td>Trung bình</td></tr>
 <tr><td class="k">Triggers</td><td>Gia sư bấm “Sửa” ở trang Chi tiết lớp.</td></tr>
@@ -802,24 +802,29 @@
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Thông tin lớp mới được lưu; các buổi đã lưu (đã dời, đã hủy, đã điểm danh, có nội dung / tài liệu / nhận xét, học bù) giữ nguyên; các buổi theo lịch chưa có thay đổi được suy ra lại theo lịch mới.</li>
-  <li>Mức phí, hình thức học phí mới chỉ ảnh hưởng các tháng chưa chốt học phí.</li>
+  <li>Thông tin lớp mới được lưu; các buổi đã lưu (đã dời, đã hủy, đã điểm danh, có nội dung / tài liệu / nhận xét, học bù) giữ nguyên; các buổi theo lịch chưa có thay đổi được suy ra lại theo lịch mới (xóa hết lịch thì không còn buổi theo lịch).</li>
+  <li>Mức phí, hình thức học phí mới chỉ ảnh hưởng các tháng chưa chốt; xóa mức phí thì lớp trở về “Chưa thiết lập học phí”.</li>
+  <li>Danh sách học sinh của lớp không thay đổi.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
 <ol>
   <li>Gia sư bấm “Sửa”.</li>
-  <li>Hệ thống hiển thị form Sửa lớp với dữ liệu hiện tại (các ô giống form Tạo lớp – UC4.1).</li>
-  <li>Gia sư sửa thông tin cần đổi.</li>
+  <li>Hệ thống hiển thị form “Sửa lớp học” với dữ liệu hiện tại, các ô và giá trị mặc định giống form Tạo lớp (UC4.1) nhưng KHÔNG có phần Học sinh.</li>
+  <li>Gia sư sửa thông tin cần đổi (chỉ Tên lớp bắt buộc).</li>
   <li>Gia sư bấm “Lưu thay đổi”.</li>
-  <li>Hệ thống kiểm tra dữ liệu các ô và các dòng lịch cố định.</li>
+  <li>Hệ thống kiểm tra dữ liệu các ô và các dòng lịch cố định (dòng chưa chọn giờ nào tự bỏ qua).</li>
   <li>Hệ thống kiểm tra lịch cố định không trùng giờ với các lớp đang dạy khác của gia sư.</li>
   <li>Hệ thống lưu, hiển thị thông báo “Đã lưu thay đổi lớp &lt;tên lớp&gt;” (MSG-LH-11) và chuyển về Chi tiết lớp.</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
-  <li>3a. Gia sư đổi hình thức học phí sang Theo tháng / Theo khóa: hệ thống ẩn phần quy tắc tính phí khi vắng và không lưu quy tắc này.</li>
+  <li>3a. Gia sư thêm / xóa dòng lịch cố định (xóa được hết): hệ thống lưu lịch mới; không còn dòng nào thì lớp hiển thị “Chưa có lịch cố định” (MSG-LH-37).</li>
+  <li>3b. Gia sư đổi hình thức học phí sang Theo tháng / Theo khóa: hệ thống ẩn quy tắc tính phí khi vắng (không lưu) và hiển thị gợi ý “Khi học sinh nghỉ, bạn có thể điều chỉnh học phí ở trang Học phí.” (MSG-LH-38).</li>
+  <li>3c. Gia sư đổi quy tắc tính phí khi vắng: như UC4.1 – 3b (N riêng cho từng loại vắng, ô N hiện ngay bên cạnh).</li>
+  <li>3d. Gia sư xóa trống Mức phí: hệ thống lưu lớp là “Chưa thiết lập học phí”, không phát sinh học phí cho các tháng chưa chốt.</li>
+  <li>3e. Thêm / gỡ học sinh: thực hiện ở Chi tiết lớp (UC4.5, UC4.4), không có trong form Sửa lớp.</li>
   <li>4a. Gia sư bấm “Hủy”: hệ thống quay lại Chi tiết lớp, không lưu.</li>
 </ul>
 </td></tr>
@@ -827,23 +832,24 @@
 <ul class="ma">
   <li>1a. Nếu lớp đã kết thúc thì hệ thống không hiển thị nút “Sửa”; mở trang Sửa bằng đường dẫn thì hiển thị “Lớp đã kết thúc” kèm “Lớp đã kết thúc chỉ xem được. Mở lại lớp nếu muốn sửa.” (MSG-LH-13).</li>
   <li>1b. Nếu lớp không tồn tại hoặc của gia sư khác thì hệ thống hiển thị “Không tìm thấy lớp học” kèm “Lớp không tồn tại hoặc không thuộc về bạn.” (MSG-LH-12).</li>
-  <li>5a. Lỗi dữ liệu các ô: hệ thống hiển thị MSG-LH-01 đến MSG-LH-08, MSG-LH-10, MSG-LH-30 như UC4.1 (vd “Vui lòng nhập tên lớp.”, “Ngày kết thúc dự kiến phải từ ngày bắt đầu trở đi.”, “Vui lòng thêm ít nhất 1 buổi trong lịch cố định.”).</li>
+  <li>5a. Lỗi dữ liệu: hệ thống hiển thị đúng các câu như UC4.1 – “Vui lòng nhập tên lớp.” (MSG-LH-01), “Tên lớp tối đa 100 ký tự.” (MSG-LH-02), “Ngày kết thúc phải từ ngày bắt đầu trở đi.” (MSG-LH-06), “Mức phí phải là số nguyên từ 0 trở lên.” (MSG-LH-31), “Link không hợp lệ.” (MSG-LH-30), “Số buổi N phải là số nguyên từ 1 đến 31.” (MSG-LH-10), “Giờ kết thúc phải sau giờ bắt đầu.” (MSG-LH-32), “Các buổi trong lịch cố định bị trùng giờ.” (MSG-LH-33).</li>
   <li>6a. Nếu lịch cố định trùng giờ với lớp đang dạy khác thì hệ thống hiển thị thông báo “Trùng lịch với lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LH-09).</li>
-  <li>Với 5a, 6a: hệ thống không lưu, giữ dữ liệu đã nhập; gia sư sửa và quay lại bước 4.</li>
+  <li>Với 5a, 6a: lỗi hiện dưới ô, hệ thống không lưu, giữ dữ liệu đã nhập; gia sư sửa và quay lại bước 4.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-LH-02: Chỉ sửa lớp do mình tạo.</li>
-  <li>BR-LH-04 đến BR-LH-09, BR-LH-17: Quy tắc các ô, lịch cố định, trùng lịch, tính phí khi vắng, link học online (như UC4.1).</li>
+  <li>BR-LH-04 đến BR-LH-09, BR-LH-17: Chỉ Tên lớp bắt buộc; quy tắc các ô, lịch cố định, trùng lịch, tính phí khi vắng, link học online (như UC4.1).</li>
   <li>BR-LH-11: Lớp đã kết thúc không sửa được.</li>
   <li>BR-LH-18: Sửa lịch cố định giữ nguyên các buổi đã lưu.</li>
+  <li>BR-LH-19: Form Sửa lớp không có phần Học sinh.</li>
   <li>BR-HP-06, BR-HP-08: Thay đổi mức phí chỉ ảnh hưởng tháng chưa chốt.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
-  <li>Toàn vẹn dữ liệu: tháng đã chốt học phí không đổi khi sửa mức phí, hình thức học phí.</li>
+  <li>Toàn vẹn dữ liệu: tháng đã chốt học phí không đổi khi sửa mức phí, hình thức học phí; buổi đã lưu không mất khi sửa lịch.</li>
   <li>Hiệu năng: lưu và kiểm tra trùng lịch trong ≤ 3 giây.</li>
   <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
 </ul>

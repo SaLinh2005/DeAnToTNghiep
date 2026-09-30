@@ -54,7 +54,7 @@ export default function JoinLinkPage() {
     title = `${tutor?.fullName} mời bạn tham gia lớp ${classItem.name}`
     details = (
       <>
-        <p><span className="text-slate-500">Môn: </span>{classItem.subject}</p>
+        <p><span className="text-slate-500">Môn: </span>{classItem.subject || 'Chưa cập nhật'}</p>
         <p><span className="text-slate-500">Lịch: </span>{formatSchedule(classItem.schedule)}</p>
       </>
     )

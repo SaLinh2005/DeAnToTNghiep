@@ -85,7 +85,7 @@ export default function ClassDetailPage() {
 
       <PageHeader
         title={classItem.name}
-        description={classItem.subject}
+        description={classItem.subject || undefined}
         actions={
           isActive ? (
             <>

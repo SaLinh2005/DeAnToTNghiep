@@ -137,6 +137,8 @@ export function calcMonthFee(db, classItem, member, month) {
   const range = feeMonthRange(classItem, member)
   const inRange = month >= range.start && month <= range.end
   const unitPrice = member.customFee ?? classItem.feeAmount
+  // Lớp chưa thiết lập mức phí (và học sinh không có mức phí riêng) -> chưa phát sinh học phí
+  const noFee = unitPrice === null || unitPrice === undefined
 
   let rows = []
   let sessionCount = null
@@ -151,11 +153,11 @@ export function calcMonthFee(db, classItem, member, month) {
     })
     sessionCount = rows.filter((r) => r.charged).length
     unmarkedCount = rows.filter((r) => !r.status).length
-    baseAmount = sessionCount * unitPrice
+    baseAmount = noFee ? 0 : sessionCount * unitPrice
   } else if (classItem.feeType === 'monthly') {
-    baseAmount = inRange ? unitPrice : 0
+    baseAmount = inRange && !noFee ? unitPrice : 0
   } else {
-    baseAmount = inRange && month === range.start ? unitPrice : 0 // theo khóa: tính 1 lần vào tháng vào lớp
+    baseAmount = inRange && !noFee && month === range.start ? unitPrice : 0 // theo khóa: tính 1 lần vào tháng vào lớp
   }
   let adjustmentTotal = adjustments.reduce((sum, a) => sum + a.amount, 0)
   let totalAmount = baseAmount + adjustmentTotal
@@ -175,7 +177,8 @@ export function calcMonthFee(db, classItem, member, month) {
   const applicable =
     !!closing ||
     payments.length > 0 ||
-    (inRange && (classItem.feeType !== 'course' || month === range.start || adjustments.length > 0))
+    adjustments.length > 0 ||
+    (inRange && !noFee && (classItem.feeType !== 'course' || month === range.start))
 
   let status = 'provisional'
   if (closing) status = paidAmount >= totalAmount ? 'paid' : paidAmount === 0 ? 'unpaid' : 'partial'

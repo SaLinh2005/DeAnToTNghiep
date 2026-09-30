@@ -115,7 +115,7 @@ export default function SessionDetailPage() {
 
       <PageHeader
         title={`${formatDayDate(session.date)} · ${session.start}-${session.end}`}
-        description={`${sessionNumber ? `Buổi ${sessionNumber} · ` : ''}${classItem.name} – ${classItem.subject}`}
+        description={`${sessionNumber ? `Buổi ${sessionNumber} · ` : ''}${classItem.name}${classItem.subject ? ` – ${classItem.subject}` : ''}`}
         actions={
           canChangeTime && (
             <>

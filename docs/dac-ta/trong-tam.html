@@ -136,7 +136,7 @@
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
 <tr><td class="k">Use case ID</td><td>4.1</td></tr>
 <tr><td class="k">Use case name</td><td>Tạo lớp học</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn tạo lớp học với thông tin học phí và lịch học cố định để quản lý học sinh, buổi học, bài tập và học phí của lớp.</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn tạo lớp học nhanh (chỉ cần tên lớp), bổ sung lịch học, học phí và học sinh khi cần, để bắt đầu quản lý buổi học, bài tập và học phí của lớp.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư (mọi tài khoản người dùng thường).</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
 <tr><td class="k">Triggers</td><td>Gia sư bấm nút “Tạo lớp” (luôn hiện trên menu bên trái và Trang chủ).</td></tr>
@@ -147,69 +147,88 @@
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Lớp mới được tạo với trạng thái Đang dạy, thuộc gia sư tạo lớp.</li>
-  <li>Hệ thống tự tạo “Link tham gia lớp” cho lớp.</li>
-  <li>Các buổi học theo lịch cố định được hệ thống tự sinh từ ngày bắt đầu lớp.</li>
+  <li>Lớp mới được tạo với trạng thái Đang dạy, thuộc gia sư tạo lớp; hệ thống tự tạo “Link tham gia lớp”.</li>
+  <li>Có lịch cố định: các buổi học theo lịch được hệ thống tự sinh từ ngày bắt đầu lớp. Không có lịch: lớp chưa có buổi học nào, hiển thị “Chưa có lịch cố định”.</li>
+  <li>Không nhập mức phí: lớp chưa phát sinh học phí, hiển thị “Chưa thiết lập học phí”.</li>
+  <li>Học sinh được chọn / tạo trong form (nếu có) đã ở trong lớp; hồ sơ mới được tạo kèm link hồ sơ và link phụ huynh.</li>
   <li>Nếu đây là lớp đầu tiên, menu “Dạy học” tự hiện.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
 <ol>
   <li>Gia sư bấm “Tạo lớp”.</li>
-  <li>Hệ thống hiển thị form Tạo lớp gồm: Tên lớp (*), Môn học (*, có gợi ý), Ngày bắt đầu (*, mặc định hôm nay), Ngày kết thúc dự kiến, Link học online, Ghi chú, Lịch cố định (*, mỗi dòng Thứ + Giờ bắt đầu + Giờ kết thúc), Hình thức học phí (*, Theo buổi / Theo tháng / Theo khóa, mặc định Theo buổi), Mức phí (*) và quy tắc tính phí khi vắng.</li>
-  <li>Gia sư nhập thông tin lớp và thêm các dòng lịch cố định.</li>
-  <li>Gia sư chọn hình thức học phí, nhập mức phí; với hình thức Theo buổi, chọn cách tính cho Vắng có phép và Vắng không phép (Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng).</li>
+  <li>Hệ thống hiển thị form “Tạo lớp học” với dòng “Chỉ Tên lớp là bắt buộc, các ô khác bổ sung sau cũng được.” (MSG-LH-39) gồm:
+    <ul>
+      <li>Thông tin lớp: Tên lớp (*), Môn học (có gợi ý), Ngày bắt đầu (mặc định hôm nay), Ngày kết thúc dự kiến, Link học online, Ghi chú.</li>
+      <li>Lịch cố định: chưa có dòng nào, hiển thị “Chưa có lịch cố định. Lớp chưa có buổi học nào cho tới khi thêm lịch.” (MSG-LH-37) và nút “Thêm buổi”.</li>
+      <li>Học phí: Hình thức học phí (mặc định Theo buổi), Mức phí (gợi ý “Để trống nếu chưa thiết lập học phí.” – MSG-LH-36), Quy tắc tính phí khi vắng (Vắng có phép = Không tính, Vắng không phép = Luôn tính).</li>
+      <li>Học sinh (không bắt buộc, MSG-LH-41): 2 tab “Chọn từ hồ sơ có sẵn” và “Tạo hồ sơ mới”.</li>
+    </ul>
+  </li>
+  <li>Gia sư nhập Tên lớp và các thông tin khác nếu cần.</li>
   <li>Gia sư bấm “Tạo lớp”.</li>
-  <li>Hệ thống kiểm tra dữ liệu các ô và các dòng lịch cố định.</li>
+  <li>Hệ thống kiểm tra dữ liệu lớp: tên lớp, ngày kết thúc dự kiến, link học online, mức phí, N của quy tắc vắng, các dòng lịch cố định (dòng chưa chọn giờ nào tự bỏ qua).</li>
   <li>Hệ thống kiểm tra lịch cố định không trùng giờ với các lớp đang dạy khác của gia sư.</li>
-  <li>Hệ thống lưu lớp với trạng thái Đang dạy và tạo Link tham gia lớp.</li>
-  <li>Hệ thống hiển thị thông báo “Đã tạo lớp &lt;tên lớp&gt;” (MSG-LH-11) và chuyển tới trang Chi tiết lớp.</li>
+  <li>Hệ thống lưu lớp với trạng thái Đang dạy (ngày bắt đầu để trống thì lấy hôm nay) và tạo Link tham gia lớp.</li>
+  <li>Hệ thống hiển thị thông báo “Đã tạo lớp” (MSG-LH-11) và chuyển tới trang Chi tiết lớp.</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
-  <li>4a. Gia sư chọn hình thức Theo tháng hoặc Theo khóa: hệ thống ẩn phần quy tắc tính phí khi vắng; quy tắc này không được lưu.</li>
-  <li>4b. Gia sư chọn “Chỉ tính khi vượt N buổi trong tháng”: hệ thống hiện ô N để nhập.</li>
-  <li>3a. Gia sư để trống các ô không bắt buộc (Ngày kết thúc dự kiến, Link học online, Ghi chú): hệ thống lưu là chưa cập nhật.</li>
-  <li>5a. Gia sư bấm “Hủy”: hệ thống quay lại trang trước, không tạo lớp.</li>
+  <li>3a. Thêm lịch cố định: gia sư bấm “Thêm buổi”, chọn Thứ, Giờ bắt đầu, Giờ kết thúc cho mỗi dòng; bấm nút xóa để bỏ dòng (xóa được hết).</li>
+  <li>3b. Hình thức Theo buổi – quy tắc tính phí khi vắng: với Vắng có phép và Vắng không phép, gia sư chọn Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng; chọn “vượt N buổi” thì ô N hiện ngay bên cạnh để nhập. Hệ thống hiển thị giải thích (MSG-LH-40): mỗi loại vắng có N riêng và đếm riêng.</li>
+  <li>3c. Gia sư chọn Theo tháng hoặc Theo khóa: hệ thống ẩn quy tắc tính phí khi vắng (không lưu) và hiển thị gợi ý “Khi học sinh nghỉ, bạn có thể điều chỉnh học phí ở trang Học phí.” (MSG-LH-38).</li>
+  <li>3d. Chọn học sinh từ hồ sơ có sẵn: gia sư tìm theo họ tên / SĐT và đánh dấu các hồ sơ; hệ thống hiển thị mỗi học sinh đã chọn dạng thẻ nhỏ có nút bỏ ra; bỏ đánh dấu thì thẻ bị bỏ; 1 hồ sơ không chọn được 2 lần.</li>
+  <li>3e. Tạo hồ sơ mới (extend UC5.1 Thêm hồ sơ học sinh):
+    <ul class="ma">
+      <li>3e1. Gia sư chọn tab “Tạo hồ sơ mới”; hệ thống hiển thị form rút gọn: Họ tên học sinh (*), SĐT học sinh, Tên phụ huynh, SĐT phụ huynh.</li>
+      <li>3e2. Gia sư nhập và bấm “Thêm”; hệ thống kiểm tra, đưa học sinh vào danh sách thẻ của lớp đang tạo (CHƯA lưu hồ sơ), xóa trắng form rút gọn để nhập em khác.</li>
+    </ul>
+  </li>
+  <li>3f. Gia sư để trống các ô không bắt buộc: hệ thống dùng giá trị mặc định (ngày bắt đầu hôm nay, hình thức Theo buổi); môn học, ngày kết thúc dự kiến, link, ghi chú lưu là chưa cập nhật.</li>
+  <li>4a. Gia sư bấm “Hủy”: hệ thống quay lại danh sách lớp, không lưu gì.</li>
+  <li>7a. Có học sinh trong danh sách: sau khi lưu lớp, hệ thống lưu các hồ sơ mới (kèm link hồ sơ, link phụ huynh) rồi thêm tất cả học sinh vào lớp như UC4.5 (vào lớp ngay, giữ trạng thái liên kết tài khoản của hồ sơ có sẵn); bước 8 hiển thị “Đã tạo lớp và thêm &lt;n&gt; học sinh” (MSG-LH-11).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
-  <li>6a. Nếu Tên lớp bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên lớp.” (MSG-LH-01).</li>
-  <li>6b. Nếu Tên lớp dài hơn 100 ký tự thì hệ thống hiển thị thông báo “Tên lớp tối đa 100 ký tự.” (MSG-LH-02).</li>
-  <li>6c. Nếu Môn học bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập môn học.” (MSG-LH-03).</li>
-  <li>6d. Nếu Mức phí bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập mức phí.” (MSG-LH-04).</li>
-  <li>6e. Nếu Ngày bắt đầu bỏ trống thì hệ thống hiển thị thông báo “Vui lòng chọn ngày bắt đầu.” (MSG-LH-05).</li>
-  <li>6f. Nếu Ngày kết thúc dự kiến trước Ngày bắt đầu thì hệ thống hiển thị thông báo “Ngày kết thúc dự kiến phải từ ngày bắt đầu trở đi.” (MSG-LH-06).</li>
-  <li>6g. Nếu Link học online sai định dạng thì hệ thống hiển thị thông báo “Link học online phải bắt đầu bằng http:// hoặc https:// và không có khoảng trắng.” (MSG-LH-30).</li>
-  <li>6h. Nếu lịch cố định không có dòng nào thì hệ thống hiển thị thông báo “Vui lòng thêm ít nhất 1 buổi trong lịch cố định.” (MSG-LH-07).</li>
-  <li>6i. Nếu 1 dòng lịch thiếu giờ, giờ kết thúc không sau giờ bắt đầu hoặc trùng giờ với dòng khác thì hệ thống hiển thị thông báo “Dòng &lt;số&gt;: Vui lòng chọn giờ bắt đầu và giờ kết thúc.” / “Dòng &lt;số&gt;: Giờ kết thúc phải sau giờ bắt đầu.” / “Dòng &lt;số&gt;: Trùng giờ với dòng &lt;số&gt;.” (MSG-LH-08).</li>
-  <li>6j. Nếu N không phải số nguyên từ 1 đến 31 thì hệ thống hiển thị thông báo “Số buổi N phải là số nguyên từ 1 đến 31.” (MSG-LH-10).</li>
-  <li>7a. Nếu lịch cố định trùng giờ với lớp đang dạy khác của gia sư thì hệ thống hiển thị thông báo “Trùng lịch với lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LH-09).</li>
-  <li>Với 6a–7a: hệ thống không lưu lớp, giữ nguyên dữ liệu đã nhập; gia sư sửa và quay lại bước 5.</li>
+  <li>5a. Nếu Tên lớp bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập tên lớp.” (MSG-LH-01).</li>
+  <li>5b. Nếu Tên lớp dài hơn 100 ký tự thì hệ thống hiển thị thông báo “Tên lớp tối đa 100 ký tự.” (MSG-LH-02).</li>
+  <li>5c. Nếu Ngày kết thúc dự kiến trước Ngày bắt đầu thì hệ thống hiển thị thông báo “Ngày kết thúc phải từ ngày bắt đầu trở đi.” (MSG-LH-06).</li>
+  <li>5d. Nếu Mức phí có nhập nhưng không phải số nguyên từ 0 trở lên thì hệ thống hiển thị thông báo “Mức phí phải là số nguyên từ 0 trở lên.” (MSG-LH-31).</li>
+  <li>5e. Nếu Link học online sai định dạng thì hệ thống hiển thị thông báo “Link không hợp lệ.” (MSG-LH-30).</li>
+  <li>5f. Nếu N không phải số nguyên từ 1 đến 31 thì hệ thống hiển thị thông báo “Số buổi N phải là số nguyên từ 1 đến 31.” (MSG-LH-10).</li>
+  <li>5g. Nếu 1 dòng lịch thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu thì hệ thống hiển thị thông báo “Giờ kết thúc phải sau giờ bắt đầu.” (MSG-LH-32) dưới dòng đó.</li>
+  <li>5h. Nếu các dòng lịch của lớp trùng giờ nhau thì hệ thống hiển thị thông báo “Các buổi trong lịch cố định bị trùng giờ.” (MSG-LH-33).</li>
+  <li>6a. Nếu lịch cố định trùng giờ với lớp đang dạy khác của gia sư thì hệ thống hiển thị thông báo “Trùng lịch với lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LH-09).</li>
+  <li>Với 5a–6a: lỗi hiện dưới ô tương ứng; hệ thống KHÔNG lưu gì (kể cả hồ sơ mới), giữ nguyên dữ liệu đã nhập và danh sách học sinh; gia sư sửa và quay lại bước 4.</li>
+  <li>3e2a. Nếu Họ tên học sinh bỏ trống thì hệ thống hiển thị thông báo “Vui lòng nhập họ tên học sinh.” (MSG-LH-34); SĐT học sinh / SĐT phụ huynh sai định dạng thì hiển thị “Số điện thoại gồm 10 chữ số và bắt đầu bằng 0.” (MSG-LH-35). Học sinh chưa được đưa vào danh sách.</li>
+  <li>3d1. Nếu gia sư chưa có hồ sơ nào / tìm không có kết quả thì hệ thống hiển thị “Bạn chưa có hồ sơ học sinh nào. Hãy chuyển sang "Tạo hồ sơ mới".” / “Không tìm thấy hồ sơ phù hợp.” (MSG-LH-42).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
-  <li>BR-LH-01: Mọi người dùng thường tạo được lớp; lớp đầu tiên làm hiện menu “Dạy học”; tạo lớp xong tự tạo Link tham gia lớp.</li>
-  <li>BR-LH-03: Không có loại lớp 1-1 / lớp ghép; lớp thêm bao nhiêu học sinh cũng được.</li>
-  <li>BR-LH-04: Các trường bắt buộc / không bắt buộc của form lớp.</li>
-  <li>BR-LH-05: Hình thức học phí Theo buổi / Theo tháng / Theo khóa; mức phí số nguyên ≥ 0.</li>
+  <li>BR-LH-01: Mọi người dùng thường tạo được lớp; lớp đầu tiên làm hiện menu “Dạy học”; tạo lớp xong tự tạo Link tham gia lớp, chuyển Chi tiết lớp.</li>
+  <li>BR-LH-03: Không có loại lớp 1-1 / lớp ghép.</li>
+  <li>BR-LH-04: Chỉ Tên lớp bắt buộc; các ô khác dùng mặc định; chỉ dùng các câu lỗi đã quy định.</li>
+  <li>BR-LH-05: Mức phí trống = chưa thiết lập học phí; nhập thì số nguyên ≥ 0.</li>
   <li>BR-LH-06: Ngày kết thúc dự kiến ≥ Ngày bắt đầu.</li>
-  <li>BR-LH-07: Lịch cố định ≥ 1 dòng, giờ kết thúc sau giờ bắt đầu, các dòng không trùng giờ.</li>
+  <li>BR-LH-07: Lịch cố định không bắt buộc; dòng trống bỏ qua; giờ kết thúc sau giờ bắt đầu; các dòng không trùng giờ.</li>
   <li>BR-LH-08: Lịch cố định các lớp đang dạy của cùng gia sư không được trùng giờ.</li>
-  <li>BR-LH-09: Quy tắc tính phí khi vắng chỉ áp dụng cho hình thức Theo buổi; mặc định Vắng có phép = Không tính, Vắng không phép = Luôn tính.</li>
-  <li>BR-LH-17: Link học online không bắt buộc, phải bắt đầu bằng http:// hoặc https://.</li>
+  <li>BR-LH-09: Quy tắc tính phí khi vắng chỉ với Theo buổi; mỗi loại vắng có N riêng, đếm riêng (ví dụ: có phép “vượt 2”, vắng có phép 3 buổi → tính 1 buổi).</li>
+  <li>BR-LH-17: Link học online không bắt buộc, nhập thì phải là link hợp lệ.</li>
+  <li>BR-LH-19: Phần Học sinh trong form tạo lớp; lớp lỗi thì không lưu gì; hợp lệ thì lưu lớp → hồ sơ mới → thêm vào lớp như UC4.5.</li>
+  <li>BR-LH-13, BR-HS-02: Học sinh vào lớp ngay; hồ sơ mới tự tạo link hồ sơ và link phụ huynh.</li>
   <li>BR-LD-01: Buổi học theo lịch cố định được tự sinh từ ngày bắt đầu lớp.</li>
-  <li>BR-CHUNG-12: Giới hạn độ dài các ô chữ (Môn học 50, Link học online 300, Ghi chú 500 ký tự).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
-  <li>Validation: kiểm tra toàn bộ form khi bấm Tạo lớp, lỗi hiển thị ngay dưới từng ô / từng dòng lịch; mức phí hiển thị dạng 150.000đ khi nhập.</li>
+  <li>Khả dụng: tạo được lớp chỉ với Tên lớp; thêm học sinh ngay khi tạo lớp, không phải sang Chi tiết lớp.</li>
+  <li>Toàn vẹn dữ liệu: lớp, hồ sơ mới và danh sách học sinh được lưu cùng lúc; dữ liệu lớp lỗi thì không lưu phần nào.</li>
+  <li>Validation: lỗi hiển thị ngay dưới từng ô / từng dòng lịch, không mất dữ liệu đã nhập; mức phí hiển thị dạng 150.000đ khi nhập.</li>
   <li>Hiệu năng: lưu lớp và kiểm tra trùng lịch trong ≤ 3 giây.</li>
-  <li>Bảo mật: lớp chỉ gia sư tạo lớp xem và sửa được.</li>
+  <li>Bảo mật: lớp chỉ gia sư tạo lớp xem và sửa được; chỉ chọn được hồ sơ học sinh của chính gia sư.</li>
   <li>Giao diện: form hiển thị tốt trên điện thoại (≥ 360px) và máy tính.</li>
 </ul>
 </td></tr>

@@ -84,7 +84,7 @@ export function CustomFeeModal({ classItem, member, profile, onClose }) {
               setError('')
             }}
             error={error}
-            placeholder={`vd: ${classItem.feeAmount}`}
+            placeholder={`vd: ${classItem.feeAmount ?? 150000}`}
             autoFocus
           />
         </FormField>
