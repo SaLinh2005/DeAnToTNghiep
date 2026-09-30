@@ -200,6 +200,7 @@ export default function AssignmentDetailPage() {
               ) : null}
             </InfoRow>
             <InfoRow label="Hạn nộp" value={formatDue(assignment)} />
+            {assignment.timeLimit && <InfoRow label="Thời gian làm bài" value={`${assignment.timeLimit} phút`} />}
             <InfoRow label="Giao cho">
               {isDraft
                 ? 'Chưa giao'

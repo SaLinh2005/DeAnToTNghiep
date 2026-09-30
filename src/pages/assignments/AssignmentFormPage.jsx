@@ -22,6 +22,7 @@ import { listClassSessions, findSession, materialize } from '../../utils/session
 import {
   ASSIGNMENT_TYPES, TITLE_MAX, DESCRIPTION_MAX, PROMPT_MAX, emptyForm, formFromAssignment, validateAssignmentForm,
   contentFromForm, studentIdsFromForm, activeStudentIds, hasSubmissions, sessionLabel, newId, defaultTitle, defaultDueAt,
+  timeLimitFromForm, TIME_LIMIT_MAX,
 } from '../../utils/assignments'
 import { getLearningReference, suggestTitle } from '../../utils/ai'
 import PageHeader from '../../components/common/PageHeader'
@@ -219,6 +220,7 @@ export default function AssignmentFormPage() {
         studentIds: action === 'draft' ? (form.assignTo === 'students' ? form.studentIds : []) : studentIds,
         attachments: form.attachments,
         content: contentFromForm(form),
+        timeLimit: timeLimitFromForm(form), // trắc nghiệm: số phút làm bài, null = không giới hạn
         aiGenerated: !!form.aiSource, // có dùng "Tạo bằng AI"
         aiSource: form.aiSource,
         createdAt: assignment?.createdAt || nowLocal(),
@@ -358,6 +360,28 @@ export default function AssignmentFormPage() {
             )
           }
         >
+          {form.type === 'quiz' && (
+            <div className="mb-4">
+            <FormField
+              label="Thời gian làm bài (phút)"
+              htmlFor="timeLimit"
+              error={errors.timeLimit}
+              hint="Không bắt buộc, từ 1 đến 180 phút. Để trống = không giới hạn. Hết giờ hệ thống tự nộp bài."
+            >
+              <TextInput
+                id="timeLimit"
+                inputMode="numeric"
+                maxLength={String(TIME_LIMIT_MAX).length}
+                value={form.timeLimit}
+                onChange={(e) => setField('timeLimit', e.target.value)}
+                error={errors.timeLimit}
+                disabled={locked}
+                placeholder="vd: 15"
+                className="sm:max-w-40"
+              />
+            </FormField>
+            </div>
+          )}
           {form.type === 'quiz' && (
             <QuizEditor
               questions={form.questions}

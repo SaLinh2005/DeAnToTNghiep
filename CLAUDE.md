@@ -184,8 +184,8 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Nút tải file đính kèm của đề chỉ hiện khi bài có file đính kèm. File đính kèm của đề tối đa 20 MB/tệp (bản demo 1 MB).
 - Gắn buổi: tạo bài từ Chi tiết buổi học (lớp, buổi chọn sẵn).
 - Trắc nghiệm có thể đặt Thời gian làm bài (phút); 1-180 phút; học sinh bấm "Bắt đầu làm bài" mới tính giờ (sát hạn nộp thì hiện cảnh báo, không cần xác nhận),
-  hết giờ hoặc tới hạn nộp thì tự nộp
-  (chốt 29/09/2026 – code chưa làm, xem docs/dac-ta/danh-sach-lech.md).
+  hết giờ hoặc tới hạn nộp thì tự nộp. Code: assignments.timeLimit (phút | null), bảng quizAttempts
+  {assignmentId, studentId, startedAt, startedMs, answers} lưu giờ bắt đầu + đáp án đang chọn (DATA_VERSION 13).
 - Nộp xong học sinh thấy điểm; trắc nghiệm thấy đáp án đúng và đáp án đã chọn.
 - Nhắc nộp qua Zalo (mô phỏng): mở hộp thoại Gửi qua Zalo dùng chung (mẫu Nhắc nộp bài), chọn gửi học sinh / phụ huynh.
 - Phụ huynh chỉ xem (bộ chọn con). Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem (gia sư vẫn chấm được bài đã nộp).
@@ -294,3 +294,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ4: Dashboard – Trang chủ gộp khối Dạy học (lịch hôm nay, việc cần làm, tóm tắt tháng) / Học tập / Con của tôi theo quan hệ; Tổng quan Admin thêm đăng ký mới 30 ngày + tài khoản mới nhất. utils/dashboard.js dùng lại hàm tính sẵn có; trang Học phí nhận ?thang=&lop=.
 - [x] GĐ6: Rà soát – quét quyền mọi trang × mọi loại tài khoản (không lỗi); ErrorBoundary bọc nội dung trang; toast khi LocalStorage đầy; giới hạn độ dài ô chữ còn thiếu (validation.js); nút điểm danh xuống dòng trên điện thoại. Tài khoản nam.le đủ 3 vai trò + tài khoản tuankiet (DATA_VERSION 11).
 - [x] Sau GĐ6 (30/09/2026): Bài tập 3 loại (bỏ Nộp bằng file, gộp vào Tự luận), giảm bắt buộc form bài tập, đánh lại mã MSG-BT (DATA_VERSION 12).
+- [x] 30/09/2026: Thời gian làm bài trắc nghiệm (BR-BT-34): ô số phút, nút "Bắt đầu làm bài", đồng hồ đếm ngược, tự nộp; bảng quizAttempts (DATA_VERSION 13).

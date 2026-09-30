@@ -10,6 +10,7 @@
 //   - studentIds: hồ sơ được giao. Giao cả lớp -> lấy các học sinh đang trong lớp LÚC GIAO.
 //   - dueAt, createdAt: 'YYYY-MM-DDTHH:mm' (giờ máy)
 //   - aiGenerated: true nếu có dùng "Tạo bằng AI" (GĐ5e); aiSource: { fileName, docTitle, sectionTitles, level } hoặc null
+//   - timeLimit: thời gian làm bài trắc nghiệm (phút, 1-180) hoặc null = không giới hạn
 //   - Câu hỏi / thẻ / đề bài thêm từ AI có thêm ai: true (hiện nhãn "AI" trong form – chỉ gia sư thấy)
 //   - content theo loại:
 //       quiz:      { questions: [{ id, text, options: [2-4 đáp án], correctIndex }] }
@@ -52,6 +53,8 @@ export const ANSWER_MAX = 5000 // câu trả lời tự luận
 export const COMMENT_MAX = 1000
 export const MIN_OPTIONS = 2
 export const MAX_OPTIONS = 4
+export const TIME_LIMIT_MIN = 1 // thời gian làm bài trắc nghiệm (phút)
+export const TIME_LIMIT_MAX = 180
 
 let counter = 0
 export function newId(prefix) {
@@ -179,6 +182,7 @@ export function emptyForm(classId = '', sessionId = '') {
     prompt: '',
     cards: [newCard()],
     promptAi: false, // đề bài tự luận lấy từ AI
+    timeLimit: '', // thời gian làm bài trắc nghiệm (phút), trống = không giới hạn
     aiSource: null, // nguồn AI lần dùng gần nhất (null = chưa dùng AI)
   }
 }
@@ -198,6 +202,7 @@ export function formFromAssignment(a) {
     prompt: a.type === 'essay' ? a.content.prompt : '',
     cards: a.type === 'flashcard' ? a.content.cards : [newCard()],
     promptAi: a.type === 'essay' && !!a.content.ai,
+    timeLimit: a.timeLimit ? String(a.timeLimit) : '',
     aiSource: a.aiSource || null,
   }
 }
@@ -255,6 +260,10 @@ export function validateAssignmentForm(form, { checkDue, limited }) {
       if (q.correctIndex === null) questionErrors[q.id] = 'Vui lòng chọn đáp án đúng.'
     })
     if (Object.keys(questionErrors).length > 0) errors.questions = questionErrors
+    const limit = form.timeLimit.trim()
+    if (limit && (!/^\d+$/.test(limit) || Number(limit) < TIME_LIMIT_MIN || Number(limit) > TIME_LIMIT_MAX)) {
+      errors.timeLimit = `Thời gian làm bài phải là số nguyên từ ${TIME_LIMIT_MIN} đến ${TIME_LIMIT_MAX} phút.`
+    }
   }
   if (form.type === 'flashcard' && cleanCards(form.cards).length === 0) errors.content = 'Vui lòng thêm ít nhất 1 thẻ.'
   if (form.type === 'essay' && !form.prompt.trim() && form.attachments.length === 0) {
@@ -334,4 +343,44 @@ export function getStudentAssignments(db, memberships) {
   })
   // Hạn nộp gần nhất lên trước
   return result.sort((a, b) => a.assignment.dueAt.localeCompare(b.assignment.dueAt))
+}
+
+// ---------------------------------------------------------------------
+// 5. TRẮC NGHIỆM CÓ THỜI GIAN LÀM BÀI (BR-BT-34)
+// Học sinh bấm "Bắt đầu làm bài" -> tạo 1 lượt làm (bảng quizAttempts) ghi giờ bắt đầu.
+// Đáp án được lưu theo từng lần chọn nên rời trang vẫn giữ; hết giờ (hoặc tới hạn nộp) thì tự nộp.
+// ---------------------------------------------------------------------
+export function timeLimitFromForm(form) {
+  return form.type === 'quiz' && form.timeLimit.trim() ? Number(form.timeLimit.trim()) : null
+}
+
+export function getAttempt(db, assignmentId, profileId) {
+  return (db.quizAttempts || []).find((a) => a.assignmentId === assignmentId && a.studentId === profileId) || null
+}
+
+export function createAttempt(assignment, profileId) {
+  return { id: newId('la'), assignmentId: assignment.id, studentId: profileId, startedAt: nowLocal(), startedMs: Date.now(), answers: {} }
+}
+
+// Hạn nộp dạng mili giây ('YYYY-MM-DDTHH:mm' là giờ máy)
+export function dueMs(assignment) {
+  return new Date(assignment.dueAt).getTime()
+}
+
+// Thời điểm phải nộp của 1 lượt làm: hết giờ hoặc tới hạn nộp, lấy cái đến trước
+export function attemptEndMs(assignment, attempt) {
+  return Math.min(attempt.startedMs + assignment.timeLimit * 60000, dueMs(assignment))
+}
+
+// Số phút còn tới hạn nộp (làm tròn xuống) – dùng cho cảnh báo trước khi bắt đầu
+export function minutesToDue(assignment, now = Date.now()) {
+  return Math.max(0, Math.floor((dueMs(assignment) - now) / 60000))
+}
+
+// 125 giây -> '02:05'
+export function formatCountdown(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000))
+  const minutes = String(Math.floor(total / 60)).padStart(2, '0')
+  const seconds = String(total % 60).padStart(2, '0')
+  return `${minutes}:${seconds}`
 }

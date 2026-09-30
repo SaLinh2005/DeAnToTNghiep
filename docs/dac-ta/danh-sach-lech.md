@@ -25,8 +25,6 @@ Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không 
 | 6.2 | 4e | Ngày học mới không được trước hôm nay (MSG-LD-15). | Chỉ chặn ngày trước ngày bắt đầu lớp; vẫn dời được sang ngày đã qua. | src/utils/sessions.js, src/pages/sessions/SessionTimeModal.jsx |
 | 9.1 | 3b, 3c | File đính kèm / file đề tối đa 20 MB mỗi tệp (BR-BT-02). | Nhận tối đa 1 MB, báo MSG-BT-33 (tệp > 20 MB báo MSG-BT-32). | src/utils/files.js |
 | 9.1 | 1a, 2 | Gắn buổi bằng cách tạo bài từ Chi tiết buổi học (BR-BT-35). | Có làm như vậy, nhưng form vẫn có ô chọn Buổi học (buổi từ ngày bắt đầu lớp tới hôm nay + 30 ngày). | src/pages/assignments/AssignmentFormPage.jsx |
-| 9.1 | 4, 7e | Trắc nghiệm có ô Thời gian làm bài 1–180 phút (BR-BT-34, MSG-BT-79). | Chưa có ô này. | src/pages/assignments/AssignmentFormPage.jsx, src/utils/assignments.js |
-| 10.3 | 3b | Bài có thời gian: nút “Bắt đầu làm bài”, đồng hồ đếm ngược, hết giờ tự nộp (MSG-BT-80, 81, 82), cảnh báo khi bắt đầu sát hạn nộp (MSG-BT-83). | Chưa có; chỉ kiểm tra hạn nộp. | src/pages/assignments/DoAssignmentPage.jsx, src/pages/assignments/WorkForms.jsx, src/utils/assignments.js |
 | 16 | 10a | Zalo báo lỗi → không lưu lịch sử tin lỗi, báo MSG-ZL-24. | Không có trường hợp lỗi (không kết nối Zalo, mọi tin đều lưu). | src/components/common/ZaloComposer.jsx, src/utils/zalo.js |
 
 ## Lần 2 – Phụ lục UC1-UC7 (docs/dac-ta/phu-luc-1.html)
@@ -42,3 +40,9 @@ Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không 
 | 6.4 | 4d | Ngày học bù không được trước hôm nay (MSG-LD-15). | Chỉ chặn ngày trước ngày bắt đầu lớp; vẫn thêm được buổi bù vào ngày đã qua. | src/utils/sessions.js, src/pages/sessions/SessionTimeModal.jsx |
 | 1.5 | 10c, 7a | Mã hết hạn sau 15 phút (MSG-TK-33); Dịch vụ SMS báo lỗi → MSG-TK-34. | Mã không hết hạn; không có trường hợp gửi lỗi. | src/pages/auth/ForgotPasswordPage.jsx, src/utils/auth.js |
 | 1.5 | 5c | Nhiều phụ huynh đã liên kết có SĐT → người dùng chọn số nhận mã (MSG-TK-35). | Tự gửi tới phụ huynh đầu tiên tìm thấy, không cho chọn. | src/utils/auth.js (findRecoveryPhone), src/pages/auth/ForgotPasswordPage.jsx |
+
+## Sau khi làm thời gian làm bài trắc nghiệm (30/09/2026)
+
+| Mã UC | Bước | Đặc tả ghi | Code đang làm | File code liên quan |
+|---|---|---|---|---|
+| 10.3 | 3b4, NFR | Hết giờ (hoặc tới hạn nộp) hệ thống tự nộp kể cả khi học sinh đã đóng trang. | Tự nộp khi trang làm bài đang mở; đã đóng trang thì tự nộp ngay lúc học sinh mở lại bài (không có máy chủ chạy ngầm). Giờ bắt đầu và đáp án lưu trong trình duyệt. | src/pages/assignments/DoAssignmentPage.jsx, src/utils/assignments.js |

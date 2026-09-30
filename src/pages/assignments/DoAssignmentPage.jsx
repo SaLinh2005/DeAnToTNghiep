@@ -4,9 +4,11 @@
 // - Đã nộp: xem bài làm, điểm, nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn.
 // - Tự luận: gõ câu trả lời và/hoặc tải file bài làm (ít nhất 1 trong 2).
 // - Sửa bài nộp: chỉ Tự luận, khi chưa đến hạn VÀ gia sư chưa chấm.
-import { useState } from 'react'
+// - Trắc nghiệm có thời gian làm bài (BR-BT-34): bấm "Bắt đầu làm bài" mới hiện câu hỏi và tính giờ;
+//   đáp án lưu ngay khi chọn (rời trang không mất, không dừng giờ); hết giờ hoặc tới hạn nộp thì tự nộp.
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, SearchX, Pencil } from 'lucide-react'
+import { ArrowLeft, SearchX, Pencil, Timer } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
@@ -15,7 +17,7 @@ import { nowLocal } from '../../utils/dates'
 import { getMyMemberships } from '../../utils/relations'
 import {
   ASSIGNMENT_TYPES, STUDENT_STATUS, formatDue, isExpired, getStudentAssignments, canEditSubmission,
-  createSubmission, getSubmission,
+  createSubmission, getSubmission, getAttempt, createAttempt, attemptEndMs, minutesToDue, formatCountdown,
 } from '../../utils/assignments'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
@@ -53,6 +55,39 @@ export default function DoAssignmentPage() {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [saving, setSaving] = useState(false)
 
+  // ----- Trắc nghiệm có thời gian làm bài -----
+  const timed = !!item && item.assignment.type === 'quiz' && !!item.assignment.timeLimit
+  const attempt = timed ? getAttempt(db, item.assignment.id, item.profile.id) : null
+  const running = !!attempt && !item.submission // đã bấm Bắt đầu, chưa nộp
+  const endMs = running ? attemptEndMs(item.assignment, attempt) : null
+  const [nowMs, setNowMs] = useState(Date.now())
+  const autoSubmitted = useRef(false) // tránh tự nộp 2 lần
+
+  // Đồng hồ: cập nhật mỗi giây khi đang làm bài có giờ
+  useEffect(() => {
+    if (!running) return undefined
+    const timer = setInterval(() => setNowMs(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [running])
+
+  // Hết giờ (hoặc tới hạn nộp) -> hệ thống tự nộp các đáp án đã chọn
+  useEffect(() => {
+    if (!running || nowMs < endMs || autoSubmitted.current) return
+    autoSubmitted.current = true
+    const { assignment: a, profile: p } = item
+    setDb((old) => {
+      const latest = getAttempt(old, a.id, p.id)
+      if (!latest || getSubmission(old, a.id, p.id)) return old
+      const created = createSubmission(a, p.id, { answers: latest.answers })
+      return {
+        ...old,
+        submissions: [...old.submissions, created],
+        quizAttempts: old.quizAttempts.filter((x) => x.id !== latest.id),
+      }
+    })
+    showToast('Đã hết giờ làm bài. Hệ thống đã tự nộp bài.')
+  }, [running, nowMs, endMs, item, setDb, showToast])
+
   if (!item) {
     return (
       <EmptyState
@@ -70,6 +105,29 @@ export default function DoAssignmentPage() {
   const classEnded = classItem.status !== 'active'
   const canDo = !submission && !expired && !classEnded
   const canEdit = canEditSubmission(assignment, submission) && !classEnded
+  // Đáp án trắc nghiệm đang chọn: bài có giờ lấy từ lượt làm đã lưu, bài thường lấy từ màn hình
+  const quizAnswers = attempt ? attempt.answers : work.answers
+
+  // Bấm "Bắt đầu làm bài": ghi giờ bắt đầu
+  function startAttempt() {
+    setDb((old) => {
+      if (getAttempt(old, assignment.id, profile.id)) return old
+      return { ...old, quizAttempts: [...(old.quizAttempts || []), createAttempt(assignment, profile.id)] }
+    })
+    setNowMs(Date.now())
+  }
+
+  // Bài có giờ: lưu đáp án ngay khi chọn
+  function changeQuizAnswers(answers) {
+    if (!attempt) {
+      setWork({ ...work, answers })
+      return
+    }
+    setDb((old) => ({
+      ...old,
+      quizAttempts: old.quizAttempts.map((x) => (x.id === attempt.id ? { ...x, answers } : x)),
+    }))
+  }
 
   // ----- Kiểm tra bài làm trước khi nộp / lưu -----
   function validateWork() {
@@ -84,7 +142,7 @@ export default function DoAssignmentPage() {
   // Câu trong hộp xác nhận nộp bài
   function confirmMessage() {
     if (type === 'quiz') {
-      const missing = assignment.content.questions.filter((q) => work.answers[q.id] === undefined).length
+      const missing = assignment.content.questions.filter((q) => quizAnswers[q.id] === undefined).length
       return `${missing > 0 ? `Bạn còn ${missing} câu chưa làm. ` : ''}Sau khi nộp sẽ không sửa được.`
     }
     if (type === 'flashcard') {
@@ -115,12 +173,17 @@ export default function DoAssignmentPage() {
     }
     const data =
       type === 'quiz'
-        ? { answers: work.answers }
+        ? { answers: quizAnswers }
         : type === 'flashcard'
           ? { remembered: Object.keys(work.marks).filter((cardId) => work.marks[cardId]) }
           : { answers: work.text.trim(), files: work.files }
     const created = createSubmission(assignment, profile.id, data)
-    setDb((old) => ({ ...old, submissions: [...old.submissions, created] }))
+    autoSubmitted.current = true // đã nộp tay -> không tự nộp nữa
+    setDb((old) => ({
+      ...old,
+      submissions: [...old.submissions, created],
+      quizAttempts: (old.quizAttempts || []).filter((x) => !(x.assignmentId === assignment.id && x.studentId === profile.id)),
+    }))
     setSaving(false)
     showToast('Đã nộp bài')
   }
@@ -157,7 +220,7 @@ export default function DoAssignmentPage() {
 
   // Giao diện làm bài theo loại
   function renderWork() {
-    if (type === 'quiz') return <QuizWork assignment={assignment} answers={work.answers} onChange={(answers) => setWork({ ...work, answers })} />
+    if (type === 'quiz') return <QuizWork assignment={assignment} answers={quizAnswers} onChange={changeQuizAnswers} />
     if (type === 'flashcard') return <FlashcardWork assignment={assignment} marks={work.marks} onChange={(marks) => setWork({ ...work, marks })} />
     return (
       <WrittenWork
@@ -191,6 +254,7 @@ export default function DoAssignmentPage() {
       <Card title="Đề bài">
         <dl className="-my-3 divide-y divide-slate-100">
           <InfoRow label="Hạn nộp" value={formatDue(assignment)} />
+          {timed && <InfoRow label="Thời gian làm bài" value={`${assignment.timeLimit} phút`} />}
           <InfoRow label="Trạng thái">
             <Badge color={STUDENT_STATUS[status].color}>{STUDENT_STATUS[status].label}</Badge>
           </InfoRow>
@@ -211,10 +275,47 @@ export default function DoAssignmentPage() {
       {/* ----- Chưa nộp ----- */}
       {!submission && (
         <div className="mt-4">
-          {expired ? (
+          {running ? (
+            // Đang làm bài có giờ (kể cả vừa quá hạn: hệ thống sẽ tự nộp ngay)
+            <Card
+              title="Làm bài"
+              actions={
+                <span
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-sm font-semibold tabular-nums ${
+                    endMs - nowMs <= 60000 ? 'bg-red-50 text-red-700' : 'bg-brand-50 text-brand-700'
+                  }`}
+                >
+                  <Timer size={16} /> Còn lại {formatCountdown(endMs - nowMs)}
+                </span>
+              }
+            >
+              {renderWork()}
+              <div className="mt-5 flex justify-end">
+                <Button onClick={handleSubmitClick} loading={saving} className="w-full sm:w-auto">Nộp bài</Button>
+              </div>
+            </Card>
+          ) : expired ? (
             <Alert type="error">Đã quá hạn nộp bài. Bạn không làm và nộp bài được nữa.</Alert>
           ) : classEnded ? (
             <Alert type="info">Lớp đã kết thúc nên bạn không nộp bài được.</Alert>
+          ) : timed ? (
+            // Bài có giờ, chưa bắt đầu: chưa hiện câu hỏi
+            <Card title="Làm bài">
+              <p className="text-sm">
+                Thời gian làm bài: {assignment.timeLimit} phút. Giờ bắt đầu tính khi bấm "Bắt đầu làm bài".
+              </p>
+              {minutesToDue(assignment) < assignment.timeLimit && (
+                <Alert type="warning" className="mt-3">
+                  Chỉ còn {minutesToDue(assignment)} phút tới hạn nộp, ít hơn thời gian làm bài ({assignment.timeLimit} phút). Hệ thống
+                  sẽ tự nộp bài lúc tới hạn.
+                </Alert>
+              )}
+              <div className="mt-5 flex justify-end">
+                <Button onClick={startAttempt} className="w-full sm:w-auto">
+                  <Timer size={16} /> Bắt đầu làm bài
+                </Button>
+              </div>
+            </Card>
           ) : (
             <Card title="Làm bài">
               {renderWork()}

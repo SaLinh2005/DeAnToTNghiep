@@ -83,11 +83,12 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - `thuha.pham` → **Lịch học của con**, **Quá trình học tập** (bộ chọn 2 con: Khang, Vy).
    - `minh.tran` → lớp IELTS có **Link học online** (nút "Vào học online" ở phía học sinh `nam.le`).
 
-9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 12). Bài tập có 3 loại: Trắc nghiệm, Flashcard, Tự luận (Tự luận nhận đề bài và/hoặc file đề; học sinh gõ trả lời và/hoặc tải file bài làm).
+9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 13). Bài tập có 3 loại: Trắc nghiệm, Flashcard, Tự luận (Tự luận nhận đề bài và/hoặc file đề; học sinh gõ trả lời và/hoặc tải file bài làm).
    - **Tạo bài tập**: lớp, hạn nộp (7 ngày sau), giao cả lớp đã chọn sẵn; để trống tiêu đề sẽ tự đặt "Bài tập ngày dd/mm"; câu hỏi / đáp án / thẻ trống tự bỏ qua khi lưu.
    - `lan.nguyen` → **Bài tập**: tab Còn hạn / Hết hạn / Nháp, lọc theo lớp, loại bài. Bài "Trình bày lời giải bài toán chuyển động" (hết hạn) có Khang chờ chấm → **Chấm bài**; Đăng quá hạn.
    - Bài "Trắc nghiệm hệ phương trình" → **Nhắc nộp**: Khang gửi SĐT của Khang; Đăng không có SĐT, không có phụ huynh liên kết → báo lỗi. Bài đã có bài nộp: không xóa được, chỉ sửa Tiêu đề / Mô tả / Hạn nộp.
    - Bài nháp "Kiểm tra 15 phút" → **Sửa** → **Giao bài** → hộp Gửi qua Zalo hiện ra.
+   - `nam.le` → **Bài tập của tôi** → "Trắc nghiệm thì hiện tại hoàn thành" có thời gian làm bài 15 phút: bấm **Bắt đầu làm bài** → đồng hồ đếm ngược, rời trang không dừng giờ, hết giờ tự nộp. Gia sư đặt số phút ở ô "Thời gian làm bài (phút)" khi tạo bài trắc nghiệm.
    - `nam.le` → **Bài tập của tôi**: bài tự luận "Viết mở bài Writing Task 2" đã nộp, còn hạn, chưa chấm → **Sửa bài nộp**.
    - `thuvy` → làm Flashcard (lật thẻ, Đã thuộc / Chưa thuộc, Hoàn thành) và bài tự luận. `minhkhang` → làm Trắc nghiệm (nộp xong thấy điểm và đáp án đúng).
    - `ngocna2013` → bài **Tự luận** "Nộp ảnh bài làm trang 20" có nút tải file đề; tải lên file bài làm PDF / DOCX / XLSX / PPTX / JPG / PNG (bản demo tối đa 1 MB) mà không cần gõ trả lời.

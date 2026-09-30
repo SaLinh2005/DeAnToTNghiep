@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 12
+export const DATA_VERSION = 13
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -372,7 +372,7 @@ const samplePng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC
 function assignment(fields) {
   return {
     sessionId: null, description: null, status: 'assigned', assignTo: 'class', attachments: [],
-    aiGenerated: false, aiSource: null, ...fields,
+    aiGenerated: false, aiSource: null, timeLimit: null, ...fields,
   }
 }
 
@@ -504,7 +504,7 @@ const assignments = [
   }),
   // GĐ6: bài còn hạn ở lớp IELTS để nam.le (vai trò học sinh) có bài cần làm
   assignment({
-    id: 'as16', tutorId: 'u3', classId: 'c3', type: 'quiz',
+    id: 'as16', tutorId: 'u3', classId: 'c3', type: 'quiz', timeLimit: 15, // làm trong 15 phút (thử chức năng tính giờ)
     title: 'Trắc nghiệm thì hiện tại hoàn thành', description: 'Chọn 1 đáp án đúng cho mỗi câu.',
     dueAt: dueIn(3, '22:00'), studentIds: ['p5', 'p6', 'p7'], createdAt: '2026-09-26T21:30',
     content: {
@@ -742,4 +742,7 @@ export const initialData = {
   feeClosings,
   payments,
   periodComments,
+  // Lượt làm bài trắc nghiệm có giới hạn thời gian (bấm "Bắt đầu làm bài"):
+  // { id, assignmentId, studentId, startedAt: 'YYYY-MM-DDTHH:mm', startedMs: số mili giây, answers: { questionId: vị trí } }
+  quizAttempts: [],
 }
