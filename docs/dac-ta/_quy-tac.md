@@ -47,8 +47,7 @@ File mẫu cũ `_mau.md` (lần đặc tả UC1) vẫn giữ để tham khảo c
 - **AI đề xuất bài tập** là thành phần BÊN TRONG hệ thống: viết "Hệ thống phân tích tài liệu và đề xuất...". **Không có actor AI.**
 - **Zalo** là HỆ THỐNG BÊN NGOÀI (actor): "Hệ thống gửi yêu cầu tới Zalo; Zalo gửi thông báo tới SĐT ...".
   Có "Zalo" trong dòng Actors của mọi UC có gửi thông báo.
-- **Dịch vụ SMS** là HỆ THỐNG BÊN NGOÀI (actor), gửi mã OTP khi quên mật khẩu:
-  "Hệ thống gửi yêu cầu tới Dịch vụ SMS; Dịch vụ SMS gửi mã xác thực qua tin nhắn tới SĐT ...".
+- Không có chức năng Quên mật khẩu / Đổi mật khẩu (bỏ 30/09/2026) nên không có actor Dịch vụ SMS.
 
 ## 6. Định dạng HTML
 

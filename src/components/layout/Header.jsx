@@ -1,8 +1,8 @@
 // Thanh trên cùng: nút menu (điện thoại), avatar.
-// Bấm avatar -> mở menu tài khoản (Thông tin cá nhân, Đổi mật khẩu, Đăng xuất).
+// Bấm avatar -> mở menu tài khoản (Thông tin cá nhân, Đăng xuất).
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Menu, User, KeyRound, LogOut, ChevronDown } from 'lucide-react'
+import { Menu, User, LogOut, ChevronDown } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 
@@ -37,11 +37,9 @@ export default function Header({ onOpenMenu }) {
   const accountLinks = currentUser.isAdmin
     ? [
         { to: '/admin/tai-khoan-ca-nhan', label: 'Thông tin cá nhân', icon: User },
-        { to: '/admin/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
       ]
     : [
         { to: '/tai-khoan', label: 'Thông tin cá nhân', icon: User },
-        { to: '/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
       ]
 
   function handleLogout() {

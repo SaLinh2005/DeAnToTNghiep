@@ -5,7 +5,7 @@ import { useData } from '../context/DataContext'
 import { getRelations } from '../utils/relations'
 import ForbiddenPage from '../pages/ForbiddenPage'
 
-// Trang Đăng nhập / Đăng ký / Quên mật khẩu: chỉ dành cho người CHƯA đăng nhập.
+// Trang Đăng nhập / Đăng ký: chỉ dành cho người CHƯA đăng nhập.
 // Đã đăng nhập -> chuyển vào trong (Admin vào /admin, người dùng thường vào /).
 export function GuestOnly({ children }) {
   const { currentUser } = useAuth()

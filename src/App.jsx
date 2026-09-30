@@ -14,7 +14,6 @@ import AccountListPage from './pages/admin/AccountListPage'
 import AccountDetailPage from './pages/admin/AccountDetailPage'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
-import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import ProfilePage from './pages/account/ProfilePage'
 import ClassListPage from './pages/classes/ClassListPage'
 import ClassFormPage from './pages/classes/ClassFormPage'
@@ -31,7 +30,6 @@ import MySchedulePage from './pages/learning/MySchedulePage'
 import SessionViewPage from './pages/learning/SessionViewPage'
 import ChildSchedulePage from './pages/learning/ChildSchedulePage'
 import ChildProgressPage from './pages/learning/ChildProgressPage'
-import ChangePasswordPage from './pages/account/ChangePasswordPage'
 import TutorAssignmentsPage from './pages/assignments/TutorAssignmentsPage'
 import AssignmentFormPage from './pages/assignments/AssignmentFormPage'
 import AssignmentDetailPage from './pages/assignments/AssignmentDetailPage'
@@ -89,7 +87,7 @@ function parentOnly(page) {
 export default function App() {
   return (
     <Routes>
-      {/* ----- Đăng nhập / Đăng ký / Quên mật khẩu (chỉ khi chưa đăng nhập) ----- */}
+      {/* ----- Đăng nhập / Đăng ký (chỉ khi chưa đăng nhập) ----- */}
       <Route
         element={
           <GuestOnly>
@@ -99,7 +97,6 @@ export default function App() {
       >
         <Route path="/dang-nhap" element={<LoginPage />} />
         <Route path="/dang-ky" element={<RegisterPage />} />
-        <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
       </Route>
 
       {/* ----- Mở link liên kết (UC2): cần đăng nhập, mọi loại tài khoản ----- */}
@@ -125,7 +122,6 @@ export default function App() {
         <Route path="/admin/tai-khoan" element={<AccountListPage />} />
         <Route path="/admin/tai-khoan/:id" element={<AccountDetailPage />} />
         <Route path="/admin/tai-khoan-ca-nhan" element={<ProfilePage />} />
-        <Route path="/admin/doi-mat-khau" element={<ChangePasswordPage />} />
         {placeholderRoutes(adminMenu)}
       </Route>
 
@@ -199,7 +195,6 @@ export default function App() {
         <Route path="/day-hoc/hoc-sinh/:id" element={tutorOnly(<StudentDetailPage />)} />
         <Route path="/day-hoc/hoc-sinh/:id/sua" element={tutorOnly(<StudentFormPage key="edit" />)} />
         <Route path="/tai-khoan" element={<ProfilePage />} />
-        <Route path="/doi-mat-khau" element={<ChangePasswordPage />} />
         {placeholderRoutes(userMenu)}
       </Route>
 

@@ -1,7 +1,7 @@
 // =====================================================================
 // CÁC QUY TẮC KIỂM TRA DỮ LIỆU DÙNG CHUNG
 // Mỗi hàm trả về: chuỗi rỗng '' nếu hợp lệ, hoặc câu báo lỗi nếu sai.
-// Dùng cho: Đăng ký, Quên mật khẩu, Thông tin cá nhân, Đổi mật khẩu, Lớp học, Hồ sơ học sinh.
+// Dùng cho: Đăng ký, Thông tin cá nhân, Lớp học, Hồ sơ học sinh.
 // =====================================================================
 
 // Tên đăng nhập: 4-30 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm, gạch dưới

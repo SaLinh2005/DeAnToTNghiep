@@ -17,7 +17,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  // Trang Đăng ký / Quên mật khẩu chuyển sang đây sẽ gửi kèm tên đăng nhập + lời nhắn.
+  // Trang Đăng ký chuyển sang đây sẽ gửi kèm tên đăng nhập + lời nhắn.
   // fromState.from: trang người dùng đang mở trước khi bị chuyển về Đăng nhập (vd /lien-ket/<mã>).
   const fromState = location.state || {}
   const from = fromState.from || ''
@@ -110,12 +110,6 @@ export default function LoginPage() {
             autoFocus={!!fromState.username}
           />
         </FormField>
-
-        <div className="flex justify-end">
-          <Link to="/quen-mat-khau" className="text-sm font-medium text-brand-600 hover:underline">
-            Quên mật khẩu?
-          </Link>
-        </div>
 
         <Button type="submit" loading={loading} className="w-full">
           Đăng nhập

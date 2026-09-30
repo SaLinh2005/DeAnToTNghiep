@@ -11,7 +11,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | Nhóm | Ý nghĩa | Giai đoạn |
 |---|---|---|
 | CHUNG | Quy tắc toàn hệ thống | GĐ1 |
-| TK | Tài khoản: đăng nhập, đăng ký, quên mật khẩu, đăng xuất, thông tin cá nhân, đổi mật khẩu | GĐ2, GĐ3 |
+| TK | Tài khoản: đăng nhập, đăng ký, đăng xuất, thông tin cá nhân (bỏ quên mật khẩu, đổi mật khẩu từ 30/09/2026) | GĐ2, GĐ3 |
 | QT | Quản trị: Admin quản lý tài khoản người dùng | GĐ5a |
 | LH | Lớp học: tạo, xem, sửa, kết thúc, mở lại lớp; thêm/gỡ học sinh | GĐ5b |
 | HS | Hồ sơ học sinh của gia sư | GĐ5b |
@@ -55,20 +55,20 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 |---|---|---|---|
 | BR-TK-01 | UC1 Quản lý tài khoản cá nhân | Họ tên bắt buộc, tối đa 50 ký tự. | Đăng ký, Thông tin cá nhân |
 | BR-TK-02 | UC1 Quản lý tài khoản cá nhân | Tên đăng nhập bắt buộc, 4–30 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm, gạch dưới; không trùng. Không được sửa sau khi tạo. | Đăng ký, Thông tin cá nhân (chỉ hiển thị) |
-| BR-TK-03 | UC1 Quản lý tài khoản cá nhân | Mật khẩu ≥ 8 ký tự, có cả chữ và số. Nhập lại mật khẩu phải khớp. | Đăng ký, Quên mật khẩu (bước 3), Đổi mật khẩu |
+| BR-TK-03 | UC1 Quản lý tài khoản cá nhân | Mật khẩu ≥ 8 ký tự, có cả chữ và số. Nhập lại mật khẩu phải khớp. | Đăng ký |
 | BR-TK-04 | UC1 Quản lý tài khoản cá nhân | SĐT không bắt buộc; nếu nhập: 10 số, bắt đầu bằng 0, không trùng tài khoản khác. | Đăng ký, Thông tin cá nhân |
 | BR-TK-05 | UC1 Quản lý tài khoản cá nhân | Tài khoản KHÔNG có Email (đã bỏ). Thông tin tài khoản gồm: Họ tên, Tên đăng nhập, SĐT, Mật khẩu. | Đăng ký, Thông tin cá nhân, Quản lý tài khoản (Admin) |
-| BR-TK-06 | UC1 Quản lý tài khoản cá nhân | Bỏ trống SĐT → hiện cảnh báo vàng MSG-TK-06. | Đăng ký, Thông tin cá nhân (chế độ sửa) |
+| BR-TK-06 | UC1 Quản lý tài khoản cá nhân | (Bỏ 30/09/2026: không còn khôi phục mật khẩu nên bỏ cảnh báo khi không nhập SĐT) | – |
 | BR-TK-07 | UC1 Quản lý tài khoản cá nhân | Đăng nhập bằng tên đăng nhập HOẶC SĐT + mật khẩu. Đang mở link liên kết `/lien-ket/<mã>` → đăng nhập (hoặc đăng ký rồi đăng nhập) xong quay lại ĐÚNG link đó (mọi tài khoản). Đang mở 1 trang bên trong khác → quay lại trang đó nếu thuộc đúng khu vực của tài khoản. Còn lại: Admin vào `/admin`, người dùng thường vào `/`. | Đăng nhập (`/dang-nhap`), Đăng ký (`/dang-ky`) |
-| BR-TK-08 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa không đăng nhập được và không khôi phục mật khẩu được (MSG-TK-02). | Đăng nhập, Quên mật khẩu |
-| BR-TK-09 | UC1 Quản lý tài khoản cá nhân | Quên mật khẩu: mã gửi về SĐT tài khoản; không có → SĐT phụ huynh đã liên kết (nhiều phụ huynh có SĐT thì người dùng chọn 1 số đã che – MSG-TK-35); không có cả hai → không thể khôi phục (MSG-TK-10). Tài khoản Admin không dùng chức năng Quên mật khẩu (không cần SĐT). | Quên mật khẩu (`/quen-mat-khau`) |
-| BR-TK-10 | UC1 Quản lý tài khoản cá nhân | Mã OTP mô phỏng KHÔNG hiện trên giao diện; chỉ hiện SĐT đã che (vd `0935***333`). Mã demo cố định `123456`. "Gửi lại mã" chỉ hiện thông báo. | Quên mật khẩu (bước 2) |
+| BR-TK-08 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa không đăng nhập được (MSG-TK-02). | Đăng nhập |
+| BR-TK-09 | UC1 Quản lý tài khoản cá nhân | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| BR-TK-10 | UC1 Quản lý tài khoản cá nhân | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
 | BR-TK-11 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Sửa Họ tên, SĐT theo BR-TK-01, 04; kiểm tra trùng bỏ qua chính tài khoản đang sửa. Đổi SĐT không cần OTP. "Hủy" trả lại giá trị cũ. | Thông tin cá nhân: `/tai-khoan` (người dùng thường), `/admin/tai-khoan-ca-nhan` (Admin) |
-| BR-TK-12 | UC1 Quản lý tài khoản cá nhân | Áp dụng cho MỌI tài khoản, kể cả Admin. Mật khẩu hiện tại phải đúng; mật khẩu mới theo BR-TK-03 và khác mật khẩu hiện tại. Đổi xong vẫn giữ đăng nhập, xóa trắng form. | Đổi mật khẩu: `/doi-mat-khau` (người dùng thường), `/admin/doi-mat-khau` (Admin) |
-| BR-TK-13 | UC1 Quản lý tài khoản cá nhân | Chưa đăng nhập → không vào được trang bên trong (chuyển về `/dang-nhap`, hiện MSG-TK-32 và ghi nhớ trang đang mở – BR-TK-07). Đã đăng nhập → không vào lại trang Đăng nhập/Đăng ký/Quên mật khẩu (chuyển vào trong). | Mọi trang |
+| BR-TK-12 | UC1 Quản lý tài khoản cá nhân | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| BR-TK-13 | UC1 Quản lý tài khoản cá nhân | Chưa đăng nhập → không vào được trang bên trong (chuyển về `/dang-nhap`, hiện MSG-TK-32 và ghi nhớ trang đang mở – BR-TK-07). Đã đăng nhập → không vào lại trang Đăng nhập/Đăng ký (chuyển vào trong). | Mọi trang |
 | BR-TK-14 | UC1 Quản lý tài khoản cá nhân | Tài khoản bị khóa trong lúc đang đăng nhập → coi như đã đăng xuất (kể cả ở tab trình duyệt khác). | Mọi trang bên trong |
 | BR-TK-15 | UC1 Quản lý tài khoản cá nhân | Đăng xuất nằm trong menu khi bấm avatar trên header. | Header |
-| BR-TK-16 | UC1 Quản lý tài khoản cá nhân | Quên mật khẩu: mã xác thực có hiệu lực 15 phút (hết hạn → MSG-TK-33). Không giới hạn số lần nhập sai và số lần "Gửi lại mã"; mỗi lần gửi lại tạo mã mới, mã cũ hết tác dụng. Dịch vụ SMS báo lỗi → MSG-TK-34, không chuyển sang bước 2. | Quên mật khẩu |
+| BR-TK-16 | UC1 Quản lý tài khoản cá nhân | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
 
 ### 1.3. BR-QT – Quản trị tài khoản
 
@@ -329,38 +329,38 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | Mã | Loại | Nội dung | Khi nào hiển thị |
 |---|---|---|---|
 | MSG-TK-01 | Lỗi | Tên đăng nhập/SĐT hoặc mật khẩu không đúng. | Đăng nhập: không tìm thấy tài khoản hoặc sai mật khẩu |
-| MSG-TK-02 | Lỗi | Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn. | Đăng nhập đúng mật khẩu nhưng tài khoản bị khóa; Quên mật khẩu (bước 1) với tài khoản bị khóa |
+| MSG-TK-02 | Lỗi | Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên qua email admin@sogiasu.vn. | Đăng nhập đúng mật khẩu nhưng tài khoản bị khóa |
 | MSG-TK-03 | Lỗi | Tên đăng nhập đã được sử dụng. | Đăng ký: tên đăng nhập trùng |
 | MSG-TK-04 | Lỗi | Số điện thoại đã được sử dụng bởi tài khoản khác. | Đăng ký / Thông tin cá nhân: SĐT trùng |
-| MSG-TK-06 | Cảnh báo | Nếu không nhập số điện thoại, sau này bạn chỉ khôi phục được mật khẩu qua số điện thoại của phụ huynh đã liên kết. | Đăng ký / Thông tin cá nhân (chế độ sửa): ô SĐT đang trống |
+| MSG-TK-06 | – | (Bỏ 30/09/2026: bỏ cảnh báo khi không nhập SĐT) | – |
 | MSG-TK-07 | Thành công | Đăng ký thành công! Vui lòng đăng nhập để bắt đầu sử dụng. | Trang Đăng nhập, ngay sau khi đăng ký xong |
-| MSG-TK-08 | Thông tin | Mã xác thực đã được gửi tới số `<SĐT che>`. / Mã xác thực đã được gửi tới số `<SĐT che>` (số của phụ huynh `<tên>`). | Quên mật khẩu bước 2 (câu thứ hai khi gửi tới SĐT phụ huynh) |
-| MSG-TK-09 | Lỗi | Mã xác thực không đúng. | Quên mật khẩu bước 2: nhập đủ 6 số nhưng sai mã |
-| MSG-TK-10 | Lỗi | Không thể khôi phục mật khẩu: tài khoản chưa có số điện thoại và chưa liên kết với phụ huynh nào có số điện thoại. | Quên mật khẩu bước 1: không có SĐT nào để gửi mã |
-| MSG-TK-11 | Thành công | Đặt lại mật khẩu thành công. Vui lòng đăng nhập bằng mật khẩu mới. | Trang Đăng nhập, ngay sau khi đặt lại mật khẩu |
+| MSG-TK-08 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-09 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-10 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-11 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
 | MSG-TK-12 | Toast | Đã lưu thông tin cá nhân | Thông tin cá nhân: lưu thành công |
-| MSG-TK-13 | Lỗi | Mật khẩu hiện tại không đúng. | Đổi mật khẩu: nhập sai mật khẩu hiện tại |
-| MSG-TK-14 | Lỗi | Mật khẩu mới phải khác mật khẩu hiện tại. | Đổi mật khẩu: mật khẩu mới trùng mật khẩu hiện tại |
-| MSG-TK-15 | Toast | Đã đổi mật khẩu | Đổi mật khẩu: lưu thành công |
+| MSG-TK-13 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-14 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-15 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
 | MSG-TK-16 | Lỗi | Vui lòng nhập họ tên. | Đăng ký / Thông tin cá nhân: bỏ trống Họ tên |
 | MSG-TK-17 | Lỗi | Họ tên tối đa 50 ký tự. | Họ tên dài hơn 50 ký tự |
 | MSG-TK-18 | Lỗi | Vui lòng nhập tên đăng nhập. | Đăng ký: bỏ trống Tên đăng nhập |
 | MSG-TK-19 | Lỗi | Tên đăng nhập 4-30 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm (.) và gạch dưới (_). | Đăng ký: tên đăng nhập sai định dạng |
-| MSG-TK-20 | Lỗi | Vui lòng nhập mật khẩu. | Đăng nhập / Đăng ký / Quên mật khẩu bước 3 / Đổi mật khẩu (ô mật khẩu mới): bỏ trống |
-| MSG-TK-21 | Lỗi | Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số. | Mật khẩu (mới) sai quy tắc BR-TK-03 |
+| MSG-TK-20 | Lỗi | Vui lòng nhập mật khẩu. | Đăng nhập / Đăng ký: bỏ trống mật khẩu |
+| MSG-TK-21 | Lỗi | Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số. | Đăng ký: mật khẩu sai quy tắc BR-TK-03 |
 | MSG-TK-22 | Lỗi | Vui lòng nhập lại mật khẩu. | Bỏ trống ô Nhập lại mật khẩu |
-| MSG-TK-23 | Lỗi | Mật khẩu nhập lại không khớp. | Nhập lại mật khẩu khác mật khẩu (mới) |
+| MSG-TK-23 | Lỗi | Mật khẩu nhập lại không khớp. | Đăng ký: nhập lại mật khẩu khác mật khẩu |
 | MSG-TK-24 | Lỗi | Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0. | SĐT sai định dạng |
-| MSG-TK-26 | Lỗi | Vui lòng nhập tên đăng nhập hoặc số điện thoại. | Đăng nhập / Quên mật khẩu bước 1: bỏ trống ô tài khoản |
-| MSG-TK-27 | Lỗi | Không tìm thấy tài khoản với tên đăng nhập/SĐT này. | Quên mật khẩu bước 1: không có tài khoản khớp |
-| MSG-TK-28 | Lỗi | Vui lòng nhập đủ 6 chữ số. | Quên mật khẩu bước 2: mã chưa đủ 6 số |
-| MSG-TK-29 | Thành công | Đã gửi lại mã xác thực tới số `<SĐT che>`. | Quên mật khẩu bước 2: bấm "Gửi lại mã" |
-| MSG-TK-30 | Lỗi | Vui lòng nhập mật khẩu hiện tại. | Đổi mật khẩu: bỏ trống mật khẩu hiện tại |
+| MSG-TK-26 | Lỗi | Vui lòng nhập tên đăng nhập hoặc số điện thoại. | Đăng nhập: bỏ trống ô tài khoản |
+| MSG-TK-27 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-28 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-29 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-30 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
 | MSG-TK-31 | Toast | Bạn đã đăng xuất | Bấm Đăng xuất trong menu avatar |
 | MSG-TK-32 | Thông tin | Vui lòng đăng nhập để tiếp tục. / Vui lòng đăng nhập (hoặc đăng ký tài khoản) để mở link liên kết. | Trang Đăng nhập khi bị chuyển tới từ 1 trang bên trong (khác Trang chủ) lúc chưa đăng nhập (câu thứ hai khi đang mở link liên kết) |
-| MSG-TK-33 | Lỗi | Mã xác thực đã hết hạn. Vui lòng bấm "Gửi lại mã". | Quên mật khẩu bước 2: nhập mã sau 15 phút |
-| MSG-TK-34 | Lỗi | Không gửi được mã xác thực. Vui lòng thử lại. | Quên mật khẩu: Dịch vụ SMS báo lỗi khi gửi / gửi lại mã |
-| MSG-TK-35 | Thông tin | Chọn số điện thoại của phụ huynh để nhận mã xác thực: | Quên mật khẩu bước 1: tài khoản không có SĐT, có từ 2 phụ huynh đã liên kết có SĐT |
+| MSG-TK-33 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-34 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
+| MSG-TK-35 | – | (Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu) | – |
 
 ### 2.3. MSG-QT – Quản trị
 
@@ -765,14 +765,9 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | Mật khẩu | Có | ≥ 8 ký tự, có chữ và số | BR-TK-03 |
 | Nhập lại mật khẩu | Có | Giống Mật khẩu | BR-TK-03 |
 
-### 3.3. Quên mật khẩu (`/quen-mat-khau`)
+### 3.3. Quên mật khẩu
 
-| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
-|---|---|---|---|
-| Bước 1 – Tên đăng nhập hoặc số điện thoại | Có | Chữ | Tài khoản tồn tại, chưa bị khóa, có SĐT nhận mã – BR-TK-08, BR-TK-09 |
-| Bước 2 – Mã xác thực | Có | Đúng 6 chữ số | Khớp mã demo – BR-TK-10 |
-| Bước 3 – Mật khẩu mới | Có | ≥ 8 ký tự, có chữ và số | BR-TK-03 |
-| Bước 3 – Nhập lại mật khẩu mới | Có | Giống Mật khẩu mới | BR-TK-03 |
+(Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu)
 
 ### 3.4. Thông tin cá nhân (`/tai-khoan`, `/admin/tai-khoan-ca-nhan`)
 
@@ -783,13 +778,9 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | Số điện thoại | Không | 10 chữ số, bắt đầu bằng 0 | BR-TK-04, BR-TK-06, BR-TK-11, BR-CHUNG-05, BR-CHUNG-06 |
 | Ngày tạo tài khoản | – (chỉ hiển thị) | dd/mm/yyyy | – |
 
-### 3.5. Đổi mật khẩu (`/doi-mat-khau`, `/admin/doi-mat-khau`)
+### 3.5. Đổi mật khẩu
 
-| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
-|---|---|---|---|
-| Mật khẩu hiện tại | Có | Mật khẩu (ẩn/hiện) | Đúng mật khẩu đang dùng – BR-TK-12 |
-| Mật khẩu mới | Có | ≥ 8 ký tự, có chữ và số | BR-TK-03, khác mật khẩu hiện tại – BR-TK-12 |
-| Nhập lại mật khẩu mới | Có | Giống Mật khẩu mới | BR-TK-03 |
+(Bỏ 30/09/2026: không làm chức năng Quên mật khẩu / Đổi mật khẩu)
 
 ### 3.6. Tạo / Sửa lớp (`/tao-lop`, `/day-hoc/lop/:id/sua`)
 

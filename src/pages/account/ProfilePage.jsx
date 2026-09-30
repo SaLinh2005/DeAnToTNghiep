@@ -17,7 +17,6 @@ import Card from '../../components/common/Card'
 import Button from '../../components/common/Button'
 import FormField from '../../components/common/FormField'
 import TextInput from '../../components/common/TextInput'
-import Alert from '../../components/common/Alert'
 
 // Lấy giá trị ban đầu của form từ tài khoản
 function formFromUser(user) {
@@ -154,13 +153,6 @@ export default function ProfilePage() {
                 placeholder="vd: 0905123456"
               />
             </FormField>
-
-            {!form.phone.trim() && (
-              <Alert type="warning">
-                Nếu không nhập số điện thoại, sau này bạn chỉ khôi phục được mật khẩu qua số điện
-                thoại của phụ huynh đã liên kết.
-              </Alert>
-            )}
 
             <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
               <Button variant="secondary" onClick={handleCancel} disabled={saving}>

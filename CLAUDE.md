@@ -44,14 +44,14 @@ src/utils/report.js         Báo cáo thống kê (GĐ5h): chuyên cần, học 
 src/utils/dashboard.js      Trang chủ (GĐ4): gom số liệu khối Dạy học / Học tập / Con của tôi bằng các hàm tính sẵn có
 src/utils/ai.js             AI đề xuất (mô phỏng): kiểm tra tài liệu, phân tích theo môn, tham khảo kết quả, sinh đề xuất
 src/utils/validation.js     Regex + hàm kiểm tra dùng chung (họ tên, tên đăng nhập, mật khẩu, SĐT, năm sinh, link học online)
-src/utils/auth.js           DEMO_OTP, checkLogin, findRecoveryPhone, maskPhone, createUser, wait
+src/utils/auth.js           checkLogin, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
 src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, ErrorBoundary (GĐ6), Badge, Card, PageHeader,
                             FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton,
                             ZaloSendModal + ZaloComposer (GĐ5g: chọn người nhận, ghi chú, xem trước, gửi – dùng chung)
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
-src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký, Quên mật khẩu); pages/account/ (Thông tin cá nhân, Đổi mật khẩu – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); pages/comments/ (GĐ5g: nhận xét); pages/zalo/ (GĐ5g: Gửi qua Zalo); pages/reports/ (GĐ5h: Báo cáo thống kê, tải riêng bằng React.lazy); pages/home/ (GĐ4: các khối Trang chủ); PlaceholderPage cho màn hình chưa làm
+src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký); pages/account/ (Thông tin cá nhân – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); pages/comments/ (GĐ5g: nhận xét); pages/zalo/ (GĐ5g: Gửi qua Zalo); pages/reports/ (GĐ5h: Báo cáo thống kê, tải riêng bằng React.lazy); pages/home/ (GĐ4: các khối Trang chủ); PlaceholderPage cho màn hình chưa làm
 docs/business-rules.md      Quy tắc nghiệp vụ BR-xx và thông điệp MSG-xx – cập nhật mỗi giai đoạn
 ```
 
@@ -60,7 +60,7 @@ Thêm bảng mock mới thì thêm vào initialData, không sửa cấu trúc b�
 ## Use Case
 
 Tên UC dùng trong docs/business-rules.md (cột Use Case):
-- UC1 Quản lý tài khoản cá nhân (đăng nhập, đăng ký, quên mật khẩu, đăng xuất, thông tin cá nhân, đổi mật khẩu)
+- UC1 Quản lý tài khoản cá nhân (1.1 đăng ký, 1.2 đăng xuất, 1.3 đăng nhập, 1.4 cập nhật thông tin cá nhân). KHÔNG có quên mật khẩu, đổi mật khẩu (bỏ 30/09/2026)
 - UC2 Xác nhận liên kết
 - UC3 Quản lý tài khoản người dùng (3.1 Khóa, 3.2 Mở khóa, 3.3 Tìm, 3.4 Xem tài khoản)
 - UC4 Quản lý lớp học (4.1 Tạo, 4.2 Xem, 4.3 Cập nhật, 4.4 Gỡ học sinh, 4.5 Thêm học sinh vào lớp, 4.6 Kết thúc lớp)
@@ -97,12 +97,9 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 ## Tài khoản
 
 - Đăng ký: bắt buộc Họ tên, Tên đăng nhập (duy nhất), Mật khẩu (≥ 8 ký tự, có chữ và số). SĐT KHÔNG bắt buộc (nếu nhập: 10 số, bắt đầu bằng 0, không trùng). Tài khoản KHÔNG có Email.
-- Không nhập SĐT → nhắc: sau này chỉ khôi phục mật khẩu qua phụ huynh đã liên kết.
 - Đăng nhập: tên đăng nhập HOẶC SĐT + mật khẩu. Tài khoản bị khóa không đăng nhập được.
-- Quên mật khẩu: OTP mô phỏng gửi về SĐT của tài khoản; không có SĐT → gửi SĐT phụ huynh đã liên kết; không có cả hai → báo không thể khôi phục. KHÔNG hiện mã OTP trên giao diện (chỉ hiện SĐT đã che, vd 0935***333); mã demo cố định 123456 = DEMO_OTP trong utils/auth.js, ghi trong README.
-  Nghiệp vụ thật: mã hiệu lực 15 phút, nhập sai / gửi lại không giới hạn, SMS lỗi thì báo lỗi (BR-TK-16).
-  Nhiều phụ huynh có SĐT → người dùng chọn số nhận mã. Admin không dùng Quên mật khẩu.
-- Có Đổi mật khẩu, xem/cập nhật thông tin cá nhân, đăng xuất.
+- KHÔNG có Quên mật khẩu và Đổi mật khẩu (bỏ 30/09/2026, không làm nữa; không còn actor Dịch vụ SMS, không cảnh báo khi bỏ trống SĐT).
+- Có xem/cập nhật thông tin cá nhân, đăng xuất.
 - Admin khóa = khóa toàn bộ tài khoản đó.
 
 ## Liên kết
@@ -288,8 +285,8 @@ Thứ tự làm: 1 → 2 → 3 → 5a → 5b → 5c → 5d → 5e → 5f → 5g 
 Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực chất chỉ chứa code GĐ1. Code GĐ2 thật nằm ở commit "Giai đoạn 2" kế tiếp.
 
 - [x] GĐ1: Project, layout, routing, mock data gốc, component chung.
-- [x] GĐ2: Đăng nhập, Đăng ký, Quên mật khẩu (OTP SĐT), Đăng xuất; đã xóa ô "Tài khoản demo" và nút đặt lại dữ liệu.
-- [x] GĐ3: Thông tin cá nhân, Đổi mật khẩu (cả người dùng thường và Admin).
+- [x] GĐ2: Đăng nhập, Đăng ký, Quên mật khẩu (OTP SĐT – đã bỏ 30/09/2026), Đăng xuất; đã xóa ô "Tài khoản demo" và nút đặt lại dữ liệu.
+- [x] GĐ3: Thông tin cá nhân, Đổi mật khẩu (đã bỏ 30/09/2026) (cả người dùng thường và Admin).
 - [x] GĐ5a: Admin quản lý tài khoản (UC3): danh sách, tìm kiếm, lọc, phân trang, chi tiết, khóa/mở khóa.
 - [x] GĐ5b: Lớp học (UC4), hồ sơ học sinh (UC5), liên kết bằng link (UC2). Bảng inviteLinks thay invitations, zaloMessages, bỏ type lớp và confirmed của classMembers.
 - [x] GĐ5c: Lịch dạy (UC6), buổi học (UC7), điểm danh (UC8), nhận xét buổi; Lớp tôi học, Lịch học, Lịch học của con, Quá trình học tập. Bảng sessions, attendance, sessionComments, sessionDocuments (DATA_VERSION 5).
@@ -303,3 +300,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] Sau GĐ6 (30/09/2026): Bài tập 3 loại (bỏ Nộp bằng file, gộp vào Tự luận), giảm bắt buộc form bài tập, đánh lại mã MSG-BT (DATA_VERSION 12).
 - [x] 30/09/2026: Thời gian làm bài trắc nghiệm (BR-BT-34): ô số phút, nút "Bắt đầu làm bài", đồng hồ đếm ngược, tự nộp; bảng quizAttempts (DATA_VERSION 13).
 - [x] 30/09/2026: Tạo lớp chỉ bắt buộc Tên lớp, mức phí / lịch cố định / môn học được để trống, thêm học sinh ngay trong form tạo lớp.
+- [x] 30/09/2026: Bỏ Quên mật khẩu và Đổi mật khẩu (route, trang, menu, link, hàm OTP; tài liệu đánh dấu Bỏ).

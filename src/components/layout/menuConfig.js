@@ -10,7 +10,7 @@
 // =====================================================================
 import {
   Home, School, Users, CalendarDays, ClipboardList, Wallet, MessageSquareText,
-  Send, BarChart3, BookOpen, User, KeyRound, LayoutDashboard, UserCog,
+  Send, BarChart3, BookOpen, User, LayoutDashboard, UserCog,
 } from 'lucide-react'
 
 export const userMenu = [
@@ -63,7 +63,6 @@ export const userMenu = [
     relation: null,
     items: [
       { path: '/tai-khoan', label: 'Thông tin cá nhân', icon: User },
-      { path: '/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
     ],
   },
 ]
@@ -84,7 +83,6 @@ export const adminMenu = [
     relation: null,
     items: [
       { path: '/admin/tai-khoan-ca-nhan', label: 'Thông tin cá nhân', icon: User },
-      { path: '/admin/doi-mat-khau', label: 'Đổi mật khẩu', icon: KeyRound },
     ],
   },
 ]

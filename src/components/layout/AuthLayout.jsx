@@ -1,4 +1,4 @@
-// Khung cho các trang Đăng nhập / Đăng ký / Quên mật khẩu
+// Khung cho các trang Đăng nhập / Đăng ký
 // - Máy tính: 2 cột (bên trái giới thiệu, bên phải là form)
 // - Điện thoại: 1 cột (logo nhỏ phía trên, form bên dưới)
 import { Outlet } from 'react-router-dom'

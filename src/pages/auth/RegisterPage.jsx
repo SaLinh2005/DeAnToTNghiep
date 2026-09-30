@@ -10,7 +10,6 @@ import {
 import FormField from '../../components/common/FormField'
 import TextInput from '../../components/common/TextInput'
 import PasswordInput from '../../components/common/PasswordInput'
-import Alert from '../../components/common/Alert'
 import Button from '../../components/common/Button'
 
 const emptyForm = {
@@ -125,13 +124,6 @@ export default function RegisterPage() {
             autoComplete="tel"
           />
         </FormField>
-
-        {!form.phone.trim() && (
-          <Alert type="warning">
-            Nếu không nhập số điện thoại, sau này bạn chỉ khôi phục được mật khẩu qua số điện
-            thoại của phụ huynh đã liên kết.
-          </Alert>
-        )}
 
         <FormField
           label="Mật khẩu"

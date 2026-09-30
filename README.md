@@ -35,7 +35,6 @@ Mở http://localhost:5173 → hệ thống tự chuyển về trang **Đăng nh
 
 - Mật khẩu mọi tài khoản mẫu: `matkhau123`
 - Admin: `admin` / `admin123`
-- Mã OTP demo (Quên mật khẩu): `123456` – mã KHÔNG hiện trên giao diện.
 - **Muốn thử đủ chức năng bằng 1 tài khoản: đăng nhập `nam.le` / `matkhau123`** – menu có cả 3 nhóm Dạy học, Học tập, Con của tôi:
   - Dạy học (lớp Hóa 10): lịch dạy, điểm danh buổi 27/09 còn thiếu, chấm bài tự luận Kiệt vừa nộp, bài trắc nghiệm "✨ AI đề xuất",
     học phí tháng 9 (chốt / ghi nhận thanh toán), nhận xét giai đoạn, Gửi qua Zalo, Báo cáo thống kê.
@@ -48,7 +47,7 @@ Mở http://localhost:5173 → hệ thống tự chuyển về trang **Đăng nh
 | lan.nguyen | 0905123456 | Nguyễn Thị Lan | Dạy |
 | minh.tran | 0935222333 | Trần Văn Minh | Dạy + Phụ huynh |
 | **nam.le** | 0914555666 | Lê Hoàng Nam | **Tài khoản đủ 3 vai trò** – Dạy (lớp Hóa 10) + Học (lớp IELTS) + Phụ huynh (con: Na) |
-| giabao2011 | – | Trần Gia Bảo | Học, không có SĐT → Quên mật khẩu gửi mã tới phụ huynh (0935***333) |
+| giabao2011 | – | Trần Gia Bảo | Học, không có SĐT |
 | thuha.pham | 0987111222 | Phạm Thu Hà | Phụ huynh 2 con |
 | tuankiet | – | Hoàng Tuấn Kiệt | Học lớp Hóa của thầy Nam (đã liên kết hồ sơ) |
 | anhquan | 0903777888 | Đỗ Anh Quân | Chưa có quan hệ; hồ sơ của Quân ở lớp IELTS có link hồ sơ chờ liên kết |
@@ -57,10 +56,9 @@ Mở http://localhost:5173 → hệ thống tự chuyển về trang **Đăng nh
 Gợi ý thử:
 
 1. **Đăng nhập** sai mật khẩu, đăng nhập `tung.vo` (bị khóa), đăng nhập bằng SĐT `0905123456`.
-2. **Đăng ký** tài khoản mới (thử bỏ trống SĐT để thấy cảnh báo vàng, thử trùng `lan.nguyen`) → tự về Đăng nhập, điền sẵn tên đăng nhập.
-3. **Quên mật khẩu** với `lan.nguyen` (gửi SĐT của chính tài khoản) hoặc `giabao2011` (gửi SĐT phụ huynh), nhập mã `123456`, đặt mật khẩu mới.
+2. **Đăng ký** tài khoản mới (SĐT không bắt buộc, thử trùng `lan.nguyen`) → tự về Đăng nhập, điền sẵn tên đăng nhập.
 4. **Đăng xuất**: bấm avatar góc trên bên phải → Đăng xuất.
-5. **Thông tin cá nhân / Đổi mật khẩu**: menu bên trái mục "Tài khoản" hoặc menu avatar (Admin cũng có).
+5. **Thông tin cá nhân**: menu bên trái mục "Tài khoản" hoặc menu avatar (Admin cũng có). Hệ thống không có Quên mật khẩu, Đổi mật khẩu.
 6. **Lớp học / Hồ sơ học sinh** (GĐ5b): đăng nhập `lan.nguyen` → "Lớp tôi dạy", "Học sinh". Thử tạo lớp Thứ 3 lúc 19:00 → báo trùng lịch với lớp Toán 9.
 7. **Liên kết bằng link** (GĐ5b): dán link vào thanh địa chỉ (cùng trình duyệt). Chưa đăng nhập thì đăng nhập xong sẽ quay lại đúng link.
 
