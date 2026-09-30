@@ -2,6 +2,7 @@
 // - QuizEditor: câu hỏi trắc nghiệm, mỗi câu 2-4 đáp án, chọn đúng 1 đáp án đúng
 // - FlashcardEditor: bộ thẻ mặt trước / mặt sau
 // disabled = true: bài đã có bài nộp -> khóa, chỉ xem.
+// Câu hỏi / đáp án / thẻ để trống tự bỏ qua khi lưu (xem cleanQuestions, cleanCards trong utils/assignments.js).
 // Câu / thẻ lấy từ "Tạo bằng AI" (ai: true) có nhãn nhỏ "AI" – chỉ gia sư thấy trong form.
 import { Plus, Trash2, X } from 'lucide-react'
 import {
@@ -45,6 +46,7 @@ export function QuizEditor({ questions, onChange, errors = {}, disabled }) {
 
   return (
     <div className="space-y-4">
+      {!disabled && <p className="text-xs text-slate-500">Câu hỏi hoặc đáp án để trống sẽ tự bỏ qua khi lưu.</p>}
       {questions.map((q, qIndex) => (
         <div key={q.id} className={`rounded-lg border p-4 ${errors[q.id] ? 'border-red-300' : 'border-slate-200'}`}>
           <div className="mb-2 flex items-center justify-between">
@@ -135,6 +137,7 @@ export function FlashcardEditor({ cards, onChange, errors = {}, disabled }) {
 
   return (
     <div className="space-y-3">
+      {!disabled && <p className="text-xs text-slate-500">Thẻ để trống (hoặc thiếu 1 mặt) sẽ tự bỏ qua khi lưu.</p>}
       {cards.map((card, index) => (
         <div key={card.id} className={`rounded-lg border p-3 ${errors[card.id] ? 'border-red-300' : 'border-slate-200'}`}>
           <div className="mb-2 flex items-center justify-between">

@@ -33,8 +33,13 @@ const OPTION_LETTERS = ['A', 'B', 'C', 'D']
 // Nội dung bài theo loại (gia sư xem cả đáp án đúng)
 function AssignmentContent({ assignment }) {
   const { type, content } = assignment
-  if (type === 'essay') return <p className="text-sm whitespace-pre-line">{content.prompt}</p>
-  if (type === 'file') return <p className="text-sm whitespace-pre-line">{content.instructions}</p>
+  if (type === 'essay') {
+    return content.prompt ? (
+      <p className="text-sm whitespace-pre-line">{content.prompt}</p>
+    ) : (
+      <p className="text-sm text-slate-500">Đề bài nằm trong file đề.</p>
+    )
+  }
   if (type === 'flashcard') {
     return (
       <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
@@ -206,7 +211,7 @@ export default function AssignmentDetailPage() {
           {/* Nút tải file đính kèm chỉ hiện khi bài có file */}
           {assignment.attachments.length > 0 && (
             <div className="mt-4">
-              <p className="mb-1.5 text-sm font-medium">File đính kèm</p>
+              <p className="mb-1.5 text-sm font-medium">{assignment.type === 'essay' ? 'File đề' : 'File đính kèm'}</p>
               <FileAttachments files={assignment.attachments} />
             </div>
           )}

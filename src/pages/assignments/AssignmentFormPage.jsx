@@ -4,6 +4,9 @@
 // - Chỉ chọn lớp đang dạy. Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem.
 // - Bài nháp / bài mới: 2 nút "Lưu nháp" và "Giao bài". Bài đã giao: nút "Lưu thay đổi".
 // - Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp; khóa các phần còn lại.
+// - Giảm bắt buộc: lớp chọn sẵn, tiêu đề trống -> "Bài tập ngày dd/mm", hạn nộp mặc định 7 ngày sau,
+//   câu hỏi / đáp án / thẻ trống tự bỏ qua khi lưu. 3 loại bài: Trắc nghiệm, Flashcard, Tự luận
+//   (Tự luận: đề bài và/hoặc file đề, ít nhất 1 trong 2).
 // - GĐ5e: nút "✨ Tạo bằng AI" ở phần nội dung (UC9 – 9.2) -> hộp thoại AiSuggestModal.
 //   AI chỉ thêm câu / thẻ / đề bài vào form, gia sư tự sửa rồi Lưu nháp / Giao bài (AI không tự giao bài).
 import { useState } from 'react'
@@ -18,7 +21,7 @@ import { addDays, nowLocal } from '../../utils/dates'
 import { listClassSessions, findSession, materialize } from '../../utils/sessions'
 import {
   ASSIGNMENT_TYPES, TITLE_MAX, DESCRIPTION_MAX, PROMPT_MAX, emptyForm, formFromAssignment, validateAssignmentForm,
-  contentFromForm, studentIdsFromForm, activeStudentIds, hasSubmissions, sessionLabel, newId,
+  contentFromForm, studentIdsFromForm, activeStudentIds, hasSubmissions, sessionLabel, newId, defaultTitle, defaultDueAt,
 } from '../../utils/assignments'
 import { getLearningReference, suggestTitle } from '../../utils/ai'
 import PageHeader from '../../components/common/PageHeader'
@@ -54,11 +57,13 @@ export default function AssignmentFormPage() {
   const assignment = editing ? db.assignments.find((a) => a.id === id && a.tutorId === currentUser.id) : null
   const activeClasses = db.classes.filter((c) => c.tutorId === currentUser.id && c.status === 'active')
 
-  // Giá trị ban đầu: bài đang sửa, hoặc form trống (chọn sẵn lớp / buổi từ đường dẫn nếu hợp lệ)
+  // Giá trị ban đầu: bài đang sửa, hoặc form trống (chọn sẵn lớp / buổi từ đường dẫn nếu hợp lệ,
+  // không có thì chọn sẵn lớp đang dạy đầu tiên)
   const [form, setForm] = useState(() => {
     if (assignment) return formFromAssignment(assignment)
     const presetClass = activeClasses.find((c) => c.id === searchParams.get('lop'))
-    return emptyForm(presetClass?.id || '', presetClass ? searchParams.get('buoi') || '' : '')
+    if (presetClass) return emptyForm(presetClass.id, searchParams.get('buoi') || '')
+    return emptyForm(activeClasses[0]?.id || '')
   })
   const [errors, setErrors] = useState({})
   const [saving, setSaving] = useState('') // 'draft' | 'assign' | 'save' | ''
@@ -126,7 +131,7 @@ export default function AssignmentFormPage() {
   // Đổi lớp -> bỏ chọn buổi học và học sinh
   function changeClass(value) {
     setForm((old) => ({ ...old, classId: value, sessionId: '', studentIds: [] }))
-    setErrors((old) => ({ ...old, classId: '', studentIds: '' }))
+    setErrors((old) => ({ ...old, studentIds: '' }))
   }
 
   function toggleStudent(profileId) {
@@ -146,19 +151,15 @@ export default function AssignmentFormPage() {
     } else if (form.type === 'flashcard') {
       changes.cards = [...form.cards.filter((c) => !isBlankCard(c)), ...result.items]
       message = `Đã thêm ${result.items.length} thẻ do AI đề xuất.`
-    } else if (form.type === 'essay') {
+    } else {
       changes.prompt = result.text
       changes.promptAi = true
       message = 'Đã điền đề bài do AI đề xuất.'
-    } else {
-      changes.instructions = result.text
-      changes.instructionsAi = true
-      message = 'Đã điền hướng dẫn do AI đề xuất.'
     }
     // Tiêu đề đang trống -> điền sẵn "Luyện tập: <tên các phần> - <mức độ>"
     if (!form.title.trim()) changes.title = suggestTitle(result.aiSource.sectionTitles, result.level).slice(0, TITLE_MAX)
     setForm((old) => ({ ...old, ...changes }))
-    setErrors((old) => ({ ...old, questions: '', cards: '', content: '', prompt: '', instructions: '', title: '' }))
+    setErrors((old) => ({ ...old, questions: '', cards: '', content: '', prompt: '', title: '' }))
     setAiOpen(false)
     showToast(message)
   }
@@ -179,20 +180,21 @@ export default function AssignmentFormPage() {
     const checkDue = !editing || form.dueAt !== assignment.dueAt || action === 'assign'
     const newErrors = validateAssignmentForm(form, { checkDue, limited: locked })
     const studentIds = studentIdsFromForm(db, form)
-    if (!locked && action !== 'draft' && form.assignTo === 'class' && studentIds.length === 0) {
-      newErrors.studentIds = 'Lớp chưa có học sinh nào để giao bài.'
-    }
     setErrors(newErrors)
     if (Object.values(newErrors).some(Boolean)) return
 
     setSaving(action)
     await wait(400)
 
+    // Ô để trống -> dùng giá trị mặc định
+    const title = form.title.trim() || defaultTitle()
+    const dueAt = form.dueAt || defaultDueAt()
+
     let nextDb = db
     let saved
     if (locked) {
       // Đã có bài nộp: chỉ cập nhật Tiêu đề, Mô tả, Hạn nộp
-      saved = { ...assignment, title: form.title.trim(), description: form.description.trim() || null, dueAt: form.dueAt }
+      saved = { ...assignment, title, description: form.description.trim() || null, dueAt }
     } else {
       // Buổi học đang là buổi "ảo" (theo lịch cố định) -> lưu thành buổi thật để gắn bài tập
       let sessionId = null
@@ -207,10 +209,10 @@ export default function AssignmentFormPage() {
         tutorId: currentUser.id,
         classId: form.classId,
         sessionId,
-        title: form.title.trim(),
+        title,
         description: form.description.trim() || null,
         type: form.type,
-        dueAt: form.dueAt,
+        dueAt,
         status: action === 'draft' ? 'draft' : 'assigned',
         assignTo: form.assignTo,
         // Nháp: chưa chốt danh sách; khi giao: cả lớp = học sinh đang trong lớp lúc giao
@@ -234,8 +236,6 @@ export default function AssignmentFormPage() {
     navigate(`/day-hoc/bai-tap/${saved.id}`, { replace: true, state: action === 'assign' ? { justAssigned: true } : null })
   }
 
-  const hasError = Object.values(errors).some(Boolean)
-
   return (
     <>
       <button onClick={() => navigate(-1)} className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-ink">
@@ -254,9 +254,8 @@ export default function AssignmentFormPage() {
         <Card title="Thông tin bài tập">
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField label="Lớp" htmlFor="classId" required error={errors.classId}>
-                <Select id="classId" value={form.classId} onChange={(e) => changeClass(e.target.value)} error={errors.classId} disabled={locked}>
-                  <option value="">-- Chọn lớp --</option>
+              <FormField label="Lớp" htmlFor="classId">
+                <Select id="classId" value={form.classId} onChange={(e) => changeClass(e.target.value)} disabled={locked}>
                   {activeClasses.map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
@@ -272,7 +271,7 @@ export default function AssignmentFormPage() {
               </FormField>
             </div>
 
-            <FormField label="Tiêu đề" htmlFor="title" required error={errors.title}>
+            <FormField label="Tiêu đề" htmlFor="title" error={errors.title} hint={`Để trống sẽ tự đặt "${defaultTitle()}".`}>
               <TextInput
                 id="title"
                 maxLength={TITLE_MAX}
@@ -283,8 +282,8 @@ export default function AssignmentFormPage() {
               />
             </FormField>
 
-            <FormField label="Loại bài" htmlFor="type-quiz" required>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <FormField label="Loại bài" htmlFor="type-quiz">
+              <div className="grid grid-cols-3 gap-2">
                 {Object.entries(ASSIGNMENT_TYPES).map(([value, t]) => (
                   <label
                     key={value}
@@ -321,7 +320,7 @@ export default function AssignmentFormPage() {
               />
             </FormField>
 
-            <FormField label="Hạn nộp" htmlFor="dueAt" required error={errors.dueAt} hint="Phải sau thời điểm hiện tại.">
+            <FormField label="Hạn nộp" htmlFor="dueAt" error={errors.dueAt} hint="Mặc định 7 ngày sau. Phải sau thời điểm hiện tại.">
               <TextInput
                 id="dueAt"
                 type="datetime-local"
@@ -333,13 +332,16 @@ export default function AssignmentFormPage() {
               />
             </FormField>
 
-            <FormField label="File đính kèm" htmlFor="attachments" hint={locked ? undefined : 'Không bắt buộc.'}>
-              <FileAttachments
-                files={form.attachments}
-                onChange={locked ? undefined : (files) => setField('attachments', files)}
-                emptyText="Không có file đính kèm."
-              />
-            </FormField>
+            {/* Tự luận: file đề nằm ở phần Nội dung */}
+            {form.type !== 'essay' && (
+              <FormField label="File đính kèm" htmlFor="attachments" hint={locked ? undefined : 'Không bắt buộc.'}>
+                <FileAttachments
+                  files={form.attachments}
+                  onChange={locked ? undefined : (files) => setField('attachments', files)}
+                  emptyText="Không có file đính kèm."
+                />
+              </FormField>
+            )}
           </div>
         </Card>
 
@@ -373,36 +375,35 @@ export default function AssignmentFormPage() {
             />
           )}
           {form.type === 'essay' && (
-            <FormField label={<>Đề bài{form.promptAi && <AiTag />}</>} htmlFor="prompt" required error={errors.prompt}>
-              <TextArea
-                id="prompt"
-                rows={5}
-                maxLength={PROMPT_MAX}
-                value={form.prompt}
-                onChange={(e) => setField('prompt', e.target.value)}
-                error={errors.prompt}
-                disabled={locked}
-              />
-            </FormField>
-          )}
-          {form.type === 'file' && (
-            <FormField
-              label={<>Hướng dẫn nộp bài{form.instructionsAi && <AiTag />}</>}
-              htmlFor="instructions"
-              required
-              error={errors.instructions}
-              hint="Học sinh nộp file PDF, DOCX, XLSX, PPTX, JPG hoặc PNG."
-            >
-              <TextArea
-                id="instructions"
-                rows={4}
-                maxLength={PROMPT_MAX}
-                value={form.instructions}
-                onChange={(e) => setField('instructions', e.target.value)}
-                error={errors.instructions}
-                disabled={locked}
-              />
-            </FormField>
+            <div className="space-y-4">
+              <p className="text-sm text-slate-500">Nhập đề bài và/hoặc tải file đề (ít nhất 1 trong 2).</p>
+              <FormField label={<>Đề bài{form.promptAi && <AiTag />}</>} htmlFor="prompt" error={errors.prompt}>
+                <TextArea
+                  id="prompt"
+                  rows={5}
+                  maxLength={PROMPT_MAX}
+                  value={form.prompt}
+                  onChange={(e) => setField('prompt', e.target.value)}
+                  error={errors.prompt}
+                  disabled={locked}
+                />
+              </FormField>
+              <FormField label="File đề" htmlFor="attachments">
+                <FileAttachments
+                  files={form.attachments}
+                  onChange={
+                    locked
+                      ? undefined
+                      : (files) => {
+                          setField('attachments', files)
+                          setErrors((old) => ({ ...old, prompt: '' }))
+                        }
+                  }
+                  emptyText="Không có file đề."
+                  uploadText="Tải file đề"
+                />
+              </FormField>
+            </div>
           )}
           {errors.content && <p className="mt-2 text-sm text-red-600">{errors.content}</p>}
         </Card>
@@ -457,8 +458,6 @@ export default function AssignmentFormPage() {
           </div>
         </Card>
 
-        {hasError && <Alert type="error">Vui lòng kiểm tra lại các ô được báo lỗi.</Alert>}
-
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={() => navigate(-1)} disabled={!!saving}>Hủy</Button>
           {isDraft ? (
@@ -486,7 +485,7 @@ export default function AssignmentFormPage() {
           referenceLabel={aiReference().label}
           analysis={aiAnalysis}
           onAnalyzed={setAiAnalysis}
-          currentText={form.type === 'essay' ? form.prompt : form.instructions}
+          currentText={form.prompt}
           onAdd={handleAiAdd}
           onClose={() => setAiOpen(false)}
         />

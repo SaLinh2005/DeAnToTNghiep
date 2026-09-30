@@ -4,6 +4,7 @@
 //   onChange     : hàm nhận danh sách tệp mới. Không truyền -> chỉ xem và tải xuống.
 //   forSubmission: true = file bài làm (chỉ nhận PDF, DOCX, XLSX, PPTX, JPG, PNG)
 //   error        : câu lỗi hiện dưới danh sách (vd chưa chọn tệp nào)
+//   uploadText   : chữ trên nút tải lên (không truyền -> 'Tải lên file bài làm' / 'Đính kèm tệp')
 // Tệp chỉ lưu vào dữ liệu khi người dùng bấm Lưu / Nộp ở form bên ngoài.
 import { useRef, useState } from 'react'
 import { Upload, Download, X, FileText } from 'lucide-react'
@@ -11,7 +12,7 @@ import { formatFileSize } from '../../utils/sessions'
 import { checkFile, readUploadedFile, SUBMISSION_ACCEPT, READ_ERROR_MESSAGE } from '../../utils/files'
 import Button from '../../components/common/Button'
 
-export default function FileAttachments({ files, onChange, forSubmission = false, error, emptyText = 'Không có tệp.' }) {
+export default function FileAttachments({ files, onChange, forSubmission = false, error, emptyText = 'Không có tệp.', uploadText }) {
   const inputRef = useRef(null)
   const [uploading, setUploading] = useState(false)
   const [fileError, setFileError] = useState('')
@@ -86,12 +87,11 @@ export default function FileAttachments({ files, onChange, forSubmission = false
             onChange={handleFileChange}
           />
           <Button variant="secondary" onClick={() => inputRef.current.click()} loading={uploading}>
-            <Upload size={16} /> {forSubmission ? 'Tải lên file bài làm' : 'Đính kèm tệp'}
+            <Upload size={16} /> {uploadText || (forSubmission ? 'Tải lên file bài làm' : 'Đính kèm tệp')}
           </Button>
           <p className="text-xs text-slate-500">
-            {forSubmission
-              ? 'Nhận PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB. Bản demo lưu tệp trong trình duyệt nên chỉ nhận tệp tối đa 1 MB.'
-              : 'Bản demo lưu tệp trong trình duyệt nên chỉ nhận tệp tối đa 1 MB.'}
+            {forSubmission ? 'Nhận PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB.' : 'Mọi định dạng, tối đa 20 MB.'} Bản demo lưu tệp
+            trong trình duyệt nên chỉ nhận tệp tối đa 1 MB.
           </p>
         </>
       )}

@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 11
+export const DATA_VERSION = 12
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -417,16 +417,16 @@ const assignments = [
 
   // Cô Lan – lớp Toán 6 (c2: p4 Na)
   assignment({
-    id: 'as4', tutorId: 'u2', classId: 'c2', sessionId: 's12', type: 'file',
+    id: 'as4', tutorId: 'u2', classId: 'c2', sessionId: 's12', type: 'essay',
     title: 'Nộp ảnh bài làm trang 20', dueAt: dueIn(3, '20:00'), studentIds: ['p4'], createdAt: '2026-09-12T11:00',
     attachments: [{ id: 'f1', name: 'Bai-tap-trang-20.txt', size: new Blob([doc3]).size, mimeType: 'text/plain', dataUrl: textFile(doc3), uploadedAt: '2026-09-12T11:00' }],
-    content: { instructions: 'Làm 3 bài trong tệp đề, chụp ảnh hoặc scan bài làm rồi nộp (JPG, PNG hoặc PDF).' },
+    content: { prompt: 'Làm 3 bài trong tệp đề, chụp ảnh hoặc scan bài làm rồi nộp (JPG, PNG hoặc PDF).' },
   }),
   assignment({
-    id: 'as7', tutorId: 'u2', classId: 'c2', sessionId: 's11', type: 'file',
+    id: 'as7', tutorId: 'u2', classId: 'c2', sessionId: 's11', type: 'essay',
     title: 'Phiếu bài tập thứ tự thực hiện phép tính', dueAt: '2026-09-11T20:00', studentIds: ['p4'], createdAt: '2026-09-05T11:00',
     attachments: [{ id: 'f2', name: 'Phieu-bai-tap.txt', size: new Blob([doc4]).size, mimeType: 'text/plain', dataUrl: textFile(doc4), uploadedAt: '2026-09-05T11:00' }],
-    content: { instructions: 'In phiếu hoặc chép ra vở, làm xong chụp ảnh nộp lại.' },
+    content: { prompt: 'In phiếu hoặc chép ra vở, làm xong chụp ảnh nộp lại.' },
   }),
 
   // Thầy Minh – lớp IELTS (c3: p5 Nam, p6 Vy, p7 Quân vào lớp 24/09)
@@ -467,9 +467,9 @@ const assignments = [
     },
   }),
   assignment({
-    id: 'as13', tutorId: 'u2', classId: 'c5', type: 'file',
+    id: 'as13', tutorId: 'u2', classId: 'c5', type: 'essay',
     title: 'Nộp bài làm phân tích đa thức thành nhân tử', dueAt: '2026-07-29T21:00', studentIds: ['p1'], createdAt: '2026-07-24T09:30',
-    content: { instructions: 'Làm 5 bài phân tích đa thức thành nhân tử trong phiếu, chụp ảnh bài làm nộp JPG, PNG hoặc PDF.' },
+    content: { prompt: 'Làm 5 bài phân tích đa thức thành nhân tử trong phiếu, chụp ảnh bài làm nộp JPG, PNG hoặc PDF.' },
   }),
   assignment({
     id: 'as12', tutorId: 'u2', classId: 'c5', type: 'essay',
@@ -562,7 +562,7 @@ const submissions = [
     id: 'b3', assignmentId: 'as2', studentId: 'p2', submittedAt: '2026-09-20T19:30',
     answers: 'Gọi quãng đường là x. Đi hết x/40, về hết x/50. Thời gian chênh 30 phút nên x/40 - x/50 = 30, x = 6000 km.',
   }),
-  // as7 nộp file (đã hết hạn): Na nộp ảnh, đã chấm
+  // as7 tự luận nộp bằng file (đã hết hạn): Na nộp ảnh, đã chấm
   submission({
     id: 'b4', assignmentId: 'as7', studentId: 'p4', submittedAt: '2026-09-10T19:00',
     files: [{ id: 'f3', name: 'Bai-lam-Na.png', size: 70, mimeType: 'image/png', dataUrl: samplePng, uploadedAt: '2026-09-10T19:00' }],

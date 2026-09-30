@@ -83,18 +83,19 @@ Link thật của từng lớp / hồ sơ xem ở trang chi tiết lớp ("Link 
    - `thuha.pham` → **Lịch học của con**, **Quá trình học tập** (bộ chọn 2 con: Khang, Vy).
    - `minh.tran` → lớp IELTS có **Link học online** (nút "Vào học online" ở phía học sinh `nam.le`).
 
-9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 11).
+9. **Bài tập** (GĐ5d) – hạn nộp của bài còn hạn tính theo ngày chạy thử nên luôn còn hạn. Dữ liệu cũ trong trình duyệt tự nạp lại khi DATA_VERSION tăng (hiện là 12). Bài tập có 3 loại: Trắc nghiệm, Flashcard, Tự luận (Tự luận nhận đề bài và/hoặc file đề; học sinh gõ trả lời và/hoặc tải file bài làm).
+   - **Tạo bài tập**: lớp, hạn nộp (7 ngày sau), giao cả lớp đã chọn sẵn; để trống tiêu đề sẽ tự đặt "Bài tập ngày dd/mm"; câu hỏi / đáp án / thẻ trống tự bỏ qua khi lưu.
    - `lan.nguyen` → **Bài tập**: tab Còn hạn / Hết hạn / Nháp, lọc theo lớp, loại bài. Bài "Trình bày lời giải bài toán chuyển động" (hết hạn) có Khang chờ chấm → **Chấm bài**; Đăng quá hạn.
    - Bài "Trắc nghiệm hệ phương trình" → **Nhắc nộp**: Khang gửi SĐT của Khang; Đăng không có SĐT, không có phụ huynh liên kết → báo lỗi. Bài đã có bài nộp: không xóa được, chỉ sửa Tiêu đề / Mô tả / Hạn nộp.
    - Bài nháp "Kiểm tra 15 phút" → **Sửa** → **Giao bài** → hộp Gửi qua Zalo hiện ra.
    - `nam.le` → **Bài tập của tôi**: bài tự luận "Viết mở bài Writing Task 2" đã nộp, còn hạn, chưa chấm → **Sửa bài nộp**.
    - `thuvy` → làm Flashcard (lật thẻ, Đã thuộc / Chưa thuộc, Hoàn thành) và bài tự luận. `minhkhang` → làm Trắc nghiệm (nộp xong thấy điểm và đáp án đúng).
-   - `ngocna2013` → bài **Nộp bằng file** có nút tải đề; tải lên PDF / DOCX / XLSX / PPTX / JPG / PNG (bản demo tối đa 1 MB).
+   - `ngocna2013` → bài **Tự luận** "Nộp ảnh bài làm trang 20" có nút tải file đề; tải lên file bài làm PDF / DOCX / XLSX / PPTX / JPG / PNG (bản demo tối đa 1 MB) mà không cần gõ trả lời.
    - `thuha.pham` → **Bài tập của con** (chỉ xem, có điểm và nhận xét).
 
 10. **AI đề xuất bài tập** (GĐ5e – mô phỏng, không gọi API thật):
    - `lan.nguyen` → **Bài tập** → **Tạo bài tập** → chọn lớp Toán 9 → **✨ Tạo bằng AI** → tải 1 tệp PDF / DOCX / TXT bất kỳ (≤ 20 MB) → **Phân tích tài liệu** (hệ thống lấy tài liệu mẫu theo môn của lớp) → chọn phần → chọn mức độ (khung tham khảo gợi ý mức Khó vì điểm TB lớp 8.3) → **Đề xuất** → tick câu muốn lấy → **Thêm vào bài** → sửa rồi Lưu nháp / Giao bài.
-   - Thử các loại bài khác: Tự luận / Nộp file điền vào ô đề bài (ô đang có chữ thì hỏi trước khi thay); Flashcard thêm thẻ.
+   - Thử các loại bài khác: Tự luận điền vào ô đề bài (ô đang có chữ thì hỏi trước khi thay); Flashcard thêm thẻ.
    - Bài nháp "Luyện tập: Hàm số bậc nhất - Dễ" có badge **✨ AI đề xuất** và nhãn **AI** trên từng câu (chỉ gia sư thấy).
    - `minh.tran` (lớp IELTS, môn Tiếng Anh) → tài liệu mẫu "Các thì trong tiếng Anh"; khung tham khảo báo "Chưa đủ dữ liệu".
 

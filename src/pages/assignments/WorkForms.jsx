@@ -1,7 +1,7 @@
 // Giao diện làm bài của học sinh (UC10), mỗi loại bài 1 giao diện:
 // - QuizWork: chọn 1 đáp án cho từng câu
 // - FlashcardWork: bấm để lật thẻ, Trước / Sau, đánh dấu Đã thuộc / Chưa thuộc, thanh tiến độ
-// - WrittenWork: Tự luận (ô trả lời + file không bắt buộc) và Nộp bằng file (file bắt buộc)
+// - WrittenWork: Tự luận – gõ câu trả lời và/hoặc tải file bài làm (ít nhất 1 trong 2)
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight, RotateCw, Check, X } from 'lucide-react'
 import { ANSWER_MAX } from '../../utils/assignments'
@@ -127,36 +127,26 @@ export function FlashcardWork({ assignment, marks, onChange }) {
   )
 }
 
-// ----- Tự luận / Nộp bằng file -----
-// work: { text, files }
-export function WrittenWork({ assignment, work, onChange, errors }) {
-  const isEssay = assignment.type === 'essay'
+// ----- Tự luận -----
+// work: { text, files } – cần ít nhất 1 trong 2 (lỗi hiện ở errors.text)
+export function WrittenWork({ work, onChange, errors }) {
   return (
     <div className="space-y-4">
-      {isEssay && (
-        <FormField label="Câu trả lời" htmlFor="answer" required error={errors.text}>
-          <TextArea
-            id="answer"
-            rows={8}
-            maxLength={ANSWER_MAX}
-            value={work.text}
-            onChange={(e) => onChange({ ...work, text: e.target.value })}
-            error={errors.text}
-            placeholder="Nhập bài làm của bạn"
-          />
-        </FormField>
-      )}
-      <div>
-        <p className="mb-1.5 text-sm font-medium">
-          {isEssay ? 'File đính kèm (không bắt buộc)' : 'File bài làm'}
-          {!isEssay && <span className="ml-0.5 text-red-600">*</span>}
-        </p>
-        <FileAttachments
-          files={work.files}
-          onChange={(files) => onChange({ ...work, files })}
-          forSubmission
-          error={errors.files}
+      <p className="text-sm text-slate-500">Gõ câu trả lời và/hoặc tải lên file bài làm (ít nhất 1 trong 2).</p>
+      <FormField label="Câu trả lời" htmlFor="answer" error={errors.text}>
+        <TextArea
+          id="answer"
+          rows={8}
+          maxLength={ANSWER_MAX}
+          value={work.text}
+          onChange={(e) => onChange({ ...work, text: e.target.value })}
+          error={errors.text}
+          placeholder="Nhập bài làm của bạn"
         />
+      </FormField>
+      <div>
+        <p className="mb-1.5 text-sm font-medium">File bài làm</p>
+        <FileAttachments files={work.files} onChange={(files) => onChange({ ...work, files })} forSubmission />
       </div>
     </div>
   )

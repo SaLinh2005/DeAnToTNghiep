@@ -1,7 +1,6 @@
 // Xem bài làm đã nộp theo loại bài (luôn là bản mới nhất):
 // - Trắc nghiệm: đáp án đã chọn và đáp án đúng
-// - Tự luận: câu trả lời + file đính kèm
-// - Nộp file: các file đã nộp (nút tải)
+// - Tự luận: câu trả lời (nếu có) + file bài làm (nếu có)
 // - Flashcard: tỷ lệ thẻ đã thuộc
 // Dùng cho: gia sư chấm bài, học sinh xem kết quả.
 import { Check, X } from 'lucide-react'
@@ -73,19 +72,19 @@ export default function SubmissionView({ assignment, submission }) {
 
       {type === 'essay' && (
         <>
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm break-words whitespace-pre-line">
-            {submission.answers}
-          </div>
+          {submission.answers && (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm break-words whitespace-pre-line">
+              {submission.answers}
+            </div>
+          )}
           {submission.files.length > 0 && (
             <div>
-              <p className="mb-1.5 text-sm font-medium">File đính kèm</p>
+              <p className="mb-1.5 text-sm font-medium">File bài làm</p>
               <FileAttachments files={submission.files} />
             </div>
           )}
         </>
       )}
-
-      {type === 'file' && <FileAttachments files={submission.files} emptyText="Không có file bài làm." />}
 
       {type === 'flashcard' && (
         <>

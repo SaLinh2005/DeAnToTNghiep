@@ -1,10 +1,9 @@
 // =====================================================================
 // BỘ CÂU HỎI SOẠN SẴN CHO "TẠO BẰNG AI" (GĐ5e – mô phỏng)
-// Mỗi phần (sectionId trong aiSampleDocs.js) × mỗi mức độ ('easy' | 'medium' | 'hard') có đủ 4 loại bài:
+// Mỗi phần (sectionId trong aiSampleDocs.js) × mỗi mức độ ('easy' | 'medium' | 'hard') có đủ 3 loại bài:
 //   { sectionId, level, type: 'quiz',      questions: [{ id, text, options, correctIndex }] }  (≥ 5 câu)
 //   { sectionId, level, type: 'flashcard', cards: [{ id, front, back }] }                      (≥ 5 thẻ)
 //   { sectionId, level, type: 'essay',     prompt }                                            (1-2 đề)
-//   { sectionId, level, type: 'file',      instructions }                                      (1 hướng dẫn)
 // Cấu trúc câu hỏi / thẻ giống content của bài tập GĐ5d.
 // =====================================================================
 
@@ -27,13 +26,12 @@ function c(front, back) {
 }
 
 // Gom dữ liệu 1 phần thành các mục của bộ câu hỏi
-// levels: { easy: { quiz, cards, essays, file }, medium: {...}, hard: {...} }
+// levels: { easy: { quiz, cards, essays }, medium: {...}, hard: {...} }
 function section(sectionId, levels) {
   return Object.entries(levels).flatMap(([level, data]) => [
     { id: `${sectionId}-${level}-quiz`, sectionId, level, type: 'quiz', questions: data.quiz },
     { id: `${sectionId}-${level}-flashcard`, sectionId, level, type: 'flashcard', cards: data.cards },
     ...data.essays.map((prompt, i) => ({ id: `${sectionId}-${level}-essay${i + 1}`, sectionId, level, type: 'essay', prompt })),
-    { id: `${sectionId}-${level}-file`, sectionId, level, type: 'file', instructions: data.file },
   ])
 }
 
@@ -58,7 +56,6 @@ export const aiQuestionBank = [
         c('S + do/does + not + V', 'Thể phủ định thì hiện tại đơn'),
       ],
       essays: ['Viết 5 câu (thì hiện tại đơn) kể về thói quen hằng ngày của bạn, dùng ít nhất 3 trạng từ tần suất (always, usually, often, sometimes, never).'],
-      file: 'Làm 10 câu chia động từ thì hiện tại đơn vào vở, chụp ảnh bài làm và nộp dạng JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -76,7 +73,6 @@ export const aiQuestionBank = [
         c('Lịch trình cố định (tàu, xe, phim)', 'Dùng thì hiện tại đơn: The train leaves at 7.'),
       ],
       essays: ['Viết đoạn văn 80-100 từ giới thiệu thời gian biểu một ngày của một người trong gia đình (dùng ngôi thứ ba số ít). Gạch chân các động từ chia ở thì hiện tại đơn.'],
-      file: 'Viết thời gian biểu một ngày của bạn bằng tiếng Anh (thì hiện tại đơn) vào file Word, nộp file DOCX hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -94,7 +90,6 @@ export const aiQuestionBank = [
         c('When / As soon as + hiện tại đơn (nói về tương lai)', 'I will call you when I arrive.'),
       ],
       essays: ['Viết đoạn văn 120-150 từ so sánh thói quen học tập của bạn và của một người bạn. Dùng thì hiện tại đơn ở cả 3 thể (khẳng định, phủ định, nghi vấn) và ít nhất 1 câu điều kiện loại 1.'],
-      file: "Viết bài luận ngắn 150 từ 'My daily routine and how it helps me study better' vào file Word, nộp file DOCX hoặc PDF.",
     },
   }),
 
@@ -115,7 +110,6 @@ export const aiQuestionBank = [
         c('write → writing', 'Động từ tận cùng -e: bỏ e rồi thêm -ing'),
       ],
       essays: ['Nhìn quanh lớp học hoặc nhà bạn, viết 5 câu mô tả những việc mọi người đang làm (thì hiện tại tiếp diễn).'],
-      file: 'Làm 10 câu chia động từ thì hiện tại tiếp diễn vào vở, chụp ảnh bài làm nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -133,7 +127,6 @@ export const aiQuestionBank = [
         c('these days', 'dạo này (tình huống tạm thời)'),
       ],
       essays: ['Viết đoạn văn 80-100 từ mô tả một công viên vào sáng Chủ nhật: ai đang làm gì, ở đâu. Dùng thì hiện tại tiếp diễn.'],
-      file: 'Chụp 1 bức ảnh gia đình hoặc lớp học, viết 6-8 câu mô tả mọi người đang làm gì vào file Word (chèn kèm ảnh), nộp DOCX hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -151,7 +144,6 @@ export const aiQuestionBank = [
         c('Xu hướng đang thay đổi', 'The climate is getting warmer.'),
       ],
       essays: ['Viết đoạn văn 120-150 từ về những thay đổi đang diễn ra ở nơi bạn sống (giao thông, môi trường, công nghệ...). Kết hợp thì hiện tại tiếp diễn và hiện tại đơn, giải thích vì sao chọn thì đó.'],
-      file: 'Làm bảng so sánh thì hiện tại đơn và hiện tại tiếp diễn (cách dùng, dấu hiệu, 3 ví dụ mỗi thì, động từ trạng thái) bằng Word hoặc PowerPoint, nộp DOCX, PPTX hoặc PDF.',
     },
   }),
 
@@ -172,7 +164,6 @@ export const aiQuestionBank = [
         c('already', 'đã ... rồi'),
       ],
       essays: ['Viết 5 câu về những việc bạn đã làm được trong tuần này, dùng thì hiện tại hoàn thành và các từ just, already, yet.'],
-      file: 'Làm 10 câu điền since / for và chia động từ thì hiện tại hoàn thành vào vở, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -190,7 +181,6 @@ export const aiQuestionBank = [
         c('Không dùng với thời điểm xác định', 'Sai: I have met him yesterday.'),
       ],
       essays: ['Viết đoạn văn 80-100 từ về những nơi bạn đã từng đến (hoặc chưa từng đến nhưng muốn đến), dùng ever, never, since, for.'],
-      file: "Viết danh sách 10 việc bạn đã / chưa làm được trong năm nay ('Things I have done this year') vào file Word, nộp DOCX hoặc PDF.",
     },
     hard: {
       quiz: [
@@ -208,7 +198,6 @@ export const aiQuestionBank = [
         c('the + so sánh nhất + S + have ever V3', 'This is the best film I have ever seen.'),
       ],
       essays: ['Viết đoạn văn 120-150 từ kể về quá trình học tiếng Anh của bạn từ khi bắt đầu đến nay. Phân biệt rõ khi nào dùng hiện tại hoàn thành và khi nào dùng quá khứ đơn.'],
-      file: "Viết lại 10 câu giữ nguyên nghĩa (dạng It's ... since, The last time ..., haven't ... for) vào file Word, kèm giải thích ngắn cấu trúc đã dùng, nộp DOCX hoặc PDF.",
     },
   }),
 
@@ -229,7 +218,6 @@ export const aiQuestionBank = [
         c('see – saw', 'nhìn thấy (động từ bất quy tắc)'),
       ],
       essays: ['Viết 5 câu kể những việc bạn đã làm vào cuối tuần trước (thì quá khứ đơn).'],
-      file: 'Chép và học thuộc 15 động từ bất quy tắc (V1 – V2 – V3) vào vở, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -247,7 +235,6 @@ export const aiQuestionBank = [
         c('teach – taught – taught', 'dạy'),
       ],
       essays: ['Viết đoạn văn 80-100 từ kể về một chuyến đi đáng nhớ của bạn (đi đâu, với ai, làm gì), dùng ít nhất 5 động từ bất quy tắc.'],
-      file: 'Viết nhật ký bằng tiếng Anh về ngày hôm qua của bạn (khoảng 100 từ) vào file Word, nộp DOCX hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -265,7 +252,6 @@ export const aiQuestionBank = [
         c('Chuỗi hành động nối tiếp trong quá khứ', 'He got up, had breakfast and went to school.'),
       ],
       essays: ['Viết đoạn văn 120-150 từ kể về tuổi thơ của bạn, kết hợp quá khứ đơn, used to và ít nhất 2 câu hiện tại hoàn thành để so sánh với hiện nay.'],
-      file: 'Làm bảng phân biệt quá khứ đơn và hiện tại hoàn thành (cách dùng, dấu hiệu, 5 cặp câu ví dụ) bằng Word hoặc PowerPoint, nộp DOCX, PPTX hoặc PDF.',
     },
   }),
 
@@ -289,7 +275,6 @@ export const aiQuestionBank = [
         c('√144', '12'),
       ],
       essays: ['Tính và trình bày lời giải: a) √81 + √25; b) √((-7)²); c) √2 · √8; d) √1,44.'],
-      file: 'Làm các bài tính căn bậc hai trong phiếu (hoặc SGK) vào vở, chụp ảnh bài làm rõ nét, nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -307,7 +292,6 @@ export const aiQuestionBank = [
         c('√x = a (a ≥ 0)', 'x = a²'),
       ],
       essays: ['Rút gọn biểu thức A = 2√12 - 3√27 + √75 và tìm điều kiện xác định của √(3 - x) + √(x + 1). Trình bày đầy đủ các bước.'],
-      file: 'Làm 6 bài rút gọn biểu thức chứa căn vào vở, ghi rõ quy tắc đã dùng ở mỗi bước, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -325,7 +309,6 @@ export const aiQuestionBank = [
         c('√(a²b) với a < 0, b ≥ 0', '-a√b'),
       ],
       essays: ['Cho P = (√x + 1)/(√x - 1) - (√x - 1)/(√x + 1) với x ≥ 0, x ≠ 1. a) Rút gọn P. b) Tìm x để P = 2. Trình bày đầy đủ lời giải.'],
-      file: 'Làm 4 bài rút gọn biểu thức chứa căn có điều kiện và tìm x, scan thành 1 file PDF để nộp.',
     },
   }),
 
@@ -346,7 +329,6 @@ export const aiQuestionBank = [
         c('Hệ số góc của y = ax + b', 'a'),
       ],
       essays: ['Cho hàm số y = 2x - 1. a) Hàm số đồng biến hay nghịch biến? Vì sao? b) Lập bảng giá trị với x = -1; 0; 1; 2. c) Vẽ đồ thị hàm số.'],
-      file: 'Vẽ đồ thị hai hàm số y = x + 1 và y = -x + 3 trên giấy kẻ ô, chụp ảnh rõ nét nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -364,7 +346,6 @@ export const aiQuestionBank = [
         c('Điểm M(x₀; y₀) thuộc đồ thị', 'y₀ = a·x₀ + b'),
       ],
       essays: ['Cho hai hàm số y = x + 2 và y = -2x + 5. a) Vẽ hai đồ thị trên cùng một mặt phẳng tọa độ. b) Tìm tọa độ giao điểm của hai đồ thị bằng phép tính.'],
-      file: 'Làm 5 bài về vị trí tương đối của hai đường thẳng vào vở, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -382,7 +363,6 @@ export const aiQuestionBank = [
         c('Ba đường thẳng đồng quy', 'Cùng đi qua một điểm'),
       ],
       essays: ['Cho hàm số y = (m - 1)x + 2m - 3 (m ≠ 1). a) Tìm m để đồ thị song song với đường thẳng y = 3x + 1. b) Chứng minh đồ thị luôn đi qua một điểm cố định với mọi m. Trình bày đầy đủ lời giải.'],
-      file: 'Làm bài tập tổng hợp hàm số bậc nhất (tìm m, điểm cố định, giao điểm) vào vở, scan thành 1 file PDF để nộp.',
     },
   }),
 
@@ -403,7 +383,6 @@ export const aiQuestionBank = [
         c('x + y = 5 và x - y = 1', 'Nghiệm (3; 2)'),
       ],
       essays: ['Giải hệ phương trình x + y = 7 và x - y = 3 bằng hai cách: phương pháp thế và phương pháp cộng đại số.'],
-      file: 'Giải 5 hệ phương trình trong phiếu bằng phương pháp thế vào vở, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -421,7 +400,6 @@ export const aiQuestionBank = [
         c('Hệ số của một ẩn bằng nhau', 'Trừ hai phương trình'),
       ],
       essays: ['Giải các hệ phương trình: a) 2x + 3y = 13 và 3x - y = 3; b) 4x - 2y = 6 và -2x + y = -3. Nhận xét số nghiệm của mỗi hệ.'],
-      file: 'Giải 5 hệ phương trình bằng phương pháp cộng đại số, thử lại nghiệm, chụp ảnh bài làm nộp JPG, PNG hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -439,7 +417,6 @@ export const aiQuestionBank = [
         c('Tìm a, b của đường thẳng qua 2 điểm', 'Lập hệ 2 phương trình ẩn a, b'),
       ],
       essays: ['Cho hệ phương trình mx + y = 2 và x + my = 2. a) Giải hệ khi m = 2. b) Tìm m để hệ có nghiệm duy nhất, vô nghiệm, vô số nghiệm. Trình bày đầy đủ lời giải.'],
-      file: 'Làm bài tập hệ phương trình chứa tham số m (biện luận số nghiệm) vào vở, scan thành 1 file PDF để nộp.',
     },
   }),
 
@@ -460,7 +437,6 @@ export const aiQuestionBank = [
         c('Bước cuối cùng', 'Đối chiếu điều kiện và kết luận'),
       ],
       essays: ['Giải bài toán: Tổng hai số bằng 45, hiệu của chúng bằng 9. Tìm hai số đó (lập hệ phương trình, trình bày đủ các bước).'],
-      file: 'Giải 3 bài toán dạng tìm hai số bằng cách lập hệ phương trình vào vở, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -478,7 +454,6 @@ export const aiQuestionBank = [
         c('Vận tốc dòng nước', '(v xuôi - v ngược) / 2'),
       ],
       essays: ['Giải bài toán: Một mảnh vườn hình chữ nhật có chu vi 72 m. Nếu tăng chiều rộng thêm 2 m và giảm chiều dài 2 m thì mảnh vườn trở thành hình vuông. Tính diện tích mảnh vườn.'],
-      file: 'Giải 3 bài toán chuyển động và hình học bằng cách lập hệ phương trình, trình bày đủ 5 bước, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -496,7 +471,6 @@ export const aiQuestionBank = [
         c('Kiểm tra nghiệm', 'Thay vào đề bài, loại nghiệm không thỏa điều kiện'),
       ],
       essays: ['Giải bài toán: Hai đội cùng làm một công việc trong 16 ngày thì xong. Nếu đội I làm 3 ngày và đội II làm 6 ngày thì được 25% công việc. Hỏi mỗi đội làm một mình thì bao lâu xong công việc?'],
-      file: 'Giải 3 bài toán năng suất (làm chung – làm riêng) bằng cách lập hệ phương trình, scan thành 1 file PDF để nộp.',
     },
   }),
 
@@ -520,7 +494,6 @@ export const aiQuestionBank = [
         c('Nguyên tử trung hòa về điện', 'Số proton = số electron'),
       ],
       essays: ['Trình bày thành phần cấu tạo nguyên tử: tên các loại hạt, vị trí, điện tích và khối lượng gần đúng của mỗi loại hạt.'],
-      file: 'Vẽ sơ đồ cấu tạo nguyên tử (hạt nhân, proton, neutron, lớp vỏ electron) lên giấy, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -538,7 +511,6 @@ export const aiQuestionBank = [
         c('Na: Z = 11, A = 23', '11 proton, 11 electron, 12 neutron'),
       ],
       essays: ['Nguyên tử Al có Z = 13, A = 27. a) Tính số proton, neutron, electron. b) Tính tổng số hạt và số hạt mang điện. Trình bày lời giải.'],
-      file: 'Lập bảng số proton, neutron, electron của 10 nguyên tử (Z từ 1 đến 20) bằng Excel, nộp file XLSX hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -556,7 +528,6 @@ export const aiQuestionBank = [
         c('Tổng số hạt S', 'S/3,5 ≤ Z ≤ S/3'),
       ],
       essays: ['Nguyên tử X có tổng số hạt là 82, số hạt mang điện nhiều hơn số hạt không mang điện là 22. a) Xác định Z, N, A của X. b) X là nguyên tố nào? Viết kí hiệu nguyên tử của X.'],
-      file: 'Giải 5 bài tập xác định số hạt từ tổng số hạt và hiệu số hạt vào vở, scan thành 1 file PDF để nộp.',
     },
   }),
 
@@ -577,7 +548,6 @@ export const aiQuestionBank = [
         c('¹H, ²H, ³H', 'Ba đồng vị của hiđro'),
       ],
       essays: ['Thế nào là nguyên tố hóa học? Thế nào là đồng vị? Cho 2 ví dụ về đồng vị và giải thích.'],
-      file: 'Lập bảng kí hiệu, số hiệu nguyên tử Z và tên của 20 nguyên tố đầu tiên, chụp ảnh bài làm hoặc nộp file XLSX, PDF.',
     },
     medium: {
       quiz: [
@@ -595,7 +565,6 @@ export const aiQuestionBank = [
         c('Z = 6', 'Cacbon (C)'),
       ],
       essays: ['Nguyên tố Cl có 2 đồng vị ³⁵Cl chiếm 75% và ³⁷Cl chiếm 25% số nguyên tử. a) Tính nguyên tử khối trung bình của Cl. b) Tính số neutron của mỗi đồng vị.'],
-      file: 'Làm 5 bài tính nguyên tử khối trung bình vào vở, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -613,7 +582,6 @@ export const aiQuestionBank = [
         c('1 amu', '1/12 khối lượng nguyên tử ¹²C'),
       ],
       essays: ['Nguyên tố Cu có nguyên tử khối trung bình 63,54 và 2 đồng vị ⁶³Cu, ⁶⁵Cu. a) Tính phần trăm số nguyên tử mỗi đồng vị. b) Tính phần trăm khối lượng ⁶³Cu trong CuO (O = 16).'],
-      file: 'Làm 5 bài tìm phần trăm đồng vị và phần trăm khối lượng đồng vị trong hợp chất, scan thành 1 file PDF để nộp.',
     },
   }),
 
@@ -634,7 +602,6 @@ export const aiQuestionBank = [
         c('C (Z = 6)', '1s² 2s² 2p²'),
       ],
       essays: ['Viết cấu hình electron của các nguyên tử có Z = 3, 7, 9, 11 và cho biết số electron lớp ngoài cùng của mỗi nguyên tử.'],
-      file: 'Viết cấu hình electron của 10 nguyên tố đầu tiên vào vở, chụp ảnh nộp JPG, PNG hoặc PDF.',
     },
     medium: {
       quiz: [
@@ -652,7 +619,6 @@ export const aiQuestionBank = [
         c('Cl (Z = 17)', '1s² 2s² 2p⁶ 3s² 3p⁵'),
       ],
       essays: ['Viết cấu hình electron của Na (Z = 11), S (Z = 16), Ar (Z = 18). Dựa vào số electron lớp ngoài cùng, cho biết mỗi nguyên tố là kim loại, phi kim hay khí hiếm và giải thích.'],
-      file: 'Lập bảng cấu hình electron và số electron lớp ngoài cùng của 20 nguyên tố đầu (Excel hoặc Word), nộp XLSX, DOCX hoặc PDF.',
     },
     hard: {
       quiz: [
@@ -670,7 +636,6 @@ export const aiQuestionBank = [
         c('Fe²⁺ (Z = 26)', '[Ar] 3d⁶'),
       ],
       essays: ['Viết cấu hình electron của Fe (Z = 26), Fe²⁺, Fe³⁺ và Cr (Z = 24). Giải thích vì sao Fe³⁺ bền hơn Fe²⁺ và vì sao cấu hình electron của Cr không theo đúng thứ tự mức năng lượng.'],
-      file: 'Làm bài trình chiếu PowerPoint (5-7 trang) giải thích các trường hợp đặc biệt về cấu hình electron (Cr, Cu) và cấu hình ion kim loại chuyển tiếp, nộp PPTX hoặc PDF.',
     },
   }),
 ]

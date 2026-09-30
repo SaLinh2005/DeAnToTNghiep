@@ -1,6 +1,6 @@
 // Hộp thoại Chấm bài (UC9 – 9.8 Chấm và nhận xét bài tập)
 // - Trắc nghiệm: điểm hệ thống tự tính, gia sư sửa được
-// - Tự luận, Nộp file: nhập điểm 0-10 (tối đa 1 chữ số thập phân)
+// - Tự luận: nhập điểm 0-10 (tối đa 1 chữ số thập phân)
 // - Flashcard: không có điểm, chỉ nhận xét (không bắt buộc)
 // Lưu -> trạng thái Đã chấm; học sinh không sửa bài nộp được nữa.
 import { useState } from 'react'

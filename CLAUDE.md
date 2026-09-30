@@ -163,19 +163,22 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 
 - Gia sư: tạo, sửa, xóa, giao cả lớp hoặc từng học sinh, theo dõi nộp bài, nhắc nộp, chấm (0–10), nhận xét.
   Danh sách mặc định bài còn hạn; lọc Còn hạn / Hết hạn / Nháp, theo lớp, theo loại bài.
-- 4 loại, mỗi loại có giao diện tạo và làm riêng:
+- 3 loại (bỏ "Nộp bằng file", gộp vào Tự luận), mỗi loại có giao diện tạo và làm riêng:
   + Trắc nghiệm: nhiều câu, mỗi câu 2-4 đáp án, đúng 1 đáp án đúng. Hệ thống tự chấm: số câu đúng / tổng câu × 10
     (làm tròn 1 chữ số thập phân). Gia sư sửa được điểm và nhận xét.
-  + Tự luận: đề bài dạng chữ (+ file nếu cần). Học sinh gõ câu trả lời (+ file nếu muốn). Gia sư chấm 0-10 và nhận xét.
+  + Tự luận ("Gia sư chấm"): gia sư nhập đề bài và/hoặc tải file đề (ít nhất 1 trong 2). Học sinh gõ trả lời và/hoặc
+    tải file bài làm (ít nhất 1 trong 2; PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB; bản demo 1 MB). Chấm 0-10 + nhận xét.
   + Flashcard: bộ thẻ mặt trước/mặt sau. Học sinh lật thẻ, tự đánh dấu Đã thuộc/Chưa thuộc, bấm Hoàn thành.
     Không chấm điểm, ghi nhận tỷ lệ thẻ đã thuộc. Gia sư có thể nhận xét.
-  + Nộp bằng file: đề có hướng dẫn (+ file đính kèm). Học sinh tải lên file bài làm (PDF, DOCX, XLSX, PPTX, JPG, PNG,
-    tối đa 20 MB; bản demo lưu trong trình duyệt nên tối đa 1 MB như tài liệu GĐ5c). Gia sư chấm 0-10 và nhận xét.
 - Bài tập thuộc 1 lớp; gắn buổi học là tùy chọn. Giao cho cả lớp (các học sinh đang trong lớp LÚC GIAO) hoặc chọn từng học sinh.
-- Trạng thái bài: Nháp / Đã giao. Học sinh chỉ thấy bài đã giao cho mình. Hạn nộp bắt buộc (sau thời điểm hiện tại). Quá hạn không nộp được.
+- Trạng thái bài: Nháp / Đã giao. Học sinh chỉ thấy bài đã giao cho mình. Quá hạn không nộp được.
+- Form Tạo/Sửa bài tập giảm bắt buộc, dùng mặc định: lớp chọn sẵn; tiêu đề trống -> "Bài tập ngày dd/mm"; hạn nộp mặc định
+  7 ngày sau (chỉ báo lỗi khi chọn thời điểm đã qua); câu hỏi / đáp án / thẻ trống tự bỏ qua khi lưu; giao cho mặc định Cả lớp.
+  Chỉ còn lỗi: tiêu đề > 150 ký tự, hạn nộp đã qua, không còn câu hỏi / thẻ, câu chưa chọn đáp án đúng,
+  tự luận thiếu cả đề lẫn file đề, chọn học sinh mà chưa tick, tệp > 20 MB (xem MSG-BT trong docs/business-rules.md).
 - Trạng thái của từng học sinh: Chưa nộp / Đã nộp (chờ chấm) / Đã chấm / Quá hạn.
   Trắc nghiệm và Flashcard được hệ thống ghi nhận kết quả ngay khi nộp nên chuyển thẳng sang Đã chấm.
-- Sửa bài đã nộp: Trắc nghiệm, Flashcard nộp 1 lần, không sửa được. Tự luận, Nộp file được sửa khi CHƯA ĐẾN HẠN NỘP
+- Sửa bài đã nộp: Trắc nghiệm, Flashcard nộp 1 lần, không sửa được. Tự luận được sửa khi CHƯA ĐẾN HẠN NỘP
   VÀ GIA SƯ CHƯA CHẤM (ghi đè bài cũ, hiện "Đã sửa lúc ...").
 - Bài đã có bài nộp: không xóa được; chỉ sửa được Tiêu đề, Mô tả, Hạn nộp. Chưa ai nộp thì sửa và xóa thoải mái.
 - Nút tải file đính kèm của đề chỉ hiện khi bài có file đính kèm. File đính kèm của đề tối đa 20 MB/tệp (bản demo 1 MB).
@@ -195,7 +198,8 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 - Luồng (Modal 3 bước): tải tài liệu (PDF, DOCX, TXT, tối đa 20 MB) → phân tích → chọn phần nội dung → chọn mức độ
   (Dễ / Trung bình / Khó), số câu / số thẻ (1-20) → AI đề xuất → gia sư chọn câu muốn lấy → thêm vào form → chỉnh sửa
   → Lưu nháp / Giao bài. AI KHÔNG tự giao bài. Có khung tham khảo kết quả học tập để gợi ý mức độ.
-- Chỉ áp dụng cho 4 loại bài đã có (Trắc nghiệm, Tự luận, Flashcard, Nộp file). Không thêm loại bài mới.
+- Chỉ áp dụng cho 3 loại bài (Trắc nghiệm, Flashcard, Tự luận – AI đề xuất đề bài). Không thêm loại bài mới.
+  Không phân tích được tài liệu -> "Chưa hỗ trợ tài liệu này."; tài liệu quá dung lượng -> "Tệp vượt quá 20 MB.".
 - Mô phỏng: tài liệu tải lên được "phân tích" bằng cách lấy tài liệu mẫu theo môn của lớp (src/data/aiSampleDocs.js);
   câu hỏi lấy từ bộ câu hỏi soạn sẵn theo từng phần và mức độ (src/data/aiQuestionBank.js). Tệp tải lên không được lưu.
 - Câu / thẻ / đề bài thêm từ AI có nhãn nhỏ "AI" trong form; bài có dùng AI lưu aiGenerated = true + aiSource,
@@ -289,3 +293,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] GĐ5h: Báo cáo thống kê (UC12): bộ lọc lớp / học sinh / khoảng thời gian, 3 tab Chuyên cần, Học phí, Kết quả học tập với thẻ số, biểu đồ recharts, bảng; utils/report.js. Bổ sung buổi + điểm danh lớp Toán 6 tháng 8, bài tập tháng 7–8 (DATA_VERSION 10).
 - [x] GĐ4: Dashboard – Trang chủ gộp khối Dạy học (lịch hôm nay, việc cần làm, tóm tắt tháng) / Học tập / Con của tôi theo quan hệ; Tổng quan Admin thêm đăng ký mới 30 ngày + tài khoản mới nhất. utils/dashboard.js dùng lại hàm tính sẵn có; trang Học phí nhận ?thang=&lop=.
 - [x] GĐ6: Rà soát – quét quyền mọi trang × mọi loại tài khoản (không lỗi); ErrorBoundary bọc nội dung trang; toast khi LocalStorage đầy; giới hạn độ dài ô chữ còn thiếu (validation.js); nút điểm danh xuống dòng trên điện thoại. Tài khoản nam.le đủ 3 vai trò + tài khoản tuankiet (DATA_VERSION 11).
+- [x] Sau GĐ6 (30/09/2026): Bài tập 3 loại (bỏ Nộp bằng file, gộp vào Tự luận), giảm bắt buộc form bài tập, đánh lại mã MSG-BT (DATA_VERSION 12).

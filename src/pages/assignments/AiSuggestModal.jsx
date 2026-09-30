@@ -10,7 +10,7 @@
 //   reference     : kết quả getLearningReference (tham khảo kết quả học tập); referenceLabel: 'Cả lớp (3 học sinh)'...
 //   analysis      : tài liệu đã phân tích lần trước trong cùng form { subject, fileName, doc } (có thể null)
 //   onAnalyzed    : lưu lại tài liệu vừa phân tích cho lần mở sau
-//   currentText   : đề bài / hướng dẫn đang có trong form (Tự luận, Nộp file)
+//   currentText   : đề bài đang có trong form (Tự luận)
 //   onAdd(result) : thêm đề xuất vào form; onClose: đóng hộp thoại
 import { useRef, useState } from 'react'
 import { Upload, FileText, ChevronDown, ChevronUp, Check, Sparkles } from 'lucide-react'
@@ -108,7 +108,7 @@ export default function AiSuggestModal({
     setAnalyzing(false)
     const doc = analyzeDocument(classItem.subject)
     if (!doc) {
-      setFileError('Chưa hỗ trợ phân tích tài liệu cho môn này.')
+      setFileError('Chưa hỗ trợ tài liệu này.')
       return
     }
     const newAnalysis = { subject: classItem.subject, fileName: file.name, doc }
@@ -194,7 +194,7 @@ export default function AiSuggestModal({
       setAddError(`Vui lòng chọn ít nhất 1 ${unit}.`)
       return
     }
-    // Tự luận / Nộp file: ô đề bài đang có chữ -> hỏi trước khi thay
+    // Tự luận: ô đề bài đang có chữ -> hỏi trước khi thay
     if (!isList && currentText.trim()) {
       setConfirm('replace')
       return
@@ -476,10 +476,10 @@ export default function AiSuggestModal({
                 </label>
               ))}
 
-            {/* Tự luận / Nộp file */}
+            {/* Tự luận */}
             {!isList && result.items[0] && (
               <div className="rounded-lg border border-slate-200 p-3">
-                <p className="mb-1 text-xs font-medium text-slate-500">{type === 'essay' ? 'Đề bài đề xuất' : 'Hướng dẫn đề xuất'}</p>
+                <p className="mb-1 text-xs font-medium text-slate-500">Đề bài đề xuất</p>
                 <p className="text-sm whitespace-pre-line">{result.items[0].data}</p>
                 <SuggestionTags item={result.items[0]} level={level} />
               </div>
@@ -500,7 +500,7 @@ export default function AiSuggestModal({
       />
       <ConfirmDialog
         open={confirm === 'replace'}
-        title={type === 'essay' ? 'Thay đề bài' : 'Thay hướng dẫn'}
+        title="Thay đề bài"
         message="Thay nội dung hiện tại bằng đề xuất của AI?"
         confirmText="Thay nội dung"
         onConfirm={() => {

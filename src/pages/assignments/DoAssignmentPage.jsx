@@ -2,7 +2,8 @@
 // - Chỉ bài ĐÃ GIAO cho chính mình; bài khác -> "không tìm thấy".
 // - Chưa nộp: làm bài theo loại, bấm Nộp bài / Hoàn thành -> hộp xác nhận. Quá hạn -> không làm / nộp được.
 // - Đã nộp: xem bài làm, điểm, nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn.
-// - Sửa bài nộp: chỉ Tự luận / Nộp file, khi chưa đến hạn VÀ gia sư chưa chấm.
+// - Tự luận: gõ câu trả lời và/hoặc tải file bài làm (ít nhất 1 trong 2).
+// - Sửa bài nộp: chỉ Tự luận, khi chưa đến hạn VÀ gia sư chưa chấm.
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, SearchX, Pencil } from 'lucide-react'
@@ -34,7 +35,7 @@ function emptyWork(submission) {
     answers: {}, // trắc nghiệm
     marks: {}, // flashcard
     text: typeof submission?.answers === 'string' ? submission.answers : '', // tự luận
-    files: submission?.files || [], // tự luận, nộp file
+    files: submission?.files || [], // tự luận
   }
 }
 
@@ -73,8 +74,9 @@ export default function DoAssignmentPage() {
   // ----- Kiểm tra bài làm trước khi nộp / lưu -----
   function validateWork() {
     const newErrors = {}
-    if (type === 'essay' && !work.text.trim()) newErrors.text = 'Vui lòng nhập câu trả lời.'
-    if (type === 'file' && work.files.length === 0) newErrors.files = 'Vui lòng tải lên file bài làm.'
+    if (type === 'essay' && !work.text.trim() && work.files.length === 0) {
+      newErrors.text = 'Vui lòng nhập câu trả lời hoặc tải file bài làm.'
+    }
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -116,7 +118,7 @@ export default function DoAssignmentPage() {
         ? { answers: work.answers }
         : type === 'flashcard'
           ? { remembered: Object.keys(work.marks).filter((cardId) => work.marks[cardId]) }
-          : { answers: type === 'essay' ? work.text.trim() : null, files: work.files }
+          : { answers: work.text.trim(), files: work.files }
     const created = createSubmission(assignment, profile.id, data)
     setDb((old) => ({ ...old, submissions: [...old.submissions, created] }))
     setSaving(false)
@@ -137,7 +139,7 @@ export default function DoAssignmentPage() {
     }
     const updated = {
       ...latest,
-      answers: type === 'essay' ? work.text.trim() : null,
+      answers: work.text.trim(),
       files: work.files,
       updatedAt: nowLocal(),
     }
@@ -170,9 +172,9 @@ export default function DoAssignmentPage() {
     )
   }
 
-  // Lý do không sửa được bài đã nộp (Tự luận / Nộp file)
+  // Lý do không sửa được bài đã nộp (Tự luận)
   let lockNote = ''
-  if (submission && (type === 'essay' || type === 'file') && !canEdit) {
+  if (submission && type === 'essay' && !canEdit) {
     lockNote = submission.gradedAt
       ? 'Gia sư đã chấm bài nên bạn không sửa bài nộp được nữa.'
       : 'Đã hết hạn nộp nên bạn không sửa bài nộp được nữa.'
@@ -194,8 +196,9 @@ export default function DoAssignmentPage() {
           </InfoRow>
           {assignment.description && <InfoRow label="Mô tả" value={assignment.description} />}
         </dl>
-        {type === 'essay' && <p className="mt-4 text-sm whitespace-pre-line">{assignment.content.prompt}</p>}
-        {type === 'file' && <p className="mt-4 text-sm whitespace-pre-line">{assignment.content.instructions}</p>}
+        {type === 'essay' && assignment.content.prompt && (
+          <p className="mt-4 text-sm whitespace-pre-line">{assignment.content.prompt}</p>
+        )}
         {/* Nút tải file đính kèm chỉ hiện khi đề có file */}
         {assignment.attachments.length > 0 && (
           <div className="mt-4">

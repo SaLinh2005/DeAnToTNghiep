@@ -1,9 +1,9 @@
 // =====================================================================
 // TỆP TẢI LÊN CỦA BÀI TẬP (GĐ5d) – làm giống tài liệu buổi học GĐ5c:
 // tệp được đọc thành dataUrl và lưu trong trình duyệt (mô phỏng tải lên).
-// - File đính kèm của đề (gia sư): mọi định dạng, tối đa 1 MB (như tài liệu buổi học).
-// - File bài làm (học sinh): chỉ PDF, DOCX, XLSX, PPTX, JPG, PNG; tối đa 20 MB theo nghiệp vụ,
-//   nhưng bản demo lưu trong trình duyệt nên chỉ nhận tối đa 1 MB.
+// - File đề / file đính kèm (gia sư): mọi định dạng, tối đa 20 MB theo nghiệp vụ.
+// - File bài làm tự luận (học sinh): chỉ PDF, DOCX, XLSX, PPTX, JPG, PNG; tối đa 20 MB.
+// Bản demo lưu tệp trong trình duyệt nên chỉ nhận tối đa 1 MB.
 // =====================================================================
 import { MAX_DOCUMENT_SIZE } from './sessions'
 import { nowLocal } from './dates'
@@ -29,10 +29,8 @@ function extensionOf(name) {
 // Kiểm tra 1 tệp trước khi đọc. forSubmission = true: tệp bài làm của học sinh.
 // Trả về câu lỗi, hoặc '' nếu hợp lệ.
 export function checkFile(file, forSubmission) {
-  if (forSubmission) {
-    if (!SUBMISSION_EXTENSIONS.includes(extensionOf(file.name))) return WRONG_TYPE_MESSAGE
-    if (file.size > SUBMISSION_MAX_SIZE) return OVER_20MB_MESSAGE
-  }
+  if (forSubmission && !SUBMISSION_EXTENSIONS.includes(extensionOf(file.name))) return WRONG_TYPE_MESSAGE
+  if (file.size > SUBMISSION_MAX_SIZE) return OVER_20MB_MESSAGE
   if (file.size > DEMO_MAX_SIZE) return DEMO_TOO_LARGE_MESSAGE
   return ''
 }

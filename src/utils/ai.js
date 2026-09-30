@@ -35,7 +35,7 @@ const DOC_MAX_SIZE = 20 * 1024 * 1024
 export function checkAiDocument(file) {
   const extension = file.name.includes('.') ? file.name.split('.').pop().toLowerCase() : ''
   if (!DOC_EXTENSIONS.includes(extension)) return 'Chỉ nhận tài liệu PDF, DOCX, TXT.'
-  if (file.size > DOC_MAX_SIZE) return 'Tài liệu vượt quá 20 MB.'
+  if (file.size > DOC_MAX_SIZE) return 'Tệp vượt quá 20 MB.'
   return ''
 }
 
@@ -102,7 +102,7 @@ function bankItems(sectionId, level, type) {
     .flatMap((e) => {
       if (type === 'quiz') return e.questions.map((x) => ({ bankId: x.id, sectionId, level, data: x }))
       if (type === 'flashcard') return e.cards.map((x) => ({ bankId: x.id, sectionId, level, data: x }))
-      return [{ bankId: e.id, sectionId, level, data: type === 'essay' ? e.prompt : e.instructions }]
+      return [{ bankId: e.id, sectionId, level, data: e.prompt }]
     })
 }
 
@@ -123,8 +123,8 @@ export function generateSuggestions({ type, sections, level, count, exclude = []
   const titleOf = (sectionId) => sections.find((s) => s.id === sectionId).title
   const lists = sections.map((s) => candidates(s.id, level, type, exclude))
 
-  // Tự luận / Nộp file: lấy 1 đề (ưu tiên đề đúng mức độ, chưa vừa đưa), xen kẽ giữa các phần
-  if (type === 'essay' || type === 'file') {
+  // Tự luận: lấy 1 đề bài (ưu tiên đề đúng mức độ, chưa vừa đưa), xen kẽ giữa các phần
+  if (type === 'essay') {
     const all = sections.flatMap((s) => bankItems(s.id, level, type))
     const fresh = all.filter((x) => !exclude.includes(x.bankId))
     const picked = fresh[0] || all[0] || lists.flat()[0]

@@ -3,7 +3,8 @@
 //
 // Bài tập: { id, tutorId, classId, sessionId, title, description, type, dueAt, status,
 //            assignTo, studentIds, attachments, content, createdAt }
-//   - type: 'quiz' (Trắc nghiệm) | 'essay' (Tự luận) | 'flashcard' | 'file' (Nộp bằng file)
+//   - type: 'quiz' (Trắc nghiệm) | 'essay' (Tự luận) | 'flashcard'
+//     (loại 'file' Nộp bằng file đã gộp vào Tự luận: đề bài và/hoặc file đề, bài làm là chữ và/hoặc file)
 //   - status: 'draft' (Nháp, học sinh chưa thấy) | 'assigned' (Đã giao)
 //   - assignTo: 'class' (cả lớp) | 'students' (chọn từng học sinh)
 //   - studentIds: hồ sơ được giao. Giao cả lớp -> lấy các học sinh đang trong lớp LÚC GIAO.
@@ -12,17 +13,17 @@
 //   - Câu hỏi / thẻ / đề bài thêm từ AI có thêm ai: true (hiện nhãn "AI" trong form – chỉ gia sư thấy)
 //   - content theo loại:
 //       quiz:      { questions: [{ id, text, options: [2-4 đáp án], correctIndex }] }
-//       essay:     { prompt }
+//       essay:     { prompt }  (file đề nằm trong attachments)
 //       flashcard: { cards: [{ id, front, back }] }
-//       file:      { instructions }
 //
 // Bài nộp: { id, assignmentId, studentId, submittedAt, updatedAt, answers, files, score,
 //            comment, gradedAt, remembered }
-//   - answers: trắc nghiệm { questionId: vị trí đáp án đã chọn }; tự luận: câu trả lời (chữ)
+//   - answers: trắc nghiệm { questionId: vị trí đáp án đã chọn }; tự luận: câu trả lời (chữ, có thể trống nếu nộp file)
 //   - remembered: flashcard – id các thẻ học sinh đánh dấu Đã thuộc
 //   - Trắc nghiệm, Flashcard: hệ thống ghi nhận kết quả ngay khi nộp (gradedAt = lúc nộp)
 // =====================================================================
-import { nowLocal, formatDateTime, formatDayDate } from './dates'
+import { nowLocal, formatDateTime, formatDayDate, addDays } from './dates'
+import { todayISO } from './format'
 import { getSessionNumbers, formatSessionTime } from './sessions'
 
 // grading: cách chấm, hiện cạnh tên loại bài trong form (GĐ5e)
@@ -30,7 +31,6 @@ export const ASSIGNMENT_TYPES = {
   quiz: { label: 'Trắc nghiệm', color: 'blue', grading: 'Tự động chấm' },
   essay: { label: 'Tự luận', color: 'green', grading: 'Gia sư chấm' },
   flashcard: { label: 'Flashcard', color: 'yellow', grading: 'Không chấm điểm' },
-  file: { label: 'Nộp bằng file', color: 'gray', grading: 'Gia sư chấm' },
 }
 
 // Trạng thái bài làm của 1 học sinh
@@ -44,7 +44,7 @@ export const STUDENT_STATUS = {
 // Giới hạn độ dài
 export const TITLE_MAX = 150
 export const DESCRIPTION_MAX = 1000
-export const PROMPT_MAX = 3000 // đề bài tự luận, hướng dẫn nộp file
+export const PROMPT_MAX = 3000 // đề bài tự luận
 export const QUESTION_MAX = 500
 export const OPTION_MAX = 200
 export const CARD_MAX = 200
@@ -110,11 +110,11 @@ export function countSubmissions(db, assignment) {
   }
 }
 
-// Học sinh sửa được bài đã nộp: chỉ Tự luận / Nộp file, chưa đến hạn và gia sư chưa chấm
+// Học sinh sửa được bài đã nộp: chỉ Tự luận, chưa đến hạn và gia sư chưa chấm
 export function canEditSubmission(assignment, submission) {
   return (
     !!submission &&
-    (assignment.type === 'essay' || assignment.type === 'file') &&
+    assignment.type === 'essay' &&
     !isExpired(assignment) &&
     !submission.gradedAt
   )
@@ -152,7 +152,18 @@ export function newCard() {
   return { id: newId('t'), front: '', back: '' }
 }
 
-// Form trống (có thể chọn sẵn lớp / buổi khi tạo từ trang lớp hoặc buổi học)
+// Hạn nộp mặc định: 7 ngày sau, 21:00
+export function defaultDueAt() {
+  return `${addDays(todayISO(), 7)}T21:00`
+}
+
+// Tiêu đề mặc định khi để trống: 'Bài tập ngày 30/09'
+export function defaultTitle() {
+  const [, month, day] = todayISO().split('-')
+  return `Bài tập ngày ${day}/${month}`
+}
+
+// Form trống: chọn sẵn lớp (lớp đang dạy đầu tiên hoặc lớp / buổi đang mở), hạn nộp 7 ngày sau, giao cả lớp
 export function emptyForm(classId = '', sessionId = '') {
   return {
     classId,
@@ -160,16 +171,14 @@ export function emptyForm(classId = '', sessionId = '') {
     title: '',
     description: '',
     type: 'quiz',
-    dueAt: '',
+    dueAt: defaultDueAt(),
     assignTo: 'class',
     studentIds: [],
     attachments: [],
     questions: [newQuestion()],
     prompt: '',
     cards: [newCard()],
-    instructions: '',
     promptAi: false, // đề bài tự luận lấy từ AI
-    instructionsAi: false, // hướng dẫn nộp file lấy từ AI
     aiSource: null, // nguồn AI lần dùng gần nhất (null = chưa dùng AI)
   }
 }
@@ -188,74 +197,77 @@ export function formFromAssignment(a) {
     questions: a.type === 'quiz' ? a.content.questions : [newQuestion()],
     prompt: a.type === 'essay' ? a.content.prompt : '',
     cards: a.type === 'flashcard' ? a.content.cards : [newCard()],
-    instructions: a.type === 'file' ? a.content.instructions : '',
     promptAi: a.type === 'essay' && !!a.content.ai,
-    instructionsAi: a.type === 'file' && !!a.content.ai,
     aiSource: a.aiSource || null,
   }
 }
 
+// Câu hỏi trắc nghiệm hợp lệ để lưu: bỏ đáp án trống, bỏ câu không có nội dung hoặc còn dưới 2 đáp án.
+// Đáp án đúng được tính lại theo vị trí mới (đáp án đúng bị bỏ vì trống -> coi như chưa chọn).
+export function cleanQuestions(questions) {
+  const result = []
+  questions.forEach((q) => {
+    const text = q.text.trim()
+    const kept = [] // [{ option, oldIndex }]
+    q.options.forEach((o, index) => {
+      if (o.trim()) kept.push({ option: o.trim(), oldIndex: index })
+    })
+    if (!text || kept.length < MIN_OPTIONS) return
+    const newCorrect = kept.findIndex((k) => k.oldIndex === q.correctIndex)
+    result.push({
+      id: q.id,
+      text,
+      options: kept.map((k) => k.option),
+      correctIndex: newCorrect === -1 ? null : newCorrect,
+      ...(q.ai ? { ai: true } : {}), // câu lấy từ AI
+    })
+  })
+  return result
+}
+
+// Thẻ flashcard hợp lệ để lưu: đủ mặt trước và mặt sau (thẻ trống / thiếu 1 mặt tự bỏ qua)
+export function cleanCards(cards) {
+  return cards
+    .filter((c) => c.front.trim() && c.back.trim())
+    .map((c) => ({ id: c.id, front: c.front.trim(), back: c.back.trim(), ...(c.ai ? { ai: true } : {}) }))
+}
+
 // Kiểm tra form. Trả về object lỗi (không có lỗi -> {}).
+// Chỉ báo các lỗi cần thiết; ô trống dùng giá trị mặc định (tiêu đề, hạn nộp), câu / thẻ trống tự bỏ qua.
 //   checkDue: kiểm tra hạn nộp phải sau hiện tại (bài mới, khi đổi hạn nộp, khi giao bài)
-//   limited:  bài đã có bài nộp -> chỉ kiểm tra Tiêu đề, Mô tả, Hạn nộp
+//   limited:  bài đã có bài nộp -> chỉ kiểm tra Tiêu đề, Hạn nộp
 export function validateAssignmentForm(form, { checkDue, limited }) {
   const errors = {}
-  const title = form.title.trim()
-  if (!title) errors.title = 'Vui lòng nhập tiêu đề.'
-  else if (title.length > TITLE_MAX) errors.title = `Tiêu đề tối đa ${TITLE_MAX} ký tự.`
-  if (!form.dueAt) errors.dueAt = 'Vui lòng chọn hạn nộp.'
-  else if (checkDue && form.dueAt <= nowLocal()) errors.dueAt = 'Hạn nộp phải sau thời điểm hiện tại.'
+  if (form.title.trim().length > TITLE_MAX) errors.title = `Tiêu đề tối đa ${TITLE_MAX} ký tự.`
+  if (checkDue && form.dueAt && form.dueAt <= nowLocal()) errors.dueAt = 'Hạn nộp phải sau thời điểm hiện tại.'
   if (limited) return errors
 
-  if (!form.classId) errors.classId = 'Vui lòng chọn lớp.'
   if (form.assignTo === 'students' && form.studentIds.length === 0) {
     errors.studentIds = 'Vui lòng chọn ít nhất 1 học sinh.'
   }
 
   // Nội dung theo loại bài
   if (form.type === 'quiz') {
-    if (form.questions.length === 0) errors.content = 'Vui lòng thêm ít nhất 1 câu hỏi.'
+    const questions = cleanQuestions(form.questions)
+    if (questions.length === 0) errors.content = 'Vui lòng thêm ít nhất 1 câu hỏi.'
     const questionErrors = {}
-    form.questions.forEach((q) => {
-      if (!q.text.trim()) questionErrors[q.id] = 'Vui lòng nhập nội dung câu hỏi.'
-      else if (q.options.some((o) => !o.trim())) questionErrors[q.id] = 'Vui lòng nhập đủ nội dung các đáp án.'
-      else if (q.correctIndex === null) questionErrors[q.id] = 'Vui lòng chọn 1 đáp án đúng.'
+    questions.forEach((q) => {
+      if (q.correctIndex === null) questionErrors[q.id] = 'Vui lòng chọn đáp án đúng.'
     })
     if (Object.keys(questionErrors).length > 0) errors.questions = questionErrors
   }
-  if (form.type === 'essay' && !form.prompt.trim()) errors.prompt = 'Vui lòng nhập đề bài.'
-  if (form.type === 'flashcard') {
-    if (form.cards.length === 0) errors.content = 'Vui lòng thêm ít nhất 1 thẻ.'
-    const cardErrors = {}
-    form.cards.forEach((c) => {
-      if (!c.front.trim() || !c.back.trim()) cardErrors[c.id] = 'Vui lòng nhập đủ mặt trước và mặt sau.'
-    })
-    if (Object.keys(cardErrors).length > 0) errors.cards = cardErrors
+  if (form.type === 'flashcard' && cleanCards(form.cards).length === 0) errors.content = 'Vui lòng thêm ít nhất 1 thẻ.'
+  if (form.type === 'essay' && !form.prompt.trim() && form.attachments.length === 0) {
+    errors.prompt = 'Vui lòng nhập đề bài hoặc tải file đề.'
   }
-  if (form.type === 'file' && !form.instructions.trim()) errors.instructions = 'Vui lòng nhập hướng dẫn nộp bài.'
   return errors
 }
 
-// Nội dung theo loại bài (chỉ giữ phần đúng loại)
+// Nội dung theo loại bài (chỉ giữ phần đúng loại, đã bỏ câu / thẻ trống)
 export function contentFromForm(form) {
-  if (form.type === 'quiz') {
-    return {
-      questions: form.questions.map((q) => ({
-        id: q.id,
-        text: q.text.trim(),
-        options: q.options.map((o) => o.trim()),
-        correctIndex: q.correctIndex,
-        ...(q.ai ? { ai: true } : {}), // câu lấy từ AI
-      })),
-    }
-  }
-  if (form.type === 'essay') return { prompt: form.prompt.trim(), ...(form.promptAi ? { ai: true } : {}) }
-  if (form.type === 'flashcard') {
-    return {
-      cards: form.cards.map((c) => ({ id: c.id, front: c.front.trim(), back: c.back.trim(), ...(c.ai ? { ai: true } : {}) })),
-    }
-  }
-  return { instructions: form.instructions.trim(), ...(form.instructionsAi ? { ai: true } : {}) }
+  if (form.type === 'quiz') return { questions: cleanQuestions(form.questions) }
+  if (form.type === 'flashcard') return { cards: cleanCards(form.cards) }
+  return { prompt: form.prompt.trim(), ...(form.promptAi ? { ai: true } : {}) }
 }
 
 // Hồ sơ học sinh đang trong lớp
