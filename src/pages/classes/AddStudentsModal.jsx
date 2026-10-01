@@ -2,7 +2,7 @@
 // 2 cách:
 //   (1) Chọn từ hồ sơ có sẵn của gia sư (ẩn hồ sơ đã có trong lớp), chọn được nhiều
 //   (2) Tạo hồ sơ mới ngay (form rút gọn, chỉ bắt buộc Họ tên)
-// Dùng cho học sinh CHƯA có tài khoản (học sinh có tài khoản tự vào bằng link lớp).
+// Học sinh không tự vào lớp được: mọi học sinh vào lớp đều qua hộp thoại này (hoặc phần Học sinh của form Tạo lớp).
 // Học sinh vào lớp NGAY. Hồ sơ đã liên kết tài khoản thì tài khoản đó thấy lớp ngay.
 // Hồ sơ mới được tạo kèm link hồ sơ + link phụ huynh.
 import { useState } from 'react'

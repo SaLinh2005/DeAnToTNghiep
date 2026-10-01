@@ -1,7 +1,6 @@
 // Tab "Học sinh" trong trang chi tiết lớp (UC4 – 4.4 Gỡ, 4.5 Thêm học sinh; UC5 – 5.4 Link liên kết)
-// - Học sinh CÓ tài khoản tự vào lớp bằng "Link tham gia lớp".
-// - "Thêm học sinh" dùng cho học sinh chưa có tài khoản (chọn hồ sơ có sẵn hoặc tạo hồ sơ mới).
-// - Hồ sơ chưa liên kết tài khoản có nút "Link liên kết tài khoản".
+// - "Thêm học sinh": chọn hồ sơ có sẵn hoặc tạo hồ sơ mới (học sinh không tự vào lớp được).
+// - Hồ sơ chưa liên kết tài khoản có nút "Link liên kết tài khoản" để gắn tài khoản học sinh vào hồ sơ.
 // Lớp đã kết thúc: chỉ xem, ẩn Thêm / Gỡ / Link / Thêm lại.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -75,7 +74,7 @@ export default function ClassStudentsTab({ classItem }) {
       </div>
       {isActive && (
         <p className="mb-4 text-xs text-slate-500">
-          Học sinh đã có tài khoản: gửi "Link tham gia lớp" ở phía trên để các em tự vào lớp. "Thêm học sinh" dùng cho học sinh chưa có tài khoản.
+          Thêm hồ sơ học sinh vào lớp bằng "Thêm học sinh". Học sinh có tài khoản: gửi "Link liên kết tài khoản" của hồ sơ để các em xem được lớp.
         </p>
       )}
 
@@ -83,7 +82,7 @@ export default function ClassStudentsTab({ classItem }) {
         <EmptyState
           icon={Users}
           title="Lớp chưa có học sinh"
-          description={isActive ? 'Gửi link tham gia lớp, hoặc thêm học sinh từ hồ sơ có sẵn / tạo hồ sơ mới.' : undefined}
+          description={isActive ? 'Thêm học sinh từ hồ sơ có sẵn hoặc tạo hồ sơ mới.' : undefined}
         />
       ) : (
         <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">

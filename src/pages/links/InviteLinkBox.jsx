@@ -1,11 +1,8 @@
 // Khu vực hiển thị 1 link liên kết + các nút: Sao chép link, Gửi qua Zalo.
-// Mỗi lớp / hồ sơ chỉ có 1 link dùng mãi (không tạo lại).
-// Dùng cho cả 3 loại link:
-//   type 'class'   -> cần classItem  (Link tham gia lớp – trang chi tiết lớp)
-//   type 'profile' -> cần profile    (Link liên kết tài khoản của hồ sơ)
-//   type 'parent'  -> cần profile    (Link cho phụ huynh – trang chi tiết hồ sơ)
-// Gửi qua Zalo (GĐ5g): hộp thoại dùng chung, mẫu "Link liên kết"; link lớp nhập SĐT học sinh mới,
-// link hồ sơ / phụ huynh chọn học sinh / phụ huynh của hồ sơ hoặc nhập SĐT khác.
+// Mỗi hồ sơ chỉ có 1 link mỗi loại, dùng mãi (không tạo lại). 2 loại link:
+//   type 'profile' -> Link liên kết tài khoản của hồ sơ
+//   type 'parent'  -> Link cho phụ huynh – trang chi tiết hồ sơ
+// Gửi qua Zalo (GĐ5g): hộp thoại dùng chung, mẫu "Link liên kết"; chọn học sinh / phụ huynh của hồ sơ hoặc nhập SĐT khác.
 import { useState } from 'react'
 import { Send, Link2 } from 'lucide-react'
 import { useData } from '../../context/DataContext'
@@ -16,14 +13,13 @@ import Button from '../../components/common/Button'
 import CopyButton from '../../components/common/CopyButton'
 import ZaloSendModal from '../../components/common/ZaloSendModal'
 
-export default function InviteLinkBox({ type, classItem = null, profile = null }) {
+export default function InviteLinkBox({ type, profile }) {
   const { db, setDb } = useData()
   const { currentUser } = useAuth()
   const { showToast } = useToast()
   const [zaloOpen, setZaloOpen] = useState(false)
 
-  const targetId = type === 'class' ? classItem.id : profile.id
-  const link = getActiveLink(db, type, targetId)
+  const link = getActiveLink(db, type, profile.id)
   const url = link ? linkUrl(link.code) : ''
   // Lớp của hồ sơ (để ghi vào lịch sử gửi): lớp đang học đầu tiên với gia sư này
   const profileClass =
@@ -32,14 +28,13 @@ export default function InviteLinkBox({ type, classItem = null, profile = null }
       (c) => c.tutorId === currentUser.id && db.classMembers.some((m) => m.classId === c.id && m.studentId === profile.id && m.status === 'active')
     )
 
-  // Chỉ dùng khi lớp / hồ sơ chưa có link (dữ liệu cũ): tạo link 1 lần, sau đó dùng mãi
+  // Chỉ dùng khi hồ sơ chưa có link (dữ liệu cũ): tạo link 1 lần, sau đó dùng mãi
   function handleCreate() {
     setDb(
       createLink(db, {
         type,
         tutorId: currentUser.id,
-        classId: type === 'class' ? classItem.id : null,
-        studentId: type === 'class' ? null : profile.id,
+        studentId: profile.id,
       })
     )
     showToast('Đã tạo link')
@@ -76,9 +71,9 @@ export default function InviteLinkBox({ type, classItem = null, profile = null }
       {zaloOpen && (
         <ZaloSendModal
           template="link"
-          classItem={type === 'class' ? classItem : profileClass || null}
+          classItem={profileClass || null}
           target={{ linkType: type }}
-          profileIds={type === 'class' ? [] : [profile.id]}
+          profileIds={[profile.id]}
           allowManual
           manualProfile={profile}
           onClose={() => setZaloOpen(false)}

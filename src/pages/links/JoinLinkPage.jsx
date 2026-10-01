@@ -1,14 +1,14 @@
 // UC2 – Xác nhận liên kết: trang mở link /lien-ket/:code
 // Chưa đăng nhập -> đã được chuyển tới Đăng nhập trước (RequireLogin), xong quay lại đây.
-// 3 loại link: lớp (tham gia lớp), hồ sơ (gắn tài khoản vào hồ sơ), phụ huynh (theo dõi con).
+// 2 loại link: hồ sơ (gắn tài khoản vào hồ sơ), phụ huynh (theo dõi con). Link lớp đã bỏ:
+// mã link lớp cũ / không tồn tại -> "Link không hợp lệ hoặc đã hết hiệu lực."
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { School, UserCheck, HeartHandshake, Link2Off } from 'lucide-react'
+import { UserCheck, HeartHandshake, Link2Off } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
-import { formatSchedule } from '../../utils/format'
 import { getRelations } from '../../utils/relations'
 import { findLinkInfo, checkCanConfirm, confirmLink } from '../../utils/inviteLinks'
 import Button from '../../components/common/Button'
@@ -44,22 +44,13 @@ export default function JoinLinkPage() {
     )
   }
 
-  const { link, classItem, profile, tutor } = info
+  const { link, profile, tutor } = info
 
   // Nội dung lời mời theo từng loại link
-  let icon = School
+  let icon = UserCheck
   let title = ''
   let details = null
-  if (link.type === 'class') {
-    title = `${tutor?.fullName} mời bạn tham gia lớp ${classItem.name}`
-    details = (
-      <>
-        <p><span className="text-slate-500">Môn: </span>{classItem.subject || 'Chưa cập nhật'}</p>
-        <p><span className="text-slate-500">Lịch: </span>{formatSchedule(classItem.schedule)}</p>
-      </>
-    )
-  } else if (link.type === 'profile') {
-    icon = UserCheck
+  if (link.type === 'profile') {
     title = `${tutor?.fullName} mời bạn liên kết tài khoản với hồ sơ học sinh ${profile.fullName}`
     const classNames = db.classMembers
       .filter((m) => m.studentId === profile.id && m.status === 'active')
@@ -88,10 +79,7 @@ export default function JoinLinkPage() {
     setDb(nextDb)
     setLoading(false)
 
-    if (link.type === 'class') {
-      showToast(`Đã tham gia lớp ${classItem.name}`)
-      navigate('/hoc-tap/lop', { replace: true })
-    } else if (link.type === 'profile') {
+    if (link.type === 'profile') {
       showToast(`Đã liên kết tài khoản với hồ sơ học sinh ${profile.fullName}`)
       // Hồ sơ đang học lớp nào thì vào "Lớp tôi học", không thì về Trang chủ
       navigate(getRelations(nextDb, currentUser.id).student ? '/hoc-tap/lop' : '/', { replace: true })
@@ -127,7 +115,7 @@ export default function JoinLinkPage() {
             Hủy
           </Button>
           <Button className="flex-1" onClick={handleConfirm} loading={loading}>
-            {link.type === 'class' ? 'Xác nhận tham gia' : 'Xác nhận'}
+            Xác nhận
           </Button>
         </div>
       )}

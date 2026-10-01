@@ -29,20 +29,19 @@
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
 <tr><td class="k">Use case ID</td><td>UC2 (gồm xem lời mời liên kết)</td></tr>
 <tr><td class="k">Use case name</td><td>Xác nhận liên kết</td></tr>
-<tr><td class="k">Description</td><td>Là một học sinh hoặc phụ huynh nhận được link từ gia sư, tôi muốn xem lời mời và xác nhận liên kết để vào lớp học, gắn tài khoản vào hồ sơ học sinh của mình hoặc theo dõi việc học của con.</td></tr>
+<tr><td class="k">Description</td><td>Là một học sinh hoặc phụ huynh nhận được link từ gia sư, tôi muốn xem lời mời và xác nhận liên kết để gắn tài khoản vào hồ sơ học sinh của mình (xem được các lớp gia sư đã thêm hồ sơ vào) hoặc theo dõi việc học của con.</td></tr>
 <tr><td class="k">Actors</td><td>Học sinh, Phụ huynh (người nhận link; mọi tài khoản người dùng thường).</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
 <tr><td class="k">Triggers</td><td>Người nhận bấm vào link liên kết (dạng <code>/lien-ket/&lt;mã&gt;</code>) mà gia sư gửi qua Zalo hoặc sao chép gửi qua kênh khác.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
-  <li>Gia sư đã tạo lớp (có Link lớp) hoặc hồ sơ học sinh (có Link hồ sơ, Link phụ huynh) và gửi link cho người nhận.</li>
+  <li>Gia sư đã tạo hồ sơ học sinh (có Link hồ sơ, Link phụ huynh) và gửi link cho người nhận (UC 5.4). Chỉ có 2 loại link này; học sinh không tự vào lớp được mà do gia sư thêm hồ sơ vào lớp.</li>
   <li>Người nhận có tài khoản người dùng thường đang hoạt động (chưa có thì đăng ký – extend UC1.1).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Link lớp: tài khoản có hồ sơ học sinh với gia sư đó và đang ở trong lớp; menu "Học tập" tự hiện.</li>
-  <li>Link hồ sơ: hồ sơ học sinh được gắn với tài khoản, link hồ sơ hết hiệu lực; tài khoản xem được mọi lớp đang học của hồ sơ.</li>
+  <li>Link hồ sơ: hồ sơ học sinh được gắn với tài khoản, link hồ sơ hết hiệu lực; tài khoản xem được mọi lớp đang học của hồ sơ, kể cả lớp gia sư thêm sau; menu "Học tập" tự hiện khi hồ sơ đang học ít nhất 1 lớp.</li>
   <li>Link phụ huynh: tài khoản được liên kết làm phụ huynh của học sinh; menu "Con của tôi" tự hiện.</li>
   <li>Bấm "Hủy" hoặc bị chặn: không có thay đổi nào.</li>
 </ul>
@@ -51,25 +50,23 @@
 <ol>
   <li>Người nhận bấm vào link liên kết.</li>
   <li>Hệ thống kiểm tra người nhận đã đăng nhập (include UC1.2 Đăng nhập nếu chưa đăng nhập – xem 2a).</li>
-  <li>Hệ thống kiểm tra link: link tồn tại, còn hiệu lực, lớp của link lớp đang dạy.</li>
-  <li>Hệ thống xác định loại link và kiểm tra điều kiện chặn theo loại link (BR-LK-05, BR-LK-06, BR-LK-07).</li>
+  <li>Hệ thống kiểm tra link: link tồn tại, còn hiệu lực, là link hồ sơ hoặc link phụ huynh.</li>
+  <li>Hệ thống xác định loại link và kiểm tra điều kiện chặn theo loại link (BR-LK-06, BR-LK-07).</li>
   <li>Hệ thống hiển thị lời mời (xem lời mời):
     <ul>
-      <li>Link lớp: “&lt;tên gia sư&gt; mời bạn tham gia lớp &lt;tên lớp&gt;” (MSG-LK-11) kèm môn học, lịch cố định.</li>
       <li>Link hồ sơ: “&lt;tên gia sư&gt; mời bạn liên kết tài khoản với hồ sơ học sinh &lt;tên hồ sơ&gt;” (MSG-LK-11) kèm các lớp đang học của hồ sơ.</li>
       <li>Link phụ huynh: “Liên kết để theo dõi việc học của &lt;tên học sinh&gt; (gia sư &lt;tên gia sư&gt;)” (MSG-LK-11) và “Sau khi liên kết, bạn xem được lịch học, bài tập, học phí của học sinh này.” (MSG-LK-12).</li>
     </ul>
-    Kèm dòng “Bạn đang đăng nhập bằng tài khoản @&lt;tên đăng nhập&gt;. Không phải bạn?” (MSG-LK-13), nút “Xác nhận tham gia” (link lớp) hoặc “Xác nhận” (link hồ sơ, link phụ huynh) và nút “Hủy”.
+    Kèm dòng “Bạn đang đăng nhập bằng tài khoản @&lt;tên đăng nhập&gt;. Không phải bạn?” (MSG-LK-13), nút “Xác nhận” và nút “Hủy”.
   </li>
-  <li>Người nhận bấm “Xác nhận tham gia” / “Xác nhận”.</li>
+  <li>Người nhận bấm “Xác nhận”.</li>
   <li>Hệ thống thực hiện liên kết theo loại link:
     <ul>
-      <li>Link lớp: dùng lại hồ sơ học sinh của tài khoản với gia sư này nếu có, chưa có thì tạo hồ sơ mới từ họ tên, SĐT của tài khoản; đang bị gỡ khỏi lớp thì thêm lại, chưa ở trong lớp thì thêm vào lớp.</li>
       <li>Link hồ sơ: gắn tài khoản vào hồ sơ học sinh; link hồ sơ hết hiệu lực.</li>
       <li>Link phụ huynh: thêm liên kết phụ huynh – học sinh.</li>
     </ul>
   </li>
-  <li>Hệ thống hiển thị thông báo “Đã tham gia lớp &lt;tên lớp&gt;” / “Đã liên kết tài khoản với hồ sơ học sinh &lt;tên hồ sơ&gt;” / “Đã liên kết với học sinh &lt;tên học sinh&gt;” (MSG-LK-14) và chuyển trang: link lớp tới “Lớp tôi học”; link hồ sơ tới “Lớp tôi học” (nếu hồ sơ đang học lớp nào) hoặc Trang chủ; link phụ huynh tới Trang chủ (khối Con của tôi) để xem thông tin của con. Menu tự hiện nhóm tương ứng.</li>
+  <li>Hệ thống hiển thị thông báo “Đã liên kết tài khoản với hồ sơ học sinh &lt;tên hồ sơ&gt;” / “Đã liên kết với học sinh &lt;tên học sinh&gt;” (MSG-LK-14) và chuyển trang: link hồ sơ tới “Lớp tôi học” (nếu hồ sơ đang học lớp nào) hoặc Trang chủ; link phụ huynh tới Trang chủ (khối Con của tôi) để xem thông tin của con. Menu tự hiện nhóm tương ứng.</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
@@ -94,26 +91,23 @@
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
   <li>2c. Nếu tài khoản đang đăng nhập là tài khoản quản trị thì hệ thống hiển thị thông báo “Tài khoản quản trị viên không dùng được link liên kết.” (MSG-LK-02); không có nút Xác nhận.</li>
-  <li>3a. Nếu link không tồn tại, link hồ sơ đã dùng xong hoặc link lớp của lớp đã kết thúc thì hệ thống hiển thị thông báo “Link không hợp lệ hoặc đã hết hiệu lực.” kèm “Vui lòng liên hệ gia sư để được gửi lại link đúng.” (MSG-LK-01).</li>
-  <li>4a. Link lớp – nếu người mở là gia sư của lớp thì hệ thống hiển thị thông báo “Bạn là gia sư của lớp này nên không thể tham gia bằng link.” (MSG-LK-03).</li>
-  <li>4b. Link lớp – nếu tài khoản đã là học sinh đang học lớp này thì hệ thống hiển thị thông báo “Bạn đã là học sinh của lớp này.” (MSG-LK-04).</li>
-  <li>4c. Link hồ sơ – nếu người mở là gia sư tạo hồ sơ thì hệ thống hiển thị thông báo “Bạn là gia sư tạo hồ sơ này nên không thể liên kết.” (MSG-LK-05).</li>
-  <li>4d. Link hồ sơ – nếu hồ sơ đã gắn với chính tài khoản này thì hệ thống hiển thị thông báo “Tài khoản của bạn đã liên kết với hồ sơ này rồi.” (MSG-LK-06).</li>
-  <li>4e. Link hồ sơ – nếu hồ sơ đã gắn với tài khoản khác thì hệ thống hiển thị thông báo “Hồ sơ này đã được liên kết với tài khoản khác.” (MSG-LK-07).</li>
-  <li>4f. Link hồ sơ – nếu tài khoản đã có hồ sơ khác với cùng gia sư thì hệ thống hiển thị thông báo “Tài khoản của bạn đã liên kết với hồ sơ học sinh khác của gia sư này (&lt;tên hồ sơ&gt;).” (MSG-LK-08).</li>
-  <li>4g. Link phụ huynh – nếu tài khoản chính là học sinh của hồ sơ thì hệ thống hiển thị thông báo “Bạn chính là học sinh của hồ sơ này nên không thể liên kết làm phụ huynh.” (MSG-LK-09).</li>
-  <li>4h. Link phụ huynh – nếu tài khoản đã liên kết với học sinh này thì hệ thống hiển thị thông báo “Bạn đã liên kết với học sinh này rồi.” (MSG-LK-10).</li>
-  <li>Với 2c, 3a, 4a–4h: hệ thống không hiển thị nút Xác nhận, không thay đổi dữ liệu; người nhận có thể quay về Trang chủ.</li>
+  <li>3a. Nếu link không tồn tại, link hồ sơ đã dùng xong hoặc là mã link lớp cũ (đã bỏ) thì hệ thống hiển thị thông báo “Link không hợp lệ hoặc đã hết hiệu lực.” kèm “Vui lòng liên hệ gia sư để được gửi lại link đúng.” (MSG-LK-01).</li>
+  <li>4a. Link hồ sơ – nếu người mở là gia sư tạo hồ sơ thì hệ thống hiển thị thông báo “Bạn là gia sư tạo hồ sơ này nên không thể liên kết.” (MSG-LK-05).</li>
+  <li>4b. Link hồ sơ – nếu hồ sơ đã gắn với chính tài khoản này thì hệ thống hiển thị thông báo “Tài khoản của bạn đã liên kết với hồ sơ này rồi.” (MSG-LK-06).</li>
+  <li>4c. Link hồ sơ – nếu hồ sơ đã gắn với tài khoản khác thì hệ thống hiển thị thông báo “Hồ sơ này đã được liên kết với tài khoản khác.” (MSG-LK-07).</li>
+  <li>4d. Link hồ sơ – nếu tài khoản đã có hồ sơ khác với cùng gia sư thì hệ thống hiển thị thông báo “Tài khoản của bạn đã liên kết với hồ sơ học sinh khác của gia sư này (&lt;tên hồ sơ&gt;).” (MSG-LK-08).</li>
+  <li>4e. Link phụ huynh – nếu tài khoản chính là học sinh của hồ sơ thì hệ thống hiển thị thông báo “Bạn chính là học sinh của hồ sơ này nên không thể liên kết làm phụ huynh.” (MSG-LK-09).</li>
+  <li>4f. Link phụ huynh – nếu tài khoản đã liên kết với học sinh này thì hệ thống hiển thị thông báo “Bạn đã liên kết với học sinh này rồi.” (MSG-LK-10).</li>
+  <li>Với 2c, 3a, 4a–4f: hệ thống không hiển thị nút Xác nhận, không thay đổi dữ liệu; người nhận có thể quay về Trang chủ.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-LK-01: Liên kết chỉ bằng link; không mời bằng tên đăng nhập / SĐT.</li>
-  <li>BR-LK-02, BR-LK-03: 3 loại link (lớp, hồ sơ, phụ huynh); mỗi lớp / hồ sơ 1 link, dùng nhiều lần, không hết hạn, không tạo lại; link hồ sơ hết tác dụng khi hồ sơ đã gắn tài khoản.</li>
-  <li>BR-LK-05: Link lớp – điều kiện chặn, dùng lại / tạo hồ sơ, thêm vào lớp, chuyển tới Lớp tôi học.</li>
+  <li>BR-LK-02, BR-LK-03: 2 loại link (hồ sơ, phụ huynh), không có link lớp; mỗi hồ sơ 1 link mỗi loại, dùng nhiều lần, không hết hạn, không tạo lại; link hồ sơ hết tác dụng khi hồ sơ đã gắn tài khoản.</li>
   <li>BR-LK-06: Link hồ sơ – điều kiện chặn, gắn tài khoản vào hồ sơ.</li>
   <li>BR-LK-07: Link phụ huynh – điều kiện chặn, thêm liên kết phụ huynh – học sinh, xác nhận xong chuyển tới Trang chủ (khối Con của tôi).</li>
-  <li>BR-LK-08: Link sai / hết hiệu lực / lớp đã kết thúc → MSG-LK-01; Admin → MSG-LK-02.</li>
+  <li>BR-LK-08: Link sai / hết hiệu lực / mã link lớp cũ → MSG-LK-01; Admin → MSG-LK-02.</li>
   <li>BR-LK-09: Phải đăng nhập; đăng nhập / đăng ký xong quay lại đúng link; phải bấm Xác nhận mới liên kết; “Hủy” không thay đổi gì.</li>
   <li>BR-LK-10: Link không cấp quyền gì cho tới khi người dùng đăng nhập và bấm Xác nhận.</li>
   <li>BR-TK-07: Đang mở link liên kết thì đăng nhập (hoặc đăng ký rồi đăng nhập) xong quay lại đúng link.</li>
@@ -124,7 +118,7 @@
 <ul>
   <li>Bảo mật: link không cấp quyền khi chưa đăng nhập và chưa bấm Xác nhận; mã link ngẫu nhiên 8 ký tự, khó đoán; mở được trên mọi thiết bị có tài khoản đăng nhập.</li>
   <li>Hiệu năng: kiểm tra link và thực hiện liên kết trong ≤ 3 giây.</li>
-  <li>Khả dụng: lời mời hiển thị rõ tên gia sư, tên lớp / hồ sơ trước khi xác nhận; có “Không phải bạn?” để đổi tài khoản.</li>
+  <li>Khả dụng: lời mời hiển thị rõ tên gia sư, tên hồ sơ học sinh trước khi xác nhận; có “Không phải bạn?” để đổi tài khoản.</li>
   <li>Giao diện: hiển thị tốt trên điện thoại (≥ 360px) vì link thường được mở từ Zalo trên điện thoại.</li>
 </ul>
 </td></tr>
@@ -147,7 +141,7 @@
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Lớp mới được tạo với trạng thái Đang dạy, thuộc gia sư tạo lớp; hệ thống tự tạo “Link tham gia lớp”.</li>
+  <li>Lớp mới được tạo với trạng thái Đang dạy, thuộc gia sư tạo lớp.</li>
   <li>Có lịch cố định: các buổi học theo lịch được hệ thống tự sinh từ ngày bắt đầu lớp. Không có lịch: lớp chưa có buổi học nào, hiển thị “Chưa có lịch cố định”.</li>
   <li>Không nhập mức phí: lớp chưa phát sinh học phí, hiển thị “Chưa thiết lập học phí”.</li>
   <li>Học sinh được chọn / tạo trong form (nếu có) đã ở trong lớp; hồ sơ mới được tạo kèm link hồ sơ và link phụ huynh.</li>
@@ -169,7 +163,7 @@
   <li>Gia sư bấm “Tạo lớp”.</li>
   <li>Hệ thống kiểm tra dữ liệu lớp: tên lớp, ngày kết thúc dự kiến, link học online, mức phí, N của quy tắc vắng, các dòng lịch cố định (dòng chưa chọn giờ nào tự bỏ qua).</li>
   <li>Hệ thống kiểm tra lịch cố định không trùng giờ với các lớp đang dạy khác của gia sư.</li>
-  <li>Hệ thống lưu lớp với trạng thái Đang dạy (ngày bắt đầu để trống thì lấy hôm nay) và tạo Link tham gia lớp.</li>
+  <li>Hệ thống lưu lớp với trạng thái Đang dạy (ngày bắt đầu để trống thì lấy hôm nay).</li>
   <li>Hệ thống hiển thị thông báo “Đã tạo lớp” (MSG-LH-11) và chuyển tới trang Chi tiết lớp.</li>
 </ol>
 </td></tr>
@@ -208,7 +202,7 @@
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
-  <li>BR-LH-01: Mọi người dùng thường tạo được lớp; lớp đầu tiên làm hiện menu “Dạy học”; tạo lớp xong tự tạo Link tham gia lớp, chuyển Chi tiết lớp.</li>
+  <li>BR-LH-01: Mọi người dùng thường tạo được lớp; lớp đầu tiên làm hiện menu “Dạy học”; tạo lớp xong chuyển Chi tiết lớp.</li>
   <li>BR-LH-03: Không có loại lớp 1-1 / lớp ghép.</li>
   <li>BR-LH-04: Chỉ Tên lớp bắt buộc; các ô khác dùng mặc định; chỉ dùng các câu lỗi đã quy định.</li>
   <li>BR-LH-05: Mức phí trống = chưa thiết lập học phí; nhập thì số nguyên ≥ 0.</li>
@@ -827,7 +821,7 @@
 <p class="caption">Bảng: Đặc tả UC 16 Gửi thông báo qua Zalo</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>UC16 (extend tới 4.5, 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2)</td></tr>
+<tr><td class="k">Use case ID</td><td>UC16 (extend tới 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2)</td></tr>
 <tr><td class="k">Use case name</td><td>Gửi thông báo qua Zalo</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn gửi thông báo theo mẫu (thay đổi lịch, giao bài, nhắc nộp bài, nhắc học phí, nhận xét, link liên kết) tới học sinh, phụ huynh qua Zalo để họ nắm thông tin kịp thời mà tôi không phải soạn tin thủ công.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài nhận yêu cầu và gửi thông báo tới người nhận).</td></tr>
@@ -835,7 +829,7 @@
 <tr><td class="k">Triggers</td><td>
 <ul>
   <li>Gia sư mở “Gửi qua Zalo” trên menu Dạy học (tab Gửi thông báo); hoặc</li>
-  <li>Use case khác mở hộp “Gửi qua Zalo” điền sẵn mẫu và đối tượng (UC16 extend tới 4.5 Thêm học sinh vào lớp – link tham gia lớp, 5.4 Chia sẻ link liên kết, 6.2 Dời buổi học, 6.3 Hủy buổi học, 6.4 Thêm buổi học bù, 9.3 Giao bài tập, 9.6 Theo dõi nộp bài – nhắc nộp, 11.1 Xem học phí và công nợ – nhắc học phí, 13.1 Nhận xét theo buổi, 13.2 Nhận xét theo giai đoạn).</li>
+  <li>Use case khác mở hộp “Gửi qua Zalo” điền sẵn mẫu và đối tượng (UC16 extend tới 5.4 Chia sẻ link liên kết, 6.2 Dời buổi học, 6.3 Hủy buổi học, 6.4 Thêm buổi học bù, 9.3 Giao bài tập, 9.6 Theo dõi nộp bài – nhắc nộp, 11.1 Xem học phí và công nợ – nhắc học phí, 13.1 Nhận xét theo buổi, 13.2 Nhận xét theo giai đoạn).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Pre-conditions</td><td>
@@ -870,7 +864,7 @@
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
   <li>1a. Mở từ use case khác (extend): hệ thống mở hộp “Gửi qua Zalo” đã điền sẵn mẫu, lớp, đối tượng (và học sinh nếu nhắc 1 em), gộp bước 2 và bước 3 trên 1 màn hình; có lời dẫn (vd MSG-LD-08, MSG-BT-24) thì nút đóng là “Không gửi”. Tiếp tục từ bước 6.</li>
-  <li>5a. Mẫu Link liên kết – Link tham gia lớp, hoặc gửi link từ khu vực link của 1 hồ sơ: hệ thống có thêm ô “SĐT khác (không bắt buộc)” với gợi ý “Dùng khi người nhận chưa có trong danh sách, vd học sinh mới.” (MSG-ZL-23); tin gửi SĐT khác của link lớp dùng lời chào “Chào bạn,”.</li>
+  <li>5a. Gửi link từ khu vực link của 1 hồ sơ (link hồ sơ, link phụ huynh): hệ thống có thêm ô “SĐT khác (không bắt buộc)” với gợi ý “Dùng khi người nhận chưa có trong danh sách.” (MSG-ZL-23).</li>
   <li>5b. Gia sư bấm “Chọn tất cả” / “Bỏ chọn tất cả”: hệ thống đánh dấu / bỏ mọi ô có SĐT.</li>
   <li>6a. Gia sư bấm “Quay lại”: hệ thống về bước trước, giữ các lựa chọn.</li>
   <li>12a. Xem lịch sử gửi – gia sư mở tab “Lịch sử gửi”: hệ thống hiển thị các tin đã gửi (mới nhất trước): Thời gian, Lớp, Mẫu, Người nhận (Học sinh / Phụ huynh), SĐT đã che, Nội dung; lọc theo lớp, mẫu, khoảng ngày; bấm “Xem” để đọc toàn văn.</li>
@@ -895,7 +889,7 @@
   <li>BR-ZL-02: 6 mẫu; nội dung tự điền thông tin thật, lời chào riêng từng người nhận; ghi chú thêm ≤ 200 ký tự.</li>
   <li>BR-ZL-03: Chọn người nhận Học sinh / Phụ huynh, SĐT đã che, không có SĐT thì không chọn được, chọn tất cả, đánh dấu mặc định; ít nhất 1 người nhận.</li>
   <li>BR-ZL-04: SĐT học sinh: hồ sơ → tài khoản đã liên kết; SĐT phụ huynh: tài khoản phụ huynh đã liên kết → SĐT phụ huynh trong hồ sơ.</li>
-  <li>BR-ZL-05: “SĐT khác” chỉ khi gửi Link tham gia lớp hoặc link của 1 hồ sơ.</li>
+  <li>BR-ZL-05: “SĐT khác” chỉ khi gửi link của 1 hồ sơ.</li>
   <li>BR-ZL-06: Lưu mỗi người nhận 1 dòng lịch sử; báo số tin đã gửi và học sinh không có SĐT.</li>
   <li>BR-ZL-07: Hộp Gửi qua Zalo dùng chung thay mọi nút gửi ở các chức năng khác.</li>
   <li>BR-ZL-08: Trang Gửi qua Zalo 3 bước; đối tượng và học sinh nhận theo từng mẫu.</li>

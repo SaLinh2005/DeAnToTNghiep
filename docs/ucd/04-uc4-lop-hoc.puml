@@ -3,7 +3,6 @@
 title UC4 Quản lý lớp học
 
 actor "Gia sư" as GS
-actor "Zalo" as ZL <<Hệ thống ngoài>>
 
 rectangle "Sổ Gia Sư" {
   package "UC4 Quản lý lớp học" {
@@ -11,11 +10,10 @@ rectangle "Sổ Gia Sư" {
     usecase "4.2 Xem lớp học" as U42
     usecase "4.3 Cập nhật lớp học" as U43
     usecase "4.4 Gỡ học sinh ra khỏi lớp" as U44
-    usecase "4.5 Thêm học sinh vào lớp\n(thêm hồ sơ, chia sẻ link tham gia lớp)" as U45
+    usecase "4.5 Thêm học sinh vào lớp" as U45
     usecase "4.6 Kết thúc / Mở lại lớp học" as U46
   }
   usecase "5.1 Thêm hồ sơ học sinh" as U51
-  usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
 
 GS -- U41
@@ -26,6 +24,4 @@ GS -- U45
 GS -- U46
 U51 ..> U41 : <<extend>>
 U51 ..> U45 : <<extend>>
-U16 ..> U45 : <<extend>>
-U16 -- ZL
 @enduml

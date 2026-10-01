@@ -17,7 +17,7 @@ import {
   CLASS_NAME_MAX, ABSENCE_MODES, DEFAULT_FEE_RULES, validateScheduleRows, findScheduleConflict, isBlankScheduleRow,
   addMembersToClass,
 } from '../../utils/classes'
-import { createLink, addProfileWithLinks } from '../../utils/inviteLinks'
+import { addProfileWithLinks } from '../../utils/inviteLinks'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
 import Button, { LinkButton } from '../../components/common/Button'
@@ -309,9 +309,9 @@ export default function ClassFormPage() {
       return
     }
 
-    // Tạo lớp: lưu lớp (+ link tham gia lớp) -> lưu hồ sơ mới (+ link hồ sơ, link phụ huynh) -> thêm học sinh vào lớp
+    // Tạo lớp: lưu lớp -> lưu hồ sơ mới (+ link hồ sơ, link phụ huynh) -> thêm học sinh vào lớp
     const newClass = { id: `c${Date.now()}`, tutorId: currentUser.id, ...data, endDate: null, status: 'active' }
-    let next = createLink({ ...db, classes: [...db.classes, newClass] }, { type: 'class', tutorId: currentUser.id, classId: newClass.id })
+    let next = { ...db, classes: [...db.classes, newClass] }
     const profileIds = []
     students.forEach((s, index) => {
       if (s.profileId) {
@@ -539,8 +539,8 @@ export default function ClassFormPage() {
         {!classItem && (
           <Card title="Học sinh">
             <p className="mb-3 text-sm text-slate-500">
-              Không bắt buộc. Học sinh chỉ được thêm vào lớp khi bấm "Tạo lớp". Học sinh đã có tài khoản cũng có thể tự vào lớp bằng
-              link tham gia lớp.
+              Không bắt buộc. Học sinh chỉ được thêm vào lớp khi bấm "Tạo lớp". Học sinh có tài khoản: gửi link liên kết
+              tài khoản của hồ sơ (ở tab Học sinh hoặc Chi tiết hồ sơ) để các em xem được lớp.
             </p>
 
             {/* Học sinh đã chọn / đã tạo */}

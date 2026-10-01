@@ -468,7 +468,7 @@
   <li>Gia sư bấm “Lớp tôi dạy”.</li>
   <li>Hệ thống hiển thị danh sách lớp với 2 tab “Đang dạy” / “Đã kết thúc” và ô “Tìm theo tên lớp, môn”; mỗi lớp hiện Tên, Môn, Lịch cố định (vd “Thứ 3, Thứ 5 | 18:00-19:30”), Số học sinh đang trong lớp, Hình thức và mức học phí (vd “150.000đ/buổi”).</li>
   <li>Gia sư bấm vào một lớp.</li>
-  <li>Hệ thống hiển thị trang Chi tiết lớp: khung “Thông tin lớp” (Môn học, Lịch cố định, Học phí, Tính phí khi vắng – lớp theo buổi, Ngày bắt đầu, Kết thúc dự kiến, Link học online dạng link bấm được, Ghi chú, trạng thái Đang dạy / Đã kết thúc); khung “Link tham gia lớp” (lớp đang dạy); 4 tab Học sinh / Buổi học / Bài tập / Học phí.</li>
+  <li>Hệ thống hiển thị trang Chi tiết lớp: khung “Thông tin lớp” (Môn học, Lịch cố định, Học phí, Tính phí khi vắng – lớp theo buổi, Ngày bắt đầu, Kết thúc dự kiến, Link học online dạng link bấm được, Ghi chú, trạng thái Đang dạy / Đã kết thúc); 4 tab Học sinh / Buổi học / Bài tập / Học phí.</li>
   <li>Gia sư chọn tab để xem:
     <ul>
       <li>Học sinh: học sinh đang trong lớp kèm badge “Đã liên kết” / “Chưa liên kết tài khoản”, mục “Đã gỡ khỏi lớp” thu gọn được.</li>
@@ -490,7 +490,7 @@
   <li>2b. Nếu tab không có lớp nào thì hệ thống hiển thị “Chưa có lớp đang dạy” kèm “Tạo lớp để bắt đầu quản lý học sinh, lịch dạy và học phí.” / “Chưa có lớp đã kết thúc” (MSG-LH-20).</li>
   <li>2c. Nếu tìm không có kết quả thì hệ thống hiển thị “Không tìm thấy lớp phù hợp” kèm “Thử đổi từ khóa tìm kiếm.” (MSG-LH-21).</li>
   <li>4b. Nếu lớp không tồn tại hoặc của gia sư khác thì hệ thống hiển thị “Không tìm thấy lớp học” kèm “Lớp không tồn tại hoặc không thuộc về bạn.” (MSG-LH-12).</li>
-  <li>5b. Nếu lớp chưa có học sinh thì tab Học sinh hiển thị “Lớp chưa có học sinh” kèm “Gửi link tham gia lớp, hoặc thêm học sinh từ hồ sơ có sẵn / tạo hồ sơ mới.” (MSG-LH-23); tháng không có buổi thì tab Buổi học hiển thị “Tháng này lớp không có buổi học nào.” (MSG-LD-13).</li>
+  <li>5b. Nếu lớp chưa có học sinh thì tab Học sinh hiển thị “Lớp chưa có học sinh” kèm “Thêm học sinh từ hồ sơ có sẵn hoặc tạo hồ sơ mới.” (MSG-LH-23); tháng không có buổi thì tab Buổi học hiển thị “Tháng này lớp không có buổi học nào.” (MSG-LD-13).</li>
   <li>1a. Nếu tài khoản chưa tạo lớp nào mà mở trang Dạy học thì hệ thống hiển thị trang “Bạn không có quyền truy cập trang này” (MSG-CHUNG-01).</li>
 </ul>
 </td></tr>
@@ -648,12 +648,12 @@
 <p class="caption">Bảng: Đặc tả UC 4.5 Thêm học sinh vào lớp</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>4.5 (gồm thêm từ hồ sơ có sẵn, tạo hồ sơ mới, chia sẻ link tham gia lớp; 5.1 extend 4.5; UC16 extend 4.5)</td></tr>
+<tr><td class="k">Use case ID</td><td>4.5 (gồm thêm từ hồ sơ có sẵn, tạo hồ sơ mới; 5.1 extend 4.5)</td></tr>
 <tr><td class="k">Use case name</td><td>Thêm học sinh vào lớp</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn đưa học sinh vào lớp – chọn hồ sơ có sẵn, tạo hồ sơ mới hoặc gửi link tham gia lớp cho học sinh có tài khoản – để điểm danh, giao bài và tính học phí cho các em.</td></tr>
-<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi link tham gia lớp – extend UC16).</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn đưa học sinh vào lớp – chọn hồ sơ có sẵn hoặc tạo hồ sơ mới – để điểm danh, giao bài và tính học phí cho các em.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm học sinh” ở tab Học sinh của Chi tiết lớp, hoặc dùng khu vực “Link tham gia lớp” ở Chi tiết lớp.</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm học sinh” ở tab Học sinh của Chi tiết lớp.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
   <li>Gia sư là gia sư của lớp; lớp đang dạy.</li>
@@ -662,7 +662,7 @@
 <tr><td class="k">Post-conditions</td><td>
 <ul>
   <li>Các học sinh được chọn / hồ sơ mới vào lớp NGAY, có trong danh sách điểm danh, được giao bài và tính học phí từ tháng vào lớp; hồ sơ mới được tạo kèm link hồ sơ và link phụ huynh.</li>
-  <li>Chia sẻ link: lớp có đúng 1 link tham gia (dạng /lien-ket/&lt;mã 8 ký tự&gt;), dùng nhiều lần, không hết hạn; học sinh có tài khoản tự vào lớp khi xác nhận link (UC2). Nếu gửi qua Zalo: tin lưu vào lịch sử gửi.</li>
+  <li>Hồ sơ đã gắn tài khoản: tài khoản đó thấy lớp ngay. Hồ sơ chưa gắn tài khoản: gia sư chia sẻ link hồ sơ (UC5.4) để học sinh gắn tài khoản và xem lớp (UC2).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
@@ -684,37 +684,26 @@
       <li>3a3. Hệ thống kiểm tra dữ liệu, tạo hồ sơ (kèm link hồ sơ, link phụ huynh), thêm vào lớp và hiển thị “Đã thêm 1 học sinh vào lớp.” (MSG-LH-24).</li>
     </ul>
   </li>
-  <li>1a. Chia sẻ link tham gia lớp (cho học sinh đã có tài khoản):
-    <ul class="ma">
-      <li>1a1. Gia sư xem khu vực “Link tham gia lớp” ở Chi tiết lớp: hướng dẫn, ô hiện link (hệ thống tự tạo khi tạo lớp – UC4.1), nút “Sao chép link” và “Gửi qua Zalo”.</li>
-      <li>1a2. Gia sư bấm “Sao chép link”: hệ thống chép link và hiển thị “Đã sao chép link” (MSG-LK-18); gia sư tự gửi qua Messenger, SMS...</li>
-      <li>1a3. Gia sư bấm “Gửi qua Zalo” (extend UC16): hệ thống mở hộp “Gửi qua Zalo” mẫu Link liên kết – Link tham gia lớp, có ô “SĐT khác (không bắt buộc)” với gợi ý “Dùng khi người nhận chưa có trong danh sách, vd học sinh mới.” (MSG-ZL-23); nội dung “gia sư &lt;tên gia sư&gt; mời bạn tham gia lớp "&lt;tên lớp&gt;" (&lt;môn&gt;, &lt;lịch cố định&gt;). Bấm link để đăng nhập và xác nhận: &lt;link&gt;” (MSG-ZL-16); gia sư bấm “Gửi qua Zalo”, hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo tới SĐT người nhận và hệ thống hiển thị “Đã gửi &lt;X&gt; thông báo qua Zalo” (MSG-ZL-07).</li>
-      <li>1a4. Lớp chưa có link: hệ thống hiển thị “Chưa có link.” (MSG-LK-17) và nút “Tạo link”; gia sư bấm, hệ thống tạo link 1 lần và hiển thị “Đã tạo link” (MSG-LK-16).</li>
-      <li>1a5. Học sinh nhận link, đăng nhập và xác nhận (UC2) thì tự vào lớp; gia sư không cần thêm thủ công.</li>
-    </ul>
-  </li>
   <li>1b. Học sinh từng bị gỡ khỏi lớp: không nằm trong danh sách chọn; gia sư dùng nút “Thêm lại” (UC4.4 – 5a).</li>
   <li>4a. Gia sư bấm “Hủy”: hệ thống đóng hộp thoại, không thêm ai.</li>
   <li>1c. Thêm học sinh ngay khi tạo lớp: xem UC4.1 (phần Học sinh của form Tạo lớp).</li>
+  <li>1d. Học sinh đã có tài khoản nhưng chưa có hồ sơ: gia sư tạo hồ sơ mới (3a), thêm vào lớp rồi chia sẻ link hồ sơ (UC5.4); học sinh không tự vào lớp được.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
   <li>2a. Nếu mọi hồ sơ của gia sư đã ở trong lớp thì tab “Chọn hồ sơ có sẵn” hiển thị “Không còn hồ sơ nào để thêm. Hãy chuyển sang "Tạo hồ sơ mới".” (MSG-LH-25).</li>
   <li>3a3a. Nếu Họ tên bỏ trống / dài hơn 50 ký tự thì hệ thống hiển thị “Vui lòng nhập họ tên.” (MSG-TK-16) / “Họ tên tối đa 50 ký tự.” (MSG-TK-17); SĐT học sinh hoặc SĐT phụ huynh sai định dạng thì hiển thị “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-TK-24). Hệ thống không lưu.</li>
-  <li>1d. Nếu lớp đã kết thúc thì hệ thống không hiển thị nút “Thêm học sinh” và khu vực link; link lớp không dùng được (UC2 – MSG-LK-01).</li>
-  <li>1a6. Nếu trình duyệt không cho sao chép thì hệ thống hiển thị “Không sao chép được. Vui lòng thử lại.” (MSG-LK-19).</li>
-  <li>1a7. Gửi Zalo: chưa chọn người nhận và không nhập SĐT khác → “Vui lòng chọn ít nhất 1 người nhận.” (MSG-ZL-03); SĐT khác sai định dạng → “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-ZL-02); Zalo báo lỗi → “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
+  <li>1e. Nếu lớp đã kết thúc thì hệ thống không hiển thị nút “Thêm học sinh”.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
-  <li>BR-LH-13: Chọn nhiều hồ sơ có sẵn (ẩn hồ sơ đã từng ở trong lớp) hoặc tạo hồ sơ mới (chỉ bắt buộc Họ tên); học sinh vào lớp ngay; học sinh có tài khoản tự vào bằng link lớp.</li>
+  <li>BR-LH-13: Chọn nhiều hồ sơ có sẵn (ẩn hồ sơ đã từng ở trong lớp) hoặc tạo hồ sơ mới (chỉ bắt buộc Họ tên); học sinh vào lớp ngay; học sinh không tự vào lớp, tài khoản gắn hồ sơ bằng link hồ sơ (UC5.4).</li>
   <li>BR-LH-16: Hồ sơ chưa liên kết tài khoản vẫn điểm danh, tính học phí được.</li>
   <li>BR-HS-02, BR-HS-03: Quy tắc các ô hồ sơ; tạo hồ sơ xong tự tạo link.</li>
-  <li>BR-LH-01, BR-LK-02, BR-LK-03, BR-LK-04: Tạo lớp xong tự tạo link tham gia lớp; mỗi lớp 1 link, dùng nhiều lần, không hết hạn, không tạo lại; khu vực link có Sao chép link, Gửi qua Zalo.</li>
-  <li>BR-LH-11: Lớp đã kết thúc ẩn khu vực link, link không dùng được.</li>
-  <li>BR-ZL-05, BR-ZL-07, BR-ZL-11: Link tham gia lớp cho nhập “SĐT khác”; hộp Gửi qua Zalo dùng chung; Zalo báo lỗi thì báo tên người nhận.</li>
+  <li>BR-LK-02: Chỉ có link hồ sơ và link phụ huynh; không có link lớp.</li>
+  <li>BR-LH-11: Lớp đã kết thúc ẩn nút Thêm học sinh.</li>
   <li>BR-HP-05: Học phí phát sinh từ tháng vào lớp.</li>
 </ul>
 </td></tr>
@@ -745,8 +734,8 @@
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Kết thúc: lớp “Đã kết thúc”, ngày kết thúc = hôm nay; lớp chỉ xem được; link lớp không dùng được; không có buổi học theo lịch sau ngày kết thúc; không phát sinh học phí từ tháng sau.</li>
-  <li>Mở lại: lớp “Đang dạy”, ngày kết thúc để trống; link lớp dùng lại được; buổi học và học phí tính tiếp.</li>
+  <li>Kết thúc: lớp “Đã kết thúc”, ngày kết thúc = hôm nay; lớp chỉ xem được; không có buổi học theo lịch sau ngày kết thúc; không phát sinh học phí từ tháng sau.</li>
+  <li>Mở lại: lớp “Đang dạy”, ngày kết thúc để trống; buổi học và học phí tính tiếp.</li>
   <li>Dữ liệu cũ của lớp không bị xóa.</li>
 </ul>
 </td></tr>
@@ -778,7 +767,7 @@
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
-  <li>BR-LH-11: Kết thúc qua hộp xác nhận, ngày kết thúc = hôm nay; lớp chỉ xem được; link lớp không dùng được.</li>
+  <li>BR-LH-11: Kết thúc qua hộp xác nhận, ngày kết thúc = hôm nay; lớp chỉ xem được.</li>
   <li>BR-LH-12: Mở lại qua hộp xác nhận, kiểm tra trùng lịch; hợp lệ → Đang dạy, ngày kết thúc trống.</li>
   <li>BR-LH-08: Lịch các lớp đang dạy không được trùng giờ.</li>
   <li>BR-LD-01: Lớp đã kết thúc chỉ có buổi học tới ngày kết thúc.</li>

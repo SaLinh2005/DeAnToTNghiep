@@ -157,7 +157,6 @@ export default function ZaloSendTab() {
             template={template}
             classItem={classItem}
             target={option.target}
-            allowManual={template === 'link' && option.target.linkType === 'class'}
             onStepChange={setStep}
             onBack={() => setStep(1)}
             onSent={handleSent}

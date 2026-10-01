@@ -7,12 +7,12 @@
 //   assignment_reminder Nhắc nộp bài       -> { assignment }
 //   fee_reminder        Nhắc học phí       -> { month } (tháng đã chốt còn nợ)
 //   comment             Gửi nhận xét       -> { kind: 'session', comment, session } | { kind: 'period', comment }
-//   link                Link liên kết      -> { linkType: 'class' | 'profile' | 'parent' }
+//   link                Link liên kết      -> { linkType: 'profile' | 'parent' } (link lớp đã bỏ)
 //
 // Mỗi người nhận lưu 1 dòng zaloMessages:
 //   { id, tutorId, classId, template, toName, toPhone, recipientType: 'student' | 'parent', content, sentAt }
 // =====================================================================
-import { formatMoney, formatSchedule } from './format'
+import { formatMoney } from './format'
 import { nowLocal, formatDateTime } from './dates'
 import { formatSessionTime, isMoved } from './sessions'
 import { ASSIGNMENT_TYPES, formatDue, getSubmission, studentStatus, isExpired } from './assignments'
@@ -44,7 +44,6 @@ export function templateOf(message) {
 }
 
 export const LINK_TYPES = {
-  class: 'Link tham gia lớp (cho học sinh mới)',
   profile: 'Link liên kết tài khoản (hồ sơ chưa có tài khoản)',
   parent: 'Link cho phụ huynh',
 }
@@ -142,10 +141,8 @@ export function targetOptions(db, template, classItem) {
     return options.sort((a, b) => b.sort.localeCompare(a.sort))
   }
 
-  // Link liên kết: link lớp chỉ khi lớp đang dạy
-  return Object.entries(LINK_TYPES)
-    .filter(([linkType]) => linkType !== 'class' || classItem.status === 'active')
-    .map(([linkType, label]) => ({ key: linkType, label, target: { linkType } }))
+  // Link liên kết: link hồ sơ, link phụ huynh
+  return Object.entries(LINK_TYPES).map(([linkType, label]) => ({ key: linkType, label, target: { linkType } }))
 }
 
 // ---------------------------------------------------------------------
@@ -169,9 +166,7 @@ export function candidateProfiles(db, template, classItem, target) {
       .map((r) => r.profile)
   }
   if (template === 'comment') return db.studentProfiles.filter((p) => p.id === target.comment.studentId)
-  // Link: lớp -> không có sẵn người nhận (học sinh mới, nhập SĐT khác); hồ sơ -> hồ sơ chưa liên kết tài khoản còn link;
-  // phụ huynh -> mọi học sinh đang trong lớp có link phụ huynh
-  if (target.linkType === 'class') return []
+  // Link: hồ sơ -> hồ sơ chưa liên kết tài khoản còn link; phụ huynh -> mọi học sinh đang trong lớp có link phụ huynh
   return activeProfiles(db, classItem.id).filter(
     (p) => (target.linkType === 'parent' || !p.userId) && getActiveLink(db, target.linkType, p.id)
   )
@@ -179,7 +174,7 @@ export function candidateProfiles(db, template, classItem, target) {
 
 // ---------------------------------------------------------------------
 // 4. NỘI DUNG TIN NHẮN (điền thông tin thật)
-// profile: học sinh liên quan (null khi gửi link lớp cho SĐT khác)
+// profile: học sinh liên quan
 // ---------------------------------------------------------------------
 // Bỏ dấu chấm / khoảng trắng cuối câu để không bị lặp dấu chấm khi ghép câu
 function sentence(text) {
@@ -218,10 +213,6 @@ function templateBody(db, { template, classItem, target, profile, tutorName }) {
     return `nhận xét giai đoạn ${periodLabel(c)} ${className} của em ${profile.fullName}: ${sentence(c.content)}${c.strengths ? ` Điểm mạnh: ${sentence(c.strengths)}` : ''}${c.improvements ? ` Cần cải thiện: ${sentence(c.improvements)}` : ''}`
   }
   // Link liên kết
-  if (target.linkType === 'class') {
-    const link = getActiveLink(db, 'class', classItem.id)
-    return `gia sư ${tutorName} mời bạn tham gia ${className} (${[classItem.subject, formatSchedule(classItem.schedule)].filter(Boolean).join(', ')}). Bấm link để đăng nhập và xác nhận: ${link ? linkUrl(link.code) : '(chưa có link)'}`
-  }
   if (!profile) return '' // link hồ sơ / phụ huynh luôn gắn với 1 học sinh
   const link = getActiveLink(db, target.linkType, profile.id)
   const url = link ? linkUrl(link.code) : '(chưa có link)'

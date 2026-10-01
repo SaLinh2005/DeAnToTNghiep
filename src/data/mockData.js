@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 14
+export const DATA_VERSION = 15 // 15: bỏ link lớp (type 'class')
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -162,21 +162,14 @@ const parentLinks = [
 
 // ---------------------------------------------------------------------
 // 6. LINK LIÊN KẾT (thay cho lời mời bằng tên đăng nhập/SĐT)
-// - type: 'class'   = link lớp, dùng chung cho học sinh mới (classId)
-//         'profile' = link riêng của 1 hồ sơ CHƯA liên kết tài khoản (studentId)
+// - type: 'profile' = link riêng của 1 hồ sơ CHƯA liên kết tài khoản (studentId)
 //         'parent'  = link cho phụ huynh của 1 hồ sơ (studentId)
 // - code: mã trong đường dẫn /lien-ket/<code>
-// - Mỗi lớp / hồ sơ chỉ có 1 link, dùng nhiều lần, không hết hạn, không tạo lại.
+// - Đã bỏ link lớp (01/10/2026): học sinh vào lớp do gia sư thêm hồ sơ; tài khoản gắn hồ sơ bằng link hồ sơ.
+// - Mỗi hồ sơ chỉ có 1 link mỗi loại, dùng nhiều lần, không hết hạn, không tạo lại.
 // - active: false = link hồ sơ đã dùng xong (hồ sơ đã gắn tài khoản)
 // ---------------------------------------------------------------------
 const inviteLinks = [
-  // Link lớp
-  { id: 'k1', code: 'k7m2q9ta', type: 'class', tutorId: 'u2', classId: 'c1', studentId: null, active: true, createdAt: '2026-09-01' },
-  { id: 'k2', code: 'p3x8v1nd', type: 'class', tutorId: 'u2', classId: 'c2', studentId: null, active: true, createdAt: '2026-08-01' },
-  { id: 'k3', code: 'r5t2w8ye', type: 'class', tutorId: 'u3', classId: 'c3', studentId: null, active: true, createdAt: '2026-09-07' },
-  { id: 'k4', code: 'h4j9b6uc', type: 'class', tutorId: 'u4', classId: 'c4', studentId: null, active: true, createdAt: '2026-09-06' },
-  { id: 'k5', code: 'z2n7c5mf', type: 'class', tutorId: 'u2', classId: 'c5', studentId: null, active: true, createdAt: '2026-06-01' }, // lớp đã kết thúc -> không dùng được
-
   // Link hồ sơ (chỉ hồ sơ chưa liên kết tài khoản)
   { id: 'k7', code: 'q8d4s1ga', type: 'profile', tutorId: 'u2', classId: null, studentId: 'p3', active: true, createdAt: '2026-09-03' },
   { id: 'k8', code: 'w3e6r9tb', type: 'profile', tutorId: 'u3', classId: null, studentId: 'p7', active: true, createdAt: '2026-09-24' },

@@ -1,13 +1,13 @@
 // Soạn và gửi thông báo Zalo theo mẫu (GĐ5g – UC16, mô phỏng một chiều, không chat).
 // Dùng chung cho hộp thoại ZaloSendModal và trang "Gửi qua Zalo" (bước 2, 3).
 // - Chọn người nhận: mỗi học sinh có ô "Học sinh" và "Phụ huynh" (SĐT đã che; không có SĐT -> "Không có SĐT", không tick được),
-//   nút chọn tất cả. allowManual: cho nhập thêm "SĐT khác" (link lớp cho học sinh mới, link của 1 hồ sơ).
+//   nút chọn tất cả. allowManual: cho nhập thêm "SĐT khác" (link của 1 hồ sơ).
 // - Ô "Ghi chú thêm" (không bắt buộc, tối đa 200 ký tự), xem trước nội dung đã điền thông tin thật.
 // - Gửi: lưu mỗi người nhận 1 dòng zaloMessages, toast "Đã gửi X thông báo qua Zalo".
 // Props:
 //   template, classItem, target  : mẫu, lớp, đối tượng (xem utils/zalo.js)
 //   profileIds                   : chỉ gửi cho các hồ sơ này (không truyền -> theo mẫu)
-//   allowManual, manualProfile   : cho nhập SĐT khác; manualProfile = học sinh liên quan (null với link lớp)
+//   allowManual, manualProfile   : cho nhập SĐT khác; manualProfile = học sinh liên quan
 //   mode: 'modal' (1 màn hình) | 'page' (bước 2 chọn người nhận -> bước 3 xem trước)
 //   onStepChange(step)           : báo bước hiện tại cho trang (2 | 3)
 //   onBack                       : bước 2 của trang bấm "Quay lại"
@@ -212,7 +212,7 @@ export default function ZaloComposer({
           )}
           {allowManual && (
             <div className="mt-3">
-              <FormField label="SĐT khác (không bắt buộc)" htmlFor="zalo-manual" hint="Dùng khi người nhận chưa có trong danh sách, vd học sinh mới.">
+              <FormField label="SĐT khác (không bắt buộc)" htmlFor="zalo-manual" hint="Dùng khi người nhận chưa có trong danh sách.">
                 <TextInput
                   id="zalo-manual"
                   type="tel"

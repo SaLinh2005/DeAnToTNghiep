@@ -185,9 +185,9 @@ AD -- U32
 
 ## UC4 Quản lý lớp học
 
-- **Elip:** 4.1 Tạo lớp học; 4.2 Xem lớp học; 4.3 Cập nhật lớp học; 4.4 Gỡ học sinh ra khỏi lớp; 4.5 Thêm học sinh vào lớp (gồm thêm hồ sơ, chia sẻ link tham gia lớp); 4.6 Kết thúc / Mở lại lớp học; 5.1 Thêm hồ sơ học sinh (vẽ để thể hiện extend); UC16 Gửi thông báo qua Zalo
-- **Actor:** Gia sư, Zalo
-- **Quan hệ:** 5.1 extend 4.1; 5.1 extend 4.5; UC16 extend 4.5
+- **Elip:** 4.1 Tạo lớp học; 4.2 Xem lớp học; 4.3 Cập nhật lớp học; 4.4 Gỡ học sinh ra khỏi lớp; 4.5 Thêm học sinh vào lớp (chọn hồ sơ có sẵn / tạo hồ sơ mới); 4.6 Kết thúc / Mở lại lớp học; 5.1 Thêm hồ sơ học sinh (vẽ để thể hiện extend)
+- **Actor:** Gia sư
+- **Quan hệ:** 5.1 extend 4.1; 5.1 extend 4.5; Không có UC16 (đã bỏ link tham gia lớp)
 - **Tệp:** `docs/ucd/04-uc4-lop-hoc.puml` → `docs/ucd/png/04-uc4-lop-hoc.png`
 
 ```plantuml
@@ -208,7 +208,6 @@ left to right direction
 title UC4 Quản lý lớp học
 
 actor "Gia sư" as GS
-actor "Zalo" as ZL <<Hệ thống ngoài>>
 
 rectangle "Sổ Gia Sư" {
   package "UC4 Quản lý lớp học" {
@@ -216,11 +215,10 @@ rectangle "Sổ Gia Sư" {
     usecase "4.2 Xem lớp học" as U42
     usecase "4.3 Cập nhật lớp học" as U43
     usecase "4.4 Gỡ học sinh ra khỏi lớp" as U44
-    usecase "4.5 Thêm học sinh vào lớp\n(thêm hồ sơ, chia sẻ link tham gia lớp)" as U45
+    usecase "4.5 Thêm học sinh vào lớp" as U45
     usecase "4.6 Kết thúc / Mở lại lớp học" as U46
   }
   usecase "5.1 Thêm hồ sơ học sinh" as U51
-  usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
 
 GS -- U41
@@ -231,8 +229,6 @@ GS -- U45
 GS -- U46
 U51 ..> U41 : <<extend>>
 U51 ..> U45 : <<extend>>
-U16 ..> U45 : <<extend>>
-U16 -- ZL
 @enduml
 ```
 
@@ -557,9 +553,9 @@ U16 -- ZL
 
 ## UC16 Gửi thông báo qua Zalo
 
-- **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 4.5, 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
+- **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
 - **Actor:** Gia sư, Zalo
-- **Quan hệ:** UC16 extend 4.5, 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
+- **Quan hệ:** UC16 extend 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
 - **Tệp:** `docs/ucd/16-uc16-zalo.puml` → `docs/ucd/png/16-uc16-zalo.png`
 
 ```plantuml
@@ -584,7 +580,6 @@ actor "Zalo" as ZL <<Hệ thống ngoài>>
 
 rectangle "Sổ Gia Sư" {
   usecase "UC16 Gửi thông báo qua Zalo" as U16
-  usecase "4.5 Thêm học sinh vào lớp" as U45
   usecase "5.4 Chia sẻ link liên kết" as U54
   usecase "6.2 Dời buổi học" as U62
   usecase "6.3 Hủy buổi học" as U63
@@ -598,7 +593,6 @@ rectangle "Sổ Gia Sư" {
 
 GS -- U16
 U16 -- ZL
-U16 ..> U45 : <<extend>>
 U16 ..> U54 : <<extend>>
 U16 ..> U62 : <<extend>>
 U16 ..> U63 : <<extend>>

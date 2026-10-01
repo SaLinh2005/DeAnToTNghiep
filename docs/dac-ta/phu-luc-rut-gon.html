@@ -33,7 +33,7 @@
 <tr><td>1.2</td><td>Đăng nhập</td><td>Khách, Người dùng, Admin</td><td>Vào hệ thống bằng tên đăng nhập hoặc SĐT; quay lại đúng trang / link đang mở.</td><td>UC2 include 1.2</td><td>Phụ lục 1</td></tr>
 <tr><td>1.3</td><td>Đăng xuất</td><td>Người dùng, Admin</td><td>Kết thúc phiên đăng nhập (gồm tự đăng xuất khi bị khóa).</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td>1.4</td><td>Cập nhật thông tin cá nhân</td><td>Người dùng, Admin</td><td>Xem và sửa họ tên, SĐT.</td><td>–</td><td>Phụ lục 1</td></tr>
-<tr><td>UC2</td><td>Xác nhận liên kết</td><td>Học sinh, Phụ huynh</td><td>Xem lời mời và xác nhận link lớp / link hồ sơ / link phụ huynh.</td><td>Include 1.2; 1.1 extend UC2</td><td>Trọng tâm</td></tr>
+<tr><td>UC2</td><td>Xác nhận liên kết</td><td>Học sinh, Phụ huynh</td><td>Xem lời mời và xác nhận link hồ sơ / link phụ huynh (không có link lớp).</td><td>Include 1.2; 1.1 extend UC2</td><td>Trọng tâm</td></tr>
 <tr><td colspan="6"><b>UC3 Quản lý tài khoản người dùng</b></td></tr>
 <tr><td>3.1</td><td>Xem / tìm tài khoản</td><td>Admin</td><td>Tìm, lọc, phân trang, xem chi tiết tài khoản.</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td>3.2</td><td>Khóa / Mở khóa tài khoản</td><td>Admin</td><td>Khóa toàn bộ tài khoản vi phạm; mở khóa khi cần.</td><td>–</td><td>Phụ lục 1</td></tr>
@@ -42,13 +42,13 @@
 <tr><td>4.2</td><td>Xem lớp học</td><td>Gia sư</td><td>Danh sách lớp (đang dạy / đã kết thúc), chi tiết lớp và các tab.</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td>4.3</td><td>Cập nhật lớp học</td><td>Gia sư</td><td>Sửa thông tin, lịch cố định, học phí của lớp.</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td>4.4</td><td>Gỡ học sinh ra khỏi lớp</td><td>Gia sư</td><td>Gỡ (không xóa dữ liệu) và thêm lại học sinh.</td><td>–</td><td>Phụ lục 1</td></tr>
-<tr><td>4.5</td><td>Thêm học sinh vào lớp</td><td>Gia sư; Zalo</td><td>Chọn hồ sơ có sẵn, tạo hồ sơ mới, chia sẻ link tham gia lớp.</td><td>5.1 extend 4.5; UC16 extend 4.5</td><td>Phụ lục 1</td></tr>
+<tr><td>4.5</td><td>Thêm học sinh vào lớp</td><td>Gia sư</td><td>Chọn hồ sơ có sẵn hoặc tạo hồ sơ mới; học sinh không tự vào lớp.</td><td>5.1 extend 4.5</td><td>Phụ lục 1</td></tr>
 <tr><td>4.6</td><td>Kết thúc / Mở lại lớp học</td><td>Gia sư</td><td>Kết thúc lớp đã dạy xong; mở lại (kiểm tra trùng lịch).</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td colspan="6"><b>UC5 Quản lý thông tin học sinh</b></td></tr>
 <tr><td>5.1</td><td>Thêm hồ sơ học sinh</td><td>Gia sư</td><td>Tạo hồ sơ (tự tạo link hồ sơ, link phụ huynh).</td><td>Extend 4.1, 4.5</td><td>Phụ lục 1</td></tr>
 <tr><td>5.2</td><td>Xem hồ sơ học sinh</td><td>Gia sư</td><td>Danh sách, tìm, lọc, chi tiết hồ sơ.</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td>5.3</td><td>Cập nhật hồ sơ</td><td>Gia sư</td><td>Sửa thông tin hồ sơ.</td><td>–</td><td>Phụ lục 1</td></tr>
-<tr><td>5.4</td><td>Chia sẻ link liên kết</td><td>Gia sư; Zalo</td><td>Sao chép / gửi link hồ sơ, link phụ huynh.</td><td>UC16 extend 5.4</td><td>Phụ lục 1</td></tr>
+<tr><td>5.4</td><td>Chia sẻ link liên kết</td><td>Gia sư; Zalo</td><td>Sao chép / gửi link hồ sơ (gắn tài khoản học sinh vào hồ sơ), link phụ huynh.</td><td>UC16 extend 5.4</td><td>Phụ lục 1</td></tr>
 <tr><td colspan="6"><b>UC6 Quản lý lịch dạy</b></td></tr>
 <tr><td>6.1</td><td>Xem lịch dạy</td><td>Gia sư</td><td>Lịch tuần tổng hợp các lớp (lưới giờ / danh sách).</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td>6.2</td><td>Dời buổi học</td><td>Gia sư; Zalo</td><td>Dời buổi sang ngày giờ khác và báo học sinh, phụ huynh.</td><td>UC16 extend 6.2</td><td>Trọng tâm</td></tr>
@@ -80,7 +80,7 @@
 <tr><td>13.2</td><td>Nhận xét theo giai đoạn</td><td>Gia sư; Zalo</td><td>Nhận xét tổng kết có tóm tắt; sửa; tải phiếu PDF; gửi.</td><td>UC16 extend 13.2</td><td>Phụ lục 2</td></tr>
 <tr><td>UC14</td><td>Theo dõi quá trình học tập</td><td>Học sinh, Phụ huynh</td><td>Lớp đang học, điểm danh, nội dung, tài liệu, nhận xét từng buổi và nhận xét giai đoạn.</td><td>–</td><td>Phụ lục 2</td></tr>
 <tr><td>UC15</td><td>Theo dõi lịch học</td><td>Học sinh, Phụ huynh</td><td>Lịch học theo tuần (có buổi dời / hủy / bù).</td><td>–</td><td>Phụ lục 2</td></tr>
-<tr><td>UC16</td><td>Gửi thông báo qua Zalo</td><td>Gia sư; Zalo</td><td>Gửi thông báo một chiều theo 6 mẫu; xem lịch sử gửi.</td><td>Extend 4.5, 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2</td><td>Trọng tâm</td></tr>
+<tr><td>UC16</td><td>Gửi thông báo qua Zalo</td><td>Gia sư; Zalo</td><td>Gửi thông báo một chiều theo 6 mẫu; xem lịch sử gửi.</td><td>Extend 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2</td><td>Trọng tâm</td></tr>
 <tr><td>UC17</td><td>Theo dõi học phí</td><td>Học sinh, Phụ huynh</td><td>Xem học phí, đã đóng, còn nợ từng tháng (chỉ xem).</td><td>–</td><td>Phụ lục 2</td></tr>
 </table>
 

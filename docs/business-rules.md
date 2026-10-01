@@ -15,7 +15,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | QT | Quản trị: Admin quản lý tài khoản người dùng | GĐ5a |
 | LH | Lớp học: tạo, xem, sửa, kết thúc, mở lại lớp; thêm/gỡ học sinh | GĐ5b |
 | HS | Hồ sơ học sinh của gia sư | GĐ5b |
-| LK | Liên kết bằng link: link lớp, link hồ sơ, link phụ huynh; mở link và xác nhận | GĐ5b |
+| LK | Liên kết bằng link: link hồ sơ, link phụ huynh (bỏ link lớp từ 01/10/2026); mở link và xác nhận | GĐ5b |
 | ZL | Gửi thông báo qua Zalo theo mẫu (mô phỏng, một chiều): hộp thoại dùng chung, trang Gửi qua Zalo, lịch sử gửi | GĐ5b, GĐ5g |
 | LD | Lịch dạy: xem lịch tổng hợp, dời, hủy, thêm buổi học bù | GĐ5c |
 | BH | Buổi học: chi tiết buổi, nội dung đã dạy, tài liệu, nhận xét theo buổi | GĐ5c |
@@ -89,23 +89,23 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 
 | Mã | Use Case | Quy tắc | Màn hình áp dụng |
 |---|---|---|---|
-| BR-LH-01 | UC4 (4.1 Tạo lớp học) | Mọi người dùng thường tạo được lớp (nút "Tạo lớp" luôn hiện). Tạo lớp đầu tiên → menu "Dạy học" tự hiện. Tạo lớp xong tự tạo "Link tham gia lớp", hiện toast MSG-LH-11 và chuyển tới Chi tiết lớp. | Tạo lớp (`/tao-lop`) |
+| BR-LH-01 | UC4 (4.1 Tạo lớp học) | Mọi người dùng thường tạo được lớp (nút "Tạo lớp" luôn hiện). Tạo lớp đầu tiên → menu "Dạy học" tự hiện. Tạo lớp xong hiện toast MSG-LH-11 và chuyển tới Chi tiết lớp. | Tạo lớp (`/tao-lop`) |
 | BR-LH-02 | UC4 (4.2 Xem lớp học, 4.3 Cập nhật lớp học) | Gia sư chỉ xem/sửa lớp do mình tạo. Lớp của gia sư khác → "không tìm thấy" (MSG-LH-12). | Danh sách, Chi tiết, Sửa lớp |
 | BR-LH-03 | UC4 (4.1 Tạo lớp học, 4.3 Cập nhật lớp học) | KHÔNG có loại lớp 1-1 / lớp ghép; lớp thêm bao nhiêu học sinh cũng được. | Tạo / Sửa lớp |
 | BR-LH-04 | UC4 (4.1 Tạo lớp học, 4.3 Cập nhật lớp học) | CHỈ "Tên lớp" bắt buộc (tối đa 100 ký tự). Không bắt buộc, dùng mặc định: Môn học (trống → lưu null, hiển thị "Chưa cập nhật" / ẩn), Ngày bắt đầu (mặc định hôm nay; để trống → hôm nay), Hình thức học phí (mặc định "Theo buổi"), Mức phí (BR-LH-05), Ngày kết thúc dự kiến, Link học online, Ghi chú, Lịch cố định (BR-LH-07). Lỗi chỉ dùng các câu MSG-LH-01, 02, 06, 09, 10, 30, 31, 32, 33; lỗi hiện dưới ô, không lưu, giữ nguyên dữ liệu đã nhập. | Tạo / Sửa lớp |
 | BR-LH-05 | UC4 (4.1 Tạo lớp học, 4.3 Cập nhật lớp học) | Hình thức học phí: Theo buổi / Theo tháng / Theo khóa. Mức phí không bắt buộc: để trống → lớp chưa phát sinh học phí, hiển thị "Chưa thiết lập học phí" (MSG-LH-36), không có dòng học phí nào (trừ học sinh có mức phí riêng); nếu nhập phải là số nguyên ≥ 0 (MSG-LH-31), hiển thị dạng `150.000đ`. | Tạo / Sửa lớp, Danh sách lớp, Chi tiết lớp |
 | BR-LH-06 | UC4 (4.1 Tạo lớp học, 4.3 Cập nhật lớp học) | Ngày kết thúc dự kiến (nếu nhập) phải ≥ ngày bắt đầu (MSG-LH-06). | Tạo / Sửa lớp |
 | BR-LH-17 | UC4 (4.1 Tạo lớp học, 4.3 Cập nhật lớp học) | Link học online (Google Meet, Zoom...) dành cho học sinh học online: không bắt buộc, chỉ cần dán đường link; nếu nhập phải bắt đầu bằng `http://` hoặc `https://`, không có khoảng trắng (MSG-LH-30). Hiện ở chi tiết lớp dạng link bấm được (mở tab mới). | Tạo / Sửa lớp, Chi tiết lớp |
-| BR-LH-19 | UC4 (4.1 Tạo lớp học; 5.1 extend 4.1) | Form TẠO lớp có phần "Học sinh" cuối form (không bắt buộc, MSG-LH-41): (a) "Chọn từ hồ sơ có sẵn" – hồ sơ của gia sư, tìm theo họ tên / SĐT (học sinh, phụ huynh), chọn nhiều; (b) "Tạo hồ sơ mới" – Họ tên bắt buộc (MSG-LH-34), SĐT học sinh, Tên phụ huynh, SĐT phụ huynh không bắt buộc, SĐT nếu nhập đúng 10 số bắt đầu bằng 0 (MSG-LH-35); bấm "Thêm" chỉ đưa vào danh sách, CHƯA lưu. Học sinh đã chọn / đã tạo hiện dạng thẻ nhỏ có nút bỏ ra; 1 hồ sơ không chọn được 2 lần. Bấm "Tạo lớp": dữ liệu lớp có lỗi → KHÔNG lưu gì (kể cả hồ sơ mới), giữ nguyên form và danh sách học sinh; hợp lệ → lưu lớp (+ link lớp) → lưu hồ sơ mới (+ link hồ sơ, link phụ huynh) → thêm tất cả vào lớp giống UC 4.5 (vào lớp ngay, giữ trạng thái liên kết tài khoản). Form SỬA lớp không có phần này (thêm / gỡ ở Chi tiết lớp – BR-LH-13, BR-LH-15). | Tạo lớp (`/tao-lop`) |
-| BR-LH-20 | UC4 (4.2 Xem lớp học) | Lớp chưa có mức phí / lịch cố định / môn học không gây lỗi ở màn hình khác: danh sách và chi tiết lớp hiện "Chưa thiết lập học phí", "Chưa có lịch cố định"; học phí không phát sinh; lịch dạy, trang chủ, báo cáo không có buổi của lớp đó; tin Zalo link lớp bỏ phần môn học. | Danh sách / Chi tiết lớp, Học phí, Lịch dạy, Trang chủ, Báo cáo, Gửi qua Zalo |
+| BR-LH-19 | UC4 (4.1 Tạo lớp học; 5.1 extend 4.1) | Form TẠO lớp có phần "Học sinh" cuối form (không bắt buộc, MSG-LH-41): (a) "Chọn từ hồ sơ có sẵn" – hồ sơ của gia sư, tìm theo họ tên / SĐT (học sinh, phụ huynh), chọn nhiều; (b) "Tạo hồ sơ mới" – Họ tên bắt buộc (MSG-LH-34), SĐT học sinh, Tên phụ huynh, SĐT phụ huynh không bắt buộc, SĐT nếu nhập đúng 10 số bắt đầu bằng 0 (MSG-LH-35); bấm "Thêm" chỉ đưa vào danh sách, CHƯA lưu. Học sinh đã chọn / đã tạo hiện dạng thẻ nhỏ có nút bỏ ra; 1 hồ sơ không chọn được 2 lần. Bấm "Tạo lớp": dữ liệu lớp có lỗi → KHÔNG lưu gì (kể cả hồ sơ mới), giữ nguyên form và danh sách học sinh; hợp lệ → lưu lớp → lưu hồ sơ mới (+ link hồ sơ, link phụ huynh) → thêm tất cả vào lớp giống UC 4.5 (vào lớp ngay, giữ trạng thái liên kết tài khoản). Form SỬA lớp không có phần này (thêm / gỡ ở Chi tiết lớp – BR-LH-13, BR-LH-15). | Tạo lớp (`/tao-lop`) |
+| BR-LH-20 | UC4 (4.2 Xem lớp học) | Lớp chưa có mức phí / lịch cố định / môn học không gây lỗi ở màn hình khác: danh sách và chi tiết lớp hiện "Chưa thiết lập học phí", "Chưa có lịch cố định"; học phí không phát sinh; lịch dạy, trang chủ, báo cáo không có buổi của lớp đó. | Danh sách / Chi tiết lớp, Học phí, Lịch dạy, Trang chủ, Báo cáo |
 | BR-LH-18 | UC4 (4.3 Cập nhật lớp học) | Sửa lịch cố định: các buổi đã lưu (đã dời, đã hủy, đã điểm danh, có nội dung / tài liệu / nhận xét, học bù) giữ nguyên; các buổi theo lịch chưa có thay đổi được suy ra lại theo lịch mới. | Sửa lớp |
 | BR-LH-07 | UC4 (4.1 Tạo lớp học, 4.3 Cập nhật lớp học) | Lịch cố định KHÔNG bắt buộc: có thể không có dòng nào → không sinh buổi học, hiển thị "Chưa có lịch cố định" (MSG-LH-37). Mỗi dòng gồm Thứ (Thứ 2 … Chủ nhật) + Giờ bắt đầu + Giờ kết thúc; dòng chưa chọn giờ nào tự bỏ qua khi lưu; dòng thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu → MSG-LH-32 (dưới dòng đó); các dòng trong cùng lớp trùng giờ → MSG-LH-33. | Tạo / Sửa lớp |
 | BR-LH-08 | UC4 (4.1 Tạo lớp học, 4.3 Cập nhật lớp học) | Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ (cùng thứ và khoảng giờ giao nhau; giờ kết thúc lớp này = giờ bắt đầu lớp kia thì không tính là trùng). Trùng → báo lỗi MSG-LH-09, không lưu. | Tạo / Sửa lớp, Mở lại lớp |
 | BR-LH-09 | UC4 (4.1 Tạo lớp học, 4.3 Cập nhật lớp học) | Quy tắc tính phí khi vắng CHỈ hiện và CHỈ lưu khi hình thức là "Theo buổi" (Theo tháng / Theo khóa: ẩn, dưới ô Hình thức hiện gợi ý MSG-LH-38). 2 dòng Vắng có phép và Vắng không phép, mỗi dòng chọn 1 trong 3: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (chọn lựa chọn này thì ô N hiện ngay bên cạnh, N nguyên 1–31 – MSG-LH-10). Mỗi loại vắng có N RIÊNG và ĐẾM RIÊNG số buổi vắng của loại đó trong tháng. Ví dụ: có phép "vượt 2", không phép "Luôn tính"; tháng đó vắng có phép 3 buổi, không phép 1 buổi → tính tiền 1 buổi có phép (buổi thứ 3) + 1 buổi không phép. Mặc định: Vắng có phép = Không tính, Vắng không phép = Luôn tính. | Tạo / Sửa lớp, Chi tiết lớp |
 | BR-LH-10 | UC4 (4.2 Xem lớp học) | Danh sách lớp có 2 tab Đang dạy / Đã kết thúc; tìm theo tên lớp, môn. Mỗi lớp hiện: Tên, Môn, Lịch cố định (vd "Thứ 3, Thứ 5 &#124; 18:00-19:30"), Số học sinh đang trong lớp, Hình thức + mức học phí (vd "150.000đ/buổi"). | Lớp tôi dạy (`/day-hoc/lop`) |
-| BR-LH-11 | UC4 (4.6 Kết thúc / Mở lại lớp học) | Kết thúc lớp phải qua hộp xác nhận → trạng thái "Đã kết thúc", ngày kết thúc = hôm nay. Lớp đã kết thúc chỉ xem được: ẩn nút Sửa, Thêm học sinh, Gỡ, Thêm lại, khu vực link; link lớp không dùng được. | Chi tiết lớp (`/day-hoc/lop/:id`) |
-| BR-LH-12 | UC4 (4.6 Kết thúc / Mở lại lớp học) | Lớp đã kết thúc được MỞ LẠI (qua hộp xác nhận), vẫn kiểm tra trùng lịch theo BR-LH-08; hợp lệ → "Đang dạy", ngày kết thúc = trống, link lớp dùng lại được. | Chi tiết lớp |
-| BR-LH-13 | UC4 (4.5 Thêm học sinh vào lớp) | "Thêm học sinh" (dành cho học sinh chưa có tài khoản): chọn nhiều hồ sơ có sẵn của gia sư (ẩn hồ sơ đã từng ở trong lớp) hoặc tạo hồ sơ mới ngay (chỉ bắt buộc Họ tên). Học sinh vào lớp NGAY. Học sinh có tài khoản tự vào lớp bằng link lớp (BR-LK-05). | Chi tiết lớp – tab Học sinh (hộp thoại Thêm học sinh) |
+| BR-LH-11 | UC4 (4.6 Kết thúc / Mở lại lớp học) | Kết thúc lớp phải qua hộp xác nhận → trạng thái "Đã kết thúc", ngày kết thúc = hôm nay. Lớp đã kết thúc chỉ xem được: ẩn nút Sửa, Thêm học sinh, Gỡ, Thêm lại, Link liên kết tài khoản. | Chi tiết lớp (`/day-hoc/lop/:id`) |
+| BR-LH-12 | UC4 (4.6 Kết thúc / Mở lại lớp học) | Lớp đã kết thúc được MỞ LẠI (qua hộp xác nhận), vẫn kiểm tra trùng lịch theo BR-LH-08; hợp lệ → "Đang dạy", ngày kết thúc = trống. | Chi tiết lớp |
+| BR-LH-13 | UC4 (4.5 Thêm học sinh vào lớp) | "Thêm học sinh": chọn nhiều hồ sơ có sẵn của gia sư (ẩn hồ sơ đã từng ở trong lớp) hoặc tạo hồ sơ mới ngay (chỉ bắt buộc Họ tên). Học sinh vào lớp NGAY. Học sinh KHÔNG tự vào lớp được (đã bỏ link lớp): học sinh có tài khoản thì gia sư thêm hồ sơ vào lớp rồi chia sẻ link hồ sơ (UC 5.4, BR-LK-06); tài khoản đã gắn hồ sơ thấy mọi lớp đang học của hồ sơ, kể cả lớp được thêm sau. Ghi chú dưới nút: MSG-LH-43. | Chi tiết lớp – tab Học sinh (hộp thoại Thêm học sinh) |
 | BR-LH-14 | UC4 (4.2 Xem lớp học, 4.5 Thêm học sinh vào lớp) | Mỗi học sinh trong lớp hiện Badge tài khoản: "Đã liên kết" (hồ sơ đã gắn tài khoản) / "Chưa liên kết tài khoản". Học sinh chưa liên kết có nút "Link liên kết tài khoản" (link hồ sơ – BR-LK-06). | Chi tiết lớp – tab Học sinh |
 | BR-LH-15 | UC4 (4.4 Gỡ học sinh ra khỏi lớp) | Gỡ khỏi lớp phải qua hộp xác nhận; chỉ đổi trạng thái thành "đã gỡ", không xóa dữ liệu. Học sinh đã gỡ hiện ở mục "Đã gỡ khỏi lớp" (thu gọn được) với nút "Thêm lại". | Chi tiết lớp – tab Học sinh |
 | BR-LH-16 | UC4 (4.5), UC8 Điểm danh | Hồ sơ học sinh vẫn điểm danh, tính học phí được dù chưa có / chưa liên kết tài khoản. | Chi tiết lớp (các tab của GĐ5c, 5f) |
@@ -127,14 +127,13 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 
 | Mã | Use Case | Quy tắc | Màn hình áp dụng |
 |---|---|---|---|
-| BR-LK-01 | UC4 (4.5 – link tham gia lớp), UC5 (5.4 Chia sẻ link liên kết) | Liên kết CHỈ bằng link. KHÔNG có mời bằng tên đăng nhập/SĐT, KHÔNG có mục "Lời mời liên kết", KHÔNG có icon thư trên header. | Toàn hệ thống |
-| BR-LK-02 | UC4 (4.5 – link tham gia lớp), UC5 (5.4 Chia sẻ link liên kết) | Có 3 loại link: Link lớp (mỗi lớp 1 link chung cho học sinh mới), Link hồ sơ (mỗi hồ sơ chưa liên kết tài khoản 1 link riêng), Link phụ huynh (mỗi hồ sơ 1 link cho phụ huynh). Đường dẫn dạng `/lien-ket/<mã 8 ký tự>`. | Chi tiết lớp, Tab Học sinh, Chi tiết hồ sơ |
-| BR-LK-03 | UC4 (4.5 – link tham gia lớp), UC5 (5.4 Chia sẻ link liên kết) | Mỗi lớp / hồ sơ chỉ có 1 link, dùng nhiều lần, không hết hạn, KHÔNG có chức năng tạo lại link. Link được tự tạo khi tạo lớp / tạo hồ sơ (dữ liệu cũ chưa có link thì có nút "Tạo link" để tạo 1 lần). Link hồ sơ tự hết tác dụng sau khi hồ sơ đã gắn tài khoản. | Khu vực link (lớp, hồ sơ, phụ huynh) |
-| BR-LK-04 | UC4 (4.5 – link tham gia lớp), UC5 (5.4 Chia sẻ link liên kết) | Mỗi khu vực link có: ô hiện link, nút "Sao chép link", "Gửi qua Zalo" (BR-ZL). | Khu vực link |
-| BR-LK-05 | UC2 Xác nhận liên kết | Link lớp: hiện "`<Gia sư>` mời bạn tham gia lớp `<tên lớp>`" + môn, lịch. Chặn khi: chính gia sư của lớp mở; tài khoản đã là học sinh đang học lớp này. Xác nhận → dùng lại hồ sơ của tài khoản với gia sư này (nếu có), chưa có thì tạo hồ sơ mới từ tài khoản (họ tên, SĐT); đang bị gỡ khỏi lớp thì thêm lại; chưa ở trong lớp thì thêm vào. Chuyển tới "Lớp tôi học"; menu "Học tập" tự hiện. | Mở link (`/lien-ket/:code`) |
+| BR-LK-01 | UC5 (5.4 Chia sẻ link liên kết) | Liên kết CHỈ bằng link. KHÔNG có mời bằng tên đăng nhập/SĐT, KHÔNG có mục "Lời mời liên kết", KHÔNG có icon thư trên header. | Toàn hệ thống |
+| BR-LK-02 | UC5 (5.4 Chia sẻ link liên kết) | Chỉ có 2 loại link, đều thuộc 1 hồ sơ học sinh: Link hồ sơ (mỗi hồ sơ chưa liên kết tài khoản 1 link riêng, để gắn tài khoản học sinh vào hồ sơ) và Link phụ huynh (mỗi hồ sơ 1 link cho phụ huynh). KHÔNG có link lớp (bỏ 01/10/2026): học sinh không tự vào lớp được, hệ thống không tự tạo hồ sơ từ tài khoản. Đường dẫn dạng `/lien-ket/<mã 8 ký tự>`. | Tab Học sinh của Chi tiết lớp, Chi tiết hồ sơ |
+| BR-LK-03 | UC5 (5.4 Chia sẻ link liên kết) | Mỗi hồ sơ chỉ có 1 link hồ sơ và 1 link phụ huynh, dùng nhiều lần, không hết hạn, KHÔNG có chức năng tạo lại link. Link được tự tạo khi tạo hồ sơ (dữ liệu cũ chưa có link thì có nút "Tạo link" để tạo 1 lần). Link hồ sơ tự hết tác dụng sau khi hồ sơ đã gắn tài khoản. | Khu vực link (hồ sơ, phụ huynh) |
+| BR-LK-04 | UC5 (5.4 Chia sẻ link liên kết) | Mỗi khu vực link có: ô hiện link, nút "Sao chép link", "Gửi qua Zalo" (BR-ZL). | Khu vực link |
 | BR-LK-06 | UC2 Xác nhận liên kết | Link hồ sơ: hiện "`<Gia sư>` mời bạn liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>`" + các lớp đang học của hồ sơ. Chặn khi: chính gia sư mở; hồ sơ đã liên kết (với tài khoản này hoặc tài khoản khác); tài khoản đã có hồ sơ khác với gia sư này. Xác nhận → gắn tài khoản vào hồ sơ, link hồ sơ tự hết hiệu lực; tài khoản xem được mọi lớp đang học của hồ sơ. | Mở link |
 | BR-LK-07 | UC2 Xác nhận liên kết | Link phụ huynh: hiện "Liên kết để theo dõi việc học của `<tên học sinh>` (gia sư `<tên>`)". Chặn khi: tài khoản chính là học sinh của hồ sơ; đã liên kết với hồ sơ này rồi. Xác nhận → thêm liên kết phụ huynh – học sinh; menu "Con của tôi" tự hiện; chuyển tới Trang chủ (khối Con của tôi) để xem thông tin của con. | Mở link |
-| BR-LK-08 | UC2 Xác nhận liên kết | Link không tồn tại / link hồ sơ đã dùng xong / link lớp của lớp đã kết thúc → MSG-LK-01. Tài khoản Admin mở link → MSG-LK-02 (không dùng được). | Mở link |
+| BR-LK-08 | UC2 Xác nhận liên kết | Link không tồn tại / link hồ sơ đã dùng xong / mã link lớp cũ (đã bỏ) → MSG-LK-01. Tài khoản Admin mở link → MSG-LK-02 (không dùng được). | Mở link |
 | BR-LK-09 | UC2 Xác nhận liên kết | Người mở link phải đăng nhập; chưa đăng nhập → chuyển tới Đăng nhập, đăng nhập (hoặc đăng ký rồi đăng nhập) xong quay lại đúng link (BR-TK-07). Trang có "Không phải bạn?" để đăng xuất và đăng nhập tài khoản khác. Phải bấm Xác nhận mới liên kết; "Hủy" về Trang chủ, không thay đổi gì. | Mở link, Đăng nhập, Đăng ký |
 | BR-LK-10 | UC2 Xác nhận liên kết | Link không cấp quyền gì cho tới khi người dùng đăng nhập và bấm Xác nhận. (Prototype lưu dữ liệu trong trình duyệt nên link chỉ mở được trên cùng máy, cùng trình duyệt.) | Mở link |
 
@@ -146,10 +145,10 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-ZL-02 | UC16 Gửi thông báo qua Zalo | Gửi theo 6 MẪU: Thay đổi lịch học / Giao bài tập / Nhắc nộp bài / Nhắc học phí / Gửi nhận xét / Link liên kết. Nội dung tự điền thông tin thật (tên học sinh, lớp, ngày giờ, hạn nộp, số tiền, link...) và có lời chào riêng cho từng người nhận (MSG-ZL-10 đến MSG-ZL-16). Ô "Ghi chú thêm" không bắt buộc, tối đa 200 ký tự, được ghép vào cuối tin. Không có ô chat, không có phản hồi. | Hộp thoại Gửi qua Zalo, trang Gửi qua Zalo |
 | BR-ZL-03 | UC16 Gửi thông báo qua Zalo | Chọn người nhận: danh sách học sinh theo mẫu (BR-ZL-08), mỗi em có ô "Học sinh" và "Phụ huynh" kèm SĐT đã che; không có SĐT thì hiện "Không có SĐT" và không tick được; nút "Chọn tất cả / Bỏ chọn tất cả". Mặc định tick người nhận có SĐT: mẫu Nhắc học phí và Link cho phụ huynh ưu tiên phụ huynh, các mẫu khác ưu tiên học sinh (không có SĐT thì tick người còn lại). Phải chọn ít nhất 1 người nhận (MSG-ZL-03). | Hộp thoại Gửi qua Zalo, trang Gửi qua Zalo – bước 2 |
 | BR-ZL-04 | UC16 Gửi thông báo qua Zalo | SĐT học sinh: SĐT trong hồ sơ, không có thì SĐT tài khoản học sinh đã liên kết. SĐT phụ huynh: tài khoản phụ huynh đã liên kết (có SĐT), không có thì SĐT phụ huynh trong hồ sơ. | Hộp thoại Gửi qua Zalo, trang Gửi qua Zalo |
-| BR-ZL-05 | UC16 Gửi thông báo qua Zalo | "SĐT khác" (không bắt buộc, 10 số bắt đầu bằng 0) chỉ có khi gửi Link tham gia lớp (học sinh mới chưa ở trong lớp) và khi gửi link từ khu vực link của 1 hồ sơ. | Hộp thoại Gửi qua Zalo, trang Gửi qua Zalo (mẫu Link liên kết – link lớp) |
+| BR-ZL-05 | UC16 Gửi thông báo qua Zalo | "SĐT khác" (không bắt buộc, 10 số bắt đầu bằng 0) chỉ có khi gửi link từ khu vực link của 1 hồ sơ. | Hộp thoại Gửi qua Zalo (link hồ sơ / link phụ huynh của 1 hồ sơ) |
 | BR-ZL-06 | UC16 Gửi thông báo qua Zalo | Bấm "Gửi qua Zalo": chờ ngắn, lưu MỖI người nhận 1 dòng `zaloMessages` {id, tutorId, classId, template, toName, toPhone, recipientType ('student' / 'parent'), content, sentAt}; toast MSG-ZL-07; học sinh trong danh sách không có SĐT nào thì báo tên (MSG-ZL-08). Xem trước được nội dung gửi cho từng người nhận. | Hộp thoại Gửi qua Zalo, trang Gửi qua Zalo – bước 3 |
-| BR-ZL-07 | UC16 Gửi thông báo qua Zalo | Hộp thoại "Gửi qua Zalo" dùng chung (điền sẵn mẫu và đối tượng) thay cho mọi nút gửi Zalo trước đây: link lớp / link hồ sơ / link phụ huynh (mẫu Link liên kết); sau khi dời / hủy / thêm buổi bù (Thay đổi lịch học, có lời dẫn MSG-LD-08 và nút "Không gửi"); giao bài (Giao bài tập, lời dẫn MSG-BT-24); "Nhắc nộp" 1 em / "Nhắc tất cả chưa nộp" (Nhắc nộp bài); "Nhắc học phí qua Zalo" / "Nhắc tất cả học sinh còn nợ" (Nhắc học phí, theo từng lớp); nhận xét buổi, nhận xét giai đoạn (Gửi nhận xét). | Các màn hình có nút "Gửi qua Zalo" |
-| BR-ZL-08 | UC16 Gửi thông báo qua Zalo | Trang Gửi qua Zalo, tab "Gửi thông báo" 3 bước: (1) chọn Mẫu, Lớp (các lớp của gia sư), Đối tượng; (2) chọn người nhận; (3) ghi chú thêm, xem trước, Gửi. Đối tượng và học sinh nhận theo mẫu: Thay đổi lịch học – buổi đã dời / hủy / học bù của lớp, gửi học sinh đang trong lớp; Giao bài tập – bài đã giao, gửi học sinh được giao; Nhắc nộp bài – bài còn hạn còn học sinh chưa nộp, gửi học sinh Chưa nộp; Nhắc học phí – tháng đã chốt còn nợ, gửi học sinh còn nợ tháng đó; Gửi nhận xét – nhận xét theo buổi / giai đoạn, gửi học sinh của nhận xét; Link liên kết – Link tham gia lớp (chỉ lớp đang dạy, nhập SĐT khác), Link liên kết tài khoản (học sinh có hồ sơ chưa liên kết tài khoản), Link cho phụ huynh (học sinh đang trong lớp). Gửi xong quay về bước 1. | Gửi qua Zalo (`/day-hoc/gui-zalo`) – tab Gửi thông báo |
+| BR-ZL-07 | UC16 Gửi thông báo qua Zalo | Hộp thoại "Gửi qua Zalo" dùng chung (điền sẵn mẫu và đối tượng) thay cho mọi nút gửi Zalo trước đây: link hồ sơ / link phụ huynh (mẫu Link liên kết); sau khi dời / hủy / thêm buổi bù (Thay đổi lịch học, có lời dẫn MSG-LD-08 và nút "Không gửi"); giao bài (Giao bài tập, lời dẫn MSG-BT-24); "Nhắc nộp" 1 em / "Nhắc tất cả chưa nộp" (Nhắc nộp bài); "Nhắc học phí qua Zalo" / "Nhắc tất cả học sinh còn nợ" (Nhắc học phí, theo từng lớp); nhận xét buổi, nhận xét giai đoạn (Gửi nhận xét). | Các màn hình có nút "Gửi qua Zalo" |
+| BR-ZL-08 | UC16 Gửi thông báo qua Zalo | Trang Gửi qua Zalo, tab "Gửi thông báo" 3 bước: (1) chọn Mẫu, Lớp (các lớp của gia sư), Đối tượng; (2) chọn người nhận; (3) ghi chú thêm, xem trước, Gửi. Đối tượng và học sinh nhận theo mẫu: Thay đổi lịch học – buổi đã dời / hủy / học bù của lớp, gửi học sinh đang trong lớp; Giao bài tập – bài đã giao, gửi học sinh được giao; Nhắc nộp bài – bài còn hạn còn học sinh chưa nộp, gửi học sinh Chưa nộp; Nhắc học phí – tháng đã chốt còn nợ, gửi học sinh còn nợ tháng đó; Gửi nhận xét – nhận xét theo buổi / giai đoạn, gửi học sinh của nhận xét; Link liên kết – Link liên kết tài khoản (học sinh có hồ sơ chưa liên kết tài khoản), Link cho phụ huynh (học sinh đang trong lớp). Gửi xong quay về bước 1. | Gửi qua Zalo (`/day-hoc/gui-zalo`) – tab Gửi thông báo |
 | BR-ZL-09 | UC16 Gửi thông báo qua Zalo | Tab "Lịch sử gửi": các tin gia sư đã gửi, mới nhất trước; cột Thời gian, Lớp, Mẫu, Người nhận (Học sinh / Phụ huynh), SĐT đã che, Nội dung (nút "Xem" mở toàn văn); lọc theo lớp, mẫu, khoảng ngày (Đến ngày ≥ Từ ngày). Tin cũ trước GĐ5g (chỉ có trường type) được quy về mẫu tương ứng. | Gửi qua Zalo – tab Lịch sử gửi |
 | BR-ZL-10 | UC16 Gửi thông báo qua Zalo | Chỉ gia sư dùng; chỉ thấy lớp mình dạy và tin mình đã gửi. | Gửi qua Zalo |
 | BR-ZL-11 | UC16 Gửi thông báo qua Zalo | Zalo báo lỗi khi gửi cho người nhận nào thì tin đó không lưu vào lịch sử gửi; hệ thống báo ngắn gọn tên người nhận bị lỗi (MSG-ZL-24). Gia sư gửi lại được. | Hộp thoại Gửi qua Zalo, trang Gửi qua Zalo – bước 3 |
@@ -404,7 +403,8 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-LH-38 | Gợi ý | Khi học sinh nghỉ, bạn có thể điều chỉnh học phí ở trang Học phí. | Dưới ô Hình thức học phí khi chọn Theo tháng / Theo khóa |
 | MSG-LH-39 | Gợi ý | Chỉ Tên lớp là bắt buộc, các ô khác bổ sung sau cũng được. / (ô Ngày bắt đầu) Mặc định hôm nay. | Đầu form Tạo / Sửa lớp; dưới ô Ngày bắt đầu |
 | MSG-LH-40 | Gợi ý | Có mặt: luôn tính. Buổi bị hủy: không tính. Mỗi loại vắng đếm riêng số buổi trong tháng; "vượt N buổi" nghĩa là N buổi đầu không tính, từ buổi thứ N+1 mới tính. | Khung Quy tắc tính phí khi vắng (Theo buổi) |
-| MSG-LH-41 | Gợi ý | Không bắt buộc. Học sinh chỉ được thêm vào lớp khi bấm "Tạo lớp". Học sinh đã có tài khoản cũng có thể tự vào lớp bằng link tham gia lớp. | Phần Học sinh của form Tạo lớp |
+| MSG-LH-41 | Gợi ý | Không bắt buộc. Học sinh chỉ được thêm vào lớp khi bấm "Tạo lớp". Học sinh có tài khoản: gửi link liên kết tài khoản của hồ sơ (ở tab Học sinh hoặc Chi tiết hồ sơ) để các em xem được lớp. | Phần Học sinh của form Tạo lớp |
+| MSG-LH-43 | Gợi ý | Thêm hồ sơ học sinh vào lớp bằng "Thêm học sinh". Học sinh có tài khoản: gửi "Link liên kết tài khoản" của hồ sơ để các em xem được lớp. | Tab Học sinh của Chi tiết lớp (lớp đang dạy) |
 | MSG-LH-42 | Thông tin | Bạn chưa có hồ sơ học sinh nào. Hãy chuyển sang "Tạo hồ sơ mới". / Không tìm thấy hồ sơ phù hợp. | Phần Học sinh – "Chọn từ hồ sơ có sẵn": chưa có hồ sơ / tìm không có kết quả |
 | MSG-LH-11 | Toast | Đã tạo lớp / Đã tạo lớp và thêm `<n>` học sinh / Đã lưu thay đổi lớp `<tên lớp>` | Tạo lớp (không / có học sinh) / Sửa lớp thành công |
 | MSG-LH-12 | Trống | Không tìm thấy lớp học (mô tả: Lớp không tồn tại hoặc không thuộc về bạn.) | Mở chi tiết / sửa lớp không tồn tại hoặc của gia sư khác |
@@ -418,7 +418,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | MSG-LH-20 | Trống | Chưa có lớp đang dạy (mô tả: Tạo lớp để bắt đầu quản lý học sinh, lịch dạy và học phí.) / Chưa có lớp đã kết thúc | Danh sách lớp: tab không có lớp nào |
 | MSG-LH-21 | Trống | Không tìm thấy lớp phù hợp (mô tả: Thử đổi từ khóa tìm kiếm.) | Danh sách lớp: tìm không có kết quả |
 | MSG-LH-22 | – | (Bỏ từ GĐ5f: mọi tab của lớp đã có màn hình thật – tab Học phí xem MSG-HP) | – |
-| MSG-LH-23 | Trống | Lớp chưa có học sinh (mô tả: Gửi link tham gia lớp, hoặc thêm học sinh từ hồ sơ có sẵn / tạo hồ sơ mới.) | Tab Học sinh: lớp chưa có ai |
+| MSG-LH-23 | Trống | Lớp chưa có học sinh (mô tả: Thêm học sinh từ hồ sơ có sẵn hoặc tạo hồ sơ mới.) | Tab Học sinh: lớp chưa có ai |
 | MSG-LH-24 | Toast | Đã thêm `<N>` học sinh vào lớp. | Thêm học sinh thành công (chọn hồ sơ có sẵn: N = số hồ sơ đã chọn; tạo hồ sơ mới: N = 1) |
 | MSG-LH-25 | Thông tin | Không còn hồ sơ nào để thêm. Hãy chuyển sang "Tạo hồ sơ mới". | Hộp thoại Thêm học sinh: mọi hồ sơ đã ở trong lớp |
 | MSG-LH-26 | Xác nhận | Gỡ `<tên học sinh>` khỏi lớp `<tên lớp>`? Dữ liệu của học sinh vẫn được giữ lại, bạn có thể thêm lại sau. | Bấm "Gỡ khỏi lớp" |
@@ -444,21 +444,19 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 
 | Mã | Loại | Nội dung | Khi nào hiển thị |
 |---|---|---|---|
-| MSG-LK-01 | Lỗi | Link không hợp lệ hoặc đã hết hiệu lực. (kèm: Vui lòng liên hệ gia sư để được gửi lại link đúng.) | Mở link sai mã / link lớp của lớp đã kết thúc |
+| MSG-LK-01 | Lỗi | Link không hợp lệ hoặc đã hết hiệu lực. (kèm: Vui lòng liên hệ gia sư để được gửi lại link đúng.) | Mở link sai mã / link hồ sơ đã dùng xong / mã link lớp cũ (đã bỏ) |
 | MSG-LK-02 | Cảnh báo | Tài khoản quản trị viên không dùng được link liên kết. | Admin mở link |
-| MSG-LK-03 | Cảnh báo | Bạn là gia sư của lớp này nên không thể tham gia bằng link. | Gia sư mở link lớp của chính mình |
-| MSG-LK-04 | Cảnh báo | Bạn đã là học sinh của lớp này. | Mở link lớp khi đang học lớp đó |
 | MSG-LK-05 | Cảnh báo | Bạn là gia sư tạo hồ sơ này nên không thể liên kết. | Gia sư mở link hồ sơ của chính mình |
 | MSG-LK-06 | Cảnh báo | Tài khoản của bạn đã liên kết với hồ sơ này rồi. | Mở link hồ sơ đã gắn với chính tài khoản này |
 | MSG-LK-07 | Cảnh báo | Hồ sơ này đã được liên kết với tài khoản khác. | Mở link hồ sơ đã gắn với tài khoản khác |
 | MSG-LK-08 | Cảnh báo | Tài khoản của bạn đã liên kết với hồ sơ học sinh khác của gia sư này (`<tên hồ sơ>`). | Mở link hồ sơ khi đã có hồ sơ khác với cùng gia sư |
 | MSG-LK-09 | Cảnh báo | Bạn chính là học sinh của hồ sơ này nên không thể liên kết làm phụ huynh. | Học sinh mở link phụ huynh của chính mình |
 | MSG-LK-10 | Cảnh báo | Bạn đã liên kết với học sinh này rồi. | Mở link phụ huynh khi đã liên kết |
-| MSG-LK-11 | Tiêu đề | `<tên gia sư>` mời bạn tham gia lớp `<tên lớp>` / `<tên gia sư>` mời bạn liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>` / Liên kết để theo dõi việc học của `<tên học sinh>` (gia sư `<tên gia sư>`) | Trang mở link: link lớp / link hồ sơ / link phụ huynh |
+| MSG-LK-11 | Tiêu đề | `<tên gia sư>` mời bạn liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>` / Liên kết để theo dõi việc học của `<tên học sinh>` (gia sư `<tên gia sư>`) | Trang mở link: link hồ sơ / link phụ huynh |
 | MSG-LK-12 | Thông tin | Sau khi liên kết, bạn xem được lịch học, bài tập, học phí của học sinh này. | Trang mở link phụ huynh |
 | MSG-LK-13 | Thông tin | Bạn đang đăng nhập bằng tài khoản @`<tên đăng nhập>`. Không phải bạn? | Trang mở link (hợp lệ) |
-| MSG-LK-14 | Toast | Đã tham gia lớp `<tên lớp>` / Đã liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>` / Đã liên kết với học sinh `<tên học sinh>` | Xác nhận link lớp / link hồ sơ / link phụ huynh |
-| MSG-LK-16 | Toast | Đã tạo link | Bấm "Tạo link" (chỉ có khi lớp / hồ sơ chưa có link) |
+| MSG-LK-14 | Toast | Đã liên kết tài khoản với hồ sơ học sinh `<tên hồ sơ>` / Đã liên kết với học sinh `<tên học sinh>` | Xác nhận link hồ sơ / link phụ huynh |
+| MSG-LK-16 | Toast | Đã tạo link | Bấm "Tạo link" (chỉ có khi hồ sơ chưa có link) |
 | MSG-LK-17 | Thông tin | Chưa có link. | Khu vực link khi chưa có link đang dùng được |
 | MSG-LK-18 | Toast | Đã sao chép link | Bấm "Sao chép link" thành công |
 | MSG-LK-19 | Toast lỗi | Không sao chép được. Vui lòng thử lại. | Trình duyệt không cho sao chép |
@@ -476,20 +474,20 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-ZL-07 | Toast | Đã gửi `<X>` thông báo qua Zalo | Gửi thành công |
 | MSG-ZL-08 | Toast lỗi | Không gửi được cho: `<tên, ...>` (không có SĐT). | Có học sinh trong danh sách không có SĐT học sinh lẫn phụ huynh |
 | MSG-ZL-09 | Thông tin | Mỗi người nhận có nội dung riêng theo tên học sinh. Tin chỉ gửi một chiều, không có phản hồi. / Chọn người nhận để xem trước nội dung. | Khung Xem trước nội dung |
-| MSG-ZL-10 | Nội dung tin | [Sổ Gia Sư] `<lời chào>` `<nội dung theo mẫu>` Ghi chú: `<ghi chú thêm>`. Lời chào: "Chào `<tên học sinh>`," (học sinh) / "Kính gửi phụ huynh em `<tên học sinh>`," (phụ huynh) / "Chào bạn," (SĐT khác của link lớp) | Mọi tin gửi qua Zalo (phần Ghi chú chỉ có khi có nhập) |
+| MSG-ZL-10 | Nội dung tin | [Sổ Gia Sư] `<lời chào>` `<nội dung theo mẫu>` Ghi chú: `<ghi chú thêm>`. Lời chào: "Chào `<tên học sinh>`," (học sinh) / "Kính gửi phụ huynh em `<tên học sinh>`," (phụ huynh) | Mọi tin gửi qua Zalo (phần Ghi chú chỉ có khi có nhập) |
 | MSG-ZL-11 | Nội dung – Thay đổi lịch học | lớp "`<tên lớp>`" dời buổi học `<thời gian cũ>` sang `<thời gian mới>`. Lý do: `<lý do>`. Link học online: `<link>` / lớp "`<tên lớp>`" hủy buổi học `<thời gian>`. Lý do: `<lý do>`. / lớp "`<tên lớp>`" có buổi học bù vào `<thời gian>`. (`<ghi chú buổi bù>`) Link học online: `<link>` | Mẫu Thay đổi lịch học (phần lý do, ghi chú, link chỉ có khi có dữ liệu) |
 | MSG-ZL-12 | Nội dung – Giao bài tập | lớp "`<tên lớp>`" có bài tập mới "`<tiêu đề>`" (`<loại bài>`)(, hạn nộp `<hạn nộp>` – không có với flashcard). Vào mục "Bài tập của tôi" trên Sổ Gia Sư để làm bài. | Mẫu Giao bài tập |
 | MSG-ZL-13 | Nội dung – Nhắc nộp bài | em `<tên>` chưa nộp (flashcard: chưa học) bài tập "`<tiêu đề>`" của lớp "`<tên lớp>`"(, hạn nộp `<hạn nộp>` – không có với flashcard). | Mẫu Nhắc nộp bài |
 | MSG-ZL-14 | Nội dung – Nhắc học phí | học phí tháng `<mm/yyyy>` lớp "`<tên lớp>`" của em `<tên>`: phải thu `<số tiền>`, đã đóng `<số tiền>`, còn nợ `<số tiền>`. Vui lòng thanh toán trực tiếp cho gia sư. | Mẫu Nhắc học phí |
 | MSG-ZL-15 | Nội dung – Gửi nhận xét | nhận xét buổi học `<thời gian>` lớp "`<tên lớp>`" của em `<tên>`: `<nhận xét>` / nhận xét giai đoạn `<dd/mm/yyyy – dd/mm/yyyy>` lớp "`<tên lớp>`" của em `<tên>`: `<nội dung>`. Điểm mạnh: `<điểm mạnh>`. Cần cải thiện: `<cần cải thiện>`. | Mẫu Gửi nhận xét |
-| MSG-ZL-16 | Nội dung – Link liên kết | gia sư `<tên gia sư>` mời bạn tham gia lớp "`<tên lớp>`" (`<môn>`, `<lịch cố định>`). Bấm link để đăng nhập và xác nhận: `<link>` / gia sư `<tên gia sư>` mời em `<tên>` liên kết tài khoản Sổ Gia Sư với hồ sơ học sinh của mình. Bấm link để đăng nhập và xác nhận: `<link>` / gia sư `<tên gia sư>` mời phụ huynh liên kết để theo dõi việc học của em `<tên>`. Bấm link để đăng nhập và xác nhận: `<link>` | Mẫu Link liên kết (link lớp / link hồ sơ / link phụ huynh) |
+| MSG-ZL-16 | Nội dung – Link liên kết | gia sư `<tên gia sư>` mời em `<tên>` liên kết tài khoản Sổ Gia Sư với hồ sơ học sinh của mình. Bấm link để đăng nhập và xác nhận: `<link>` / gia sư `<tên gia sư>` mời phụ huynh liên kết để theo dõi việc học của em `<tên>`. Bấm link để đăng nhập và xác nhận: `<link>` | Mẫu Link liên kết (link hồ sơ / link phụ huynh) |
 | MSG-ZL-17 | Lỗi | Vui lòng chọn mẫu thông báo. / Vui lòng chọn lớp. / Vui lòng chọn đối tượng. | Trang Gửi qua Zalo – bước 1 thiếu thông tin |
 | MSG-ZL-18 | Thông tin | Lớp này chưa có đối tượng phù hợp với mẫu đã chọn. | Bước 1: lớp không có đối tượng cho mẫu |
 | MSG-ZL-19 | Thông tin | Thông báo chỉ gửi một chiều theo mẫu, người nhận không trả lời được trên hệ thống. | Bước 1 của trang Gửi qua Zalo |
 | MSG-ZL-20 | Trống | Chưa có tin nào đã gửi. | Lịch sử gửi không có tin (hoặc bộ lọc không có kết quả) |
 | MSG-ZL-21 | Lỗi | Đến ngày phải bằng hoặc sau Từ ngày. | Lịch sử gửi: lọc khoảng ngày sai |
 | MSG-ZL-22 | Thông tin | Nội dung đã gửi (tiêu đề hộp xem chi tiết) · `<người nhận>` (Học sinh / Phụ huynh) · Không rõ tên | Lịch sử gửi |
-| MSG-ZL-23 | Gợi ý | Dùng khi người nhận chưa có trong danh sách, vd học sinh mới. | Ô "SĐT khác (không bắt buộc)" |
+| MSG-ZL-23 | Gợi ý | Dùng khi người nhận chưa có trong danh sách. | Ô "SĐT khác (không bắt buộc)" |
 | MSG-ZL-24 | Lỗi | Gửi thất bại cho: `<tên, ...>`. Vui lòng thử lại. | Zalo báo lỗi khi gửi cho 1 hoặc nhiều người nhận |
 
 ### 2.8. MSG-LD – Lịch dạy
@@ -552,7 +550,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 
 | Mã | Loại | Nội dung | Khi nào hiển thị |
 |---|---|---|---|
-| MSG-HT-01 | Trống | Bạn chưa học lớp nào (mô tả: Mở link liên kết gia sư gửi để tham gia lớp.) | Lớp tôi học: không có lớp |
+| MSG-HT-01 | Trống | Bạn chưa học lớp nào (mô tả: Nhờ gia sư thêm bạn vào lớp và gửi link liên kết tài khoản.) | Lớp tôi học: không có lớp |
 | MSG-HT-02 | Trống | Không tìm thấy lớp học (mô tả: Lớp không tồn tại hoặc bạn không học lớp này.) | Mở chi tiết lớp không thuộc phạm vi |
 | MSG-HT-03 | Trống | Không tìm thấy buổi học (mô tả: Buổi học không tồn tại hoặc không thuộc lớp trong phạm vi của bạn.) | Mở buổi không thuộc phạm vi |
 | MSG-HT-04 | Trống | Tuần này không có buổi học nào. / Tháng này không có buổi học nào. | Lịch học / quá trình học: không có buổi |
@@ -853,13 +851,13 @@ Cách "Chọn hồ sơ có sẵn": chọn ≥ 1 hồ sơ (ô đánh dấu, chọ
 | Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
 |---|---|---|---|
 | Người nhận | Có (≥ 1) | Ô đánh dấu "Học sinh" / "Phụ huynh" của từng học sinh (SĐT đã che; không có SĐT thì không tick được), nút chọn tất cả | BR-ZL-03, BR-ZL-04 |
-| SĐT khác | Không (chỉ link lớp, link của 1 hồ sơ) | 10 chữ số, bắt đầu bằng 0 | BR-ZL-05 |
+| SĐT khác | Không (chỉ link của 1 hồ sơ) | 10 chữ số, bắt đầu bằng 0 | BR-ZL-05 |
 | Ghi chú thêm | Không | Chữ nhiều dòng, tối đa 200 ký tự | BR-ZL-02 |
 | Xem trước nội dung | – (chỉ hiển thị) | Chữ; chọn người nhận để xem tin gửi cho người đó | BR-ZL-06 |
 
 ### 3.10. Mở link liên kết (`/lien-ket/:code`)
 
-Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác nhận" (link hồ sơ, link phụ huynh) và "Hủy" – BR-LK-05 đến BR-LK-09.
+Không có ô nhập. Chỉ có nút "Xác nhận" (link hồ sơ, link phụ huynh) và "Hủy" – BR-LK-06 đến BR-LK-09.
 
 ### 3.11. Dời buổi học / Thêm buổi học bù (hộp thoại)
 

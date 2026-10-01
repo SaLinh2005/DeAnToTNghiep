@@ -1,10 +1,10 @@
 // =====================================================================
 // LINK LIÊN KẾT (UC5 – 5.4 Tạo link liên kết, UC2 – Xác nhận liên kết)
-// 3 loại link:
-//   'class'   : link lớp – dùng chung cho học sinh mới vào lớp
+// 2 loại link, đều thuộc 1 hồ sơ học sinh (đã bỏ link lớp):
 //   'profile' : link hồ sơ – gắn tài khoản vào đúng 1 hồ sơ chưa liên kết
 //   'parent'  : link phụ huynh – liên kết phụ huynh với 1 hồ sơ
-// Mỗi lớp / hồ sơ chỉ có 1 link, dùng nhiều lần, không hết hạn, KHÔNG tạo lại.
+// Học sinh vào lớp: gia sư thêm hồ sơ vào lớp rồi chia sẻ link hồ sơ.
+// Mỗi hồ sơ chỉ có 1 link mỗi loại, dùng nhiều lần, không hết hạn, KHÔNG tạo lại.
 // =====================================================================
 import { todayISO } from './format'
 
@@ -21,31 +21,27 @@ export function generateCode(db) {
   return code
 }
 
-// Đường dẫn đầy đủ của link, vd http://localhost:5173/lien-ket/k7m2q9ta
+// Đường dẫn đầy đủ của link, vd http://localhost:5173/lien-ket/q8d4s1ga
 export function linkUrl(code) {
   return `${window.location.origin}/lien-ket/${code}`
 }
 
-// Link đang dùng được của 1 lớp / 1 hồ sơ
-//   type 'class'   -> targetId = classId
-//   type 'profile' | 'parent' -> targetId = studentId
+// Link đang dùng được của 1 hồ sơ (type 'profile' | 'parent', targetId = studentId)
 export function getActiveLink(db, type, targetId) {
-  return db.inviteLinks.find(
-    (l) => l.type === type && l.active && (type === 'class' ? l.classId === targetId : l.studentId === targetId)
-  )
+  return db.inviteLinks.find((l) => l.type === type && l.active && l.studentId === targetId)
 }
 
-// Tạo link cho 1 lớp / 1 hồ sơ (gọi khi tạo lớp, tạo hồ sơ). Trả về db mới.
+// Tạo link cho 1 hồ sơ (gọi khi tạo hồ sơ). Trả về db mới.
 let counter = 0
-export function createLink(db, { type, tutorId, classId = null, studentId = null }) {
+export function createLink(db, { type, tutorId, studentId }) {
   counter += 1
   const newLink = {
     id: `k${Date.now()}_${counter}`,
     code: generateCode(db),
     type,
     tutorId,
-    classId: type === 'class' ? classId : null,
-    studentId: type === 'class' ? null : studentId,
+    classId: null,
+    studentId,
     active: true,
     createdAt: todayISO(),
   }
@@ -67,20 +63,15 @@ export function addProfileWithLinks(db, profile) {
 
 // ---------------------------------------------------------------------
 // KIỂM TRA LINK khi người dùng mở /lien-ket/:code
-// Trả về { link, classItem, profile, tutor } nếu link còn hiệu lực, hoặc { error }.
+// Trả về { link, profile, tutor } nếu link còn hiệu lực, hoặc { error }.
+// Mã không tồn tại, link đã tắt, hoặc link lớp cũ (đã bỏ) -> link không hợp lệ.
 // ---------------------------------------------------------------------
 export function findLinkInfo(db, code) {
   const link = db.inviteLinks.find((l) => l.code === code)
   if (!link || !link.active) return { error: INVALID_LINK_MESSAGE }
+  if (link.type !== 'profile' && link.type !== 'parent') return { error: INVALID_LINK_MESSAGE }
 
   const tutor = db.users.find((u) => u.id === link.tutorId)
-  if (link.type === 'class') {
-    const classItem = db.classes.find((c) => c.id === link.classId)
-    // Lớp đã kết thúc -> link lớp không dùng được
-    if (!classItem || classItem.status !== 'active') return { error: INVALID_LINK_MESSAGE }
-    return { link, classItem, tutor }
-  }
-
   const profile = db.studentProfiles.find((p) => p.id === link.studentId)
   if (!profile) return { error: INVALID_LINK_MESSAGE }
   return { link, profile, tutor }
@@ -93,18 +84,8 @@ export function findMyProfileWithTutor(db, userId, tutorId) {
 
 // Kiểm tra tài khoản có được xác nhận link không. Trả về câu báo lỗi hoặc ''.
 export function checkCanConfirm(db, info, user) {
-  const { link, classItem, profile } = info
+  const { link, profile } = info
   if (user.isAdmin) return 'Tài khoản quản trị viên không dùng được link liên kết.'
-
-  if (link.type === 'class') {
-    if (user.id === link.tutorId) return 'Bạn là gia sư của lớp này nên không thể tham gia bằng link.'
-    const myProfile = findMyProfileWithTutor(db, user.id, link.tutorId)
-    const isMember =
-      myProfile &&
-      db.classMembers.some((m) => m.classId === classItem.id && m.studentId === myProfile.id && m.status === 'active')
-    if (isMember) return 'Bạn đã là học sinh của lớp này.'
-    return ''
-  }
 
   if (link.type === 'profile') {
     if (user.id === link.tutorId) return 'Bạn là gia sư tạo hồ sơ này nên không thể liên kết.'
@@ -126,39 +107,8 @@ export function checkCanConfirm(db, info, user) {
 // XÁC NHẬN LINK -> trả về db mới
 // ---------------------------------------------------------------------
 export function confirmLink(db, info, user) {
-  const { link, classItem, profile } = info
+  const { link, profile } = info
   const today = todayISO()
-
-  if (link.type === 'class') {
-    let next = db
-    // Dùng lại hồ sơ đã có với gia sư này, chưa có thì tạo hồ sơ mới từ tài khoản
-    let myProfile = findMyProfileWithTutor(db, user.id, link.tutorId)
-    if (!myProfile) {
-      myProfile = {
-        id: `p${Date.now()}`,
-        tutorId: link.tutorId,
-        userId: user.id,
-        fullName: user.fullName,
-        birthYear: null,
-        school: null,
-        grade: null,
-        phone: user.phone || null,
-        parentName: null,
-        parentPhone: null,
-        note: null,
-      }
-      next = addProfileWithLinks(next, myProfile).db
-    }
-    // Đang bị gỡ khỏi lớp -> thêm lại; chưa từng ở trong lớp -> thêm mới
-    const oldMember = next.classMembers.find((m) => m.classId === classItem.id && m.studentId === myProfile.id)
-    const classMembers = oldMember
-      ? next.classMembers.map((m) => (m.id === oldMember.id ? { ...m, status: 'active', removedAt: null } : m))
-      : [
-          ...next.classMembers,
-          { id: `m${Date.now()}`, classId: classItem.id, studentId: myProfile.id, status: 'active', customFee: null, joinedAt: today, removedAt: null },
-        ]
-    return { ...next, classMembers }
-  }
 
   if (link.type === 'profile') {
     // Gắn tài khoản vào hồ sơ; link hồ sơ hết tác dụng nên tắt luôn

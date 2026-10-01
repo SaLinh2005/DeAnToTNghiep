@@ -66,7 +66,7 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
 - UC2 Xác nhận liên kết (1 UC, gồm xem lời mời; include 1.2 Đăng nhập; 1.1 Đăng ký extend UC2)
 - UC3 Quản lý tài khoản người dùng: 3.1 Xem / tìm tài khoản, 3.2 Khóa / Mở khóa tài khoản
 - UC4 Quản lý lớp học: 4.1 Tạo lớp học (5.1 extend), 4.2 Xem lớp học, 4.3 Cập nhật lớp học, 4.4 Gỡ học sinh ra khỏi lớp,
-  4.5 Thêm học sinh vào lớp (gồm thêm hồ sơ và chia sẻ link tham gia lớp; 5.1 extend, UC16 extend), 4.6 Kết thúc / Mở lại lớp học
+  4.5 Thêm học sinh vào lớp (chọn hồ sơ có sẵn hoặc tạo mới; 5.1 extend), 4.6 Kết thúc / Mở lại lớp học
 - UC5 Quản lý thông tin học sinh: 5.1 Thêm hồ sơ học sinh, 5.2 Xem hồ sơ học sinh, 5.3 Cập nhật hồ sơ, 5.4 Chia sẻ link liên kết (UC16 extend)
 - UC6 Quản lý lịch dạy: 6.1 Xem lịch dạy, 6.2 Dời buổi học, 6.3 Hủy buổi học, 6.4 Thêm buổi học bù (6.2, 6.3, 6.4: UC16 extend)
 - UC7 Quản lý buổi học: 7.1 Xem chi tiết buổi học (9.1 extend), 7.2 Cập nhật nội dung và tài liệu buổi học
@@ -84,7 +84,7 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
   cả hai UC16 extend; sửa nhận xét là Alternative flow
 - UC14 Theo dõi quá trình học tập (1 UC – học sinh, phụ huynh)
 - UC15 Theo dõi lịch học (1 UC – học sinh, phụ huynh)
-- UC16 Gửi thông báo qua Zalo – extend tới: 4.5, 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
+- UC16 Gửi thông báo qua Zalo – extend tới: 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
 - UC17 Theo dõi học phí (1 UC – học sinh, phụ huynh: chỉ xem)
 Đặc tả: docs/dac-ta/trong-tam.html (UC2, 4.1, 6.2, UC8, 9.1 gồm 9.2, 9.7, 10.1, 11.1, 11.4, UC16), phu-luc-1.html (UC1–UC7 còn lại),
 phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt). Sơ đồ: docs/dac-ta/ucd-can-sua.md, docs/ucd/.
@@ -117,10 +117,14 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
 
 - Gia sư tạo hồ sơ học sinh (thuộc riêng gia sư đó). Hồ sơ vào lớp NGAY, vẫn điểm danh và tính học phí được dù chưa có/chưa liên kết tài khoản.
 - LIÊN KẾT BẰNG LINK. KHÔNG có cách mời bằng tên đăng nhập/SĐT, KHÔNG có mục menu "Lời mời liên kết", KHÔNG có icon thư trên header.
-  + Link lớp: mỗi lớp 1 link chung cho học sinh mới. Bấm Xác nhận → dùng lại hồ sơ của tài khoản với gia sư đó (nếu có), chưa có thì tạo hồ sơ mới từ tài khoản; vào lớp ngay.
+- Chỉ còn 2 loại link, đều nằm ở hồ sơ học sinh: link hồ sơ và link phụ huynh. ĐÃ BỎ "Link tham gia lớp" (link loại 'class', 01/10/2026):
+  mã link lớp cũ hoặc không tồn tại -> "Link không hợp lệ hoặc đã hết hiệu lực."
+- Học sinh vào lớp: gia sư thêm hồ sơ vào lớp (khi tạo lớp hoặc ở Chi tiết lớp), rồi chia sẻ link hồ sơ (UC 5.4).
+  Tài khoản đã gắn hồ sơ thì thấy mọi lớp đang học của hồ sơ đó, kể cả lớp được thêm sau.
+  Học sinh KHÔNG tự vào lớp được; hệ thống KHÔNG tự tạo hồ sơ từ tài khoản.
   + Link hồ sơ: mỗi hồ sơ chưa liên kết tài khoản có 1 link riêng, để gắn tài khoản vào đúng hồ sơ cũ. Tài khoản xem được mọi lớp đang học của hồ sơ.
   + Link phụ huynh: mỗi hồ sơ có 1 link cho phụ huynh. Một phụ huynh liên kết được nhiều con; một hồ sơ có nhiều phụ huynh.
-  + Mỗi lớp / hồ sơ chỉ có 1 link, dùng nhiều lần, không hết hạn, KHÔNG có chức năng tạo lại link. Link lớp của lớp đã kết thúc không dùng được.
+  + Mỗi hồ sơ chỉ có 1 link hồ sơ và 1 link phụ huynh, dùng nhiều lần, không hết hạn, KHÔNG có chức năng tạo lại link.
   + Người mở link phải đăng nhập (hoặc đăng ký rồi đăng nhập) và bấm Xác nhận. Admin không dùng được link.
 - Học sinh đã liên kết (hồ sơ có userId) → xem được dữ liệu các lớp đang học của hồ sơ đó. Phụ huynh đã liên kết → xem được dữ liệu của con.
 - "Con của tôi": các hồ sơ gắn cùng 1 tài khoản học sinh gộp thành 1 con; hồ sơ chưa có tài khoản thì mỗi hồ sơ là 1 con.
@@ -268,7 +272,7 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
 - zaloMessages: {id, tutorId, classId, template, toName, toPhone, recipientType: 'student' | 'parent', content, sentAt}.
 - Component dùng chung ZaloSendModal (chọn người nhận + xem trước + ghi chú) thay mọi nút "Gửi qua Zalo" ở các giai đoạn trước:
   link mời, dời/hủy/thêm buổi, giao bài, nhắc nộp, nhắc học phí, nhận xét – điền sẵn mẫu và đối tượng.
-  Link lớp (học sinh mới chưa ở trong lớp) và link của 1 hồ sơ cho nhập thêm "SĐT khác".
+  Link của 1 hồ sơ (khu vực link ở hồ sơ) cho nhập thêm "SĐT khác".
 - Nhắc học phí: gửi SĐT phụ huynh, không có thì gửi SĐT học sinh. Zalo báo lỗi → báo ngắn "Gửi thất bại cho: ..." (MSG-ZL-24).
 - Không có Zalo: nút "Sao chép link" để gia sư tự gửi qua Messenger, SMS... Chưa đăng nhập mà mở link → đăng nhập/đăng ký xong quay lại đúng link.
 
@@ -322,3 +326,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] 30/09/2026: Bỏ Quên mật khẩu và Đổi mật khẩu (route, trang, menu, link, hàm OTP; tài liệu đánh dấu Bỏ).
 - [x] 01/10/2026: Nhận xét dạng bảng "Nhật ký học tập" (ý thức, ghi chú, BTVN %, xuất ảnh / Excel); Flashcard không hạn nộp, học lại không giới hạn (DATA_VERSION 14).
 - [x] 01/10/2026: Rút gọn use case con (tài liệu: CLAUDE.md, business-rules, đặc tả trọng tâm / phụ lục 1, 2 / rút gọn, UCD).
+- [x] 01/10/2026: Bỏ "Link tham gia lớp": chỉ còn link hồ sơ, link phụ huynh; bỏ mẫu Zalo link lớp; UC16 không còn extend 4.5 (DATA_VERSION 15).
