@@ -518,10 +518,10 @@
 <p class="caption">Bảng: Đặc tả UC 4.3 Cập nhật lớp học</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>4.3</td></tr>
+<tr><td class="k">Use case ID</td><td>4.3 (UC16 extend 4.3: thông báo đổi lịch cố định)</td></tr>
 <tr><td class="k">Use case name</td><td>Cập nhật lớp học</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn sửa thông tin, lịch cố định và học phí của lớp (kể cả bổ sung những gì chưa nhập khi tạo lớp) để lớp luôn đúng với thực tế dạy.</td></tr>
-<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn sửa thông tin, lịch cố định và học phí của lớp (kể cả bổ sung những gì chưa nhập khi tạo lớp) để lớp luôn đúng với thực tế dạy; khi đổi lịch cố định thì học sinh, phụ huynh được báo ngay.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo đổi lịch – extend UC16).</td></tr>
 <tr><td class="k">Priority</td><td>Trung bình</td></tr>
 <tr><td class="k">Triggers</td><td>Gia sư bấm “Sửa” ở trang Chi tiết lớp.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
@@ -534,17 +534,20 @@
   <li>Thông tin lớp mới được lưu; các buổi đã lưu (đã dời, đã hủy, đã điểm danh, có nội dung / tài liệu / nhận xét, học bù) giữ nguyên; các buổi theo lịch chưa có thay đổi được suy ra lại theo lịch mới (xóa hết lịch thì không còn buổi theo lịch).</li>
   <li>Mức phí, hình thức học phí mới chỉ ảnh hưởng các tháng chưa chốt; xóa mức phí thì lớp trở về “Chưa thiết lập học phí”.</li>
   <li>Danh sách học sinh của lớp không thay đổi.</li>
+  <li>Nếu lịch cố định thay đổi và ô “Tự động gửi thông báo qua Zalo” đang tick: học sinh đang trong lớp và phụ huynh nhận tin lịch mới qua Zalo; mỗi người nhận được ghi 1 dòng lịch sử gửi (Tự động).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
 <ol>
   <li>Gia sư bấm “Sửa”.</li>
-  <li>Hệ thống hiển thị form “Sửa lớp học” với dữ liệu hiện tại, các ô và giá trị mặc định giống form Tạo lớp (UC4.1) nhưng KHÔNG có phần Học sinh.</li>
+  <li>Hệ thống hiển thị form “Sửa lớp học” với dữ liệu hiện tại, các ô và giá trị mặc định giống form Tạo lớp (UC4.1) nhưng KHÔNG có phần Học sinh; cuối khung Lịch cố định có ô “Tự động gửi thông báo qua Zalo” (MSG-ZL-26), mặc định đã tick.</li>
   <li>Gia sư sửa thông tin cần đổi (chỉ Tên lớp bắt buộc).</li>
   <li>Gia sư bấm “Lưu thay đổi”.</li>
   <li>Hệ thống kiểm tra dữ liệu các ô và các dòng lịch cố định (dòng chưa chọn giờ nào tự bỏ qua).</li>
   <li>Hệ thống kiểm tra lịch cố định không trùng giờ với các lớp đang dạy khác của gia sư.</li>
-  <li>Hệ thống lưu, hiển thị thông báo “Đã lưu thay đổi lớp &lt;tên lớp&gt;” (MSG-LH-11) và chuyển về Chi tiết lớp.</li>
+  <li>Hệ thống lưu thông tin lớp.</li>
+  <li>Nếu lịch cố định đã thay đổi, hệ thống tự động gửi thông báo qua Zalo theo UC16 (mẫu Thay đổi lịch học: “lớp "&lt;tên lớp&gt;" đổi lịch học cố định thành: &lt;lịch mới&gt;, áp dụng từ ngày &lt;ngày lưu&gt;.” – MSG-ZL-27) cho học sinh đang trong lớp và phụ huynh của các em.</li>
+  <li>Hệ thống hiển thị thông báo “Đã lưu thay đổi lớp &lt;tên lớp&gt;. Đã gửi Zalo tới &lt;n&gt; người.” (MSG-ZL-25) và chuyển về Chi tiết lớp.</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
@@ -555,6 +558,8 @@
   <li>3d. Gia sư xóa trống Mức phí: hệ thống lưu lớp là “Chưa thiết lập học phí”, không phát sinh học phí cho các tháng chưa chốt.</li>
   <li>3e. Thêm / gỡ học sinh: thực hiện ở Chi tiết lớp (UC4.5, UC4.4), không có trong form Sửa lớp.</li>
   <li>4a. Gia sư bấm “Hủy”: hệ thống quay lại Chi tiết lớp, không lưu.</li>
+  <li>3f. Gia sư bỏ tick “Tự động gửi thông báo qua Zalo”: bước 8 bỏ qua; bước 9 chỉ hiển thị “Đã lưu thay đổi lớp &lt;tên lớp&gt;” (MSG-LH-11).</li>
+  <li>8a. Lịch cố định không thay đổi (chỉ sửa tên, học phí...): hệ thống không gửi thông báo; bước 9 chỉ hiển thị “Đã lưu thay đổi lớp &lt;tên lớp&gt;” (MSG-LH-11).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
@@ -564,6 +569,7 @@
   <li>5a. Lỗi dữ liệu: hệ thống hiển thị đúng các câu như UC4.1 – “Vui lòng nhập tên lớp.” (MSG-LH-01), “Tên lớp tối đa 100 ký tự.” (MSG-LH-02), “Ngày kết thúc phải từ ngày bắt đầu trở đi.” (MSG-LH-06), “Mức phí phải là số nguyên từ 0 trở lên.” (MSG-LH-31), “Link không hợp lệ.” (MSG-LH-30), “Số buổi N phải là số nguyên từ 1 đến 31.” (MSG-LH-10), “Giờ kết thúc phải sau giờ bắt đầu.” (MSG-LH-32), “Các buổi trong lịch cố định bị trùng giờ.” (MSG-LH-33).</li>
   <li>6a. Nếu lịch cố định trùng giờ với lớp đang dạy khác thì hệ thống hiển thị thông báo “Trùng lịch với lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LH-09).</li>
   <li>Với 5a, 6a: lỗi hiện dưới ô, hệ thống không lưu, giữ dữ liệu đã nhập; gia sư sửa và quay lại bước 4.</li>
+  <li>8b. Nếu người nhận không có SĐT thì hệ thống bỏ qua, ghi lịch sử với trạng thái “Không có SĐT” và thông báo ghi thêm “, &lt;m&gt; người không có SĐT” (MSG-ZL-25).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
@@ -574,6 +580,7 @@
   <li>BR-LH-18: Sửa lịch cố định giữ nguyên các buổi đã lưu.</li>
   <li>BR-LH-19: Form Sửa lớp không có phần Học sinh.</li>
   <li>BR-HP-06, BR-HP-08: Thay đổi mức phí chỉ ảnh hưởng tháng chưa chốt.</li>
+  <li>BR-ZL-12, BR-ZL-13, BR-ZL-14: Gửi tự động theo sự kiện khi lưu thành công; ô “Tự động gửi thông báo qua Zalo” mặc định đã tick; gửi học sinh + phụ huynh, không có SĐT thì ghi “Không có SĐT”.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
@@ -1115,7 +1122,7 @@
 <p class="caption">Bảng: Đặc tả UC 6.3 Thêm buổi học bù</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>6.3</td></tr>
+<tr><td class="k">Use case ID</td><td>6.3 (UC16 extend 6.3)</td></tr>
 <tr><td class="k">Use case name</td><td>Thêm buổi học bù</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn thêm buổi học bù ngoài lịch cố định và báo cho học sinh, phụ huynh để bù lại buổi đã nghỉ.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
@@ -1129,26 +1136,26 @@
 <tr><td class="k">Post-conditions</td><td>
 <ul>
   <li>Buổi học bù được lưu với nhãn “Học bù”, được đánh số, điểm danh và tính học phí như buổi thường.</li>
-  <li>Nếu gia sư gửi thông báo: người nhận được tin qua Zalo; tin lưu vào lịch sử gửi.</li>
+  <li>Nếu ô “Tự động gửi thông báo qua Zalo” đang tick: học sinh đang trong lớp và phụ huynh nhận tin qua Zalo; mỗi người nhận được ghi 1 dòng lịch sử gửi (Tự động).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
 <ol>
   <li>Gia sư bấm “Thêm buổi học bù” ở Lịch dạy.</li>
-  <li>Hệ thống hiển thị hộp thoại “Thêm buổi học bù” gồm Lớp (*, các lớp đang dạy), Ngày học (*, mặc định hôm nay), Giờ bắt đầu (*), Giờ kết thúc (*), Ghi chú (không bắt buộc, tối đa 200 ký tự).</li>
+  <li>Hệ thống hiển thị hộp thoại “Thêm buổi học bù” gồm Lớp (*, các lớp đang dạy), Ngày học (*, mặc định hôm nay), Giờ bắt đầu (*), Giờ kết thúc (*), Ghi chú (không bắt buộc, tối đa 200 ký tự) và ô “Tự động gửi thông báo qua Zalo” (MSG-ZL-26), mặc định đã tick.</li>
   <li>Gia sư chọn lớp, nhập ngày giờ, ghi chú và bấm “Thêm buổi bù”.</li>
   <li>Hệ thống kiểm tra ngày giờ.</li>
   <li>Hệ thống kiểm tra không trùng giờ buổi học chưa hủy khác của gia sư.</li>
-  <li>Hệ thống lưu buổi học bù và hiển thị thông báo “Đã thêm buổi học bù” (MSG-LD-06).</li>
-  <li>Hệ thống mở hộp “Gửi qua Zalo” với lời dẫn “Đã thêm buổi học bù. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-LD-08), mẫu Thay đổi lịch học đã điền sẵn buổi vừa thêm (extend UC16).</li>
-  <li>Gia sư chọn người nhận và bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo “lớp "&lt;tên lớp&gt;" có buổi học bù vào &lt;thời gian&gt;. (&lt;ghi chú buổi bù&gt;) Link học online: &lt;link&gt;” (MSG-ZL-11) tới SĐT của từng người nhận.</li>
+  <li>Hệ thống lưu buổi học bù.</li>
+  <li>Hệ thống tự động gửi thông báo qua Zalo theo UC16 (mẫu Thay đổi lịch học: “lớp "&lt;tên lớp&gt;" có buổi học bù vào &lt;thời gian&gt;. (&lt;ghi chú buổi bù&gt;) Link học online: &lt;link&gt;” – MSG-ZL-11) cho học sinh đang trong lớp và phụ huynh của các em.</li>
+  <li>Hệ thống đóng hộp thoại và hiển thị thông báo “Đã thêm buổi học bù. Đã gửi Zalo tới &lt;n&gt; người.” (MSG-ZL-25).</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
   <li>1a. Gia sư bấm “Thêm buổi học bù” ở tab Buổi học của lớp: hệ thống chọn sẵn lớp đó, không hiện ô Lớp; tiếp tục bước 3.</li>
   <li>3a. Gia sư bấm “Hủy”: hệ thống đóng hộp thoại, không lưu.</li>
-  <li>8a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; buổi bù vẫn đã được thêm.</li>
+  <li>3b. Gia sư bỏ tick “Tự động gửi thông báo qua Zalo”: bước 7 bỏ qua; bước 8 chỉ hiển thị “Đã thêm buổi học bù” (MSG-LD-06).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
@@ -1160,20 +1167,21 @@
   <li>5a. Nếu trùng giờ buổi học chưa hủy khác của gia sư thì hệ thống hiển thị thông báo “Trùng giờ với buổi học lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;dd/mm/yyyy&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LD-05).</li>
   <li>Với 4a–5a: hệ thống không lưu; gia sư sửa và quay lại bước 3.</li>
   <li>1b. Nếu lớp đã kết thúc thì tab Buổi học của lớp không có nút “Thêm buổi học bù”; ô Lớp ở Lịch dạy chỉ liệt kê lớp đang dạy.</li>
-  <li>8b. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
+  <li>7a. Nếu người nhận không có SĐT thì hệ thống bỏ qua, ghi lịch sử với trạng thái “Không có SĐT” và thông báo ghi thêm “, &lt;m&gt; người không có SĐT” (MSG-ZL-25).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-LD-05: Thêm buổi bù cho lớp đang dạy; ngày, giờ bắt buộc, ghi chú không bắt buộc; tính học phí theo điểm danh như buổi thường.</li>
   <li>BR-LD-06: Không trước ngày bắt đầu lớp, không trước hôm nay; giờ kết thúc sau giờ bắt đầu; không trùng giờ buổi khác của gia sư.</li>
-  <li>BR-LD-07: Sau khi thêm mở hộp Gửi qua Zalo, có thể “Không gửi”.</li>
+  <li>BR-LD-07: Sau khi thêm, tự động gửi Zalo nếu ô tick đang chọn; không mở hộp Gửi qua Zalo.</li>
+  <li>BR-ZL-12, BR-ZL-13, BR-ZL-14: Gửi tự động theo sự kiện khi lưu thành công; ô “Tự động gửi thông báo qua Zalo” mặc định đã tick; gửi học sinh + phụ huynh, không có SĐT thì ghi “Không có SĐT”.</li>
   <li>BR-LD-09: Buổi bù được đánh số theo thời gian.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
-  <li>Tính nhất quán: buổi bù hiển thị ngay ở lịch dạy, tab Buổi học, lịch học của học sinh / phụ huynh.</li>
+  <li>Tính nhất quán: buổi bù hiển thị ngay ở lịch dạy, tab Buổi học, lịch học của học sinh / phụ huynh; tin tự động có ngay trong Lịch sử gửi.</li>
   <li>Hiệu năng: kiểm tra trùng giờ và lưu ≤ 3 giây.</li>
   <li>Giao diện: dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
 </ul>

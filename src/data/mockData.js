@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 15 // 15: bỏ link lớp (type 'class')
+export const DATA_VERSION = 16 // 15: bỏ link lớp (type 'class'); 16: Zalo gửi tự động, bảng deadlineReminders
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -739,4 +739,32 @@ export const initialData = {
   // Lượt làm bài trắc nghiệm có giới hạn thời gian (bấm "Bắt đầu làm bài"):
   // { id, assignmentId, studentId, startedAt: 'YYYY-MM-DDTHH:mm', startedMs: số mili giây, answers: { questionId: vị trí } }
   quizAttempts: [],
+  // Cờ "đã nhắc hạn nộp tự động" (mỗi học sinh 1 lần / bài): { assignmentId, studentId, sentAt }
+  deadlineReminders: [],
+}
+
+// ---------------------------------------------------------------------
+// BÀI TẬP DEMO NHẮC HẠN NỘP TỰ ĐỘNG
+// Mỗi khi nạp / đặt lại dữ liệu mẫu: thêm 1 bài đã giao (giao từ hôm qua), hạn nộp = bây giờ + 2 giờ,
+// lớp Toán 9 (c1); Gia Bảo (p1, có tài khoản, có phụ huynh liên kết) chưa nộp
+// -> mở web là thấy tin "Nhắc hạn nộp (tự động)" trong Lịch sử gửi.
+// ---------------------------------------------------------------------
+function localStamp(date) {
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
+export function withDeadlineDemo(data) {
+  const now = Date.now()
+  const demo = assignment({
+    id: 'as_demo_deadline', tutorId: 'u2', classId: 'c1', type: 'essay',
+    title: 'Bài tập về nhà: Rút gọn biểu thức chứa căn',
+    description: 'Trình bày đầy đủ các bước.',
+    dueAt: localStamp(new Date(now + 2 * 60 * 60 * 1000)),
+    studentIds: ['p1', 'p2', 'p3'],
+    createdAt: localStamp(new Date(now - 24 * 60 * 60 * 1000)),
+    assignedAt: localStamp(new Date(now - 24 * 60 * 60 * 1000)),
+    content: { prompt: 'Rút gọn: A = (√x + 1)/(√x - 1) - (√x - 1)/(√x + 1) với x ≥ 0, x ≠ 1.' },
+  })
+  return { ...data, assignments: [...data.assignments, demo] }
 }

@@ -1,4 +1,4 @@
-// Tạo / Sửa bài tập (UC9 – 9.1 Tạo, 9.4 Cập nhật, 9.6 Giao bài tập)
+// Tạo / Sửa bài tập (UC9 – 9.1 Tạo, 9.4 Cập nhật, 9.3 Giao bài tập)
 //   /day-hoc/bai-tap/moi?lop=<id lớp>&buoi=<id buổi>  (lớp, buổi chọn sẵn khi tạo từ trang lớp / buổi học)
 //   /day-hoc/bai-tap/:id/sua
 // - Chỉ chọn lớp đang dạy. Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem.
@@ -9,6 +9,8 @@
 //   (Tự luận: đề bài và/hoặc file đề, ít nhất 1 trong 2).
 // - GĐ5e: nút "✨ Tạo bằng AI" ở phần nội dung (UC9 – 9.2) -> hộp thoại AiSuggestModal.
 //   AI chỉ thêm câu / thẻ / đề bài vào form, gia sư tự sửa rồi Lưu nháp / Giao bài (AI không tự giao bài).
+// - Giao bài (bài mới hoặc bài nháp): ô "Tự động gửi thông báo qua Zalo" đang tick (mặc định) -> tự gửi tên bài,
+//   lớp, hạn nộp cho học sinh được giao + phụ huynh (UC16, mẫu Giao bài tập). Lưu assignedAt = lúc giao.
 import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, SearchX, School, Lock } from 'lucide-react'
@@ -37,6 +39,8 @@ import EmptyState from '../../components/common/EmptyState'
 import FileAttachments from './FileAttachments'
 import { QuizEditor, FlashcardEditor, AiTag } from './ContentEditors'
 import AiSuggestModal from './AiSuggestModal'
+import AutoZaloCheckbox from '../../components/common/AutoZaloCheckbox'
+import { autoSendZalo, withZaloSummary } from '../../utils/zalo'
 
 // Câu hỏi / thẻ còn trống hoàn toàn (vd câu mặc định chưa nhập gì) -> bỏ đi khi thêm câu từ AI
 function isBlankQuestion(q) {
@@ -68,6 +72,7 @@ export default function AssignmentFormPage() {
   })
   const [errors, setErrors] = useState({})
   const [saving, setSaving] = useState('') // 'draft' | 'assign' | 'save' | ''
+  const [autoZalo, setAutoZalo] = useState(true) // Giao bài: tự động gửi Zalo
   const [aiOpen, setAiOpen] = useState(false)
   // Tài liệu AI đã phân tích: giữ lại cho lần bấm "Tạo bằng AI" sau (trong cùng 1 lần mở form)
   const [aiAnalysis, setAiAnalysis] = useState(null)
@@ -226,18 +231,30 @@ export default function AssignmentFormPage() {
         aiGenerated: !!form.aiSource, // có dùng "Tạo bằng AI"
         aiSource: form.aiSource,
         createdAt: assignment?.createdAt || nowLocal(),
+        assignedAt: action === 'draft' ? null : assignment?.assignedAt || nowLocal(), // thời điểm giao
       }
     }
 
     const exists = nextDb.assignments.some((a) => a.id === saved.id)
-    setDb({
+    nextDb = {
       ...nextDb,
       assignments: exists ? nextDb.assignments.map((a) => (a.id === saved.id ? saved : a)) : [...nextDb.assignments, saved],
-    })
+    }
+    // Giao bài -> tự động gửi Zalo cho học sinh được giao + phụ huynh
+    let sendResult = null
+    if (action === 'assign' && autoZalo) {
+      sendResult = autoSendZalo(nextDb, {
+        classItem: nextDb.classes.find((c) => c.id === saved.classId),
+        template: 'assignment',
+        target: { assignment: saved },
+        profiles: nextDb.studentProfiles.filter((p) => saved.studentIds.includes(p.id)),
+      })
+      nextDb = sendResult.db
+    }
+    setDb(nextDb)
     setSaving('')
-    showToast(action === 'draft' ? 'Đã lưu nháp' : action === 'assign' ? 'Đã giao bài tập' : 'Đã lưu thay đổi')
-    // Giao bài xong -> trang chi tiết mở hộp "Gửi qua Zalo"
-    navigate(`/day-hoc/bai-tap/${saved.id}`, { replace: true, state: action === 'assign' ? { justAssigned: true } : null })
+    showToast(withZaloSummary(action === 'draft' ? 'Đã lưu nháp' : action === 'assign' ? 'Đã giao bài tập' : 'Đã lưu thay đổi', sendResult))
+    navigate(`/day-hoc/bai-tap/${saved.id}`, { replace: true })
   }
 
   return (
@@ -489,6 +506,15 @@ export default function AssignmentFormPage() {
             {errors.studentIds && <p className="text-sm text-red-600">{errors.studentIds}</p>}
           </div>
         </Card>
+
+        {/* Bài mới / bài nháp: khi bấm "Giao bài" thì tự gửi Zalo */}
+        {isDraft && (
+          <AutoZaloCheckbox
+            checked={autoZalo}
+            onChange={setAutoZalo}
+            hint="Khi bấm “Giao bài”: gửi tên bài, lớp, hạn nộp cho học sinh được giao và phụ huynh."
+          />
+        )}
 
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={() => navigate(-1)} disabled={!!saving}>Hủy</Button>

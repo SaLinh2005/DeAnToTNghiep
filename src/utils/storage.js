@@ -1,11 +1,12 @@
 // Đọc / ghi dữ liệu vào LocalStorage của trình duyệt
-import { initialData, DATA_VERSION } from '../data/mockData'
+import { initialData, DATA_VERSION, withDeadlineDemo } from '../data/mockData'
 
 export const DB_KEY = 'sogiasu_db'
 
 // Tạo bản sao mới của dữ liệu gốc (để không sửa trực tiếp vào mockData)
+// + bài tập demo hạn nộp sau 2 giờ (để thấy nhắc hạn nộp tự động)
 export function getInitialData() {
-  return JSON.parse(JSON.stringify(initialData))
+  return withDeadlineDemo(JSON.parse(JSON.stringify(initialData)))
 }
 
 export function loadDb() {

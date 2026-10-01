@@ -32,7 +32,7 @@
 <p class="caption">Bảng: Đặc tả UC 9.3 Giao bài tập</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>9.3 (UC16 extend 9.3: thông báo có bài mới)</td></tr>
+<tr><td class="k">Use case ID</td><td>9.3 (UC16 extend 9.3: tự động thông báo có bài mới)</td></tr>
 <tr><td class="k">Use case name</td><td>Giao bài tập</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn giao bài tập cho cả lớp hoặc từng học sinh (ngay khi tạo hoặc giao bài nháp) và báo cho các em để học sinh biết có bài mới cần làm.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi thông báo có bài mới – extend UC16).</td></tr>
@@ -48,24 +48,25 @@
 <ul>
   <li>Bài tập ở trạng thái Đã giao (không quay về Nháp được); danh sách học sinh được giao được chốt.</li>
   <li>Học sinh được giao thấy bài trong “Bài tập của tôi”, phụ huynh thấy trong “Bài tập của con”.</li>
-  <li>Nếu gia sư gửi thông báo: người nhận được tin qua Zalo; tin lưu vào lịch sử gửi.</li>
+  <li>Nếu ô “Tự động gửi thông báo qua Zalo” đang tick: học sinh được giao và phụ huynh nhận tin qua Zalo; mỗi người nhận được ghi 1 dòng lịch sử gửi (Tự động).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
 <ol>
-  <li>Gia sư bấm “Giao bài” (phần Giao cho của form đang là “Cả lớp” – kèm “Giao cho &lt;số&gt; học sinh đang trong lớp lúc giao bài. Học sinh vào lớp sau sẽ không có bài này.” (MSG-BT-18) – hoặc “Chọn học sinh” với các em đã đánh dấu).</li>
+  <li>Gia sư bấm “Giao bài” (ô “Tự động gửi thông báo qua Zalo” – MSG-ZL-26 – mặc định đã tick; phần Giao cho của form đang là “Cả lớp” – kèm “Giao cho &lt;số&gt; học sinh đang trong lớp lúc giao bài. Học sinh vào lớp sau sẽ không có bài này.” (MSG-BT-18) – hoặc “Chọn học sinh” với các em đã đánh dấu).</li>
   <li>Hệ thống kiểm tra hạn nộp phải sau thời điểm hiện tại (bài Flashcard không có hạn nộp thì bỏ qua).</li>
   <li>Hệ thống chốt danh sách học sinh được giao: Cả lớp = các học sinh đang trong lớp lúc giao; Chọn học sinh = các em đã đánh dấu còn đang trong lớp.</li>
-  <li>Hệ thống chuyển bài sang trạng thái Đã giao, lưu và hiển thị “Đã giao bài tập” (MSG-BT-19).</li>
-  <li>Hệ thống chuyển tới Chi tiết bài tập và mở hộp “Gửi qua Zalo” với lời dẫn “Đã giao bài tập. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-BT-24), mẫu Giao bài tập, người nhận là học sinh được giao (extend UC16).</li>
-  <li>Gia sư chọn người nhận và bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo “lớp "&lt;tên lớp&gt;" có bài tập mới "&lt;tiêu đề&gt;" (&lt;loại bài&gt;), hạn nộp &lt;hạn nộp&gt;...” (MSG-ZL-12; bài flashcard không ghi hạn nộp) tới SĐT của từng người nhận.</li>
+  <li>Hệ thống chuyển bài sang trạng thái Đã giao và lưu thời điểm giao.</li>
+  <li>Hệ thống tự động gửi thông báo qua Zalo theo UC16 (mẫu Giao bài tập: “lớp "&lt;tên lớp&gt;" có bài tập mới "&lt;tiêu đề&gt;" (&lt;loại bài&gt;), hạn nộp &lt;hạn nộp&gt;...” – MSG-ZL-12; bài flashcard không ghi hạn nộp) cho học sinh được giao và phụ huynh của các em.</li>
+  <li>Hệ thống hiển thị thông báo “Đã giao bài tập. Đã gửi Zalo tới &lt;n&gt; người.” (MSG-ZL-25) và chuyển tới Chi tiết bài tập.</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
   <li>1a. Giao bài nháp: gia sư mở Chi tiết bài nháp (hiện “Bài tập đang là bản nháp, học sinh chưa thấy. Bấm "Sửa" rồi "Giao bài" để giao cho học sinh.” – MSG-BT-20), bấm “Sửa” (UC9.4), chọn Giao cho rồi bấm “Giao bài”; tiếp tục bước 2.</li>
-  <li>6a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; bài vẫn đã được giao.</li>
-  <li>6b. Gửi lại sau: bài đã giao có nút “Gửi qua Zalo” ở Chi tiết bài tập để gửi lại thông báo giao bài.</li>
+  <li>1d. Gia sư bỏ tick “Tự động gửi thông báo qua Zalo” trước khi bấm “Giao bài”: bước 5 bỏ qua; bước 6 chỉ hiển thị “Đã giao bài tập” (MSG-BT-19).</li>
+  <li>6a. Gửi lại sau (thủ công): bài đã giao có nút “Gửi qua Zalo” ở Chi tiết bài tập, mở hộp Gửi qua Zalo mẫu Giao bài tập (UC16 – 1c).</li>
+  <li>6b. Khi bài còn 3 giờ tới hạn nộp mà học sinh chưa nộp, hệ thống tự nhắc hạn nộp qua Zalo (UC16 – 1b), mỗi học sinh 1 lần; bài được giao khi đã còn dưới 3 giờ thì không nhắc.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
@@ -73,17 +74,18 @@
   <li>1b. Nếu chọn “Chọn học sinh” mà chưa đánh dấu học sinh nào thì hệ thống hiển thị “Vui lòng chọn ít nhất 1 học sinh.” (MSG-BT-16); không giao.</li>
   <li>2a. Nếu hạn nộp không sau thời điểm hiện tại thì hệ thống hiển thị “Hạn nộp phải sau thời điểm hiện tại.” (MSG-BT-09); không giao, gia sư sửa hạn nộp và bấm lại.</li>
   <li>1c. Nếu lớp đã kết thúc thì không giao được bài (“Lớp đã kết thúc nên bài tập chỉ xem được.” – MSG-BT-04).</li>
-  <li>6c. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
+  <li>5a. Nếu người nhận không có SĐT thì hệ thống bỏ qua, ghi lịch sử với trạng thái “Không có SĐT” và thông báo ghi thêm “, &lt;m&gt; người không có SĐT” (MSG-ZL-25).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-BT-04: Giao cho mặc định Cả lớp (học sinh đang trong lớp lúc giao) hoặc chọn học sinh (≥ 1).</li>
   <li>BR-BT-05: Trạng thái Nháp / Đã giao; bài đã giao không quay về Nháp; học sinh chỉ thấy bài đã giao cho mình.</li>
-  <li>BR-BT-06: Giao xong mở hộp Gửi qua Zalo (mẫu Giao bài tập), có thể “Không gửi”; gửi lại được.</li>
+  <li>BR-BT-06: Giao xong tự động gửi Zalo (mẫu Giao bài tập) nếu ô tick đang chọn; không mở hộp Gửi qua Zalo; gửi lại thủ công được.</li>
   <li>BR-BT-02, BR-BT-36: Hạn nộp phải sau hiện tại khi giao; flashcard không có hạn nộp.</li>
   <li>BR-BT-22: Lớp đã kết thúc không giao bài.</li>
-  <li>BR-ZL-07, BR-ZL-11: Hộp Gửi qua Zalo dùng chung; Zalo báo lỗi thì báo tên người nhận.</li>
+  <li>BR-ZL-12, BR-ZL-13, BR-ZL-14: Gửi tự động theo sự kiện khi lưu thành công; ô “Tự động gửi thông báo qua Zalo” mặc định đã tick; gửi học sinh + phụ huynh, không có SĐT thì ghi “Không có SĐT”.</li>
+  <li>BR-ZL-15: Nhắc hạn nộp tự động khi còn ≤ 3 giờ, mỗi học sinh 1 lần / bài.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>

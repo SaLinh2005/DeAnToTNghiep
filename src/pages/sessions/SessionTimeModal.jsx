@@ -1,7 +1,8 @@
 // Hộp thoại chọn ngày giờ – dùng chung cho:
-//   mode 'reschedule' : Dời buổi học (UC6 – 6.2)  -> cần session, classItem
-//   mode 'makeup'     : Thêm buổi học bù (UC6 – 6.4) -> cần classItem HOẶC classOptions (cho chọn lớp)
-// Lưu xong -> hiện hộp "Gửi qua Zalo" để gia sư gửi thông báo (có thể bỏ qua).
+//   mode 'reschedule' : Dời buổi học (UC6 – 6.2 Thay đổi buổi học)  -> cần session, classItem
+//   mode 'makeup'     : Thêm buổi học bù (UC6 – 6.3) -> cần classItem HOẶC classOptions (cho chọn lớp)
+// Lưu xong: nếu ô "Tự động gửi thông báo qua Zalo" đang tick (mặc định) -> tự gửi cho học sinh đang trong lớp
+// + phụ huynh (UC16, mẫu Thay đổi lịch học); toast gộp "Đã dời buổi học. Đã gửi Zalo tới <n> người.".
 import { useState } from 'react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
@@ -20,7 +21,8 @@ import TextInput from '../../components/common/TextInput'
 import TextArea from '../../components/common/TextArea'
 import Select from '../../components/common/Select'
 import Alert from '../../components/common/Alert'
-import ZaloSendModal from '../../components/common/ZaloSendModal'
+import AutoZaloCheckbox from '../../components/common/AutoZaloCheckbox'
+import { autoSendZalo, activeProfiles, withZaloSummary } from '../../utils/zalo'
 
 export default function SessionTimeModal({ mode, session = null, classItem = null, classOptions = [], onClose, onDone }) {
   const { db, setDb } = useData()
@@ -38,7 +40,7 @@ export default function SessionTimeModal({ mode, session = null, classItem = nul
   const [errors, setErrors] = useState({})
   const [conflict, setConflict] = useState('')
   const [saving, setSaving] = useState(false)
-  const [zalo, setZalo] = useState(null) // nội dung gửi Zalo sau khi lưu
+  const [autoZalo, setAutoZalo] = useState(true) // tự động gửi Zalo khi lưu
 
   const selectedClass = classItem || classOptions.find((c) => c.id === classId)
 
@@ -71,24 +73,23 @@ export default function SessionTimeModal({ mode, session = null, classItem = nul
     const result = isReschedule
       ? rescheduleSession(db, session, form)
       : addMakeupSession(db, selectedClass, form)
-    setDb(result.db)
+    let nextDb = result.db
+    // Tự động gửi Zalo (mẫu "Thay đổi lịch học") cho học sinh đang trong lớp + phụ huynh
+    let sendResult = null
+    if (autoZalo) {
+      sendResult = autoSendZalo(nextDb, {
+        classItem: selectedClass,
+        template: 'schedule',
+        target: { session: result.session },
+        profiles: activeProfiles(nextDb, selectedClass.id),
+      })
+      nextDb = sendResult.db
+    }
+    setDb(nextDb)
     setSaving(false)
-    showToast(isReschedule ? 'Đã dời buổi học' : 'Đã thêm buổi học bù')
+    showToast(withZaloSummary(isReschedule ? 'Đã dời buổi học' : 'Đã thêm buổi học bù', sendResult))
     if (onDone) onDone(result.session)
-
-    // Mời gửi thông báo qua Zalo (mẫu "Thay đổi lịch học") cho học sinh / phụ huynh của lớp
-    setZalo({
-      template: 'schedule',
-      classItem: selectedClass,
-      target: { session: result.session },
-      intro: isReschedule
-        ? 'Đã dời buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.'
-        : 'Đã thêm buổi học bù. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.',
-    })
-  }
-
-  if (zalo) {
-    return <ZaloSendModal {...zalo} onClose={onClose} />
+    onClose()
   }
 
   return (
@@ -147,6 +148,8 @@ export default function SessionTimeModal({ mode, session = null, classItem = nul
             placeholder={isReschedule ? 'vd: Trùng lịch họp phụ huynh' : 'vd: Học bù buổi 10/09'}
           />
         </FormField>
+
+        <AutoZaloCheckbox checked={autoZalo} onChange={setAutoZalo} />
 
         {conflict && <Alert type="error">{conflict}</Alert>}
       </form>

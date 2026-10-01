@@ -1,5 +1,5 @@
-// Hộp thoại Hủy buổi học (UC6 – 6.3). Buổi đã hủy không tính học phí.
-// Hủy xong -> hiện hộp "Gửi qua Zalo" để gia sư gửi thông báo (có thể bỏ qua).
+// Hộp thoại Hủy buổi học (UC6 – 6.2 Thay đổi buổi học). Buổi đã hủy không tính học phí.
+// Hủy xong: ô "Tự động gửi thông báo qua Zalo" đang tick (mặc định) -> tự gửi cho học sinh đang trong lớp + phụ huynh.
 import { useState } from 'react'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
@@ -9,33 +9,37 @@ import Modal from '../../components/common/Modal'
 import Button from '../../components/common/Button'
 import FormField from '../../components/common/FormField'
 import TextArea from '../../components/common/TextArea'
-import ZaloSendModal from '../../components/common/ZaloSendModal'
+import AutoZaloCheckbox from '../../components/common/AutoZaloCheckbox'
+import { autoSendZalo, activeProfiles, withZaloSummary } from '../../utils/zalo'
 
 export default function CancelSessionModal({ session, classItem, onClose }) {
   const { db, setDb } = useData()
   const { showToast } = useToast()
   const [note, setNote] = useState('')
   const [saving, setSaving] = useState(false)
-  const [zalo, setZalo] = useState(null)
+  const [autoZalo, setAutoZalo] = useState(true)
 
   async function handleCancel() {
     setSaving(true)
     await wait(400)
     const result = cancelSession(db, session, note)
-    setDb(result.db)
+    let nextDb = result.db
+    // Tự động gửi Zalo (mẫu "Thay đổi lịch học")
+    let sendResult = null
+    if (autoZalo) {
+      sendResult = autoSendZalo(nextDb, {
+        classItem,
+        template: 'schedule',
+        target: { session: result.session },
+        profiles: activeProfiles(nextDb, classItem.id),
+      })
+      nextDb = sendResult.db
+    }
+    setDb(nextDb)
     setSaving(false)
-    showToast('Đã hủy buổi học')
-
-    // Mời gửi thông báo qua Zalo (mẫu "Thay đổi lịch học")
-    setZalo({
-      template: 'schedule',
-      classItem,
-      target: { session: result.session },
-      intro: 'Đã hủy buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.',
-    })
+    showToast(withZaloSummary('Đã hủy buổi học', sendResult))
+    onClose()
   }
-
-  if (zalo) return <ZaloSendModal {...zalo} onClose={onClose} />
 
   return (
     <Modal
@@ -65,6 +69,7 @@ export default function CancelSessionModal({ session, classItem, onClose }) {
             placeholder="vd: Gia sư bị ốm"
           />
         </FormField>
+        <AutoZaloCheckbox checked={autoZalo} onChange={setAutoZalo} />
       </div>
     </Modal>
   )

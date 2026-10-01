@@ -44,3 +44,11 @@ Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không 
 | Mã UC | Bước | Đặc tả ghi | Code đang làm | File code liên quan |
 |---|---|---|---|---|
 | 10.1 | 3b4, NFR | Hết giờ (hoặc tới hạn nộp) hệ thống tự nộp kể cả khi học sinh đã đóng trang. | Tự nộp khi trang làm bài đang mở; đã đóng trang thì tự nộp ngay lúc học sinh mở lại bài (không có máy chủ chạy ngầm). Giờ bắt đầu và đáp án lưu trong trình duyệt. | src/pages/assignments/DoAssignmentPage.jsx, src/utils/assignments.js |
+
+## Zalo gửi tự động và nhắc hạn nộp (01/10/2026)
+
+| Mã UC | Bước | Đặc tả ghi | Code đang làm | File code liên quan |
+|---|---|---|---|---|
+| 4.3, 6.2, 6.3, 9.1, 9.3, UC16 | Gửi tự động (UC16 – 1a) | Hệ thống gửi yêu cầu tới Zalo cho từng người nhận có SĐT; Zalo gửi tới SĐT. | Không kết nối Zalo; chỉ ghi lịch sử gửi (zaloMessages, mode 'auto') và hiện toast gộp. | src/utils/zalo.js (autoSendZalo), src/pages/sessions/SessionTimeModal.jsx, src/pages/sessions/CancelSessionModal.jsx, src/pages/classes/ClassFormPage.jsx, src/pages/assignments/AssignmentFormPage.jsx |
+| UC16 | Nhắc hạn nộp (1b), NFR Độ tin cậy | Bộ hẹn giờ của hệ thống chạy định kỳ, không phụ thuộc gia sư có mở hệ thống hay không. | Chỉ kiểm tra khi mở web và mỗi 60 giây trong lúc web đang mở (trên trình duyệt đang mở); đóng web thì không nhắc, mở lại mới nhắc bù nếu còn trong 3 giờ. | src/context/DataContext.jsx, src/utils/zalo.js (runDeadlineReminders) |
+| UC16 | Nhắc hạn nộp – dữ liệu | – | Dữ liệu mẫu (mỗi khi nạp / đặt lại) tự thêm bài "Bài tập về nhà: Rút gọn biểu thức chứa căn" hạn nộp = bây giờ + 2 giờ để thấy ngay tin nhắc. | src/data/mockData.js (withDeadlineDemo), src/utils/storage.js |

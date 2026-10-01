@@ -3,7 +3,9 @@
 //   mức phí trống = "Chưa thiết lập học phí", lịch cố định được để trống (chưa sinh buổi học).
 // - Quy tắc tính phí khi vắng chỉ có khi hình thức "Theo buổi"; mỗi loại vắng có N riêng.
 // - Tạo lớp có thêm phần "Học sinh" (không bắt buộc): chọn hồ sơ có sẵn / tạo hồ sơ mới (extend UC5 – 5.1).
-//   Chỉ lưu khi bấm "Tạo lớp" và dữ liệu lớp hợp lệ. Form Sửa lớp không có phần này (thêm / gỡ ở Chi tiết lớp).
+//   Chỉ lưu khi bấm "Tạo lớp" và dữ liệu lớp hợp lệ.
+// - Sửa lớp: đổi lịch cố định của lớp đang dạy + ô "Tự động gửi thông báo qua Zalo" đang tick (mặc định)
+//   -> tự gửi lịch mới và ngày áp dụng (hôm nay) cho học sinh đang trong lớp + phụ huynh (UC16). Form Sửa lớp không có phần này (thêm / gỡ ở Chi tiết lớp).
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Plus, Trash2, SearchX, X, UserPlus } from 'lucide-react'
@@ -18,6 +20,8 @@ import {
   addMembersToClass,
 } from '../../utils/classes'
 import { addProfileWithLinks } from '../../utils/inviteLinks'
+import { autoSendZalo, activeProfiles, withZaloSummary } from '../../utils/zalo'
+import AutoZaloCheckbox from '../../components/common/AutoZaloCheckbox'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
 import Button, { LinkButton } from '../../components/common/Button'
@@ -136,6 +140,7 @@ export default function ClassFormPage() {
   const [overlapError, setOverlapError] = useState('')
   const [conflictError, setConflictError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [autoZalo, setAutoZalo] = useState(true) // Sửa lớp: tự động gửi Zalo khi đổi lịch cố định
 
   // ----- Phần Học sinh (chỉ khi tạo lớp) -----
   // students: [{ key, profileId, name, note }] (hồ sơ có sẵn) hoặc [{ key, data, name, note }] (hồ sơ mới, chưa lưu)
@@ -303,8 +308,23 @@ export default function ClassFormPage() {
     }
 
     if (classItem) {
-      setDb({ ...db, classes: db.classes.map((c) => (c.id === classItem.id ? { ...c, ...data } : c)) })
-      showToast(`Đã lưu thay đổi lớp ${data.name}`)
+      const updated = { ...classItem, ...data }
+      let nextDb = { ...db, classes: db.classes.map((c) => (c.id === classItem.id ? updated : c)) }
+      // Đổi lịch cố định của lớp đang dạy -> tự động gửi Zalo lịch mới (áp dụng từ hôm nay)
+      const scheduleKey = (list) => sortSchedule(list).map((s) => `${Number(s.day)}-${s.start}-${s.end}`).join(',')
+      const scheduleChanged = scheduleKey(classItem.schedule) !== scheduleKey(schedule)
+      let sendResult = null
+      if (autoZalo && scheduleChanged && classItem.status === 'active') {
+        sendResult = autoSendZalo(nextDb, {
+          classItem: updated,
+          template: 'schedule',
+          target: { fixedSchedule: { schedule, from: todayISO() } },
+          profiles: activeProfiles(nextDb, classItem.id),
+        })
+        nextDb = sendResult.db
+      }
+      setDb(nextDb)
+      showToast(withZaloSummary(`Đã lưu thay đổi lớp ${data.name}`, sendResult))
       navigate(`/day-hoc/lop/${classItem.id}`)
       return
     }
@@ -468,6 +488,15 @@ export default function ClassFormPage() {
           <Button variant="secondary" onClick={addRow} className="mt-3">
             <Plus size={16} /> Thêm buổi
           </Button>
+          {/* Sửa lớp đang dạy: đổi lịch cố định thì tự gửi Zalo */}
+          {classItem && classItem.status === 'active' && (
+            <AutoZaloCheckbox
+              className="mt-4 border-t border-slate-100 pt-3"
+              checked={autoZalo}
+              onChange={setAutoZalo}
+              hint="Khi lịch cố định thay đổi: gửi lịch mới và ngày áp dụng cho học sinh đang trong lớp và phụ huynh."
+            />
+          )}
         </Card>
 
         {/* ----- Học phí ----- */}

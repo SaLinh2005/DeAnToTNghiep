@@ -185,9 +185,9 @@ AD -- U32
 
 ## UC4 Quản lý lớp học
 
-- **Elip:** 4.1 Tạo lớp học; 4.2 Xem lớp học; 4.3 Cập nhật lớp học; 4.4 Gỡ học sinh ra khỏi lớp; 4.5 Thêm học sinh vào lớp (chọn hồ sơ có sẵn / tạo hồ sơ mới); 4.6 Kết thúc / Mở lại lớp học; 5.1 Thêm hồ sơ học sinh (vẽ để thể hiện extend)
-- **Actor:** Gia sư
-- **Quan hệ:** 5.1 extend 4.1; 5.1 extend 4.5; Không có UC16 (đã bỏ link tham gia lớp)
+- **Elip:** 4.1 Tạo lớp học; 4.2 Xem lớp học; 4.3 Cập nhật lớp học; 4.4 Gỡ học sinh ra khỏi lớp; 4.5 Thêm học sinh vào lớp (chọn hồ sơ có sẵn / tạo hồ sơ mới); 4.6 Kết thúc / Mở lại lớp học; 5.1 Thêm hồ sơ học sinh (vẽ để thể hiện extend); UC16 Gửi thông báo qua Zalo
+- **Actor:** Gia sư, Zalo
+- **Quan hệ:** 5.1 extend 4.1; 5.1 extend 4.5; UC16 extend 4.3 (tự động báo lịch cố định mới)
 - **Tệp:** `docs/ucd/04-uc4-lop-hoc.puml` → `docs/ucd/png/04-uc4-lop-hoc.png`
 
 ```plantuml
@@ -208,6 +208,7 @@ left to right direction
 title UC4 Quản lý lớp học
 
 actor "Gia sư" as GS
+actor "Zalo" as ZL <<Hệ thống ngoài>>
 
 rectangle "Sổ Gia Sư" {
   package "UC4 Quản lý lớp học" {
@@ -219,6 +220,7 @@ rectangle "Sổ Gia Sư" {
     usecase "4.6 Kết thúc / Mở lại lớp học" as U46
   }
   usecase "5.1 Thêm hồ sơ học sinh" as U51
+  usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
 
 GS -- U41
@@ -229,6 +231,8 @@ GS -- U45
 GS -- U46
 U51 ..> U41 : <<extend>>
 U51 ..> U45 : <<extend>>
+U16 ..> U43 : <<extend>>
+U16 -- ZL
 @enduml
 ```
 
@@ -367,7 +371,7 @@ U91 ..> U71 : <<extend>>
 
 - **Elip:** 9.1 Tạo bài tập; 9.2 Đề xuất bài tập bằng AI; 9.3 Giao bài tập; 9.4 Cập nhật bài tập; 9.5 Xóa bài tập; 9.6 Theo dõi nộp bài (gồm nhắc nộp); 9.7 Chấm và nhận xét bài làm; UC16 Gửi thông báo qua Zalo
 - **Actor:** Gia sư, Zalo
-- **Quan hệ:** 9.2 extend 9.1 (và 9.4); 9.3 extend 9.1 (bấm “Giao bài”) và 9.4 (giao bài nháp); UC16 extend 9.3 (thông báo có bài mới); UC16 extend 9.6 (nhắc nộp bài)
+- **Quan hệ:** 9.2 extend 9.1 (và 9.4); 9.3 extend 9.1 (bấm “Giao bài”) và 9.4 (giao bài nháp); UC16 extend 9.1, 9.3 (tự động thông báo có bài mới); UC16 extend 9.6 (nhắc nộp bài – thủ công)
 - **Tệp:** `docs/ucd/09-uc9-bai-tap.puml` → `docs/ucd/png/09-uc9-bai-tap.png`
 
 ```plantuml
@@ -413,6 +417,7 @@ U92 ..> U91 : <<extend>>
 U92 ..> U94 : <<extend>>
 U93 ..> U91 : <<extend>>
 U93 ..> U94 : <<extend>>
+U16 ..> U91 : <<extend>>
 U16 ..> U93 : <<extend>>
 U16 ..> U96 : <<extend>>
 U16 -- ZL
@@ -550,9 +555,9 @@ U16 -- ZL
 
 ## UC16 Gửi thông báo qua Zalo
 
-- **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 5.4, 6.2, 6.3, 9.3, 9.6, 11.1, 13.1, 13.2
+- **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2
 - **Actor:** Gia sư, Zalo
-- **Quan hệ:** UC16 extend 5.4, 6.2, 6.3, 9.3, 9.6, 11.1, 13.1, 13.2
+- **Quan hệ:** UC16 extend 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; Ghi chú 2 kiểu kích hoạt: (1) theo sự kiện – tự động khi lưu 4.3, 6.2, 6.3, 9.1, 9.3 (ô tick mặc định), thủ công ở 5.4, 9.6, 11.1, 13.1, 13.2 và trang Gửi thông báo; (2) theo thời gian – nhắc hạn nộp 3 giờ trước hạn (vẽ bằng note gắn vào elip UC16)
 - **Tệp:** `docs/ucd/16-uc16-zalo.puml` → `docs/ucd/png/16-uc16-zalo.png`
 
 ```plantuml
@@ -577,9 +582,11 @@ actor "Zalo" as ZL <<Hệ thống ngoài>>
 
 rectangle "Sổ Gia Sư" {
   usecase "UC16 Gửi thông báo qua Zalo" as U16
+  usecase "4.3 Cập nhật lớp học" as U43
   usecase "5.4 Chia sẻ link liên kết" as U54
   usecase "6.2 Thay đổi buổi học" as U62
   usecase "6.3 Thêm buổi học bù" as U63
+  usecase "9.1 Tạo bài tập" as U91
   usecase "9.3 Giao bài tập" as U93
   usecase "9.6 Theo dõi nộp bài" as U96
   usecase "11.1 Xem học phí và công nợ" as U111
@@ -587,11 +594,23 @@ rectangle "Sổ Gia Sư" {
   usecase "13.2 Nhận xét theo giai đoạn" as U132
 }
 
+note right of U16
+  2 kiểu kích hoạt:
+  1) Theo sự kiện: tự động khi lưu
+     4.3, 6.2, 6.3, 9.1, 9.3;
+     thủ công ở 5.4, 9.6, 11.1,
+     13.1, 13.2, trang Gửi thông báo
+  2) Theo thời gian: nhắc hạn nộp
+     khi còn 3 giờ tới hạn
+end note
+
 GS -- U16
 U16 -- ZL
+U16 ..> U43 : <<extend>>
 U16 ..> U54 : <<extend>>
 U16 ..> U62 : <<extend>>
 U16 ..> U63 : <<extend>>
+U16 ..> U91 : <<extend>>
 U16 ..> U93 : <<extend>>
 U16 ..> U96 : <<extend>>
 U16 ..> U111 : <<extend>>

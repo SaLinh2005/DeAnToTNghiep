@@ -32,7 +32,8 @@ src/utils/relations.js      getRelations(db, userId) -> { tutor, student, parent
 src/utils/format.js         formatDate, todayISO, normalizeText, formatMoney, formatFee, dayLabel, formatSchedule
 src/utils/classes.js        Kiểm tra lịch cố định, trùng lịch, trạng thái học sinh trong lớp
 src/utils/inviteLinks.js    Link liên kết: tạo mã, tạo link (1 lần), kiểm tra link, xác nhận link, nội dung tin nhắn
-src/utils/zalo.js           Gửi Zalo theo mẫu (GĐ5g): 6 mẫu, đối tượng theo mẫu, người nhận, SĐT HS/PH, nội dung tin, bản ghi zaloMessages
+src/utils/zalo.js           Gửi Zalo theo mẫu (GĐ5g): 6 mẫu, đối tượng theo mẫu, người nhận, SĐT HS/PH, nội dung tin, bản ghi zaloMessages;
+                            gửi tự động autoSendZalo + withZaloSummary, nhắc hạn nộp runDeadlineReminders (01/10/2026)
 src/utils/dates.js          Ngày 'YYYY-MM-DD': addDays, startOfWeek, monthRange, formatDayDate...; ngày giờ 'YYYY-MM-DDTHH:mm': nowLocal, formatDateTime
 src/utils/sessions.js       Buổi học: suy ra buổi theo lịch, dời/hủy/bù, điểm danh, nhận xét, tài liệu, nội dung Zalo
 src/utils/download.js       downloadText (tải tệp .txt về máy)
@@ -48,7 +49,8 @@ src/utils/auth.js           checkLogin, maskPhone, createUser, wait
 src/context/                DataContext (db, setDb, resetDb), AuthContext (currentUser, login, logout), ToastContext (showToast)
 src/components/common/      Button, LinkButton, Modal, ConfirmDialog, EmptyState, Loading, ErrorState, ErrorBoundary (GĐ6), Badge, Card, PageHeader,
                             FormField, TextInput, PasswordInput, Select, TextArea, Alert, Tabs, InfoRow, CopyButton,
-                            ZaloSendModal + ZaloComposer (GĐ5g: chọn người nhận, ghi chú, xem trước, gửi – dùng chung)
+                            ZaloSendModal + ZaloComposer (GĐ5g: chọn người nhận, ghi chú, xem trước, gửi – dùng chung, gửi thủ công),
+                            AutoZaloCheckbox (ô "Tự động gửi thông báo qua Zalo")
 src/components/layout/      menuConfig.js (menu + phase), Sidebar, Header (menu avatar + Đăng xuất), AppLayout, UserLayout, AdminLayout, AuthLayout
 src/routes/guards.jsx       GuestOnly, RequireUser, RequireAdmin, RequireRelation
 src/pages/                  Các trang; pages/auth/ (Đăng nhập, Đăng ký); pages/account/ (Thông tin cá nhân – dùng chung cho Admin); pages/classes/, pages/students/, pages/links/ (GĐ5b: link liên kết, trang mở link /lien-ket/:code); pages/sessions/ (GĐ5c: lịch dạy, chi tiết buổi của gia sư); pages/learning/ (GĐ5c: Học tập, Con của tôi); pages/assignments/ (GĐ5d: bài tập của gia sư, học sinh, phụ huynh); pages/fees/ (GĐ5f: học phí); pages/comments/ (GĐ5g: nhận xét); pages/zalo/ (GĐ5g: Gửi qua Zalo); pages/reports/ (GĐ5h: Báo cáo thống kê, tải riêng bằng React.lazy); pages/home/ (GĐ4: các khối Trang chủ); PlaceholderPage cho màn hình chưa làm
@@ -65,13 +67,13 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
   (KHÔNG có quên mật khẩu, đổi mật khẩu – bỏ 30/09/2026)
 - UC2 Xác nhận liên kết (1 UC, gồm xem lời mời; include 1.2 Đăng nhập; 1.1 Đăng ký extend UC2)
 - UC3 Quản lý tài khoản người dùng: 3.1 Xem / tìm tài khoản, 3.2 Khóa / Mở khóa tài khoản
-- UC4 Quản lý lớp học: 4.1 Tạo lớp học (5.1 extend), 4.2 Xem lớp học, 4.3 Cập nhật lớp học, 4.4 Gỡ học sinh ra khỏi lớp,
+- UC4 Quản lý lớp học: 4.1 Tạo lớp học (5.1 extend), 4.2 Xem lớp học, 4.3 Cập nhật lớp học (UC16 extend: đổi lịch cố định), 4.4 Gỡ học sinh ra khỏi lớp,
   4.5 Thêm học sinh vào lớp (chọn hồ sơ có sẵn hoặc tạo mới; 5.1 extend), 4.6 Kết thúc / Mở lại lớp học
 - UC5 Quản lý thông tin học sinh: 5.1 Thêm hồ sơ học sinh, 5.2 Xem hồ sơ học sinh, 5.3 Cập nhật hồ sơ, 5.4 Chia sẻ link liên kết (UC16 extend)
 - UC6 Quản lý lịch dạy: 6.1 Xem lịch dạy, 6.2 Thay đổi buổi học (gồm dời và hủy buổi), 6.3 Thêm buổi học bù (6.2, 6.3: UC16 extend)
 - UC7 Quản lý buổi học: 7.1 Xem chi tiết buổi học (9.1 extend), 7.2 Cập nhật nội dung và tài liệu buổi học
 - UC8 Điểm danh (1 UC; sửa điểm danh là Alternative flow)
-- UC9 Quản lý bài tập: 9.1 Tạo bài tập (9.2 extend; lưu nháp, hoặc bấm "Giao bài" thì thực hiện 9.3), 9.2 Đề xuất bài tập bằng AI,
+- UC9 Quản lý bài tập: 9.1 Tạo bài tập (9.2 extend, UC16 extend; lưu nháp, hoặc bấm "Giao bài" thì thực hiện 9.3), 9.2 Đề xuất bài tập bằng AI,
   9.3 Giao bài tập (giao ngay khi tạo hoặc giao bài nháp; cả lớp / chọn học sinh, chốt danh sách; UC16 extend: thông báo có bài mới),
   9.4 Cập nhật bài tập, 9.5 Xóa bài tập, 9.6 Theo dõi nộp bài (gồm xem danh sách bài, nhắc nộp; UC16 extend: nhắc nộp bài),
   9.7 Chấm và nhận xét bài làm
@@ -84,7 +86,8 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
   cả hai UC16 extend; sửa nhận xét là Alternative flow
 - UC14 Theo dõi quá trình học tập (1 UC – học sinh, phụ huynh)
 - UC15 Theo dõi lịch học (1 UC – học sinh, phụ huynh)
-- UC16 Gửi thông báo qua Zalo – extend tới: 5.4, 6.2, 6.3, 9.3, 9.6, 11.1, 13.1, 13.2
+- UC16 Gửi thông báo qua Zalo – extend tới: 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2.
+  2 kiểu kích hoạt: theo sự kiện (gửi tự động khi lưu, hoặc gia sư gửi thủ công) và theo thời gian (nhắc hạn nộp 3 giờ trước hạn)
 - UC17 Theo dõi học phí (1 UC – học sinh, phụ huynh: chỉ xem)
 Đặc tả: docs/dac-ta/trong-tam.html (UC2, 4.1, 6.2, UC8, 9.1 gồm 9.2, 9.7, 10.1, 11.1, 11.4, UC16), phu-luc-1.html (UC1–UC7 còn lại),
 phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt). Sơ đồ: docs/dac-ta/ucd-can-sua.md, docs/ucd/.
@@ -152,7 +155,7 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
 - Cách lưu buổi học: buổi theo lịch cố định được TỰ SUY RA (buổi "ảo", id 'v~<lớp>~<ngày>~<giờ>'); chỉ lưu vào bảng sessions khi có thay đổi
   (dời, hủy, điểm danh, nội dung, tài liệu, nhận xét). Buổi học bù luôn lưu (type 'makeup'). Xem utils/sessions.js.
 - Dời / hủy: chỉ buổi chưa hủy, chưa điểm danh, lớp đang dạy. Dời / bù không được trùng giờ với buổi khác của gia sư.
-  Hủy không hoàn tác. Sau dời / hủy / bù hiện hộp Gửi qua Zalo (có thể "Không gửi").
+  Hủy không hoàn tác. Sau dời / hủy / bù TỰ ĐỘNG gửi Zalo (ô tick mặc định đã tick, bỏ tick thì không gửi) – xem mục Zalo.
   Dời / thêm buổi bù không được vào ngày trước hôm nay (chốt 29/09/2026 – code chưa làm, xem docs/dac-ta/danh-sach-lech.md).
 
 ## Buổi học, điểm danh, nhận xét
@@ -214,7 +217,8 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
   hết giờ hoặc tới hạn nộp thì tự nộp. Code: assignments.timeLimit (phút | null), bảng quizAttempts
   {assignmentId, studentId, startedAt, startedMs, answers} lưu giờ bắt đầu + đáp án đang chọn (DATA_VERSION 13).
 - Nộp xong học sinh thấy điểm; trắc nghiệm thấy đáp án đúng và đáp án đã chọn.
-- Nhắc nộp qua Zalo (mô phỏng): mở hộp thoại Gửi qua Zalo dùng chung (mẫu Nhắc nộp bài), chọn gửi học sinh / phụ huynh.
+- Nhắc nộp qua Zalo (mô phỏng): mở hộp thoại Gửi qua Zalo dùng chung (mẫu Nhắc nộp bài), chọn gửi học sinh / phụ huynh (thủ công).
+  Ngoài ra hệ thống TỰ nhắc hạn nộp khi còn <= 3 giờ (xem mục Zalo). Giao bài thì tự gửi thông báo Giao bài tập.
 - Phụ huynh chỉ xem (bộ chọn con). Lớp đã kết thúc: không tạo bài mới, bài cũ chỉ xem (gia sư vẫn chấm được bài đã nộp).
 
 ## AI đề xuất bài tập (UC9 – 9.2, GĐ5e)
@@ -268,10 +272,25 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
   3. Xem trước nội dung đã điền thông tin thật (tên học sinh, lớp, ngày giờ, số tiền, link...), ô "Ghi chú thêm"
      (không bắt buộc, tối đa 200 ký tự). "Gửi qua Zalo": lưu mỗi người nhận 1 dòng zaloMessages, toast "Đã gửi X thông báo qua Zalo";
      học sinh không gửi được (không có SĐT) thì liệt kê tên.
-- Tab "Lịch sử gửi": Thời gian, Lớp, Mẫu, Người nhận, SĐT đã che, Nội dung (xem chi tiết); lọc lớp, mẫu, khoảng ngày; mới nhất trước.
-- zaloMessages: {id, tutorId, classId, template, toName, toPhone, recipientType: 'student' | 'parent', content, sentAt}.
-- Component dùng chung ZaloSendModal (chọn người nhận + xem trước + ghi chú) thay mọi nút "Gửi qua Zalo" ở các giai đoạn trước:
-  link mời, dời/hủy/thêm buổi, giao bài, nhắc nộp, nhắc học phí, nhận xét – điền sẵn mẫu và đối tượng.
+- Tab "Lịch sử gửi": Thời gian, Lớp, Mẫu, Cách gửi (Tự động / Thủ công), Người nhận, SĐT đã che, Trạng thái (Đã gửi / Không có SĐT),
+  Nội dung (xem chi tiết); lọc lớp, mẫu, cách gửi, khoảng ngày; mới nhất trước.
+- zaloMessages: {id, tutorId, classId, template, toName, toPhone, recipientType: 'student' | 'parent', content, sentAt,
+  mode: 'auto' | 'manual', status: 'sent' | 'no_phone'} (tin cũ thiếu mode/status = Thủ công, Đã gửi).
+- GỬI TỰ ĐỘNG (01/10/2026) – "gửi" = ghi zaloMessages, không gửi tin thật:
+  + Theo sự kiện, khi gia sư lưu thành công: dời / hủy buổi (6.2), thêm buổi bù (6.3) -> học sinh đang trong lớp + phụ huynh;
+    sửa lịch cố định của lớp đang dạy (4.3, chỉ khi lịch đổi) -> học sinh đang trong lớp + phụ huynh, nội dung lịch mới + ngày áp dụng (hôm nay);
+    giao bài (9.1 bấm "Giao bài", 9.3 giao bài nháp) -> học sinh được giao + phụ huynh, nội dung tên bài, lớp, hạn nộp.
+  + Mỗi form có ô tick "Tự động gửi thông báo qua Zalo" MẶC ĐỊNH ĐÃ TICK; bỏ tick thì không gửi. KHÔNG mở hộp Gửi qua Zalo nữa.
+    Toast gộp "<thông báo thành công>. Đã gửi Zalo tới <n> người[, <m> người không có SĐT]." (MSG-ZL-25).
+  + SĐT: học sinh = SĐT hồ sơ -> tài khoản; phụ huynh = tài khoản phụ huynh đã liên kết -> SĐT phụ huynh trong hồ sơ
+    (phụ huynh chỉ tính khi hồ sơ có phụ huynh). Không có SĐT: bỏ qua, ghi lịch sử trạng thái "Không có SĐT".
+  + Theo thời gian – nhắc hạn nộp: bài đã giao, lớp đang dạy, học sinh CHƯA NỘP, còn <= 3 giờ tới hạn (chưa quá hạn) -> học sinh + phụ huynh,
+    mẫu "Nhắc hạn nộp (tự động)"; mỗi học sinh 1 lần / bài (bảng deadlineReminders {assignmentId, studentId, sentAt});
+    bài giao khi đã còn < 3 giờ (assignments.assignedAt) thì không nhắc. Hệ thống thật dùng bộ hẹn giờ ở Backend, bản Front-end
+    mô phỏng: DataContext chạy kiểm tra khi mở web và mỗi 60 giây. Dữ liệu mẫu (nạp / đặt lại) có bài as_demo_deadline hạn = bây giờ + 2 giờ.
+- GỬI THỦ CÔNG (giữ hộp Gửi qua Zalo dùng chung ZaloSendModal – chọn người nhận + xem trước + ghi chú): nhắc học phí (11.1),
+  gửi nhận xét (13.1, 13.2), chia sẻ link liên kết (5.4), "Nhắc nộp" / "Nhắc tất cả chưa nộp" (9.6), nút "Gửi qua Zalo" ở Chi tiết bài tập,
+  trang Gửi thông báo của UC16 – điền sẵn mẫu và đối tượng.
   Link của 1 hồ sơ (khu vực link ở hồ sơ) cho nhập thêm "SĐT khác".
 - Nhắc học phí: gửi SĐT phụ huynh, không có thì gửi SĐT học sinh. Zalo báo lỗi → báo ngắn "Gửi thất bại cho: ..." (MSG-ZL-24).
 - Không có Zalo: nút "Sao chép link" để gia sư tự gửi qua Messenger, SMS... Chưa đăng nhập mà mở link → đăng nhập/đăng ký xong quay lại đúng link.
@@ -328,3 +347,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] 01/10/2026: Rút gọn use case con (tài liệu: CLAUDE.md, business-rules, đặc tả trọng tâm / phụ lục 1, 2 / rút gọn, UCD).
 - [x] 01/10/2026: Bỏ "Link tham gia lớp": chỉ còn link hồ sơ, link phụ huynh; bỏ mẫu Zalo link lớp; UC16 không còn extend 4.5 (DATA_VERSION 15).
 - [x] 01/10/2026: Gộp 6.2 Dời buổi học + 6.3 Hủy buổi học thành 6.2 Thay đổi buổi học; Thêm buổi học bù đổi thành 6.3 (chỉ tài liệu).
+- [x] 01/10/2026: Zalo gửi tự động (dời / hủy / bù, sửa lịch cố định, giao bài; ô tick mặc định) và nhắc hạn nộp 3 giờ trước hạn; Lịch sử gửi thêm Cách gửi, Trạng thái. Bảng deadlineReminders, assignments.assignedAt (DATA_VERSION 16).

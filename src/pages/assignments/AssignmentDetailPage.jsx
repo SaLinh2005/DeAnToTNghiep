@@ -78,13 +78,9 @@ export default function AssignmentDetailPage() {
   const { currentUser } = useAuth()
   const { showToast } = useToast()
 
-  // Hộp "Gửi qua Zalo": { template: 'assignment' | 'assignment_reminder', profileIds, intro } | null
-  // Vừa giao bài xong (từ form) -> mở sẵn hộp gửi thông báo giao bài
-  const [zalo, setZalo] = useState(() =>
-    location.state?.justAssigned
-      ? { template: 'assignment', intro: 'Đã giao bài tập. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.' }
-      : null
-  )
+  // Hộp "Gửi qua Zalo" (gửi thủ công): { template: 'assignment' | 'assignment_reminder', profileIds } | null
+  // Thông báo giao bài đã được gửi tự động khi bấm "Giao bài" ở form; nút "Gửi qua Zalo" ở đây để gửi lại thủ công.
+  const [zalo, setZalo] = useState(null)
   const [confirm, setConfirm] = useState(null) // 'delete' | null
   const [grading, setGrading] = useState(null) // { submission, profile }
 

@@ -17,7 +17,7 @@ Mô tả chi tiết từng sơ đồ (elip, actor, extend) + code PlantUML: `doc
 | `10-uc10-lam-bai.puml` | UC10 Làm bài tập |
 | `11-uc11-hoc-phi.puml` | UC11 Quản lý học phí |
 | `13-uc13-nhan-xet.puml` | UC13 Đánh giá nhận xét học sinh |
-| `16-uc16-zalo.puml` | UC16 Gửi thông báo qua Zalo (extend tới 9 UC) |
+| `16-uc16-zalo.puml` | UC16 Gửi thông báo qua Zalo (extend tới 10 UC; 2 kiểu kích hoạt) |
 
 Không có UCD chi tiết (chỉ 1 UC, đã có trên sơ đồ tổng quát): UC2, UC8, UC12, UC14, UC15, UC17.
 

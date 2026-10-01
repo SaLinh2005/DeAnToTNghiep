@@ -28,6 +28,7 @@ U92 ..> U91 : <<extend>>
 U92 ..> U94 : <<extend>>
 U93 ..> U91 : <<extend>>
 U93 ..> U94 : <<extend>>
+U16 ..> U91 : <<extend>>
 U16 ..> U93 : <<extend>>
 U16 ..> U96 : <<extend>>
 U16 -- ZL

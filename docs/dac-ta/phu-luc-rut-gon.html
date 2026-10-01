@@ -40,7 +40,7 @@
 <tr><td colspan="6"><b>UC4 Quản lý lớp học</b></td></tr>
 <tr><td>4.1</td><td>Tạo lớp học</td><td>Gia sư</td><td>Tạo lớp (chỉ bắt buộc tên lớp), lịch cố định, học phí, thêm học sinh ngay trong form.</td><td>5.1 extend 4.1</td><td>Trọng tâm</td></tr>
 <tr><td>4.2</td><td>Xem lớp học</td><td>Gia sư</td><td>Danh sách lớp (đang dạy / đã kết thúc), chi tiết lớp và các tab.</td><td>–</td><td>Phụ lục 1</td></tr>
-<tr><td>4.3</td><td>Cập nhật lớp học</td><td>Gia sư</td><td>Sửa thông tin, lịch cố định, học phí của lớp.</td><td>–</td><td>Phụ lục 1</td></tr>
+<tr><td>4.3</td><td>Cập nhật lớp học</td><td>Gia sư; Zalo</td><td>Sửa thông tin, lịch cố định, học phí của lớp; đổi lịch cố định thì tự động báo học sinh, phụ huynh.</td><td>UC16 extend 4.3</td><td>Phụ lục 1</td></tr>
 <tr><td>4.4</td><td>Gỡ học sinh ra khỏi lớp</td><td>Gia sư</td><td>Gỡ (không xóa dữ liệu) và thêm lại học sinh.</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td>4.5</td><td>Thêm học sinh vào lớp</td><td>Gia sư</td><td>Chọn hồ sơ có sẵn hoặc tạo hồ sơ mới; học sinh không tự vào lớp.</td><td>5.1 extend 4.5</td><td>Phụ lục 1</td></tr>
 <tr><td>4.6</td><td>Kết thúc / Mở lại lớp học</td><td>Gia sư</td><td>Kết thúc lớp đã dạy xong; mở lại (kiểm tra trùng lịch).</td><td>–</td><td>Phụ lục 1</td></tr>
@@ -58,9 +58,9 @@
 <tr><td>7.2</td><td>Cập nhật nội dung và tài liệu buổi học</td><td>Gia sư</td><td>Ghi nội dung đã dạy; đăng, tải xuống, xóa tài liệu.</td><td>–</td><td>Phụ lục 1</td></tr>
 <tr><td>UC8</td><td>Điểm danh</td><td>Gia sư</td><td>Điểm danh 3 trạng thái cho mọi học sinh của buổi; sửa điểm danh (alternative flow).</td><td>–</td><td>Trọng tâm</td></tr>
 <tr><td colspan="6"><b>UC9 Quản lý bài tập</b></td></tr>
-<tr><td>9.1</td><td>Tạo bài tập</td><td>Gia sư</td><td>Tạo bài 3 loại; lưu nháp hoặc bấm “Giao bài” thì thực hiện 9.3.</td><td>9.2 extend 9.1; 9.3 extend 9.1</td><td>Trọng tâm</td></tr>
+<tr><td>9.1</td><td>Tạo bài tập</td><td>Gia sư; Zalo</td><td>Tạo bài 3 loại; lưu nháp hoặc bấm “Giao bài” thì thực hiện 9.3 (tự động thông báo có bài mới).</td><td>9.2 extend 9.1; 9.3 extend 9.1; UC16 extend 9.1</td><td>Trọng tâm</td></tr>
 <tr><td>9.2</td><td>Đề xuất bài tập bằng AI</td><td>Gia sư</td><td>Hệ thống phân tích tài liệu và đề xuất câu / thẻ / đề bài trong form.</td><td>Extend 9.1, 9.4</td><td>Trọng tâm (trong 9.1)</td></tr>
-<tr><td>9.3</td><td>Giao bài tập</td><td>Gia sư; Zalo</td><td>Giao ngay khi tạo hoặc giao bài nháp; cả lớp / chọn học sinh; chốt danh sách.</td><td>Extend 9.1, 9.4; UC16 extend 9.3</td><td>Phụ lục 2</td></tr>
+<tr><td>9.3</td><td>Giao bài tập</td><td>Gia sư; Zalo</td><td>Giao ngay khi tạo hoặc giao bài nháp; cả lớp / chọn học sinh; chốt danh sách; tự động thông báo qua Zalo.</td><td>Extend 9.1, 9.4; UC16 extend 9.3</td><td>Phụ lục 2</td></tr>
 <tr><td>9.4</td><td>Cập nhật bài tập</td><td>Gia sư</td><td>Sửa bài (đã có bài nộp chỉ sửa tiêu đề, mô tả, hạn nộp).</td><td>–</td><td>Phụ lục 2</td></tr>
 <tr><td>9.5</td><td>Xóa bài tập</td><td>Gia sư</td><td>Xóa bài chưa có bài nộp.</td><td>–</td><td>Phụ lục 2</td></tr>
 <tr><td>9.6</td><td>Theo dõi nộp bài</td><td>Gia sư; Zalo</td><td>Xem danh sách bài, bảng nộp bài từng học sinh; nhắc nộp.</td><td>UC16 extend 9.6</td><td>Phụ lục 2</td></tr>
@@ -79,7 +79,7 @@
 <tr><td>13.2</td><td>Nhận xét theo giai đoạn</td><td>Gia sư; Zalo</td><td>Nhận xét tổng kết có tóm tắt; sửa; tải phiếu PDF; gửi.</td><td>UC16 extend 13.2</td><td>Phụ lục 2</td></tr>
 <tr><td>UC14</td><td>Theo dõi quá trình học tập</td><td>Học sinh, Phụ huynh</td><td>Lớp đang học, điểm danh, nội dung, tài liệu, nhận xét từng buổi và nhận xét giai đoạn.</td><td>–</td><td>Phụ lục 2</td></tr>
 <tr><td>UC15</td><td>Theo dõi lịch học</td><td>Học sinh, Phụ huynh</td><td>Lịch học theo tuần (có buổi dời / hủy / bù).</td><td>–</td><td>Phụ lục 2</td></tr>
-<tr><td>UC16</td><td>Gửi thông báo qua Zalo</td><td>Gia sư; Zalo</td><td>Gửi thông báo một chiều theo 6 mẫu; xem lịch sử gửi.</td><td>Extend 5.4, 6.2, 6.3, 9.3, 9.6, 11.1, 13.1, 13.2</td><td>Trọng tâm</td></tr>
+<tr><td>UC16</td><td>Gửi thông báo qua Zalo</td><td>Gia sư; Zalo</td><td>Gửi thông báo một chiều theo mẫu: tự động theo sự kiện (đổi lịch, giao bài), tự động theo thời gian (nhắc hạn nộp 3 giờ trước hạn) hoặc thủ công; xem lịch sử gửi.</td><td>Extend 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2</td><td>Trọng tâm</td></tr>
 <tr><td>UC17</td><td>Theo dõi học phí</td><td>Học sinh, Phụ huynh</td><td>Xem học phí, đã đóng, còn nợ từng tháng (chỉ xem).</td><td>–</td><td>Phụ lục 2</td></tr>
 </table>
 
