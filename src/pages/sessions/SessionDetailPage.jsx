@@ -9,7 +9,8 @@
 //   - Dời / hủy: chỉ khi buổi chưa hủy và chưa điểm danh
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, CalendarClock, Ban, SearchX, Video } from 'lucide-react'
+import { ArrowLeft, CalendarClock, Ban, SearchX } from 'lucide-react'
+import OnlineLinkText from '../../components/common/OnlineLinkText'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
@@ -88,7 +89,7 @@ export default function SessionDetailPage() {
         icon={SearchX}
         title="Không tìm thấy buổi học"
         description="Buổi học không tồn tại hoặc không thuộc lớp của bạn."
-        action={<LinkButton to="/day-hoc/lich" variant="secondary">Về lịch dạy</LinkButton>}
+        action={<LinkButton to="/lich" variant="secondary">Về lịch</LinkButton>}
       />
     )
   }
@@ -140,9 +141,7 @@ export default function SessionDetailPage() {
         )}
         {session.type === 'makeup' && session.note && <span className="text-slate-500">{session.note}</span>}
         {classItem.onlineLink && !cancelled && (
-          <a href={classItem.onlineLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-700 hover:underline">
-            <Video size={16} /> Link học online
-          </a>
+          <OnlineLinkText link={classItem.onlineLink} showLabel />
         )}
       </div>
 

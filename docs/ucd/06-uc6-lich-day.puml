@@ -7,17 +7,19 @@ actor "Zalo" as ZL <<Hệ thống ngoài>>
 
 rectangle "Sổ Gia Sư" {
   package "UC6 Quản lý lịch dạy" {
-    usecase "6.1 Xem lịch dạy" as U61
-    usecase "6.2 Thay đổi buổi học\n(dời / hủy buổi)" as U62
-    usecase "6.3 Thêm buổi học bù" as U63
+    usecase "6.1 Thay đổi buổi học\n(dời / hủy buổi)" as U61
+    usecase "6.2 Thêm buổi học bù" as U62
   }
+  usecase "UC15 Xem lịch" as U15
   usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
 
 GS -- U61
 GS -- U62
-GS -- U63
+GS -- U15
+U61 ..> U15 : <<extend>>
+U62 ..> U15 : <<extend>>
+U16 ..> U61 : <<extend>>
 U16 ..> U62 : <<extend>>
-U16 ..> U63 : <<extend>>
 U16 -- ZL
 @enduml

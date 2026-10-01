@@ -1,24 +1,15 @@
 // Thẻ thông tin lớp cho học sinh / phụ huynh: gia sư, môn, lịch cố định, link học online.
 import { Link } from 'react-router-dom'
-import { CalendarDays, User, Video } from 'lucide-react'
+import { CalendarDays, User } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { formatSchedule } from '../../utils/format'
 import Badge from '../../components/common/Badge'
+import OnlineLinkText from '../../components/common/OnlineLinkText'
 
-// Nút vào link học online (mở tab mới)
+// Link học online của lớp đang dạy: hiện đường link + nút "Sao chép link" (không bấm mở trang)
 export function OnlineLinkButton({ classItem }) {
   if (!classItem.onlineLink || classItem.status !== 'active') return null
-  return (
-    <a
-      href={classItem.onlineLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={(e) => e.stopPropagation()}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700"
-    >
-      <Video size={16} /> Vào học online
-    </a>
-  )
+  return <OnlineLinkText link={classItem.onlineLink} showLabel />
 }
 
 export default function ClassInfoCard({ classItem, to }) {

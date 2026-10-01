@@ -1,5 +1,5 @@
 // Con của tôi – Bài tập của con (/con/bai-tap?con=...): phụ huynh CHỈ XEM (UC10)
-// Bộ chọn con dùng chung với Lịch học của con, Quá trình học tập (các hồ sơ cùng 1 tài khoản gộp thành 1 con).
+// Bộ chọn con dùng chung với Quá trình học tập, Học phí của con (các hồ sơ cùng 1 tài khoản gộp thành 1 con).
 import { useData } from '../../context/DataContext'
 import { getStudentAssignments } from '../../utils/assignments'
 import PageHeader from '../../components/common/PageHeader'

@@ -1,4 +1,4 @@
-// Hộp thoại Hủy buổi học (UC6 – 6.2 Thay đổi buổi học). Buổi đã hủy không tính học phí.
+// Hộp thoại Hủy buổi học (UC6 – 6.1 Thay đổi buổi học). Buổi đã hủy không tính học phí.
 // Hủy xong: ô "Tự động gửi thông báo qua Zalo" đang tick (mặc định) -> tự gửi cho học sinh đang trong lớp + phụ huynh.
 import { useState } from 'react'
 import { useData } from '../../context/DataContext'

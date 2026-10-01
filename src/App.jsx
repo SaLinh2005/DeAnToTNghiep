@@ -1,6 +1,6 @@
 // Khai báo toàn bộ đường dẫn (route) của website
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { userMenu, adminMenu } from './components/layout/menuConfig'
 import UserLayout from './components/layout/UserLayout'
 import AdminLayout from './components/layout/AdminLayout'
@@ -22,13 +22,11 @@ import StudentListPage from './pages/students/StudentListPage'
 import StudentFormPage from './pages/students/StudentFormPage'
 import StudentDetailPage from './pages/students/StudentDetailPage'
 import JoinLinkPage from './pages/links/JoinLinkPage'
-import TutorSchedulePage from './pages/sessions/TutorSchedulePage'
+import SchedulePage from './pages/sessions/SchedulePage'
 import SessionDetailPage from './pages/sessions/SessionDetailPage'
 import MyClassesPage from './pages/learning/MyClassesPage'
 import MyClassDetailPage from './pages/learning/MyClassDetailPage'
-import MySchedulePage from './pages/learning/MySchedulePage'
 import SessionViewPage from './pages/learning/SessionViewPage'
-import ChildSchedulePage from './pages/learning/ChildSchedulePage'
 import ChildProgressPage from './pages/learning/ChildProgressPage'
 import TutorAssignmentsPage from './pages/assignments/TutorAssignmentsPage'
 import AssignmentFormPage from './pages/assignments/AssignmentFormPage'
@@ -135,13 +133,18 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/tao-lop" element={<ClassFormPage key="create" />} />
 
+        {/* Lịch chung mọi vai trò (UC15 Xem lịch). Đường dẫn lịch cũ chuyển về /lich */}
+        <Route path="/lich" element={<SchedulePage />} />
+        <Route path="/day-hoc/lich" element={<Navigate to="/lich" replace />} />
+        <Route path="/hoc-tap/lich" element={<Navigate to="/lich" replace />} />
+        <Route path="/con/lich" element={<Navigate to="/lich" replace />} />
+
         {/* Dạy học – Lớp học (UC4) */}
         <Route path="/day-hoc/lop" element={tutorOnly(<ClassListPage />)} />
         <Route path="/day-hoc/lop/:id" element={tutorOnly(<ClassDetailPage />)} />
         <Route path="/day-hoc/lop/:id/sua" element={tutorOnly(<ClassFormPage key="edit" />)} />
 
-        {/* Dạy học – Lịch dạy, buổi học (UC6, UC7, UC8) */}
-        <Route path="/day-hoc/lich" element={tutorOnly(<TutorSchedulePage />)} />
+        {/* Dạy học – buổi học (UC6, UC7, UC8) */}
         <Route path="/day-hoc/buoi/:id" element={tutorOnly(<SessionDetailPage />)} />
 
         {/* Dạy học – Bài tập (UC9) */}
@@ -174,14 +177,12 @@ export default function App() {
         {/* Học tập – phía học sinh */}
         <Route path="/hoc-tap/lop" element={studentOnly(<MyClassesPage />)} />
         <Route path="/hoc-tap/lop/:id" element={studentOnly(<MyClassDetailPage />)} />
-        <Route path="/hoc-tap/lich" element={studentOnly(<MySchedulePage />)} />
         <Route path="/hoc-tap/buoi/:id" element={studentOnly(<SessionViewPage mode="student" />)} />
         <Route path="/hoc-tap/bai-tap" element={studentOnly(<MyAssignmentsPage />)} />
         <Route path="/hoc-tap/bai-tap/:id" element={studentOnly(<DoAssignmentPage />)} />
         <Route path="/hoc-tap/hoc-phi" element={studentOnly(<MyFeesPage />)} />
 
         {/* Con của tôi – phía phụ huynh */}
-        <Route path="/con/lich" element={parentOnly(<ChildSchedulePage />)} />
         <Route path="/con/qua-trinh" element={parentOnly(<ChildProgressPage />)} />
         <Route path="/con/buoi/:id" element={parentOnly(<SessionViewPage mode="parent" />)} />
         <Route path="/con/bai-tap" element={parentOnly(<ChildAssignmentsPage />)} />

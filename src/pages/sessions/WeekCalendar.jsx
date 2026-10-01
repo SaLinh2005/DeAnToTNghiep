@@ -9,6 +9,7 @@
 //   classes   : các lớp (để lấy tên + màu theo thứ tự lớp)
 //   numbers   : { [sessionId]: số buổi } (không bắt buộc)
 //   linkTo    : (session) => đường dẫn chi tiết buổi
+// Lịch chung (UC15) có thể gắn thêm vào từng buổi: _key (khóa riêng), _title (tên hiển thị), _color (màu theo vai trò).
 import { Link } from 'react-router-dom'
 import { todayISO, dayLabel } from '../../utils/format'
 import { addDays, weekDayOf, formatShortDate } from '../../utils/dates'
@@ -136,12 +137,13 @@ export default function WeekCalendar({ weekStart, sessions, classes, numbers = {
                   const height = Math.max(22, ((toMinutes(session.end) - toMinutes(session.start)) / 60) * HOUR_HEIGHT - 2)
                   const cancelled = session.status === 'cancelled'
                   const classItem = classes.find((c) => c.id === session.classId)
-                  const color = cancelled ? 'border-slate-300 bg-slate-100 text-slate-500' : classColor(classes, session.classId)
+                  const title = session._title || classItem?.name
+                  const color = cancelled ? 'border-slate-300 bg-slate-100 text-slate-500' : session._color || classColor(classes, session.classId)
                   return (
                     <Link
-                      key={session.id}
+                      key={session._key || session.id}
                       to={linkTo(session)}
-                      title={`${classItem?.name} · ${session.start}-${session.end}`}
+                      title={`${title} · ${session.start}-${session.end}`}
                       className={`absolute z-10 overflow-hidden rounded-md border-l-4 px-1.5 py-1 text-[11px] leading-tight shadow-sm hover:z-30 hover:shadow-md ${color} ${
                         session.type === 'makeup' ? 'border-y border-r border-dashed' : ''
                       }`}
@@ -152,7 +154,7 @@ export default function WeekCalendar({ weekStart, sessions, classes, numbers = {
                         width: `calc(${100 / laneCount}% - 4px)`,
                       }}
                     >
-                      <p className={`truncate font-semibold ${cancelled ? 'line-through' : ''}`}>{classItem?.name}</p>
+                      <p className={`truncate font-semibold ${cancelled ? 'line-through' : ''}`}>{title}</p>
                       <p className="truncate">
                         {session.start}-{session.end}
                         {numbers[session.id] ? ` · Buổi ${numbers[session.id]}` : ''}

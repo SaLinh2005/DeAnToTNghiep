@@ -24,7 +24,7 @@
 
 <h1>Phụ lục 2 – Đặc tả các Use Case UC9 đến UC17 (ngoài bản trọng tâm)</h1>
 
-<p>Các UC đã đặc tả ở bản trọng tâm (docs/dac-ta/trong-tam.html): UC2, 4.1, 6.2, UC8, 9.1 (gồm 9.2), 9.7, 10.1, 11.1, 11.4, UC16.</p>
+<p>Các UC đã đặc tả ở bản trọng tâm (docs/dac-ta/trong-tam.html): UC2, 4.1, 6.1, UC8, 9.1 (gồm 9.2), 9.7, 10.1, 11.1, 11.4, UC16.</p>
 
 <h2>UC9. Quản lý bài tập</h2>
 
@@ -718,7 +718,7 @@
 <tr><td class="k">Main flow</td><td>
 <ol>
   <li>Học sinh mở “Lớp tôi học”.</li>
-  <li>Hệ thống hiển thị các lớp đang học (gồm cả lớp đã kết thúc): gia sư, môn, lịch cố định, nút “Vào học online” (lớp đang dạy có link học online).</li>
+  <li>Hệ thống hiển thị các lớp đang học (gồm cả lớp đã kết thúc): gia sư, môn, lịch cố định, link học online kèm nút “Sao chép link” (lớp đang dạy có link học online).</li>
   <li>Học sinh bấm vào một lớp.</li>
   <li>Hệ thống hiển thị Chi tiết lớp tôi học: các buổi theo tháng (mới nhất trước, “Buổi &lt;số&gt;”), điểm danh của mình từng buổi, dấu “Có nhận xét”, tổng Có mặt / Vắng có phép / Vắng không phép trong tháng; phần “Nhận xét giai đoạn” của mình (mới nhất trước).</li>
   <li>Học sinh bấm vào một buổi.</li>
@@ -759,62 +759,78 @@
 </td></tr>
 </table>
 
-<h2>UC15. Theo dõi lịch học</h2>
+<h2>UC15. Xem lịch</h2>
 
 <!-- ---------- UC15 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 15 Theo dõi lịch học</p>
+<p class="caption">Bảng: Đặc tả UC 15 Xem lịch</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>UC15</td></tr>
-<tr><td class="k">Use case name</td><td>Theo dõi lịch học</td></tr>
-<tr><td class="k">Description</td><td>Là một học sinh (hoặc phụ huynh), tôi muốn xem lịch học theo tuần, kể cả buổi dời, hủy, học bù, để đi học đúng giờ.</td></tr>
-<tr><td class="k">Actors</td><td>Học sinh, Phụ huynh.</td></tr>
-<tr><td class="k">Priority</td><td>Trung bình</td></tr>
-<tr><td class="k">Triggers</td><td>Học sinh mở “Lịch học” trên menu Học tập; phụ huynh mở “Lịch học của con” trên menu Con của tôi.</td></tr>
+<tr><td class="k">Use case ID</td><td>UC15 (gộp xem lịch dạy, lịch học, lịch của con; 6.1 Thay đổi buổi học và 6.2 Thêm buổi học bù extend UC15)</td></tr>
+<tr><td class="k">Use case name</td><td>Xem lịch</td></tr>
+<tr><td class="k">Description</td><td>Là một người dùng (có thể vừa dạy, vừa học, vừa làm phụ huynh), tôi muốn xem lịch dạy, lịch học và lịch của con trên cùng một lịch tuần, phân biệt bằng màu, để biết mình bận / rảnh lúc nào và đi dạy, đi học, đưa đón con đúng giờ.</td></tr>
+<tr><td class="k">Actors</td><td>Người dùng (Gia sư, Học sinh, Phụ huynh).</td></tr>
+<tr><td class="k">Priority</td><td>Cao</td></tr>
+<tr><td class="k">Triggers</td><td>Người dùng bấm “Lịch” trên menu (ngay dưới Trang chủ), hoặc liên kết “Xem lịch” ở các khối của Trang chủ.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
-  <li>Học sinh đang học ít nhất 1 lớp; phụ huynh đã liên kết với con.</li>
+  <li>Người dùng đã đăng nhập (tài khoản người dùng thường).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Lịch học được hiển thị; không thay đổi dữ liệu.</li>
+  <li>Lịch của tuần được hiển thị theo các lịch đang bật; không thay đổi dữ liệu.</li>
+  <li>Lựa chọn bật / tắt từng lịch được ghi nhớ cho lần mở sau.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
 <ol>
-  <li>Học sinh mở “Lịch học”.</li>
-  <li>Hệ thống hiển thị lịch tuần hiện tại các lớp đang học: mỗi buổi có lớp, giờ, “Buổi &lt;số&gt;”, nhãn Đã dời / Đã hủy / Học bù và trạng thái điểm danh (chưa điểm danh: “Chưa điểm danh” / “Sắp tới” – MSG-HT-07).</li>
-  <li>Học sinh chuyển tuần trước / sau.</li>
-  <li>Học sinh bấm vào một buổi; hệ thống mở Xem buổi học (như UC14 bước 6).</li>
+  <li>Người dùng bấm “Lịch”.</li>
+  <li>Hệ thống xác định các lịch của tài khoản: “Lịch dạy” (đã tạo lớp), “Lịch học” (đang học ít nhất 1 lớp), “Lịch của &lt;tên con&gt;” cho từng con đã liên kết.</li>
+  <li>Hệ thống suy ra các buổi của tuần hiện tại cho từng lịch (buổi theo lịch cố định, buổi đã dời, đã hủy, học bù), chỉ trong phạm vi của người dùng: lớp mình dạy, lớp mình học, lớp của con.</li>
+  <li>Hệ thống hiển thị trang “Lịch” (MSG-LD-16): ô tick cho từng lịch kèm màu (mặc định bật hết), khoảng ngày của tuần (Thứ 2 – Chủ nhật), nút tuần trước / tuần sau / “Tuần này”, ô chọn lớp dạy (khi có Lịch dạy), nút “Thêm buổi học bù” (khi có lớp đang dạy).
+    <ul>
+      <li>Máy tính: lưới giờ 7 cột ngày, mỗi buổi là 1 ô đặt đúng giờ; màu theo vai trò: dạy xanh lá, học xanh dương, mỗi con 1 màu; ô ca của con ghi “&lt;tên con&gt; · &lt;tên lớp&gt;”; buổi hủy màu xám gạch ngang, buổi bù viền nét đứt, đường đỏ giờ hiện tại.</li>
+      <li>Điện thoại: danh sách buổi theo ngày, có chấm màu theo vai trò; ca học / ca của con có trạng thái điểm danh.</li>
+    </ul>
+    Ca dạy có “Buổi &lt;số&gt;”; mọi ca có nhãn Đã dời / Đã hủy / Học bù.
+  </li>
+  <li>Người dùng bật / tắt các lịch, chuyển tuần hoặc chọn lớp dạy; hệ thống hiển thị lại lịch ngay.</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
-  <li>1a. Phụ huynh: mở “Lịch học của con”, chọn con (bộ chọn con); hệ thống hiển thị lịch các lớp của con.</li>
-  <li>1b. Trang chủ khối Học tập / Con của tôi hiển thị buổi học sắp tới (trong 7 ngày).</li>
+  <li>5a. Người dùng bấm một ca dạy: chuyển sang Chi tiết buổi học (UC7.1); từ đó gia sư điểm danh (UC8), dời / hủy buổi (extend – UC6 6.1 Thay đổi buổi học).</li>
+  <li>5b. Người dùng bấm một ca học của mình hoặc ca của con: hệ thống mở trang xem buổi học (nội dung, tài liệu, điểm danh, nhận xét của chính học sinh đó – như UC14), chỉ xem.</li>
+  <li>5c. Gia sư bấm “Thêm buổi học bù”: chuyển sang UC6 6.2 Thêm buổi học bù (extend).</li>
+  <li>5d. Người dùng chỉ có 1 vai trò: chỉ có 1 ô tick tương ứng (vd chỉ “Lịch học”).</li>
+  <li>1a. Trang chủ khối Dạy học / Học tập / Con của tôi hiển thị lịch hôm nay / buổi sắp tới (trong 7 ngày), có liên kết sang trang Lịch.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
-  <li>2a. Nếu tuần không có buổi thì hệ thống hiển thị “Tuần này không có buổi học nào.” (MSG-HT-04).</li>
-  <li>4a. Nếu buổi không thuộc phạm vi thì hệ thống hiển thị “Không tìm thấy buổi học” (MSG-HT-03).</li>
+  <li>2a. Nếu tài khoản chưa dạy, chưa học, chưa liên kết con thì hệ thống hiển thị “Bạn chưa có lịch nào” kèm “Tạo lớp để có lịch dạy, hoặc nhờ gia sư gửi link liên kết để xem lịch học của bạn / của con.” (MSG-LD-17).</li>
+  <li>4a. Nếu tuần không có buổi nào (theo các lịch đang bật) thì hệ thống hiển thị “Tuần này không có buổi nào.” (MSG-LD-12).</li>
+  <li>5e. Nếu buổi không thuộc phạm vi của người dùng thì hệ thống hiển thị “Không tìm thấy buổi học” (MSG-HT-03).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
-  <li>BR-HT-03: Lịch học / Lịch học của con theo tuần, có buổi dời / hủy / bù và trạng thái điểm danh.</li>
-  <li>BR-LD-08: Chỉ các lớp trong phạm vi của mình.</li>
-  <li>BR-LD-09: Đánh số buổi, buổi hủy không đánh số.</li>
-  <li>BR-HT-05: Bộ chọn con.</li>
-  <li>BR-TC-09, BR-TC-10: Buổi học sắp tới ở Trang chủ.</li>
+  <li>BR-LD-01: Buổi học tự suy ra từ lịch cố định; không thiết lập lịch cố định ở trang Lịch.</li>
+  <li>BR-LD-02: Lịch chung 1 menu “Lịch” thay cho Lịch dạy, Lịch học, Lịch học của con; lưới giờ trên máy tính, danh sách trên điện thoại.</li>
+  <li>BR-LD-08, BR-HT-03: Chỉ thấy lịch trong phạm vi của mình / của con; có buổi dời / hủy / bù và trạng thái điểm danh.</li>
+  <li>BR-LD-09: Đánh số buổi dạy theo thời gian, buổi hủy không đánh số.</li>
+  <li>BR-LD-11: Màu theo vai trò, mỗi con 1 màu.</li>
+  <li>BR-LD-12: Ô tick bật / tắt từng lịch, chỉ hiện vai trò đang có, ghi nhớ lựa chọn; lọc lớp dạy.</li>
+  <li>BR-LD-13: Lịch chỉ để xem; bấm ca dạy mở Chi tiết buổi học để thao tác, ca học / ca của con chỉ xem.</li>
+  <li>BR-TC-02, BR-TC-09, BR-TC-10: Lịch hôm nay / buổi sắp tới ở Trang chủ.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
-  <li>Tính nhất quán: buổi dời / hủy / bù hiển thị ngay sau khi gia sư thay đổi.</li>
-  <li>Hiệu năng: mở lịch 1 tuần ≤ 2 giây.</li>
-  <li>Giao diện: dùng tốt trên điện thoại (≥ 360px).</li>
+  <li>Khả dụng: nhìn một lần thấy toàn bộ thời gian bận của mọi vai trò; khoảng trống trên lịch là thời gian rảnh.</li>
+  <li>Tính nhất quán: buổi dời / hủy / bù hiển thị ngay ở lịch của gia sư, học sinh và phụ huynh sau khi gia sư thay đổi.</li>
+  <li>Hiệu năng: hiển thị lịch một tuần ≤ 2 giây; bật / tắt lịch và chuyển tuần không tải lại cả trang.</li>
+  <li>Giao diện: lưới tuần trên máy tính (≥ 768px), danh sách trên điện thoại (≥ 360px); màu dễ phân biệt, có chú thích ở ô tick.</li>
 </ul>
 </td></tr>
 </table>

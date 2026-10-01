@@ -28,7 +28,7 @@ export default function SessionViewPage({ mode }) {
 
   const isParent = mode === 'parent'
   const memberships = isParent ? selected.memberships : getMyMemberships(db, currentUser.id)
-  const backTo = isParent ? `/con/qua-trinh?con=${selected.child?.key || ''}` : '/hoc-tap/lich'
+  const backTo = isParent ? `/con/qua-trinh?con=${selected.child?.key || ''}` : '/lich'
 
   const session = findSession(db, id)
   const membership = session && memberships.find((m) => m.classItem.id === session.classId)

@@ -70,7 +70,8 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
 - UC4 Quản lý lớp học: 4.1 Tạo lớp học (5.1 extend), 4.2 Xem lớp học, 4.3 Cập nhật lớp học (UC16 extend: đổi lịch cố định), 4.4 Gỡ học sinh ra khỏi lớp,
   4.5 Thêm học sinh vào lớp (chọn hồ sơ có sẵn hoặc tạo mới; 5.1 extend), 4.6 Kết thúc / Mở lại lớp học
 - UC5 Quản lý thông tin học sinh: 5.1 Thêm hồ sơ học sinh, 5.2 Xem hồ sơ học sinh, 5.3 Cập nhật hồ sơ, 5.4 Chia sẻ link liên kết (UC16 extend)
-- UC6 Quản lý lịch dạy: 6.1 Xem lịch dạy, 6.2 Thay đổi buổi học (gồm dời và hủy buổi), 6.3 Thêm buổi học bù (6.2, 6.3: UC16 extend)
+- UC6 Quản lý lịch dạy (chỉ thao tác): 6.1 Thay đổi buổi học (gồm dời và hủy buổi), 6.2 Thêm buổi học bù
+  (6.1, 6.2 extend UC15 Xem lịch – thao tác từ lịch; UC16 extend 6.1, 6.2)
 - UC7 Quản lý buổi học: 7.1 Xem chi tiết buổi học (9.1 extend), 7.2 Cập nhật nội dung và tài liệu buổi học
 - UC8 Điểm danh (1 UC; sửa điểm danh là Alternative flow)
 - UC9 Quản lý bài tập: 9.1 Tạo bài tập (9.2 extend, UC16 extend; lưu nháp, hoặc bấm "Giao bài" thì thực hiện 9.3), 9.2 Đề xuất bài tập bằng AI,
@@ -85,12 +86,13 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
 - UC13 Đánh giá nhận xét học sinh: 13.1 Nhận xét theo buổi (nhật ký học tập), 13.2 Nhận xét theo giai đoạn (gồm tải phiếu nhận xét);
   cả hai UC16 extend; sửa nhận xét là Alternative flow
 - UC14 Theo dõi quá trình học tập (1 UC – học sinh, phụ huynh)
-- UC15 Theo dõi lịch học (1 UC – học sinh, phụ huynh)
-- UC16 Gửi thông báo qua Zalo – extend tới: 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2.
+- UC15 Xem lịch (1 UC – actor Người dùng: gia sư, học sinh, phụ huynh; 1 lịch chung gộp lịch dạy, lịch học, lịch của con – 01/10/2026,
+  thay cho 6.1 Xem lịch dạy và UC15 Theo dõi lịch học cũ)
+- UC16 Gửi thông báo qua Zalo – extend tới: 4.3, 5.4, 6.1, 6.2, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2.
   2 kiểu kích hoạt: theo sự kiện (gửi tự động khi lưu, hoặc gia sư gửi thủ công ngay tại màn hình) và theo thời gian (nhắc hạn nộp 3 giờ trước hạn).
   Không có trang Gửi qua Zalo / Lịch sử gửi riêng.
 - UC17 Theo dõi học phí (1 UC – học sinh, phụ huynh: chỉ xem)
-Đặc tả: docs/dac-ta/trong-tam.html (UC2, 4.1, 6.2, UC8, 9.1 gồm 9.2, 9.7, 10.1, 11.1, 11.4, UC16), phu-luc-1.html (UC1–UC7 còn lại),
+Đặc tả: docs/dac-ta/trong-tam.html (UC2, 4.1, 6.1, UC8, 9.1 gồm 9.2, 9.7, 10.1, 11.1, 11.4, UC16), phu-luc-1.html (UC1–UC7 còn lại),
 phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt). Sơ đồ: docs/dac-ta/ucd-can-sua.md, docs/ucd/.
 
 ## Actor
@@ -148,11 +150,16 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
   và lớp hợp lệ, thêm vào lớp giống UC 4.5 (utils/classes.js addMembersToClass). Form SỬA lớp không có phần này.
   Toast "Đã tạo lớp" / "Đã tạo lớp và thêm <n> học sinh" rồi chuyển Chi tiết lớp.
 - Link học online (không bắt buộc): gia sư dán link Google Meet/Zoom... khi tạo/sửa lớp, cho học sinh học online. Học sinh/phụ huynh xem link này ở màn hình lớp của mình (GĐ5c).
+  Link CHỈ HIỆN dạng chữ + nút "Sao chép link" (components/common/OnlineLinkText.jsx) – KHÔNG bấm mở trang; người dùng tự dán vào trình duyệt.
 - Lịch cố định của các lớp ĐANG HOẠT ĐỘNG của cùng 1 gia sư không được trùng giờ → không cho lưu (kiểm tra cả khi mở lại lớp).
-- Màn hình Lịch: dời, hủy, thêm buổi học bù, xem lịch dạy tổng hợp các lớp. (Không thiết lập lịch cố định ở đây.)
-  Lịch dạy trên máy tính dạng lưới tuần giống Google Calendar (điện thoại: danh sách). Buổi ghi "Buổi số mấy" (không đánh số buổi hủy).
+- Màn hình LỊCH CHUNG /lich (menu "Lịch" ngay dưới Trang chủ, pages/sessions/SchedulePage.jsx – 01/10/2026): gộp lịch dạy, lịch học,
+  lịch của con trên 1 lịch tuần; màu theo vai trò (dạy xanh lá, học xanh dương, mỗi con 1 màu); ô tick bật / tắt từng lịch (chỉ hiện
+  vai trò đang có, nhớ trên máy – localStorage 'sogiasu_schedule_filter'); lọc lớp dạy; nút "Thêm buổi học bù" khi có lớp đang dạy.
+  Bấm ca dạy -> Chi tiết buổi (điểm danh, dời, hủy); ca học / ca của con -> chỉ xem. Đã bỏ 3 trang Lịch dạy, Lịch học, Lịch học của con
+  (đường dẫn cũ chuyển về /lich). (Không thiết lập lịch cố định ở đây.)
+  Máy tính dạng lưới tuần giống Google Calendar (điện thoại: danh sách). Ca dạy ghi "Buổi số mấy" (không đánh số buổi hủy).
   Tab Buổi học của lớp và quá trình học sắp xếp thời gian giảm dần.
-- Học sinh/Phụ huynh chỉ xem lịch trong phạm vi của mình (có buổi dời/hủy/bù).
+- Học sinh/Phụ huynh chỉ xem lịch trong phạm vi của mình (có buổi dời/hủy/bù) – trong trang Lịch chung.
 - Cách lưu buổi học: buổi theo lịch cố định được TỰ SUY RA (buổi "ảo", id 'v~<lớp>~<ngày>~<giờ>'); chỉ lưu vào bảng sessions khi có thay đổi
   (dời, hủy, điểm danh, nội dung, tài liệu, nhận xét). Buổi học bù luôn lưu (type 'makeup'). Xem utils/sessions.js.
 - Dời / hủy: chỉ buổi chưa hủy, chưa điểm danh, lớp đang dạy. Dời / bù không được trùng giờ với buổi khác của gia sư.
@@ -274,7 +281,7 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
 - zaloMessages: {id, tutorId, classId, template, toName, toPhone, recipientType: 'student' | 'parent', content, sentAt,
   mode: 'auto' | 'manual', status: 'sent' | 'no_phone'} (tin cũ thiếu mode/status = Thủ công, Đã gửi).
 - GỬI TỰ ĐỘNG (01/10/2026) – "gửi" = ghi zaloMessages, không gửi tin thật:
-  + Theo sự kiện, khi gia sư lưu thành công: dời / hủy buổi (6.2), thêm buổi bù (6.3) -> học sinh đang trong lớp + phụ huynh;
+  + Theo sự kiện, khi gia sư lưu thành công: dời / hủy buổi (6.1), thêm buổi bù (6.2) -> học sinh đang trong lớp + phụ huynh;
     sửa lịch cố định của lớp đang dạy (4.3, chỉ khi lịch đổi) -> học sinh đang trong lớp + phụ huynh, nội dung lịch mới + ngày áp dụng (hôm nay);
     giao bài (9.1 bấm "Giao bài", 9.3 giao bài nháp) -> học sinh được giao + phụ huynh, nội dung tên bài, lớp, hạn nộp.
   + Mỗi form có ô tick "Tự động gửi thông báo qua Zalo" MẶC ĐỊNH ĐÃ TICK; bỏ tick thì không gửi. KHÔNG mở hộp Gửi qua Zalo nữa.
@@ -345,4 +352,5 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] 01/10/2026: Bỏ "Link tham gia lớp": chỉ còn link hồ sơ, link phụ huynh; bỏ mẫu Zalo link lớp; UC16 không còn extend 4.5 (DATA_VERSION 15).
 - [x] 01/10/2026: Gộp 6.2 Dời buổi học + 6.3 Hủy buổi học thành 6.2 Thay đổi buổi học; Thêm buổi học bù đổi thành 6.3 (chỉ tài liệu).
 - [x] 01/10/2026: Zalo gửi tự động (dời / hủy / bù, sửa lịch cố định, giao bài; ô tick mặc định) và nhắc hạn nộp 3 giờ trước hạn; Lịch sử gửi thêm Cách gửi, Trạng thái. Bảng deadlineReminders, assignments.assignedAt (DATA_VERSION 16).
+- [x] 01/10/2026: Lịch chung /lich (UC15 Xem lịch, actor Người dùng) thay 3 trang Lịch dạy / Lịch học / Lịch học của con; UC6 đánh lại số: 6.1 Thay đổi buổi học, 6.2 Thêm buổi học bù.
 - [x] 01/10/2026: Bỏ trang "Gửi qua Zalo" riêng (tab Gửi thông báo + Lịch sử gửi, mục menu, pages/zalo/): gửi ngay tại màn hình chức năng; không hiển thị lịch sử gửi.

@@ -9,8 +9,8 @@ rectangle "Sổ Gia Sư" {
   usecase "UC16 Gửi thông báo qua Zalo" as U16
   usecase "4.3 Cập nhật lớp học" as U43
   usecase "5.4 Chia sẻ link liên kết" as U54
-  usecase "6.2 Thay đổi buổi học" as U62
-  usecase "6.3 Thêm buổi học bù" as U63
+  usecase "6.1 Thay đổi buổi học" as U62
+  usecase "6.2 Thêm buổi học bù" as U63
   usecase "9.1 Tạo bài tập" as U91
   usecase "9.3 Giao bài tập" as U93
   usecase "9.6 Theo dõi nộp bài" as U96
@@ -22,7 +22,7 @@ rectangle "Sổ Gia Sư" {
 note right of U16
   2 kiểu kích hoạt:
   1) Theo sự kiện: tự động khi lưu
-     4.3, 6.2, 6.3, 9.1, 9.3;
+     4.3, 6.1, 6.2, 9.1, 9.3;
      thủ công ngay tại màn hình
      5.4, 9.6, 11.1, 13.1, 13.2
   2) Theo thời gian: nhắc hạn nộp

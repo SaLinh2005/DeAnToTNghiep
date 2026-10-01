@@ -68,7 +68,7 @@ export default function ChildrenBlock() {
                 </dl>
               )}
               <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-100 pt-3 text-sm">
-                <Link to={`/con/lich${query}`} className="text-brand-700 hover:underline">Lịch học</Link>
+                <Link to="/lich" className="text-brand-700 hover:underline">Lịch</Link>
                 <Link to={`/con/qua-trinh${query}`} className="text-brand-700 hover:underline">Quá trình học tập</Link>
                 <Link to={`/con/bai-tap${query}`} className="text-brand-700 hover:underline">Bài tập</Link>
                 <Link to={`/con/hoc-phi${query}`} className="text-brand-700 hover:underline">Học phí</Link>

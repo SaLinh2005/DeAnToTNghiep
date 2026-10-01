@@ -18,7 +18,11 @@ export const userMenu = [
     key: 'home',
     title: null,
     relation: null,
-    items: [{ path: '/', label: 'Trang chủ', icon: Home, end: true }],
+    items: [
+      { path: '/', label: 'Trang chủ', icon: Home, end: true },
+      // Lịch chung: lịch dạy + lịch học + lịch của con (UC15 Xem lịch)
+      { path: '/lich', label: 'Lịch', icon: CalendarDays },
+    ],
   },
   {
     key: 'tutor',
@@ -27,7 +31,6 @@ export const userMenu = [
     items: [
       { path: '/day-hoc/lop', label: 'Lớp tôi dạy', icon: School },
       { path: '/day-hoc/hoc-sinh', label: 'Học sinh', icon: Users },
-      { path: '/day-hoc/lich', label: 'Lịch dạy', icon: CalendarDays },
       { path: '/day-hoc/bai-tap', label: 'Bài tập', icon: ClipboardList },
       { path: '/day-hoc/hoc-phi', label: 'Học phí', icon: Wallet },
       { path: '/day-hoc/nhan-xet', label: 'Nhận xét', icon: MessageSquareText },
@@ -40,7 +43,6 @@ export const userMenu = [
     relation: 'student',
     items: [
       { path: '/hoc-tap/lop', label: 'Lớp tôi học', icon: BookOpen },
-      { path: '/hoc-tap/lich', label: 'Lịch học', icon: CalendarDays },
       { path: '/hoc-tap/bai-tap', label: 'Bài tập của tôi', icon: ClipboardList },
       { path: '/hoc-tap/hoc-phi', label: 'Học phí của tôi', icon: Wallet },
     ],
@@ -50,7 +52,6 @@ export const userMenu = [
     title: 'Con của tôi',
     relation: 'parent',
     items: [
-      { path: '/con/lich', label: 'Lịch học của con', icon: CalendarDays },
       { path: '/con/qua-trinh', label: 'Quá trình học tập', icon: BookOpen },
       { path: '/con/bai-tap', label: 'Bài tập của con', icon: ClipboardList },
       { path: '/con/hoc-phi', label: 'Học phí của con', icon: Wallet },

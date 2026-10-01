@@ -468,7 +468,7 @@
   <li>Gia sư bấm “Lớp tôi dạy”.</li>
   <li>Hệ thống hiển thị danh sách lớp với 2 tab “Đang dạy” / “Đã kết thúc” và ô “Tìm theo tên lớp, môn”; mỗi lớp hiện Tên, Môn, Lịch cố định (vd “Thứ 3, Thứ 5 | 18:00-19:30”), Số học sinh đang trong lớp, Hình thức và mức học phí (vd “150.000đ/buổi”).</li>
   <li>Gia sư bấm vào một lớp.</li>
-  <li>Hệ thống hiển thị trang Chi tiết lớp: khung “Thông tin lớp” (Môn học, Lịch cố định, Học phí, Tính phí khi vắng – lớp theo buổi, Ngày bắt đầu, Kết thúc dự kiến, Link học online dạng link bấm được, Ghi chú, trạng thái Đang dạy / Đã kết thúc); 4 tab Học sinh / Buổi học / Bài tập / Học phí.</li>
+  <li>Hệ thống hiển thị trang Chi tiết lớp: khung “Thông tin lớp” (Môn học, Lịch cố định, Học phí, Tính phí khi vắng – lớp theo buổi, Ngày bắt đầu, Kết thúc dự kiến, Link học online dạng chữ kèm nút “Sao chép link”, Ghi chú, trạng thái Đang dạy / Đã kết thúc); 4 tab Học sinh / Buổi học / Bài tập / Học phí.</li>
   <li>Gia sư chọn tab để xem:
     <ul>
       <li>Học sinh: học sinh đang trong lớp kèm badge “Đã liên kết” / “Chưa liên kết tài khoản”, mục “Đã gỡ khỏi lớp” thu gọn được.</li>
@@ -500,7 +500,7 @@
   <li>BR-LH-10: Danh sách 2 tab, tìm theo tên lớp, môn; thông tin mỗi lớp.</li>
   <li>BR-LH-11: Lớp đã kết thúc chỉ xem được.</li>
   <li>BR-LH-14: Badge tài khoản của học sinh trong lớp.</li>
-  <li>BR-LH-17: Link học online hiện dạng link bấm được.</li>
+  <li>BR-LH-17: Link học online chỉ hiện dạng chữ kèm nút “Sao chép link” (không bấm mở trang).</li>
   <li>BR-LD-10: Tab Buổi học theo tháng, giảm dần, ghi số buổi.</li>
   <li>BR-CHUNG-03, BR-CHUNG-09: Không có quan hệ → 403; bản ghi của người khác → không tìm thấy.</li>
 </ul>
@@ -1054,79 +1054,18 @@
 
 <!-- ======================================================================= UC6 ======================================================================= -->
 <h2>UC6. Quản lý lịch dạy</h2>
+<p>UC6 chỉ gồm các thao tác trên lịch dạy: 6.1 Thay đổi buổi học (trọng tâm) và 6.1 Thêm buổi học bù. Việc xem lịch (của mọi vai trò) là UC15 Xem lịch (phụ lục 2); 6.1, 6.1 extend UC15 vì gia sư thực hiện ngay từ trang Lịch.</p>
 
-<!-- ---------- 6.1 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 6.1 Xem lịch dạy</p>
+<!-- ---------- 6.2 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 6.2 Thêm buổi học bù</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>6.1</td></tr>
-<tr><td class="k">Use case name</td><td>Xem lịch dạy</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem lịch dạy tổng hợp các lớp theo tuần để biết hôm nào dạy lớp nào, buổi nào đã dời, hủy hay học bù.</td></tr>
-<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
-<tr><td class="k">Priority</td><td>Trung bình</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm “Lịch dạy” trong menu Dạy học.</td></tr>
-<tr><td class="k">Pre-conditions</td><td>
-<ul>
-  <li>Gia sư đã đăng nhập và có menu Dạy học.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Post-conditions</td><td>
-<ul>
-  <li>Lịch dạy của tuần được hiển thị; không thay đổi dữ liệu.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Main flow</td><td>
-<ol>
-  <li>Gia sư bấm “Lịch dạy”.</li>
-  <li>Hệ thống suy ra các buổi học của tuần hiện tại từ lịch cố định của mọi lớp (từ ngày bắt đầu lớp; lớp đã kết thúc thì tới ngày kết thúc), gộp các buổi đã dời, hủy, học bù.</li>
-  <li>Hệ thống hiển thị trang “Lịch dạy”: khoảng ngày của tuần (Thứ 2 – Chủ nhật), nút chuyển tuần trước / tuần sau / “Tuần này”, bộ lọc lớp, nút “Thêm buổi học bù”.
-    <ul>
-      <li>Máy tính: lưới giờ 7 cột ngày, mỗi buổi là 1 ô đặt đúng giờ, mỗi lớp 1 màu (có chú thích màu), buổi hủy màu xám gạch ngang, buổi bù viền nét đứt, đường đỏ giờ hiện tại.</li>
-      <li>Điện thoại: danh sách buổi theo ngày.</li>
-    </ul>
-    Mỗi buổi hiện tên lớp, giờ, “Buổi &lt;số&gt;” và nhãn Đã dời / Đã hủy / Học bù.
-  </li>
-  <li>Gia sư chuyển tuần hoặc chọn lớp để lọc; hệ thống hiển thị lại lịch.</li>
-</ol>
-</td></tr>
-<tr><td class="k">Alternative flows</td><td>
-<ul class="ma">
-  <li>4a. Gia sư bấm một buổi: chuyển sang UC7.1 Xem chi tiết buổi học.</li>
-  <li>4b. Gia sư bấm “Thêm buổi học bù”: chuyển sang UC6.3 Thêm buổi học bù.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Exception flows</td><td>
-<ul class="ma">
-  <li>3a. Nếu tuần không có buổi nào thì hệ thống hiển thị “Tuần này không có buổi dạy nào.” (MSG-LD-12).</li>
-</ul>
-</td></tr>
-<tr><td class="k">Business rules</td><td>
-<ul>
-  <li>BR-LD-01: Buổi học tự suy ra từ lịch cố định; không thiết lập lịch cố định ở màn hình Lịch.</li>
-  <li>BR-LD-02: Lịch tuần, lọc lớp; lưới giờ trên máy tính, danh sách trên điện thoại; màu, nhãn.</li>
-  <li>BR-LD-08: Học sinh / phụ huynh chỉ xem lịch trong phạm vi của mình.</li>
-  <li>BR-LD-09: Đánh số buổi theo thời gian, buổi hủy không đánh số.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Non-functional requirement</td><td>
-<ul>
-  <li>Hiệu năng: hiển thị lịch một tuần ≤ 2 giây; chuyển tuần không tải lại cả trang.</li>
-  <li>Khả dụng: phân biệt lớp bằng màu, buổi hủy / học bù bằng kiểu hiển thị riêng.</li>
-  <li>Giao diện: lưới tuần trên máy tính (≥ 768px), danh sách trên điện thoại (≥ 360px).</li>
-</ul>
-</td></tr>
-</table>
-
-<!-- ---------- 6.3 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 6.3 Thêm buổi học bù</p>
-<table>
-<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>6.3 (UC16 extend 6.3)</td></tr>
+<tr><td class="k">Use case ID</td><td>6.2 (6.2 extend UC15 Xem lịch; UC16 extend 6.2)</td></tr>
 <tr><td class="k">Use case name</td><td>Thêm buổi học bù</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn thêm buổi học bù ngoài lịch cố định và báo cho học sinh, phụ huynh để bù lại buổi đã nghỉ.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
 <tr><td class="k">Priority</td><td>Trung bình</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm buổi học bù” ở trang Lịch dạy hoặc tab Buổi học của Chi tiết lớp.</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm buổi học bù” ở trang Lịch (UC15, nút chỉ hiện với người có lớp đang dạy) hoặc tab Buổi học của Chi tiết lớp.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
   <li>Gia sư có ít nhất 1 lớp đang dạy.</li>
@@ -1140,7 +1079,7 @@
 </td></tr>
 <tr><td class="k">Main flow</td><td>
 <ol>
-  <li>Gia sư bấm “Thêm buổi học bù” ở Lịch dạy.</li>
+  <li>Gia sư bấm “Thêm buổi học bù” ở trang Lịch.</li>
   <li>Hệ thống hiển thị hộp thoại “Thêm buổi học bù” gồm Lớp (*, các lớp đang dạy), Ngày học (*, mặc định hôm nay), Giờ bắt đầu (*), Giờ kết thúc (*), Ghi chú (không bắt buộc, tối đa 200 ký tự) và ô “Tự động gửi thông báo qua Zalo” (MSG-ZL-26), mặc định đã tick.</li>
   <li>Gia sư chọn lớp, nhập ngày giờ, ghi chú và bấm “Thêm buổi bù”.</li>
   <li>Hệ thống kiểm tra ngày giờ.</li>
@@ -1165,7 +1104,7 @@
   <li>4d. Nếu Ngày học trước hôm nay thì hệ thống hiển thị thông báo “Ngày học không được trước hôm nay.” (MSG-LD-15).</li>
   <li>5a. Nếu trùng giờ buổi học chưa hủy khác của gia sư thì hệ thống hiển thị thông báo “Trùng giờ với buổi học lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;dd/mm/yyyy&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LD-05).</li>
   <li>Với 4a–5a: hệ thống không lưu; gia sư sửa và quay lại bước 3.</li>
-  <li>1b. Nếu lớp đã kết thúc thì tab Buổi học của lớp không có nút “Thêm buổi học bù”; ô Lớp ở Lịch dạy chỉ liệt kê lớp đang dạy.</li>
+  <li>1b. Nếu lớp đã kết thúc thì tab Buổi học của lớp không có nút “Thêm buổi học bù”; ô Lớp ở trang Lịch chỉ liệt kê lớp đang dạy.</li>
   <li>7a. Nếu người nhận không có SĐT thì hệ thống bỏ qua, ghi lịch sử với trạng thái “Không có SĐT” và thông báo ghi thêm “, &lt;m&gt; người không có SĐT” (MSG-ZL-25).</li>
 </ul>
 </td></tr>
@@ -1199,7 +1138,7 @@
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem toàn bộ thông tin của một buổi học (thời gian, điểm danh, nội dung, tài liệu, nhận xét, bài tập) để quản lý buổi dạy ở một nơi.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư.</td></tr>
 <tr><td class="k">Priority</td><td>Trung bình</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm một buổi ở Lịch dạy, tab Buổi học của lớp hoặc Lịch dạy hôm nay ở Trang chủ.</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm một ca dạy ở trang Lịch (UC15), tab Buổi học của lớp hoặc Lịch dạy hôm nay ở Trang chủ.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
   <li>Gia sư là gia sư của lớp có buổi học.</li>
@@ -1220,8 +1159,8 @@
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
   <li>3a. Gia sư bấm “Tạo bài tập” ở khung “Bài tập gắn buổi” (extend UC9.1 Tạo bài tập): hệ thống mở form Tạo bài tập với lớp và buổi học đã chọn sẵn.</li>
-  <li>3b. Gia sư bấm “Dời buổi” / “Hủy buổi”: chuyển sang UC6.2 Thay đổi buổi học.</li>
-  <li>3c. Gia sư bấm “Về lịch dạy”: hệ thống quay lại Lịch dạy.</li>
+  <li>3b. Gia sư bấm “Dời buổi” / “Hủy buổi”: chuyển sang UC6.1 Thay đổi buổi học.</li>
+  <li>3c. Gia sư bấm “Về lịch”: hệ thống quay lại trang Lịch.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>

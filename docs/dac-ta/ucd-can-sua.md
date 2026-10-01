@@ -5,14 +5,14 @@ Mỗi UC lớn có 1 UCD chi tiết: liệt kê elip, actor, các extend / inclu
 Ảnh PNG đã xuất sẵn ở `docs/ucd/png/` (tệp .puml ở `docs/ucd/`).
 
 **KHÔNG cần UCD chi tiết** (mỗi nhóm chỉ có 1 UC, đã có trên UCD tổng quát): UC2 Xác nhận liên kết, UC8 Điểm danh, UC12 Xem báo cáo thống kê,
-UC14 Theo dõi quá trình học tập, UC15 Theo dõi lịch học, UC17 Theo dõi học phí.
+UC14 Theo dõi quá trình học tập, UC15 Xem lịch (actor Người dùng – gộp lịch dạy, lịch học, lịch của con), UC17 Theo dõi học phí.
 
 Quy ước: actor nối use case bằng đường thẳng; `<<extend>>` là mũi tên nét đứt từ UC mở rộng tới UC gốc; `<<include>>` từ UC gốc tới UC được gộp.
 Mọi UC của người dùng đã đăng nhập đều cần đăng nhập – không vẽ include tới 1.2 ở từng UC (trừ UC2).
 
 ## Sơ đồ Use Case tổng quát – Hệ thống Sổ Gia Sư
 
-- **Elip:** UC1 Quản lý tài khoản cá nhân; UC2 Xác nhận liên kết; UC3 Quản lý tài khoản người dùng; UC4 Quản lý lớp học; UC5 Quản lý thông tin học sinh; UC6 Quản lý lịch dạy; UC7 Quản lý buổi học; UC8 Điểm danh; UC9 Quản lý bài tập; UC10 Làm bài tập; UC11 Quản lý học phí; UC12 Xem báo cáo thống kê; UC13 Đánh giá nhận xét học sinh; UC14 Theo dõi quá trình học tập; UC15 Theo dõi lịch học; UC16 Gửi thông báo qua Zalo; UC17 Theo dõi học phí
+- **Elip:** UC1 Quản lý tài khoản cá nhân; UC2 Xác nhận liên kết; UC3 Quản lý tài khoản người dùng; UC4 Quản lý lớp học; UC5 Quản lý thông tin học sinh; UC6 Quản lý lịch dạy; UC7 Quản lý buổi học; UC8 Điểm danh; UC9 Quản lý bài tập; UC10 Làm bài tập; UC11 Quản lý học phí; UC12 Xem báo cáo thống kê; UC13 Đánh giá nhận xét học sinh; UC14 Theo dõi quá trình học tập; UC15 Xem lịch; UC16 Gửi thông báo qua Zalo; UC17 Theo dõi học phí
 - **Actor:** Khách, Người dùng (Gia sư, Học sinh, Phụ huynh kế thừa), Admin, Zalo (hệ thống ngoài)
 - **Quan hệ:** Gia sư, Học sinh, Phụ huynh kế thừa Người dùng; UC16 nối actor Zalo; Extend chi tiết vẽ ở UCD từng UC lớn
 - **Tệp:** `docs/ucd/00-tong-quat.puml` → `docs/ucd/png/00-tong-quat.png`
@@ -61,7 +61,7 @@ rectangle "Sổ Gia Sư" {
   usecase "UC12 Xem báo cáo thống kê" as UC12
   usecase "UC13 Đánh giá nhận xét học sinh" as UC13
   usecase "UC14 Theo dõi quá trình học tập" as UC14
-  usecase "UC15 Theo dõi lịch học" as UC15
+  usecase "UC15 Xem lịch" as UC15
   usecase "UC16 Gửi thông báo qua Zalo" as UC16
   usecase "UC17 Theo dõi học phí" as UC17
 }
@@ -86,8 +86,7 @@ HS -- UC10
 PH -- UC10
 HS -- UC14
 PH -- UC14
-HS -- UC15
-PH -- UC15
+ND -- UC15
 HS -- UC17
 PH -- UC17
 UC16 -- ZL
@@ -284,9 +283,9 @@ U16 -- ZL
 
 ## UC6 Quản lý lịch dạy
 
-- **Elip:** 6.1 Xem lịch dạy; 6.2 Thay đổi buổi học (dời / hủy); 6.3 Thêm buổi học bù; UC16 Gửi thông báo qua Zalo
+- **Elip:** 6.1 Thay đổi buổi học (dời / hủy); 6.2 Thêm buổi học bù; UC15 Xem lịch (vẽ để thể hiện extend); UC16 Gửi thông báo qua Zalo
 - **Actor:** Gia sư, Zalo
-- **Quan hệ:** UC16 extend 6.2; UC16 extend 6.3
+- **Quan hệ:** 6.1 extend UC15; 6.2 extend UC15 (thao tác ngay từ trang Lịch); UC16 extend 6.1; UC16 extend 6.2
 - **Tệp:** `docs/ucd/06-uc6-lich-day.puml` → `docs/ucd/png/06-uc6-lich-day.png`
 
 ```plantuml
@@ -311,18 +310,20 @@ actor "Zalo" as ZL <<Hệ thống ngoài>>
 
 rectangle "Sổ Gia Sư" {
   package "UC6 Quản lý lịch dạy" {
-    usecase "6.1 Xem lịch dạy" as U61
-    usecase "6.2 Thay đổi buổi học\n(dời / hủy buổi)" as U62
-    usecase "6.3 Thêm buổi học bù" as U63
+    usecase "6.1 Thay đổi buổi học\n(dời / hủy buổi)" as U61
+    usecase "6.2 Thêm buổi học bù" as U62
   }
+  usecase "UC15 Xem lịch" as U15
   usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
 
 GS -- U61
 GS -- U62
-GS -- U63
+GS -- U15
+U61 ..> U15 : <<extend>>
+U62 ..> U15 : <<extend>>
+U16 ..> U61 : <<extend>>
 U16 ..> U62 : <<extend>>
-U16 ..> U63 : <<extend>>
 U16 -- ZL
 @enduml
 ```
@@ -555,9 +556,9 @@ U16 -- ZL
 
 ## UC16 Gửi thông báo qua Zalo
 
-- **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2
+- **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 4.3, 5.4, 6.1, 6.2, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2
 - **Actor:** Gia sư, Zalo
-- **Quan hệ:** UC16 extend 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; Ghi chú 2 kiểu kích hoạt: (1) theo sự kiện – tự động khi lưu 4.3, 6.2, 6.3, 9.1, 9.3 (ô tick mặc định), thủ công ngay tại màn hình 5.4, 9.6, 11.1, 13.1, 13.2 (không có màn hình gửi riêng); (2) theo thời gian – nhắc hạn nộp 3 giờ trước hạn (vẽ bằng note gắn vào elip UC16)
+- **Quan hệ:** UC16 extend 4.3, 5.4, 6.1, 6.2, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; Ghi chú 2 kiểu kích hoạt: (1) theo sự kiện – tự động khi lưu 4.3, 6.1, 6.2, 9.1, 9.3 (ô tick mặc định), thủ công ngay tại màn hình 5.4, 9.6, 11.1, 13.1, 13.2 (không có màn hình gửi riêng); (2) theo thời gian – nhắc hạn nộp 3 giờ trước hạn (vẽ bằng note gắn vào elip UC16)
 - **Tệp:** `docs/ucd/16-uc16-zalo.puml` → `docs/ucd/png/16-uc16-zalo.png`
 
 ```plantuml
@@ -584,8 +585,8 @@ rectangle "Sổ Gia Sư" {
   usecase "UC16 Gửi thông báo qua Zalo" as U16
   usecase "4.3 Cập nhật lớp học" as U43
   usecase "5.4 Chia sẻ link liên kết" as U54
-  usecase "6.2 Thay đổi buổi học" as U62
-  usecase "6.3 Thêm buổi học bù" as U63
+  usecase "6.1 Thay đổi buổi học" as U62
+  usecase "6.2 Thêm buổi học bù" as U63
   usecase "9.1 Tạo bài tập" as U91
   usecase "9.3 Giao bài tập" as U93
   usecase "9.6 Theo dõi nộp bài" as U96
@@ -597,7 +598,7 @@ rectangle "Sổ Gia Sư" {
 note right of U16
   2 kiểu kích hoạt:
   1) Theo sự kiện: tự động khi lưu
-     4.3, 6.2, 6.3, 9.1, 9.3;
+     4.3, 6.1, 6.2, 9.1, 9.3;
      thủ công ngay tại màn hình
      5.4, 9.6, 11.1, 13.1, 13.2
   2) Theo thời gian: nhắc hạn nộp

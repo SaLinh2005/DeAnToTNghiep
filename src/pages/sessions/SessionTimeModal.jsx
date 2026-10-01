@@ -1,6 +1,6 @@
 // Hộp thoại chọn ngày giờ – dùng chung cho:
-//   mode 'reschedule' : Dời buổi học (UC6 – 6.2 Thay đổi buổi học)  -> cần session, classItem
-//   mode 'makeup'     : Thêm buổi học bù (UC6 – 6.3) -> cần classItem HOẶC classOptions (cho chọn lớp)
+//   mode 'reschedule' : Dời buổi học (UC6 – 6.1 Thay đổi buổi học)  -> cần session, classItem
+//   mode 'makeup'     : Thêm buổi học bù (UC6 – 6.2) -> cần classItem HOẶC classOptions (cho chọn lớp)
 // Lưu xong: nếu ô "Tự động gửi thông báo qua Zalo" đang tick (mặc định) -> tự gửi cho học sinh đang trong lớp
 // + phụ huynh (UC16, mẫu Thay đổi lịch học); toast gộp "Đã dời buổi học. Đã gửi Zalo tới <n> người.".
 import { useState } from 'react'

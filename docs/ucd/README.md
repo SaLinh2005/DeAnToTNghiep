@@ -33,7 +33,7 @@ Không có UCD chi tiết (chỉ 1 UC, đã có trên sơ đồ tổng quát): U
 
 ## Quy ước quan hệ
 
-- `<<extend>>`: mũi tên từ UC mở rộng tới UC gốc. Vd: “UC16 Gửi thông báo qua Zalo” mở rộng “6.2 Thay đổi buổi học”; “5.1 Thêm hồ sơ học sinh” mở rộng “4.1 Tạo lớp học” và “4.5 Thêm học sinh vào lớp”; “9.3 Giao bài tập” mở rộng “9.1 Tạo bài tập” và “9.4 Cập nhật bài tập”.
+- `<<extend>>`: mũi tên từ UC mở rộng tới UC gốc. Vd: “UC16 Gửi thông báo qua Zalo” mở rộng “6.1 Thay đổi buổi học”; “5.1 Thêm hồ sơ học sinh” mở rộng “4.1 Tạo lớp học” và “4.5 Thêm học sinh vào lớp”; “9.3 Giao bài tập” mở rộng “9.1 Tạo bài tập” và “9.4 Cập nhật bài tập”.
 - `<<include>>`: “UC2 Xác nhận liên kết” bắt buộc “1.2 Đăng nhập”.
 - Mọi UC của Người dùng / Admin đều cần đăng nhập; không vẽ include tới 1.2 ở từng UC cho đỡ rối.
 

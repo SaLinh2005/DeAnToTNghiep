@@ -23,7 +23,7 @@ export default function LearningBlock() {
       <SectionTitle>Học tập</SectionTitle>
       <div className="grid gap-4 lg:grid-cols-2">
         {/* ----- Buổi học sắp tới (7 ngày, tối đa 5) ----- */}
-        <Card title="Buổi học sắp tới" actions={<Link to="/hoc-tap/lich" className="text-sm text-brand-700 hover:underline">Lịch học</Link>}>
+        <Card title="Buổi học sắp tới" actions={<Link to="/lich" className="text-sm text-brand-700 hover:underline">Xem lịch</Link>}>
           {d.upcoming.length === 0 ? (
             <EmptyLine>Không có buổi học nào trong 7 ngày tới.</EmptyLine>
           ) : (

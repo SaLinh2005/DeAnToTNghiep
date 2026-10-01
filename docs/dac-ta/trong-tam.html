@@ -228,16 +228,16 @@
 </td></tr>
 </table>
 
-<!-- =========================================================== 6.2 =========================================================== -->
-<p class="caption">Bảng: Đặc tả UC 6.2 Thay đổi buổi học</p>
+<!-- =========================================================== 6.1 =========================================================== -->
+<p class="caption">Bảng: Đặc tả UC 6.1 Thay đổi buổi học</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>6.2 (gồm dời buổi học và hủy buổi học; UC16 extend 6.2)</td></tr>
+<tr><td class="k">Use case ID</td><td>6.1 (gồm dời buổi học và hủy buổi học; 6.1 extend UC15 Xem lịch; UC16 extend 6.1)</td></tr>
 <tr><td class="k">Use case name</td><td>Thay đổi buổi học</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn dời một buổi học sang ngày giờ khác hoặc hủy buổi không dạy được, rồi báo cho học sinh, phụ huynh để lịch học luôn đúng khi tôi hoặc học sinh bận đột xuất.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Dời buổi” hoặc “Hủy buổi” trên trang Chi tiết buổi học (mở từ Lịch dạy, tab Buổi học của lớp hoặc Trang chủ).</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Dời buổi” hoặc “Hủy buổi” trên trang Chi tiết buổi học (mở từ trang Lịch – UC15, tab Buổi học của lớp hoặc Trang chủ).</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
   <li>Gia sư đã đăng nhập và là gia sư của lớp.</li>
@@ -324,7 +324,7 @@
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn điểm danh từng học sinh sau mỗi buổi học để theo dõi chuyên cần và làm căn cứ tính học phí theo buổi.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư.</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Điểm danh” ở Lịch dạy hôm nay (Trang chủ), hoặc mở Chi tiết buổi học từ Lịch dạy / tab Buổi học của lớp.</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Điểm danh” ở Lịch dạy hôm nay (Trang chủ), hoặc mở Chi tiết buổi học từ trang Lịch / tab Buổi học của lớp.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
   <li>Gia sư đã đăng nhập và là gia sư của lớp.</li>
@@ -836,14 +836,14 @@
 <p class="caption">Bảng: Đặc tả UC 16 Gửi thông báo qua Zalo</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>UC16 (extend tới 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; 2 kiểu kích hoạt: theo sự kiện và theo thời gian; không có màn hình riêng)</td></tr>
+<tr><td class="k">Use case ID</td><td>UC16 (extend tới 4.3, 5.4, 6.1, 6.2, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; 2 kiểu kích hoạt: theo sự kiện và theo thời gian; không có màn hình riêng)</td></tr>
 <tr><td class="k">Use case name</td><td>Gửi thông báo qua Zalo</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn hệ thống gửi thông báo theo mẫu (thay đổi lịch, giao bài, nhắc hạn nộp, nhắc nộp bài, nhắc học phí, nhận xét, link liên kết) tới học sinh, phụ huynh qua Zalo – tự động khi tôi thay đổi lịch / giao bài và trước hạn nộp, hoặc do tôi tự chọn gửi – để họ nắm thông tin kịp thời mà tôi không phải soạn tin thủ công.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài nhận yêu cầu và gửi thông báo tới người nhận).</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
 <tr><td class="k">Triggers</td><td>
 <ul>
-  <li>Theo sự kiện – gửi tự động: gia sư lưu thành công một thao tác có ô “Tự động gửi thông báo qua Zalo” đang tick: 4.3 sửa lịch cố định, 6.2 dời / hủy buổi, 6.3 thêm buổi học bù, 9.1 / 9.3 giao bài.</li>
+  <li>Theo sự kiện – gửi tự động: gia sư lưu thành công một thao tác có ô “Tự động gửi thông báo qua Zalo” đang tick: 4.3 sửa lịch cố định, 6.1 dời / hủy buổi, 6.2 thêm buổi học bù, 9.1 / 9.3 giao bài.</li>
   <li>Theo sự kiện – gửi thủ công: gia sư bấm nút gửi Zalo ngay tại màn hình của use case khác: 5.4 Chia sẻ link liên kết (“Gửi qua Zalo” ở khu vực link), 9.6 Theo dõi nộp bài (“Nhắc nộp” / “Nhắc tất cả chưa nộp”), 11.1 Xem học phí và công nợ (“Nhắc học phí qua Zalo” / “Nhắc tất cả học sinh còn nợ”), 13.1 Nhận xét theo buổi, 13.2 Nhận xét theo giai đoạn (“Gửi qua Zalo”), Chi tiết bài tập (“Gửi qua Zalo” – gửi lại thông báo giao bài). Không có màn hình gửi thông báo riêng.</li>
   <li>Theo thời gian – nhắc hạn nộp: một bài tập đã giao còn 3 giờ tới hạn nộp mà có học sinh chưa nộp.</li>
 </ul>
@@ -878,7 +878,7 @@
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
-  <li>1a. Gửi tự động theo sự kiện (từ 4.3, 6.2, 6.3, 9.1, 9.3 khi ô “Tự động gửi thông báo qua Zalo” đang tick):
+  <li>1a. Gửi tự động theo sự kiện (từ 4.3, 6.1, 6.2, 9.1, 9.3 khi ô “Tự động gửi thông báo qua Zalo” đang tick):
     <ul class="ma">
       <li>1a1. Use case gốc lưu thành công và chuyển cho hệ thống mẫu, lớp, đối tượng: Thay đổi lịch học (buổi vừa dời / hủy / thêm bù, hoặc lịch cố định mới kèm ngày áp dụng – MSG-ZL-11, MSG-ZL-27) hoặc Giao bài tập (tên bài, lớp, hạn nộp – MSG-ZL-12).</li>
       <li>1a2. Hệ thống xác định người nhận: học sinh đang trong lớp (thay đổi lịch) hoặc học sinh được giao (giao bài), mỗi em kèm phụ huynh nếu hồ sơ có phụ huynh; SĐT học sinh lấy từ hồ sơ rồi tới tài khoản học sinh, SĐT phụ huynh lấy từ tài khoản phụ huynh đã liên kết rồi tới SĐT phụ huynh trong hồ sơ.</li>
@@ -924,7 +924,7 @@
   <li>BR-ZL-08: Gửi ngay tại màn hình chức năng, không có trang Gửi qua Zalo riêng; học sinh nhận theo từng mẫu.</li>
   <li>BR-ZL-10: Chỉ gia sư gửi, chỉ cho lớp mình dạy; không có màn hình Lịch sử gửi (tin được ghi lại nhưng không hiển thị).</li>
   <li>BR-ZL-11: Zalo báo lỗi thì tin đó không lưu lịch sử, báo tên người nhận bị lỗi, gia sư gửi lại được.</li>
-  <li>BR-ZL-12: Gửi tự động theo sự kiện (4.3, 6.2, 6.3, 9.1, 9.3) khi lưu thành công; không mở hộp chọn người nhận; thông báo gộp.</li>
+  <li>BR-ZL-12: Gửi tự động theo sự kiện (4.3, 6.1, 6.2, 9.1, 9.3) khi lưu thành công; không mở hộp chọn người nhận; thông báo gộp.</li>
   <li>BR-ZL-13: Ô “Tự động gửi thông báo qua Zalo” mặc định đã tick; bỏ tick thì không gửi.</li>
   <li>BR-ZL-14: Người nhận tự động là học sinh + phụ huynh; không có SĐT thì ghi lịch sử “Không có SĐT”.</li>
   <li>BR-ZL-15: Nhắc hạn nộp khi còn ≤ 3 giờ, học sinh chưa nộp, mỗi học sinh 1 lần / bài; bài giao khi đã còn dưới 3 giờ thì không nhắc.</li>

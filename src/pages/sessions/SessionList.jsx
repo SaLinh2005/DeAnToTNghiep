@@ -7,6 +7,7 @@
 //   renderExtra: hàm (session) => nội dung thêm bên phải (vd trạng thái điểm danh)
 //   numbers    : { [sessionId]: số buổi } để hiện "Buổi 5" (không bắt buộc)
 //   emptyText  : câu hiện khi không có buổi nào
+// Lịch chung (UC15): mỗi buổi có thể có _key, _title (tên hiển thị), _color (chấm màu theo vai trò).
 import { Link } from 'react-router-dom'
 import { CalendarX2 } from 'lucide-react'
 import { todayISO } from '../../utils/format'
@@ -40,21 +41,23 @@ export default function SessionList({ sessions, classes, linkTo, showClass = tru
           <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
             {group.items.map((session) => {
               const classItem = classes.find((c) => c.id === session.classId)
+              const title = session._title || classItem?.name
               const cancelled = session.status === 'cancelled'
               return (
-                <li key={session.id}>
+                <li key={session._key || session.id}>
                   <Link
                     to={linkTo(session)}
                     className="flex flex-col gap-2 px-4 py-3 hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex min-w-0 items-start gap-3">
+                      {session._color && <span className={`mt-1 h-3 w-3 shrink-0 rounded-sm border-l-4 ${session._color}`} />}
                       <span className={`w-24 shrink-0 text-sm font-semibold ${cancelled ? 'text-slate-400 line-through' : ''}`}>
                         {session.start}-{session.end}
                       </span>
                       <div className="min-w-0">
                         {(showClass || numbers[session.id]) && (
                           <p className={`truncate text-sm font-medium ${cancelled ? 'text-slate-400' : ''}`}>
-                            {[showClass ? classItem?.name : null, numbers[session.id] ? `Buổi ${numbers[session.id]}` : null]
+                            {[showClass ? title : null, numbers[session.id] ? `Buổi ${numbers[session.id]}` : null]
                               .filter(Boolean)
                               .join(' · ')}
                           </p>

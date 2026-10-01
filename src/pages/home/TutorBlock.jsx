@@ -47,7 +47,7 @@ export default function TutorBlock() {
       <SectionTitle>Dạy học</SectionTitle>
       <div className="grid gap-4 lg:grid-cols-2">
         {/* ----- Lịch dạy hôm nay ----- */}
-        <Card title="Lịch dạy hôm nay" actions={<Link to="/day-hoc/lich" className="text-sm text-brand-700 hover:underline">Lịch dạy</Link>}>
+        <Card title="Lịch dạy hôm nay" actions={<Link to="/lich" className="text-sm text-brand-700 hover:underline">Xem lịch</Link>}>
           {d.todaySessions.length === 0 ? (
             <EmptyLine>Hôm nay không có buổi dạy</EmptyLine>
           ) : (

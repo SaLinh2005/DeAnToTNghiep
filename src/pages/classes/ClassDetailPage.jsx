@@ -18,6 +18,7 @@ import Alert from '../../components/common/Alert'
 import Tabs from '../../components/common/Tabs'
 import InfoRow from '../../components/common/InfoRow'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
+import OnlineLinkText from '../../components/common/OnlineLinkText'
 import ClassStudentsTab from './ClassStudentsTab'
 import ClassSessionsTab from './ClassSessionsTab'
 import ClassAssignmentsTab from '../assignments/ClassAssignmentsTab'
@@ -124,16 +125,8 @@ export default function ClassDetailPage() {
           <InfoRow label="Kết thúc dự kiến" value={classItem.expectedEndDate ? formatDate(classItem.expectedEndDate) : null} />
           {!isActive && <InfoRow label="Ngày kết thúc" value={formatDate(classItem.endDate)} />}
           <InfoRow label="Link học online">
-            {classItem.onlineLink ? (
-              <a
-                href={classItem.onlineLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="break-all text-brand-700 hover:underline"
-              >
-                {classItem.onlineLink}
-              </a>
-            ) : null}
+            {/* Chỉ hiện đường link + nút Sao chép (không bấm mở trang) */}
+            {classItem.onlineLink ? <OnlineLinkText link={classItem.onlineLink} /> : null}
           </InfoRow>
           <InfoRow label="Ghi chú" value={classItem.note} />
         </dl>
