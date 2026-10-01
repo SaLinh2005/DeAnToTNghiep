@@ -1,6 +1,6 @@
 @startuml
 !include _style.iuml
-title UC4 Quản lý lớp học, UC5 Quản lý thông tin học sinh
+title UC4 Quản lý lớp học
 
 actor "Gia sư" as GS
 actor "Zalo" as ZL <<Hệ thống ngoài>>
@@ -11,16 +11,10 @@ rectangle "Sổ Gia Sư" {
     usecase "4.2 Xem lớp học" as U42
     usecase "4.3 Cập nhật lớp học" as U43
     usecase "4.4 Gỡ học sinh ra khỏi lớp" as U44
-    usecase "4.5 Thêm học sinh vào lớp" as U45
+    usecase "4.5 Thêm học sinh vào lớp\n(thêm hồ sơ, chia sẻ link tham gia lớp)" as U45
     usecase "4.6 Kết thúc / Mở lại lớp học" as U46
-    usecase "4.7 Tạo link tham gia lớp" as U47
   }
-  package "UC5 Quản lý thông tin học sinh" {
-    usecase "5.1 Thêm hồ sơ học sinh" as U51
-    usecase "5.2 Xem hồ sơ học sinh" as U52
-    usecase "5.3 Cập nhật hồ sơ" as U53
-    usecase "5.4 Tạo link liên kết" as U54
-  }
+  usecase "5.1 Thêm hồ sơ học sinh" as U51
   usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
 
@@ -30,15 +24,8 @@ GS -- U43
 GS -- U44
 GS -- U45
 GS -- U46
-GS -- U47
-GS -- U51
-GS -- U52
-GS -- U53
-GS -- U54
-
 U51 ..> U41 : <<extend>>
 U51 ..> U45 : <<extend>>
-U16 ..> U47 : <<extend>>
-U16 ..> U54 : <<extend>>
+U16 ..> U45 : <<extend>>
 U16 -- ZL
 @enduml

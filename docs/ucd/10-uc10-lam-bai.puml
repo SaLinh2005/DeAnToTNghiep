@@ -1,0 +1,18 @@
+@startuml
+!include _style.iuml
+title UC10 Làm bài tập
+
+actor "Học sinh" as HS
+actor "Phụ huynh" as PH
+
+rectangle "Sổ Gia Sư" {
+  package "UC10 Làm bài tập" {
+    usecase "10.1 Làm bài tập" as U101
+    usecase "10.2 Xem điểm và nhận xét" as U102
+  }
+}
+
+HS -- U101
+HS -- U102
+PH -- U102
+@enduml

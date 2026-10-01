@@ -59,24 +59,35 @@ Thêm bảng mock mới thì thêm vào initialData, không sửa cấu trúc b�
 
 ## Use Case
 
-Tên UC dùng trong docs/business-rules.md (cột Use Case):
-- UC1 Quản lý tài khoản cá nhân (1.1 đăng ký, 1.2 đăng xuất, 1.3 đăng nhập, 1.4 cập nhật thông tin cá nhân). KHÔNG có quên mật khẩu, đổi mật khẩu (bỏ 30/09/2026)
-- UC2 Xác nhận liên kết
-- UC3 Quản lý tài khoản người dùng (3.1 Khóa, 3.2 Mở khóa, 3.3 Tìm, 3.4 Xem tài khoản)
-- UC4 Quản lý lớp học (4.1 Tạo, 4.2 Xem, 4.3 Cập nhật, 4.4 Gỡ học sinh, 4.5 Thêm học sinh vào lớp, 4.6 Kết thúc lớp)
-- UC5 Quản lý thông tin học sinh (5.1 Thêm hồ sơ, 5.2 Xem hồ sơ, 5.3 Cập nhật hồ sơ, 5.4 Tạo link liên kết)
-- UC6 Quản lý lịch dạy (6.1 Xem lịch dạy, 6.2 Dời buổi, 6.3 Hủy lịch, 6.4 Thêm buổi học)
-- UC7 Quản lý buổi học (7.1 Xem chi tiết buổi, 7.2 Cập nhật nội dung buổi, 7.3 Đăng tài liệu, 7.4 Xóa tài liệu)
-- UC8 (8.1 Điểm danh, 8.2 Cập nhật điểm danh) – CHƯA CÓ TÊN UC
-- UC9 Quản lý bài tập (9.1 Tạo, 9.2 Đề xuất bằng AI, 9.3 Xem danh sách, 9.4 Cập nhật, 9.5 Xóa, 9.6 Giao, 9.7 Theo dõi nộp, 9.8 Chấm và nhận xét bài tập)
-- UC10 Làm bài tập (học sinh làm, nộp, sửa bài nộp, xem kết quả; phụ huynh xem bài tập của con)
-- UC16 Gửi thông báo qua Zalo
-- UC11 Quản lý học phí (gia sư: tính, chốt, điều chỉnh, ghi nhận thanh toán, nhắc học phí)
-- UC17 Theo dõi học phí (học sinh, phụ huynh: chỉ xem)
-- UC13 Đánh giá nhận xét học sinh (13.1 Nhận xét theo buổi – GĐ5c, 13.2 Nhận xét giai đoạn, 13.3 Cập nhật nhận xét, 13.4 Tải nhận xét)
-- UC14 (14.4 Xem nhận xét của gia sư – học sinh, phụ huynh) – CHƯA CÓ TÊN UC
-- UC12 Xem báo cáo thống kê (gia sư: chuyên cần, học phí, kết quả học tập)
-- UC15: CHƯA CÓ TÊN – cần người dùng cung cấp, không tự đặt.
+Danh sách UC con RÚT GỌN (01/10/2026) – mỗi UC là 1 mục tiêu trọn vẹn của actor; bước nhỏ / biến thể (xem danh sách, tải,
+sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã này trong docs/business-rules.md (cột Use Case) và docs/dac-ta/.
+- UC1 Quản lý tài khoản cá nhân: 1.1 Đăng ký tài khoản, 1.2 Đăng nhập, 1.3 Đăng xuất, 1.4 Cập nhật thông tin cá nhân
+  (KHÔNG có quên mật khẩu, đổi mật khẩu – bỏ 30/09/2026)
+- UC2 Xác nhận liên kết (1 UC, gồm xem lời mời; include 1.2 Đăng nhập; 1.1 Đăng ký extend UC2)
+- UC3 Quản lý tài khoản người dùng: 3.1 Xem / tìm tài khoản, 3.2 Khóa / Mở khóa tài khoản
+- UC4 Quản lý lớp học: 4.1 Tạo lớp học (5.1 extend), 4.2 Xem lớp học, 4.3 Cập nhật lớp học, 4.4 Gỡ học sinh ra khỏi lớp,
+  4.5 Thêm học sinh vào lớp (gồm thêm hồ sơ và chia sẻ link tham gia lớp; 5.1 extend, UC16 extend), 4.6 Kết thúc / Mở lại lớp học
+- UC5 Quản lý thông tin học sinh: 5.1 Thêm hồ sơ học sinh, 5.2 Xem hồ sơ học sinh, 5.3 Cập nhật hồ sơ, 5.4 Chia sẻ link liên kết (UC16 extend)
+- UC6 Quản lý lịch dạy: 6.1 Xem lịch dạy, 6.2 Dời buổi học, 6.3 Hủy buổi học, 6.4 Thêm buổi học bù (6.2, 6.3, 6.4: UC16 extend)
+- UC7 Quản lý buổi học: 7.1 Xem chi tiết buổi học (9.1 extend), 7.2 Cập nhật nội dung và tài liệu buổi học
+- UC8 Điểm danh (1 UC; sửa điểm danh là Alternative flow)
+- UC9 Quản lý bài tập: 9.1 Tạo bài tập (9.2 extend; lưu nháp, hoặc bấm "Giao bài" thì thực hiện 9.3), 9.2 Đề xuất bài tập bằng AI,
+  9.3 Giao bài tập (giao ngay khi tạo hoặc giao bài nháp; cả lớp / chọn học sinh, chốt danh sách; UC16 extend: thông báo có bài mới),
+  9.4 Cập nhật bài tập, 9.5 Xóa bài tập, 9.6 Theo dõi nộp bài (gồm xem danh sách bài, nhắc nộp; UC16 extend: nhắc nộp bài),
+  9.7 Chấm và nhận xét bài làm
+- UC10 Làm bài tập: 10.1 Làm bài tập (gồm xem danh sách, xem / tải đề, nộp, sửa bài trước hạn khi chưa chấm, học lại flashcard),
+  10.2 Xem điểm và nhận xét (học sinh; phụ huynh xem bài tập của con)
+- UC11 Quản lý học phí: 11.1 Xem học phí và công nợ (gồm nhắc học phí; UC16 extend), 11.2 Điều chỉnh học phí (mức phí riêng, điều chỉnh),
+  11.3 Chốt học phí tháng (gồm mở chốt), 11.4 Ghi nhận thanh toán
+- UC12 Xem báo cáo thống kê (1 UC)
+- UC13 Đánh giá nhận xét học sinh: 13.1 Nhận xét theo buổi (nhật ký học tập), 13.2 Nhận xét theo giai đoạn (gồm tải phiếu nhận xét);
+  cả hai UC16 extend; sửa nhận xét là Alternative flow
+- UC14 Theo dõi quá trình học tập (1 UC – học sinh, phụ huynh)
+- UC15 Theo dõi lịch học (1 UC – học sinh, phụ huynh)
+- UC16 Gửi thông báo qua Zalo – extend tới: 4.5, 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
+- UC17 Theo dõi học phí (1 UC – học sinh, phụ huynh: chỉ xem)
+Đặc tả: docs/dac-ta/trong-tam.html (UC2, 4.1, 6.2, UC8, 9.1 gồm 9.2, 9.7, 10.1, 11.1, 11.4, UC16), phu-luc-1.html (UC1–UC7 còn lại),
+phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt). Sơ đồ: docs/dac-ta/ucd-can-sua.md, docs/ucd/.
 
 ## Actor
 
@@ -310,3 +321,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] 30/09/2026: Tạo lớp chỉ bắt buộc Tên lớp, mức phí / lịch cố định / môn học được để trống, thêm học sinh ngay trong form tạo lớp.
 - [x] 30/09/2026: Bỏ Quên mật khẩu và Đổi mật khẩu (route, trang, menu, link, hàm OTP; tài liệu đánh dấu Bỏ).
 - [x] 01/10/2026: Nhận xét dạng bảng "Nhật ký học tập" (ý thức, ghi chú, BTVN %, xuất ảnh / Excel); Flashcard không hạn nộp, học lại không giới hạn (DATA_VERSION 14).
+- [x] 01/10/2026: Rút gọn use case con (tài liệu: CLAUDE.md, business-rules, đặc tả trọng tâm / phụ lục 1, 2 / rút gọn, UCD).

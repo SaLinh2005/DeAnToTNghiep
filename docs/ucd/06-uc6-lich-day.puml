@@ -1,0 +1,26 @@
+@startuml
+!include _style.iuml
+title UC6 Quản lý lịch dạy
+
+actor "Gia sư" as GS
+actor "Zalo" as ZL <<Hệ thống ngoài>>
+
+rectangle "Sổ Gia Sư" {
+  package "UC6 Quản lý lịch dạy" {
+    usecase "6.1 Xem lịch dạy" as U61
+    usecase "6.2 Dời buổi học" as U62
+    usecase "6.3 Hủy buổi học" as U63
+    usecase "6.4 Thêm buổi học bù" as U64
+  }
+  usecase "UC16 Gửi thông báo qua Zalo" as U16
+}
+
+GS -- U61
+GS -- U62
+GS -- U63
+GS -- U64
+U16 ..> U62 : <<extend>>
+U16 ..> U63 : <<extend>>
+U16 ..> U64 : <<extend>>
+U16 -- ZL
+@enduml
