@@ -16,7 +16,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | LH | Lớp học: tạo, xem, sửa, kết thúc, mở lại lớp; thêm/gỡ học sinh | GĐ5b |
 | HS | Hồ sơ học sinh của gia sư | GĐ5b |
 | LK | Liên kết bằng link: link hồ sơ, link phụ huynh (bỏ link lớp từ 01/10/2026); mở link và xác nhận | GĐ5b |
-| ZL | Gửi thông báo qua Zalo theo mẫu (mô phỏng, một chiều): hộp thoại dùng chung, trang Gửi qua Zalo, lịch sử gửi | GĐ5b, GĐ5g |
+| ZL | Gửi thông báo qua Zalo theo mẫu (mô phỏng, một chiều): gửi ngay tại màn hình chức năng (hộp thoại dùng chung hoặc tự động); không có trang Gửi qua Zalo / Lịch sử gửi riêng (bỏ 01/10/2026) | GĐ5b, GĐ5g |
 | LD | Lịch dạy: xem lịch tổng hợp, dời, hủy, thêm buổi học bù | GĐ5c |
 | BH | Buổi học: chi tiết buổi, nội dung đã dạy, tài liệu, nhận xét theo buổi | GĐ5c |
 | DD | Điểm danh | GĐ5c |
@@ -148,15 +148,14 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-ZL-05 | UC16 Gửi thông báo qua Zalo | "SĐT khác" (không bắt buộc, 10 số bắt đầu bằng 0) chỉ có khi gửi link từ khu vực link của 1 hồ sơ. | Hộp thoại Gửi qua Zalo (link hồ sơ / link phụ huynh của 1 hồ sơ) |
 | BR-ZL-06 | UC16 Gửi thông báo qua Zalo | Bấm "Gửi qua Zalo": chờ ngắn, lưu MỖI người nhận 1 dòng `zaloMessages` {id, tutorId, classId, template, toName, toPhone, recipientType ('student' / 'parent'), content, sentAt, mode ('auto' Tự động / 'manual' Thủ công), status ('sent' Đã gửi / 'no_phone' Không có SĐT)}; toast MSG-ZL-07. Tin cũ không có mode / status được coi là Thủ công, Đã gửi. | Hộp thoại / trang Gửi qua Zalo |
 | BR-ZL-07 | UC16 Gửi thông báo qua Zalo | Hộp thoại "Gửi qua Zalo" dùng chung (điền sẵn mẫu và đối tượng) chỉ dùng cho GỬI THỦ CÔNG (BR-ZL-16): link hồ sơ / link phụ huynh (mẫu Link liên kết); "Nhắc nộp" 1 em / "Nhắc tất cả chưa nộp" (Nhắc nộp bài); "Nhắc học phí qua Zalo" / "Nhắc tất cả học sinh còn nợ" (Nhắc học phí, theo từng lớp); nhận xét buổi, nhận xét giai đoạn (Gửi nhận xét); nút "Gửi qua Zalo" ở Chi tiết bài tập đã giao (gửi lại thông báo Giao bài tập). Sau dời / hủy / thêm buổi bù, sửa lịch cố định, giao bài KHÔNG mở hộp này nữa (gửi tự động – BR-ZL-12). | Các màn hình có nút "Gửi qua Zalo" |
-| BR-ZL-08 | UC16 Gửi thông báo qua Zalo | Trang Gửi qua Zalo, tab "Gửi thông báo" 3 bước: (1) chọn Mẫu, Lớp (các lớp của gia sư), Đối tượng; (2) chọn người nhận; (3) ghi chú thêm, xem trước, Gửi. Đối tượng và học sinh nhận theo mẫu: Thay đổi lịch học – buổi đã dời / hủy / học bù của lớp, gửi học sinh đang trong lớp; Giao bài tập – bài đã giao, gửi học sinh được giao; Nhắc nộp bài – bài còn hạn còn học sinh chưa nộp, gửi học sinh Chưa nộp; Nhắc học phí – tháng đã chốt còn nợ, gửi học sinh còn nợ tháng đó; Gửi nhận xét – nhận xét theo buổi / giai đoạn, gửi học sinh của nhận xét; Link liên kết – Link liên kết tài khoản (học sinh có hồ sơ chưa liên kết tài khoản), Link cho phụ huynh (học sinh đang trong lớp). Gửi xong quay về bước 1. | Gửi qua Zalo (`/day-hoc/gui-zalo`) – tab Gửi thông báo |
-| BR-ZL-09 | UC16 Gửi thông báo qua Zalo | Tab "Lịch sử gửi": các tin đã gửi của gia sư (tự động và thủ công), mới nhất trước; cột Thời gian, Lớp, Mẫu, Cách gửi (Tự động / Thủ công), Người nhận (Học sinh / Phụ huynh), SĐT đã che (không có SĐT hiện "—"), Trạng thái (Đã gửi / Không có SĐT), Nội dung (nút "Xem" mở toàn văn); lọc theo lớp, mẫu (gồm "Nhắc hạn nộp (tự động)"), cách gửi, khoảng ngày (Đến ngày ≥ Từ ngày). Tin cũ trước GĐ5g (chỉ có trường type) được quy về mẫu tương ứng. | Gửi qua Zalo – tab Lịch sử gửi |
-| BR-ZL-10 | UC16 Gửi thông báo qua Zalo | Chỉ gia sư dùng; chỉ thấy lớp mình dạy và tin mình đã gửi. | Gửi qua Zalo |
+| BR-ZL-08 | UC16 Gửi thông báo qua Zalo | Gửi Zalo làm NGAY TẠI MÀN HÌNH CHỨC NĂNG; KHÔNG có trang "Gửi qua Zalo" riêng và mục menu tương ứng (bỏ 01/10/2026). Học sinh nhận theo mẫu (hộp Gửi qua Zalo): Giao bài tập (gửi lại ở Chi tiết bài tập) – học sinh được giao; Nhắc nộp bài – học sinh Chưa nộp của bài còn hạn; Nhắc học phí – học sinh còn nợ của tháng đã chốt; Gửi nhận xét – học sinh của nhận xét; Link liên kết – học sinh của hồ sơ. Thay đổi lịch học và Giao bài tập khi giao được gửi tự động (BR-ZL-12). | Chi tiết bài tập, Học phí, Chi tiết học phí, Chi tiết buổi, Nhận xét giai đoạn, Chi tiết hồ sơ |
+| BR-ZL-10 | UC16 Gửi thông báo qua Zalo | Chỉ gia sư gửi, chỉ cho học sinh / phụ huynh của lớp mình dạy. KHÔNG có màn hình Lịch sử gửi: tin đã gửi (tự động và thủ công) vẫn được hệ thống ghi lại (`zaloMessages`, có cách gửi, trạng thái) nhưng không hiển thị cho người dùng. | Các màn hình có gửi Zalo |
 | BR-ZL-11 | UC16 Gửi thông báo qua Zalo | Zalo báo lỗi khi gửi cho người nhận nào thì tin đó không lưu vào lịch sử gửi; hệ thống báo ngắn gọn tên người nhận bị lỗi (MSG-ZL-24). Gia sư gửi lại được. | Hộp thoại Gửi qua Zalo, trang Gửi qua Zalo – bước 3 |
 | BR-ZL-12 | UC16 Gửi thông báo qua Zalo (extend 4.3, 6.2, 6.3, 9.1, 9.3) | GỬI TỰ ĐỘNG THEO SỰ KIỆN (01/10/2026): khi gia sư lưu thành công và ô "Tự động gửi thông báo qua Zalo" đang tick (BR-ZL-13), hệ thống tự gửi, KHÔNG mở hộp chọn người nhận: (a) Dời buổi / Hủy buổi (6.2), Thêm buổi học bù (6.3) – mẫu Thay đổi lịch học (MSG-ZL-11) cho học sinh đang trong lớp + phụ huynh; (b) Sửa lịch cố định của lớp đang dạy (4.3, chỉ khi lịch cố định thực sự thay đổi) – mẫu Thay đổi lịch học, nội dung lịch mới và ngày áp dụng = ngày lưu (MSG-ZL-27), cho học sinh đang trong lớp + phụ huynh; (c) Giao bài (9.1 bấm "Giao bài" với bài mới, 9.3 giao bài nháp) – mẫu Giao bài tập (MSG-ZL-12: tên bài, lớp, hạn nộp) cho học sinh được giao + phụ huynh. Lưu xong hiện toast gộp MSG-ZL-25. | Hộp Dời buổi / Thêm buổi bù / Hủy buổi, Sửa lớp, Tạo / Sửa bài tập |
 | BR-ZL-13 | UC16 Gửi thông báo qua Zalo | Ô tick "Tự động gửi thông báo qua Zalo" (MSG-ZL-26), MẶC ĐỊNH ĐÃ TICK, có ở: hộp Dời buổi học, Thêm buổi học bù, Hủy buổi học; form Sửa lớp (khung Lịch cố định, chỉ khi lớp đang dạy); form Tạo / Sửa bài tập khi bài là bài mới hoặc bài nháp (áp dụng khi bấm "Giao bài", "Lưu nháp" không gửi). Bỏ tick thì lưu xong không gửi gì, toast chỉ có thông báo thành công. | Các form ở BR-ZL-12 |
 | BR-ZL-14 | UC16 Gửi thông báo qua Zalo | Người nhận khi gửi tự động: mỗi học sinh 1 tin cho học sinh + 1 tin cho phụ huynh (phụ huynh chỉ tính khi hồ sơ có phụ huynh: đã liên kết tài khoản phụ huynh, hoặc có tên / SĐT phụ huynh trong hồ sơ). SĐT theo BR-ZL-04 (học sinh: SĐT hồ sơ → SĐT tài khoản học sinh; phụ huynh: SĐT tài khoản phụ huynh đã liên kết → SĐT phụ huynh trong hồ sơ). Người không có SĐT: không gửi, vẫn ghi lịch sử với trạng thái "Không có SĐT" và được đếm trong toast MSG-ZL-25. | Gửi tự động |
-| BR-ZL-15 | UC16 Gửi thông báo qua Zalo | NHẮC HẠN NỘP TỰ ĐỘNG (theo thời gian): mỗi bài đã giao có hạn nộp (flashcard không có hạn nên không nhắc), lớp đang dạy, học sinh được giao CHƯA NỘP được nhắc khi còn ≤ 3 giờ tới hạn nộp (chưa quá hạn); gửi học sinh + phụ huynh theo BR-ZL-14, mẫu "Nhắc hạn nộp (tự động)" (MSG-ZL-28). Mỗi học sinh chỉ được nhắc 1 lần cho mỗi bài (lưu cờ đã nhắc theo bài + học sinh, bảng `deadlineReminders`). Bài được giao khi đã còn dưới 3 giờ tới hạn: không nhắc tự động. Hệ thống thật dùng bộ hẹn giờ ở Backend; bản Front-end kiểm tra khi mở web và mỗi 60 giây trong lúc web đang mở. Dữ liệu mẫu (mỗi khi nạp / đặt lại) có 1 bài lớp Toán 9 hạn nộp sau 2 giờ, học sinh chưa nộp, để thấy ngay tin nhắc trong Lịch sử gửi. | (Không có màn hình riêng) – kết quả ở Lịch sử gửi |
-| BR-ZL-16 | UC16 Gửi thông báo qua Zalo | Phân loại cách gửi. TỰ ĐỘNG: dời / hủy buổi (6.2), thêm buổi bù (6.3), sửa lịch cố định (4.3), giao bài (9.1, 9.3) – BR-ZL-12; nhắc hạn nộp ≤ 3 giờ – BR-ZL-15. THỦ CÔNG (hộp Gửi qua Zalo, BR-ZL-07): nhắc học phí (11.1), gửi nhận xét (13.1, 13.2), chia sẻ link liên kết (5.4), nút "Nhắc nộp" / "Nhắc tất cả chưa nộp" (9.6), trang Gửi qua Zalo – tab Gửi thông báo (UC16). | Toàn hệ thống |
+| BR-ZL-15 | UC16 Gửi thông báo qua Zalo | NHẮC HẠN NỘP TỰ ĐỘNG (theo thời gian): mỗi bài đã giao có hạn nộp (flashcard không có hạn nên không nhắc), lớp đang dạy, học sinh được giao CHƯA NỘP được nhắc khi còn ≤ 3 giờ tới hạn nộp (chưa quá hạn); gửi học sinh + phụ huynh theo BR-ZL-14, mẫu "Nhắc hạn nộp (tự động)" (MSG-ZL-28). Mỗi học sinh chỉ được nhắc 1 lần cho mỗi bài (lưu cờ đã nhắc theo bài + học sinh, bảng `deadlineReminders`). Bài được giao khi đã còn dưới 3 giờ tới hạn: không nhắc tự động. Hệ thống thật dùng bộ hẹn giờ ở Backend; bản Front-end kiểm tra khi mở web và mỗi 60 giây trong lúc web đang mở. Dữ liệu mẫu (mỗi khi nạp / đặt lại) có 1 bài lớp Toán 9 hạn nộp sau 2 giờ, học sinh chưa nộp, nên mở web là hệ thống ghi ngay tin nhắc. | (Không có màn hình – chạy nền) |
+| BR-ZL-16 | UC16 Gửi thông báo qua Zalo | Phân loại cách gửi. TỰ ĐỘNG: dời / hủy buổi (6.2), thêm buổi bù (6.3), sửa lịch cố định (4.3), giao bài (9.1, 9.3) – BR-ZL-12; nhắc hạn nộp ≤ 3 giờ – BR-ZL-15. THỦ CÔNG (hộp Gửi qua Zalo, BR-ZL-07): nhắc học phí (11.1), gửi nhận xét (13.1, 13.2), chia sẻ link liên kết (5.4), nút "Nhắc nộp" / "Nhắc tất cả chưa nộp" (9.6), nút "Gửi qua Zalo" ở Chi tiết bài tập (gửi lại thông báo giao bài). | Toàn hệ thống |
 
 ### 1.8. BR-LD – Lịch dạy (buổi học theo lịch, dời, hủy, học bù)
 
@@ -470,9 +469,9 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 
 | Mã | Loại | Nội dung | Khi nào hiển thị |
 |---|---|---|---|
-| MSG-ZL-01 | Nhãn | Thay đổi lịch học / Giao bài tập / Nhắc nộp bài / Nhắc học phí / Gửi nhận xét / Link liên kết (+ "Nhắc hạn nộp (tự động)" chỉ có ở Lịch sử gửi) | Tên 6 mẫu thông báo |
+| MSG-ZL-01 | Nhãn | Thay đổi lịch học / Giao bài tập / Nhắc nộp bài / Nhắc học phí / Gửi nhận xét / Link liên kết (+ mẫu "Nhắc hạn nộp (tự động)" chỉ dùng khi gửi tự động) | Tên 6 mẫu thông báo |
 | MSG-ZL-02 | Lỗi | Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0. | Ô "SĐT khác" sai định dạng |
-| MSG-ZL-03 | Lỗi | Vui lòng chọn ít nhất 1 người nhận. | Bấm Tiếp tục / Gửi qua Zalo khi chưa chọn người nhận |
+| MSG-ZL-03 | Lỗi | Vui lòng chọn ít nhất 1 người nhận. | Bấm Gửi qua Zalo khi chưa chọn người nhận |
 | MSG-ZL-04 | Thông tin | Học sinh: `<SĐT che>` / Phụ huynh: `<SĐT che>` / Không có SĐT | Ô chọn người nhận của từng học sinh |
 | MSG-ZL-05 | Thông tin | Đã chọn `<n>` người nhận. | Dưới danh sách người nhận |
 | MSG-ZL-06 | Thông tin | Không có học sinh phù hợp để gửi. | Mẫu + đối tượng không có học sinh nào |
@@ -486,19 +485,12 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-ZL-14 | Nội dung – Nhắc học phí | học phí tháng `<mm/yyyy>` lớp "`<tên lớp>`" của em `<tên>`: phải thu `<số tiền>`, đã đóng `<số tiền>`, còn nợ `<số tiền>`. Vui lòng thanh toán trực tiếp cho gia sư. | Mẫu Nhắc học phí |
 | MSG-ZL-15 | Nội dung – Gửi nhận xét | nhận xét buổi học `<thời gian>` lớp "`<tên lớp>`" của em `<tên>`: `<nhận xét>` / nhận xét giai đoạn `<dd/mm/yyyy – dd/mm/yyyy>` lớp "`<tên lớp>`" của em `<tên>`: `<nội dung>`. Điểm mạnh: `<điểm mạnh>`. Cần cải thiện: `<cần cải thiện>`. | Mẫu Gửi nhận xét |
 | MSG-ZL-16 | Nội dung – Link liên kết | gia sư `<tên gia sư>` mời em `<tên>` liên kết tài khoản Sổ Gia Sư với hồ sơ học sinh của mình. Bấm link để đăng nhập và xác nhận: `<link>` / gia sư `<tên gia sư>` mời phụ huynh liên kết để theo dõi việc học của em `<tên>`. Bấm link để đăng nhập và xác nhận: `<link>` | Mẫu Link liên kết (link hồ sơ / link phụ huynh) |
-| MSG-ZL-17 | Lỗi | Vui lòng chọn mẫu thông báo. / Vui lòng chọn lớp. / Vui lòng chọn đối tượng. | Trang Gửi qua Zalo – bước 1 thiếu thông tin |
-| MSG-ZL-18 | Thông tin | Lớp này chưa có đối tượng phù hợp với mẫu đã chọn. | Bước 1: lớp không có đối tượng cho mẫu |
-| MSG-ZL-19 | Thông tin | Thông báo chỉ gửi một chiều theo mẫu, người nhận không trả lời được trên hệ thống. | Bước 1 của trang Gửi qua Zalo |
-| MSG-ZL-20 | Trống | Chưa có tin nào đã gửi. | Lịch sử gửi không có tin (hoặc bộ lọc không có kết quả) |
-| MSG-ZL-21 | Lỗi | Đến ngày phải bằng hoặc sau Từ ngày. | Lịch sử gửi: lọc khoảng ngày sai |
-| MSG-ZL-22 | Thông tin | Nội dung đã gửi (tiêu đề hộp xem chi tiết) · `<người nhận>` (Học sinh / Phụ huynh) · Không rõ tên | Lịch sử gửi |
 | MSG-ZL-23 | Gợi ý | Dùng khi người nhận chưa có trong danh sách. | Ô "SĐT khác (không bắt buộc)" |
 | MSG-ZL-24 | Lỗi | Gửi thất bại cho: `<tên, ...>`. Vui lòng thử lại. | Zalo báo lỗi khi gửi cho 1 hoặc nhiều người nhận |
 | MSG-ZL-25 | Toast | `<thông báo thành công>`. Đã gửi Zalo tới `<n>` người. / `<thông báo thành công>`. Đã gửi Zalo tới `<n>` người, `<m>` người không có SĐT. (vd: Đã dời buổi học. Đã gửi Zalo tới 4 người, 2 người không có SĐT.) | Lưu thành công có gửi tự động (dời / hủy / thêm buổi bù, sửa lịch cố định, giao bài) |
 | MSG-ZL-26 | Nhãn | Tự động gửi thông báo qua Zalo (gợi ý: Gửi cho học sinh đang trong lớp và phụ huynh của các em khi lưu. / Khi lịch cố định thay đổi: gửi lịch mới và ngày áp dụng cho học sinh đang trong lớp và phụ huynh. / Khi bấm “Giao bài”: gửi tên bài, lớp, hạn nộp cho học sinh được giao và phụ huynh.) | Ô tick ở hộp buổi học / Sửa lớp / Tạo – Sửa bài tập |
 | MSG-ZL-27 | Nội dung – Thay đổi lịch học (lịch cố định) | lớp "`<tên lớp>`" đổi lịch học cố định thành: `<lịch cố định mới>`, áp dụng từ ngày `<dd/mm/yyyy>`. Link học online: `<link>` (nếu có) | Gửi tự động khi sửa lịch cố định |
 | MSG-ZL-28 | Nội dung – Nhắc hạn nộp (tự động) | em `<tên>` chưa nộp bài tập "`<tiêu đề>`" của lớp "`<tên lớp>`", hạn nộp `<hạn nộp>` (còn dưới 3 giờ). Vui lòng nộp bài trước hạn. | Nhắc hạn nộp tự động |
-| MSG-ZL-29 | Nhãn | Cách gửi: Tự động / Thủ công · Trạng thái: Đã gửi / Không có SĐT · Bộ lọc "Tất cả cách gửi" · SĐT trống hiện "—" | Lịch sử gửi |
 
 ### 2.8. MSG-LD – Lịch dạy
 
@@ -987,15 +979,9 @@ Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp – BR-
 | Nhận xét | Không (đã lưu thì không để trống được) | Chữ nhiều dòng, tối đa 1000 ký tự | BR-NX-14 (MSG-NX-22) |
 | Ghi chú | Không | Chữ nhiều dòng, tối đa 500 ký tự | BR-NX-14 |
 
-### 3.22. Gửi thông báo (`/day-hoc/gui-zalo` – tab Gửi thông báo)
+### 3.22. Gửi thông báo (`/day-hoc/gui-zalo`) – BỎ 01/10/2026
 
-| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
-|---|---|---|---|
-| Mẫu thông báo (bước 1) | Có | Chọn 1 trong 6 mẫu | BR-ZL-02 |
-| Lớp (bước 1) | Có | Chọn trong các lớp của gia sư | BR-ZL-08 |
-| Đối tượng (bước 1) | Có | Chọn theo mẫu: buổi đã dời / hủy / bù, bài tập, tháng học phí, nhận xét, loại link | BR-ZL-08 |
-| Người nhận, SĐT khác (bước 2) | Như 3.9 | Như 3.9 | BR-ZL-03 đến BR-ZL-05 |
-| Ghi chú thêm (bước 3) | Không | Chữ nhiều dòng, tối đa 200 ký tự | BR-ZL-02 |
+Không còn trang Gửi qua Zalo riêng; các ô gửi nằm trong hộp Gửi qua Zalo (mục 3.9) mở tại màn hình chức năng.
 
 ### 3.23. Bộ lọc Báo cáo thống kê (`/day-hoc/bao-cao`)
 

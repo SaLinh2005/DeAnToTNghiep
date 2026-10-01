@@ -9,7 +9,8 @@
 //   comment             Gửi nhận xét       -> { kind: 'session', comment, session } | { kind: 'period', comment }
 //   link                Link liên kết      -> { linkType: 'profile' | 'parent' } (link lớp đã bỏ)
 //
-// Mỗi người nhận lưu 1 dòng zaloMessages:
+// Gửi ngay tại màn hình chức năng (hộp ZaloSendModal hoặc tự động); KHÔNG có trang Gửi qua Zalo / Lịch sử gửi riêng.
+// Mỗi người nhận lưu 1 dòng zaloMessages (dữ liệu ghi lại, không hiển thị):
 //   { id, tutorId, classId, template, toName, toPhone, recipientType: 'student' | 'parent', content, sentAt,
 //     mode: 'auto' (tự động) | 'manual' (thủ công), status: 'sent' (Đã gửi) | 'no_phone' (Không có SĐT) }
 //
@@ -20,9 +21,9 @@
 //   Hệ thống thật dùng bộ hẹn giờ ở Backend; bản Front-end kiểm tra khi mở web và mỗi 60 giây.
 // =====================================================================
 import { formatMoney, formatDate, formatSchedule } from './format'
-import { nowLocal, formatDateTime } from './dates'
-import { formatSessionTime, isMoved } from './sessions'
-import { ASSIGNMENT_TYPES, formatDue, getSubmission, studentStatus, isExpired, dueMs } from './assignments'
+import { nowLocal } from './dates'
+import { formatSessionTime } from './sessions'
+import { ASSIGNMENT_TYPES, formatDue, getSubmission, studentStatus, dueMs } from './assignments'
 import { calcMonthFee, listClassMonthFees, monthLabel } from './fee'
 import { getActiveLink, linkUrl } from './inviteLinks'
 import { periodLabel } from './comments'
@@ -36,33 +37,7 @@ export const ZALO_TEMPLATES = {
   link: 'Link liên kết',
 }
 
-// Mẫu chỉ dùng khi gửi tự động (không chọn được ở trang Gửi thông báo)
-export const AUTO_ONLY_TEMPLATES = {
-  deadline_auto: 'Nhắc hạn nộp (tự động)',
-}
-
-// Mọi mẫu (dùng cho Lịch sử gửi)
-export const ALL_TEMPLATES = { ...ZALO_TEMPLATES, ...AUTO_ONLY_TEMPLATES }
-
-// Cách gửi, trạng thái (Lịch sử gửi). Tin cũ không có 2 trường này = Thủ công, Đã gửi.
-export const SEND_MODES = { auto: 'Tự động', manual: 'Thủ công' }
-export const SEND_STATUSES = { sent: 'Đã gửi', no_phone: 'Không có SĐT' }
-export const modeOf = (message) => message.mode || 'manual'
-export const statusOf = (message) => message.status || 'sent'
-
-// Tin nhắn cũ (trước GĐ5g) chỉ có trường type -> đổi sang mẫu tương ứng để hiện trong lịch sử
-const OLD_TYPES = {
-  class_link: 'link',
-  profile_link: 'link',
-  parent_link: 'link',
-  session_cancelled: 'schedule',
-  session_rescheduled: 'schedule',
-  session_makeup: 'schedule',
-  session_comment: 'comment',
-}
-export function templateOf(message) {
-  return message.template || OLD_TYPES[message.type] || message.type
-}
+// Ngoài 6 mẫu trên, gửi tự động còn mẫu 'deadline_auto' = Nhắc hạn nộp (tự động).
 
 export const LINK_TYPES = {
   profile: 'Link liên kết tài khoản (hồ sơ chưa có tài khoản)',
@@ -94,76 +69,11 @@ export function prefersParent(template, target) {
 }
 
 // ---------------------------------------------------------------------
-// 2. ĐỐI TƯỢNG THEO MẪU (bước 1 của trang Gửi qua Zalo)
-// Kết quả: [{ key, label, target }]
+// 2. HỌC SINH ĐANG TRONG LỚP
 // ---------------------------------------------------------------------
 export function activeProfiles(db, classId) {
   const ids = db.classMembers.filter((m) => m.classId === classId && m.status === 'active').map((m) => m.studentId)
   return db.studentProfiles.filter((p) => ids.includes(p.id))
-}
-
-export function targetOptions(db, template, classItem) {
-  if (!classItem) return []
-  const classId = classItem.id
-
-  if (template === 'schedule') {
-    return db.sessions
-      .filter((s) => s.classId === classId && (s.status === 'cancelled' || s.type === 'makeup' || isMoved(s)))
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .map((s) => {
-        const kind = s.status === 'cancelled' ? 'Đã hủy' : s.type === 'makeup' ? 'Học bù' : 'Đã dời'
-        return { key: s.id, label: `${kind} · ${formatSessionTime(s)}`, target: { session: s } }
-      })
-  }
-
-  if (template === 'assignment' || template === 'assignment_reminder') {
-    return db.assignments
-      .filter((a) => a.classId === classId && a.status === 'assigned')
-      .filter((a) => template === 'assignment' || (!isExpired(a) && reminderProfiles(db, a).length > 0))
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .map((a) => ({ key: a.id, label: `${a.title} · Hạn nộp: ${formatDue(a)}`, target: { assignment: a } }))
-  }
-
-  if (template === 'fee_reminder') {
-    const months = [...new Set(db.feeClosings.filter((c) => c.classId === classId).map((c) => c.month))].sort().reverse()
-    return months
-      .filter((month) => listClassMonthFees(db, classItem, month).some((r) => r.fee.closed && r.fee.remaining > 0))
-      .map((month) => ({ key: month, label: monthLabel(month), target: { month } }))
-  }
-
-  if (template === 'comment') {
-    const options = []
-    db.sessionComments.forEach((comment) => {
-      if (!comment.content) return // chỉ có ý thức / ghi chú (Nhật ký học tập), chưa có nhận xét để gửi
-      const session = db.sessions.find((s) => s.id === comment.sessionId && s.classId === classId)
-      const profile = db.studentProfiles.find((p) => p.id === comment.studentId)
-      if (session && profile) {
-        options.push({
-          key: `s-${comment.id}`,
-          sort: session.date,
-          label: `${profile.fullName} · Theo buổi ${formatSessionTime(session)}`,
-          target: { kind: 'session', comment, session },
-        })
-      }
-    })
-    db.periodComments
-      .filter((c) => c.classId === classId)
-      .forEach((comment) => {
-        const profile = db.studentProfiles.find((p) => p.id === comment.studentId)
-        if (profile) {
-          options.push({
-            key: `p-${comment.id}`,
-            sort: comment.toDate,
-            label: `${profile.fullName} · Theo giai đoạn ${periodLabel(comment)}`,
-            target: { kind: 'period', comment },
-          })
-        }
-      })
-    return options.sort((a, b) => b.sort.localeCompare(a.sort))
-  }
-
-  // Link liên kết: link hồ sơ, link phụ huynh
-  return Object.entries(LINK_TYPES).map(([linkType, label]) => ({ key: linkType, label, target: { linkType } }))
 }
 
 // ---------------------------------------------------------------------
@@ -288,11 +198,6 @@ export function makeZaloRecord({ tutorId, classId, template, toName, toPhone, re
     mode,
     status,
   }
-}
-
-// Thời gian gửi: tin mới 'YYYY-MM-DDTHH:mm', tin cũ dạng ISO đầy đủ
-export function formatSentAt(value) {
-  return formatDateTime(value.slice(0, 16))
 }
 
 // ---------------------------------------------------------------------

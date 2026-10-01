@@ -557,7 +557,7 @@ U16 -- ZL
 
 - **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2
 - **Actor:** Gia sư, Zalo
-- **Quan hệ:** UC16 extend 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; Ghi chú 2 kiểu kích hoạt: (1) theo sự kiện – tự động khi lưu 4.3, 6.2, 6.3, 9.1, 9.3 (ô tick mặc định), thủ công ở 5.4, 9.6, 11.1, 13.1, 13.2 và trang Gửi thông báo; (2) theo thời gian – nhắc hạn nộp 3 giờ trước hạn (vẽ bằng note gắn vào elip UC16)
+- **Quan hệ:** UC16 extend 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; Ghi chú 2 kiểu kích hoạt: (1) theo sự kiện – tự động khi lưu 4.3, 6.2, 6.3, 9.1, 9.3 (ô tick mặc định), thủ công ngay tại màn hình 5.4, 9.6, 11.1, 13.1, 13.2 (không có màn hình gửi riêng); (2) theo thời gian – nhắc hạn nộp 3 giờ trước hạn (vẽ bằng note gắn vào elip UC16)
 - **Tệp:** `docs/ucd/16-uc16-zalo.puml` → `docs/ucd/png/16-uc16-zalo.png`
 
 ```plantuml
@@ -598,8 +598,8 @@ note right of U16
   2 kiểu kích hoạt:
   1) Theo sự kiện: tự động khi lưu
      4.3, 6.2, 6.3, 9.1, 9.3;
-     thủ công ở 5.4, 9.6, 11.1,
-     13.1, 13.2, trang Gửi thông báo
+     thủ công ngay tại màn hình
+     5.4, 9.6, 11.1, 13.1, 13.2
   2) Theo thời gian: nhắc hạn nộp
      khi còn 3 giờ tới hạn
 end note

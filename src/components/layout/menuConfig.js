@@ -10,7 +10,7 @@
 // =====================================================================
 import {
   Home, School, Users, CalendarDays, ClipboardList, Wallet, MessageSquareText,
-  Send, BarChart3, BookOpen, User, LayoutDashboard, UserCog,
+  BarChart3, BookOpen, User, LayoutDashboard, UserCog,
 } from 'lucide-react'
 
 export const userMenu = [
@@ -31,7 +31,6 @@ export const userMenu = [
       { path: '/day-hoc/bai-tap', label: 'Bài tập', icon: ClipboardList },
       { path: '/day-hoc/hoc-phi', label: 'Học phí', icon: Wallet },
       { path: '/day-hoc/nhan-xet', label: 'Nhận xét', icon: MessageSquareText },
-      { path: '/day-hoc/gui-zalo', label: 'Gửi qua Zalo', icon: Send },
       { path: '/day-hoc/bao-cao', label: 'Báo cáo thống kê', icon: BarChart3 },
     ],
   },

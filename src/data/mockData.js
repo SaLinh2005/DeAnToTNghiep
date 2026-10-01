@@ -747,7 +747,7 @@ export const initialData = {
 // BÀI TẬP DEMO NHẮC HẠN NỘP TỰ ĐỘNG
 // Mỗi khi nạp / đặt lại dữ liệu mẫu: thêm 1 bài đã giao (giao từ hôm qua), hạn nộp = bây giờ + 2 giờ,
 // lớp Toán 9 (c1); Gia Bảo (p1, có tài khoản, có phụ huynh liên kết) chưa nộp
-// -> mở web là thấy tin "Nhắc hạn nộp (tự động)" trong Lịch sử gửi.
+// -> mở web là hệ thống ghi tin "Nhắc hạn nộp (tự động)" vào zaloMessages (không có màn hình lịch sử gửi).
 // ---------------------------------------------------------------------
 function localStamp(date) {
   const pad = (n) => String(n).padStart(2, '0')

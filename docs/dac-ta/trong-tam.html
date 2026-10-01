@@ -836,7 +836,7 @@
 <p class="caption">Bảng: Đặc tả UC 16 Gửi thông báo qua Zalo</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>UC16 (extend tới 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; 2 kiểu kích hoạt: theo sự kiện và theo thời gian)</td></tr>
+<tr><td class="k">Use case ID</td><td>UC16 (extend tới 4.3, 5.4, 6.2, 6.3, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; 2 kiểu kích hoạt: theo sự kiện và theo thời gian; không có màn hình riêng)</td></tr>
 <tr><td class="k">Use case name</td><td>Gửi thông báo qua Zalo</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn hệ thống gửi thông báo theo mẫu (thay đổi lịch, giao bài, nhắc hạn nộp, nhắc nộp bài, nhắc học phí, nhận xét, link liên kết) tới học sinh, phụ huynh qua Zalo – tự động khi tôi thay đổi lịch / giao bài và trước hạn nộp, hoặc do tôi tự chọn gửi – để họ nắm thông tin kịp thời mà tôi không phải soạn tin thủ công.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài nhận yêu cầu và gửi thông báo tới người nhận).</td></tr>
@@ -844,13 +844,13 @@
 <tr><td class="k">Triggers</td><td>
 <ul>
   <li>Theo sự kiện – gửi tự động: gia sư lưu thành công một thao tác có ô “Tự động gửi thông báo qua Zalo” đang tick: 4.3 sửa lịch cố định, 6.2 dời / hủy buổi, 6.3 thêm buổi học bù, 9.1 / 9.3 giao bài.</li>
-  <li>Theo sự kiện – gửi thủ công: gia sư mở “Gửi qua Zalo” trên menu Dạy học (tab Gửi thông báo); hoặc bấm nút gửi ở use case khác, hệ thống mở hộp “Gửi qua Zalo” điền sẵn mẫu và đối tượng: 5.4 Chia sẻ link liên kết, 9.6 Theo dõi nộp bài (“Nhắc nộp” / “Nhắc tất cả chưa nộp”), 11.1 Xem học phí và công nợ (nhắc học phí), 13.1 Nhận xét theo buổi, 13.2 Nhận xét theo giai đoạn, Chi tiết bài tập (gửi lại thông báo giao bài).</li>
+  <li>Theo sự kiện – gửi thủ công: gia sư bấm nút gửi Zalo ngay tại màn hình của use case khác: 5.4 Chia sẻ link liên kết (“Gửi qua Zalo” ở khu vực link), 9.6 Theo dõi nộp bài (“Nhắc nộp” / “Nhắc tất cả chưa nộp”), 11.1 Xem học phí và công nợ (“Nhắc học phí qua Zalo” / “Nhắc tất cả học sinh còn nợ”), 13.1 Nhận xét theo buổi, 13.2 Nhận xét theo giai đoạn (“Gửi qua Zalo”), Chi tiết bài tập (“Gửi qua Zalo” – gửi lại thông báo giao bài). Không có màn hình gửi thông báo riêng.</li>
   <li>Theo thời gian – nhắc hạn nộp: một bài tập đã giao còn 3 giờ tới hạn nộp mà có học sinh chưa nộp.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
-  <li>Gia sư có ít nhất 1 lớp; với gửi thủ công gia sư đã đăng nhập.</li>
+  <li>Gia sư có ít nhất 1 lớp; với gửi thủ công gia sư đã đăng nhập và đang ở màn hình chức năng tương ứng.</li>
   <li>Có đối tượng phù hợp với mẫu (buổi đã dời / hủy / bù, lịch cố định mới, bài tập đã giao, tháng học phí đã chốt còn nợ, nhận xét, link).</li>
   <li>Hệ thống đã kết nối với Zalo.</li>
 </ul>
@@ -858,25 +858,22 @@
 <tr><td class="k">Post-conditions</td><td>
 <ul>
   <li>Mỗi người nhận có SĐT nhận 1 tin nhắn qua Zalo với nội dung riêng theo tên học sinh.</li>
-  <li>Mỗi người nhận được lưu 1 dòng lịch sử gửi (thời gian, lớp, mẫu, cách gửi Tự động / Thủ công, người nhận, học sinh / phụ huynh, SĐT, trạng thái Đã gửi / Không có SĐT, nội dung).</li>
+  <li>Hệ thống ghi lại mỗi người nhận 1 dòng (thời gian, lớp, mẫu, cách gửi Tự động / Thủ công, người nhận, học sinh / phụ huynh, SĐT, trạng thái Đã gửi / Không có SĐT, nội dung); dữ liệu này không hiển thị thành màn hình lịch sử.</li>
   <li>Nhắc hạn nộp: học sinh đã được nhắc được đánh dấu để không nhắc lại cho cùng bài.</li>
   <li>Thông báo chỉ gửi một chiều; người nhận không trả lời được trên hệ thống.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
-<p>Gửi thủ công từ trang Gửi qua Zalo:</p>
+<p>Gửi thủ công ngay tại màn hình chức năng:</p>
 <ol>
-  <li>Gia sư mở trang Gửi qua Zalo, tab “Gửi thông báo”.</li>
-  <li>Hệ thống hiển thị bước 1 “Chọn mẫu” với 6 mẫu: Thay đổi lịch học / Giao bài tập / Nhắc nộp bài / Nhắc học phí / Gửi nhận xét / Link liên kết (MSG-ZL-01), ô Lớp và dòng “Thông báo chỉ gửi một chiều theo mẫu, người nhận không trả lời được trên hệ thống.” (MSG-ZL-19).</li>
-  <li>Gia sư chọn mẫu, chọn lớp; hệ thống liệt kê đối tượng theo mẫu (buổi đã dời / hủy / học bù; bài đã giao; bài còn hạn còn học sinh chưa nộp; tháng đã chốt còn nợ; nhận xét theo buổi / giai đoạn; loại link).</li>
-  <li>Gia sư chọn đối tượng và bấm “Tiếp tục”.</li>
-  <li>Hệ thống hiển thị bước 2 “Chọn người nhận”: danh sách học sinh theo mẫu, mỗi em có ô “Học sinh” và “Phụ huynh” kèm SĐT đã che (MSG-ZL-04), nút “Chọn tất cả”; tự đánh dấu sẵn người nhận có SĐT (Nhắc học phí, Link cho phụ huynh ưu tiên phụ huynh, các mẫu khác ưu tiên học sinh).</li>
-  <li>Gia sư chọn / bỏ chọn người nhận và bấm “Tiếp tục”.</li>
-  <li>Hệ thống hiển thị bước 3: ô “Ghi chú thêm” (không bắt buộc, tối đa 200 ký tự) và nội dung xem trước đã điền thông tin thật, dạng “[Sổ Gia Sư] &lt;lời chào&gt; &lt;nội dung theo mẫu&gt; Ghi chú: &lt;ghi chú thêm&gt;.” (MSG-ZL-10, nội dung theo mẫu MSG-ZL-11 đến MSG-ZL-16), chọn được người nhận để xem tin gửi cho người đó.</li>
+  <li>Gia sư bấm nút gửi Zalo ở màn hình chức năng (vd “Nhắc nộp” ở Chi tiết bài tập, “Nhắc học phí qua Zalo” ở Chi tiết học phí, “Gửi qua Zalo” ở nhận xét hoặc khu vực link của hồ sơ).</li>
+  <li>Hệ thống mở hộp “Gửi qua Zalo” ngay trên màn hình đó, đã điền sẵn mẫu, lớp, đối tượng (và học sinh nếu nhắc 1 em); hiển thị danh sách người nhận theo mẫu, mỗi em có ô “Học sinh” và “Phụ huynh” kèm SĐT đã che (MSG-ZL-04), nút “Chọn tất cả”; tự đánh dấu sẵn người nhận có SĐT (Nhắc học phí, Link cho phụ huynh ưu tiên phụ huynh, các mẫu khác ưu tiên học sinh).</li>
+  <li>Gia sư chọn / bỏ chọn người nhận.</li>
+  <li>Hệ thống hiển thị ô “Ghi chú thêm” (không bắt buộc, tối đa 200 ký tự) và nội dung xem trước đã điền thông tin thật, dạng “[Sổ Gia Sư] &lt;lời chào&gt; &lt;nội dung theo mẫu&gt; Ghi chú: &lt;ghi chú thêm&gt;.” (MSG-ZL-10, nội dung theo mẫu MSG-ZL-11 đến MSG-ZL-16), chọn được người nhận để xem tin gửi cho người đó.</li>
   <li>Gia sư nhập ghi chú (nếu có) và bấm “Gửi qua Zalo”.</li>
   <li>Hệ thống gửi yêu cầu tới Zalo cho từng người nhận, kèm SĐT và nội dung riêng.</li>
   <li>Zalo gửi thông báo tới SĐT của từng người nhận.</li>
-  <li>Hệ thống lưu lịch sử gửi (mỗi người nhận 1 dòng, cách gửi Thủ công, trạng thái Đã gửi), hiển thị “Đã gửi &lt;X&gt; thông báo qua Zalo” (MSG-ZL-07) và quay về bước 1.</li>
+  <li>Hệ thống ghi lại mỗi người nhận 1 dòng (cách gửi Thủ công, trạng thái Đã gửi), hiển thị “Đã gửi &lt;X&gt; thông báo qua Zalo” (MSG-ZL-07) và đóng hộp; gia sư vẫn ở màn hình chức năng.</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
@@ -887,7 +884,7 @@
       <li>1a2. Hệ thống xác định người nhận: học sinh đang trong lớp (thay đổi lịch) hoặc học sinh được giao (giao bài), mỗi em kèm phụ huynh nếu hồ sơ có phụ huynh; SĐT học sinh lấy từ hồ sơ rồi tới tài khoản học sinh, SĐT phụ huynh lấy từ tài khoản phụ huynh đã liên kết rồi tới SĐT phụ huynh trong hồ sơ.</li>
       <li>1a3. Hệ thống soạn nội dung riêng cho từng người nhận (MSG-ZL-10) và gửi yêu cầu tới Zalo cho những người có SĐT; không mở hộp chọn người nhận.</li>
       <li>1a4. Zalo gửi thông báo tới SĐT của từng người nhận.</li>
-      <li>1a5. Hệ thống lưu lịch sử gửi (cách gửi Tự động; trạng thái Đã gửi, hoặc Không có SĐT cho người không có SĐT) và hiển thị thông báo gộp “&lt;thông báo thành công&gt;. Đã gửi Zalo tới &lt;n&gt; người.” (thêm “, &lt;m&gt; người không có SĐT” nếu có) (MSG-ZL-25).</li>
+      <li>1a5. Hệ thống ghi lại mỗi người nhận 1 dòng (cách gửi Tự động; trạng thái Đã gửi, hoặc Không có SĐT cho người không có SĐT) và hiển thị thông báo gộp “&lt;thông báo thành công&gt;. Đã gửi Zalo tới &lt;n&gt; người.” (thêm “, &lt;m&gt; người không có SĐT” nếu có) (MSG-ZL-25) ngay trên màn hình chức năng.</li>
     </ul>
   </li>
   <li>1b. Gửi theo thời gian – nhắc hạn nộp (tự động):
@@ -895,29 +892,24 @@
       <li>1b1. Hệ thống định kỳ kiểm tra các bài tập đã giao có hạn nộp, thuộc lớp đang dạy.</li>
       <li>1b2. Với mỗi bài còn không quá 3 giờ tới hạn nộp (chưa quá hạn), hệ thống chọn các học sinh được giao CHƯA NỘP và chưa được nhắc cho bài này.</li>
       <li>1b3. Hệ thống gửi mẫu “Nhắc hạn nộp (tự động)”: “em &lt;tên&gt; chưa nộp bài tập "&lt;tiêu đề&gt;" của lớp "&lt;tên lớp&gt;", hạn nộp &lt;hạn nộp&gt; (còn dưới 3 giờ). Vui lòng nộp bài trước hạn.” (MSG-ZL-28) cho học sinh và phụ huynh như 1a2–1a4.</li>
-      <li>1b4. Hệ thống lưu lịch sử gửi (cách gửi Tự động, mẫu Nhắc hạn nộp (tự động)) và đánh dấu từng học sinh đã được nhắc cho bài này.</li>
+      <li>1b4. Hệ thống ghi lại các tin đã gửi (cách gửi Tự động) và đánh dấu từng học sinh đã được nhắc cho bài này.</li>
     </ul>
   </li>
-  <li>1c. Gửi thủ công từ use case khác (5.4, 9.6, 11.1, 13.1, 13.2, Chi tiết bài tập): hệ thống mở hộp “Gửi qua Zalo” đã điền sẵn mẫu, lớp, đối tượng (và học sinh nếu nhắc 1 em), gộp bước 2 và bước 3 trên 1 màn hình. Tiếp tục từ bước 6.</li>
-  <li>5a. Gửi link từ khu vực link của 1 hồ sơ (link hồ sơ, link phụ huynh): hệ thống có thêm ô “SĐT khác (không bắt buộc)” với gợi ý “Dùng khi người nhận chưa có trong danh sách.” (MSG-ZL-23).</li>
-  <li>5b. Gia sư bấm “Chọn tất cả” / “Bỏ chọn tất cả”: hệ thống đánh dấu / bỏ mọi ô có SĐT.</li>
-  <li>6a. Gia sư bấm “Quay lại”: hệ thống về bước trước, giữ các lựa chọn.</li>
-  <li>12a. Xem lịch sử gửi – gia sư mở tab “Lịch sử gửi”: hệ thống hiển thị các tin đã gửi tự động và thủ công (mới nhất trước): Thời gian, Lớp, Mẫu, Cách gửi (Tự động / Thủ công), Người nhận (Học sinh / Phụ huynh), SĐT đã che, Trạng thái (Đã gửi / Không có SĐT), Nội dung (MSG-ZL-29); lọc theo lớp, mẫu, cách gửi, khoảng ngày; bấm “Xem” để đọc toàn văn.</li>
+  <li>2a. Gửi link từ khu vực link của 1 hồ sơ (link hồ sơ, link phụ huynh): hộp có thêm ô “SĐT khác (không bắt buộc)” với gợi ý “Dùng khi người nhận chưa có trong danh sách.” (MSG-ZL-23).</li>
+  <li>3a. Gia sư bấm “Chọn tất cả” / “Bỏ chọn tất cả”: hệ thống đánh dấu / bỏ mọi ô có SĐT.</li>
+  <li>5a. Gia sư bấm “Hủy”: hệ thống đóng hộp, không gửi; gia sư vẫn ở màn hình chức năng.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
-  <li>4a. Nếu chưa chọn mẫu / lớp / đối tượng thì hệ thống hiển thị thông báo “Vui lòng chọn mẫu thông báo.” / “Vui lòng chọn lớp.” / “Vui lòng chọn đối tượng.” (MSG-ZL-17).</li>
-  <li>3a. Nếu lớp không có đối tượng phù hợp với mẫu thì hệ thống hiển thị “Lớp này chưa có đối tượng phù hợp với mẫu đã chọn.” (MSG-ZL-18).</li>
-  <li>5c. Nếu không có học sinh phù hợp thì hệ thống hiển thị “Không có học sinh phù hợp để gửi.” (MSG-ZL-06).</li>
-  <li>5d. Nếu học sinh / phụ huynh không có SĐT thì ô tương ứng hiển thị “Không có SĐT” và không đánh dấu được.</li>
-  <li>6b. Nếu chưa chọn người nhận nào thì hệ thống hiển thị thông báo “Vui lòng chọn ít nhất 1 người nhận.” (MSG-ZL-03).</li>
-  <li>6c. Nếu “SĐT khác” sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-ZL-02).</li>
-  <li>10a. Nếu Zalo báo lỗi khi gửi cho một hoặc nhiều người nhận thì hệ thống không lưu lịch sử của các tin đó và hiển thị thông báo “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24); tin gửi thành công vẫn được lưu; gia sư có thể chọn lại người nhận bị lỗi và gửi lại.</li>
-  <li>11a. Nếu trong danh sách có học sinh không có SĐT học sinh lẫn phụ huynh thì hệ thống hiển thị thêm “Không gửi được cho: &lt;tên, ...&gt; (không có SĐT).” (MSG-ZL-08).</li>
-  <li>1a3a. Gửi tự động: người nhận không có SĐT thì hệ thống không gửi, vẫn lưu lịch sử với trạng thái “Không có SĐT” và đếm vào thông báo gộp (MSG-ZL-25).</li>
+  <li>2b. Nếu không có học sinh phù hợp thì hệ thống hiển thị “Không có học sinh phù hợp để gửi.” (MSG-ZL-06).</li>
+  <li>2c. Nếu học sinh / phụ huynh không có SĐT thì ô tương ứng hiển thị “Không có SĐT” và không đánh dấu được.</li>
+  <li>5b. Nếu chưa chọn người nhận nào thì hệ thống hiển thị thông báo “Vui lòng chọn ít nhất 1 người nhận.” (MSG-ZL-03).</li>
+  <li>5c. Nếu “SĐT khác” sai định dạng thì hệ thống hiển thị thông báo “Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.” (MSG-ZL-02).</li>
+  <li>7a. Nếu Zalo báo lỗi khi gửi cho một hoặc nhiều người nhận thì hệ thống không ghi lại các tin đó và hiển thị thông báo “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24); tin gửi thành công vẫn được ghi; gia sư có thể chọn lại người nhận bị lỗi và gửi lại.</li>
+  <li>8a. Nếu trong danh sách có học sinh không có SĐT học sinh lẫn phụ huynh thì hệ thống hiển thị thêm “Không gửi được cho: &lt;tên, ...&gt; (không có SĐT).” (MSG-ZL-08).</li>
+  <li>1a3a. Gửi tự động: người nhận không có SĐT thì hệ thống không gửi, vẫn ghi lại với trạng thái “Không có SĐT” và đếm vào thông báo gộp (MSG-ZL-25).</li>
   <li>1b2a. Bài được giao khi đã còn dưới 3 giờ tới hạn nộp, bài Flashcard (không có hạn nộp), học sinh đã nộp hoặc đã được nhắc: hệ thống không nhắc.</li>
-  <li>12b. Lịch sử gửi: nếu khoảng ngày lọc sai thì hệ thống hiển thị “Đến ngày phải bằng hoặc sau Từ ngày.” (MSG-ZL-21); không có tin thì hiển thị “Chưa có tin nào đã gửi.” (MSG-ZL-20).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
@@ -927,11 +919,10 @@
   <li>BR-ZL-03: Chọn người nhận Học sinh / Phụ huynh, SĐT đã che, không có SĐT thì không chọn được, chọn tất cả, đánh dấu mặc định; ít nhất 1 người nhận.</li>
   <li>BR-ZL-04: SĐT học sinh: hồ sơ → tài khoản đã liên kết; SĐT phụ huynh: tài khoản phụ huynh đã liên kết → SĐT phụ huynh trong hồ sơ.</li>
   <li>BR-ZL-05: “SĐT khác” chỉ khi gửi link của 1 hồ sơ.</li>
-  <li>BR-ZL-06: Lưu mỗi người nhận 1 dòng lịch sử (cách gửi, trạng thái); báo số tin đã gửi và học sinh không có SĐT.</li>
+  <li>BR-ZL-06: Ghi lại mỗi người nhận 1 dòng (cách gửi, trạng thái); báo số tin đã gửi và học sinh không có SĐT.</li>
   <li>BR-ZL-07: Hộp Gửi qua Zalo dùng chung cho các trường hợp gửi thủ công.</li>
-  <li>BR-ZL-08: Trang Gửi qua Zalo 3 bước; đối tượng và học sinh nhận theo từng mẫu.</li>
-  <li>BR-ZL-09: Lịch sử gửi, cột Cách gửi, Trạng thái và bộ lọc.</li>
-  <li>BR-ZL-10: Chỉ gia sư dùng; chỉ lớp mình dạy và tin của mình.</li>
+  <li>BR-ZL-08: Gửi ngay tại màn hình chức năng, không có trang Gửi qua Zalo riêng; học sinh nhận theo từng mẫu.</li>
+  <li>BR-ZL-10: Chỉ gia sư gửi, chỉ cho lớp mình dạy; không có màn hình Lịch sử gửi (tin được ghi lại nhưng không hiển thị).</li>
   <li>BR-ZL-11: Zalo báo lỗi thì tin đó không lưu lịch sử, báo tên người nhận bị lỗi, gia sư gửi lại được.</li>
   <li>BR-ZL-12: Gửi tự động theo sự kiện (4.3, 6.2, 6.3, 9.1, 9.3) khi lưu thành công; không mở hộp chọn người nhận; thông báo gộp.</li>
   <li>BR-ZL-13: Ô “Tự động gửi thông báo qua Zalo” mặc định đã tick; bỏ tick thì không gửi.</li>
@@ -946,7 +937,7 @@
   <li>Độ tin cậy: nhắc hạn nộp chạy định kỳ bằng bộ hẹn giờ của hệ thống, không phụ thuộc gia sư có đang mở hệ thống hay không; không gửi trùng cho cùng học sinh và bài.</li>
   <li>Bảo mật: SĐT người nhận luôn hiển thị dạng che (vd 0935***333); chỉ gia sư của lớp gửi được.</li>
   <li>Hiệu năng: gửi tới một lớp (≤ 30 người nhận) trong ≤ 5 giây; gửi tự động không làm chậm thao tác lưu của gia sư; có trạng thái đang gửi, không bấm gửi 2 lần.</li>
-  <li>Giao diện: hộp thoại và trang 3 bước dùng tốt trên điện thoại (≥ 360px, hộp thoại toàn màn hình) và máy tính.</li>
+  <li>Giao diện: hộp Gửi qua Zalo mở ngay trên màn hình chức năng, dùng tốt trên điện thoại (≥ 360px, hộp thoại toàn màn hình) và máy tính.</li>
 </ul>
 </td></tr>
 </table>

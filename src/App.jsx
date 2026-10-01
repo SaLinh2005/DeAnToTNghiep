@@ -44,7 +44,6 @@ import CommentListPage from './pages/comments/CommentListPage'
 import PeriodCommentFormPage from './pages/comments/PeriodCommentFormPage'
 import PeriodCommentDetailPage from './pages/comments/PeriodCommentDetailPage'
 import PeriodCommentPrintPage from './pages/comments/PeriodCommentPrintPage'
-import ZaloPage from './pages/zalo/ZaloPage'
 import Loading from './components/common/Loading'
 
 // Trang Báo cáo (GĐ5h) dùng thư viện biểu đồ recharts khá nặng -> chỉ tải khi mở trang
@@ -155,13 +154,12 @@ export default function App() {
         <Route path="/day-hoc/hoc-phi" element={tutorOnly(<TutorFeesPage />)} />
         <Route path="/day-hoc/hoc-phi/:classId/:studentId" element={tutorOnly(<StudentFeeDetailPage />)} />
 
-        {/* Dạy học – Nhận xét (UC13), Gửi qua Zalo (UC16) */}
+        {/* Dạy học – Nhận xét (UC13). Gửi Zalo (UC16) làm ngay tại các màn hình, không có trang riêng */}
         <Route path="/day-hoc/nhan-xet" element={tutorOnly(<CommentListPage />)} />
         <Route path="/day-hoc/nhan-xet/moi" element={tutorOnly(<PeriodCommentFormPage key="create" />)} />
         <Route path="/day-hoc/nhan-xet/:id" element={tutorOnly(<PeriodCommentDetailPage />)} />
         <Route path="/day-hoc/nhan-xet/:id/sua" element={tutorOnly(<PeriodCommentFormPage key="edit" />)} />
         <Route path="/day-hoc/nhan-xet/:id/in" element={tutorOnly(<PeriodCommentPrintPage />)} />
-        <Route path="/day-hoc/gui-zalo" element={tutorOnly(<ZaloPage />)} />
 
         {/* Dạy học – Báo cáo thống kê (UC12) */}
         <Route

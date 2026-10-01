@@ -1,5 +1,5 @@
 // Soạn và gửi thông báo Zalo theo mẫu (GĐ5g – UC16, mô phỏng một chiều, không chat).
-// Dùng chung cho hộp thoại ZaloSendModal và trang "Gửi qua Zalo" (bước 2, 3).
+// Dùng trong hộp thoại ZaloSendModal, mở ngay tại màn hình chức năng (không có trang Gửi qua Zalo riêng).
 // - Chọn người nhận: mỗi học sinh có ô "Học sinh" và "Phụ huynh" (SĐT đã che; không có SĐT -> "Không có SĐT", không tick được),
 //   nút chọn tất cả. allowManual: cho nhập thêm "SĐT khác" (link của 1 hồ sơ).
 // - Ô "Ghi chú thêm" (không bắt buộc, tối đa 200 ký tự), xem trước nội dung đã điền thông tin thật.
@@ -8,9 +8,6 @@
 //   template, classItem, target  : mẫu, lớp, đối tượng (xem utils/zalo.js)
 //   profileIds                   : chỉ gửi cho các hồ sơ này (không truyền -> theo mẫu)
 //   allowManual, manualProfile   : cho nhập SĐT khác; manualProfile = học sinh liên quan
-//   mode: 'modal' (1 màn hình) | 'page' (bước 2 chọn người nhận -> bước 3 xem trước)
-//   onStepChange(step)           : báo bước hiện tại cho trang (2 | 3)
-//   onBack                       : bước 2 của trang bấm "Quay lại"
 //   onCancel, cancelText, onSent
 import { useState } from 'react'
 import { Send, CheckSquare } from 'lucide-react'
@@ -44,7 +41,7 @@ function RecipientCheck({ label, contact, checked, onChange }) {
 
 export default function ZaloComposer({
   template, classItem, target, profileIds, allowManual = false, manualProfile = null,
-  mode = 'modal', onStepChange, onBack, onCancel, cancelText = 'Hủy', onSent,
+  onCancel, cancelText = 'Hủy', onSent,
 }) {
   const { db, setDb } = useData()
   const { currentUser } = useAuth()
@@ -68,7 +65,6 @@ export default function ZaloComposer({
   })
   const [manualPhone, setManualPhone] = useState('')
   const [note, setNote] = useState('')
-  const [step, setStep] = useState(2) // chỉ dùng khi mode = 'page'
   const [previewKey, setPreviewKey] = useState('')
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
@@ -145,17 +141,6 @@ export default function ZaloComposer({
     return true
   }
 
-  function goToPreview() {
-    if (!validate()) return
-    setStep(3)
-    if (onStepChange) onStepChange(3)
-  }
-
-  function backToRecipients() {
-    setStep(2)
-    if (onStepChange) onStepChange(2)
-  }
-
   async function handleSend() {
     if (!validate()) return
     setSending(true)
@@ -178,107 +163,92 @@ export default function ZaloComposer({
     if (onSent) onSent(records)
   }
 
-  const showRecipients = mode === 'modal' || step === 2
-  const showPreview = mode === 'modal' || step === 3
   const previewRecipient = recipients.find((r) => r.key === previewKey) || recipients[0]
 
   return (
     <div className="space-y-4">
       {/* ----- Chọn người nhận ----- */}
-      {showRecipients && (
-        <div>
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-medium">Người nhận</p>
-            {candidates.length > 1 && (
-              <Button variant="ghost" className="px-2 py-1 text-xs" onClick={toggleAll}>
-                <CheckSquare size={14} /> {allChecked ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
-              </Button>
-            )}
-          </div>
-          {candidates.length === 0 ? (
-            !allowManual && <p className="text-sm text-slate-500">Không có học sinh phù hợp để gửi.</p>
-          ) : (
-            <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
-              {candidates.map((p) => (
-                <li key={p.id} className="flex flex-col gap-1.5 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
-                  <span className="text-sm font-medium">{p.fullName}</span>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1">
-                    <RecipientCheck label="Học sinh" contact={studentContact(db, p)} checked={!!selected[p.id]?.student} onChange={() => toggle(p.id, 'student')} />
-                    <RecipientCheck label="Phụ huynh" contact={parentContact(db, p)} checked={!!selected[p.id]?.parent} onChange={() => toggle(p.id, 'parent')} />
-                  </div>
-                </li>
-              ))}
-            </ul>
+      <div>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-medium">Người nhận</p>
+          {candidates.length > 1 && (
+            <Button variant="ghost" className="px-2 py-1 text-xs" onClick={toggleAll}>
+              <CheckSquare size={14} /> {allChecked ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
+            </Button>
           )}
-          {allowManual && (
-            <div className="mt-3">
-              <FormField label="SĐT khác (không bắt buộc)" htmlFor="zalo-manual" hint="Dùng khi người nhận chưa có trong danh sách.">
-                <TextInput
-                  id="zalo-manual"
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={10}
-                  value={manualPhone}
-                  onChange={(e) => {
-                    setManualPhone(e.target.value.replace(/\D/g, ''))
-                    setError('')
-                  }}
-                  placeholder="vd: 0905123456"
-                  className="sm:max-w-xs"
-                />
-              </FormField>
-            </div>
-          )}
-          <p className="mt-2 text-xs text-slate-500">Đã chọn {recipients.length} người nhận.</p>
         </div>
-      )}
+        {candidates.length === 0 ? (
+          !allowManual && <p className="text-sm text-slate-500">Không có học sinh phù hợp để gửi.</p>
+        ) : (
+          <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+            {candidates.map((p) => (
+              <li key={p.id} className="flex flex-col gap-1.5 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-sm font-medium">{p.fullName}</span>
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  <RecipientCheck label="Học sinh" contact={studentContact(db, p)} checked={!!selected[p.id]?.student} onChange={() => toggle(p.id, 'student')} />
+                  <RecipientCheck label="Phụ huynh" contact={parentContact(db, p)} checked={!!selected[p.id]?.parent} onChange={() => toggle(p.id, 'parent')} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {allowManual && (
+          <div className="mt-3">
+            <FormField label="SĐT khác (không bắt buộc)" htmlFor="zalo-manual" hint="Dùng khi người nhận chưa có trong danh sách.">
+              <TextInput
+                id="zalo-manual"
+                type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                value={manualPhone}
+                onChange={(e) => {
+                  setManualPhone(e.target.value.replace(/\D/g, ''))
+                  setError('')
+                }}
+                placeholder="vd: 0905123456"
+                className="sm:max-w-xs"
+              />
+            </FormField>
+          </div>
+        )}
+        <p className="mt-2 text-xs text-slate-500">Đã chọn {recipients.length} người nhận.</p>
+      </div>
 
       {/* ----- Ghi chú + xem trước ----- */}
-      {showPreview && (
-        <>
-          <FormField label="Ghi chú thêm" htmlFor="zalo-note" hint={`Không bắt buộc, tối đa ${NOTE_MAX} ký tự.`}>
-            <TextArea id="zalo-note" rows={2} maxLength={NOTE_MAX} value={note} onChange={(e) => setNote(e.target.value)} placeholder="vd: Các em nhớ mang máy tính cầm tay." />
-          </FormField>
-          <div>
-            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-medium">Xem trước nội dung</p>
-              {recipients.length > 1 && (
-                <div className="w-full sm:w-64">
-                  <Select value={previewRecipient?.key} onChange={(e) => setPreviewKey(e.target.value)} aria-label="Xem trước tin gửi cho">
-                    {recipients.map((r) => (
-                      <option key={r.key} value={r.key}>
-                        {r.name || 'SĐT khác'} – {maskPhone(r.phone)}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-              )}
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm break-words whitespace-pre-line text-slate-700">
-              {previewRecipient ? contentFor(previewRecipient) : 'Chọn người nhận để xem trước nội dung.'}
-            </div>
-            <p className="mt-1 text-xs text-slate-500">Mỗi người nhận có nội dung riêng theo tên học sinh. Tin chỉ gửi một chiều, không có phản hồi.</p>
+      <>
+        <FormField label="Ghi chú thêm" htmlFor="zalo-note" hint={`Không bắt buộc, tối đa ${NOTE_MAX} ký tự.`}>
+          <TextArea id="zalo-note" rows={2} maxLength={NOTE_MAX} value={note} onChange={(e) => setNote(e.target.value)} placeholder="vd: Các em nhớ mang máy tính cầm tay." />
+        </FormField>
+        <div>
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-medium">Xem trước nội dung</p>
+            {recipients.length > 1 && (
+              <div className="w-full sm:w-64">
+                <Select value={previewRecipient?.key} onChange={(e) => setPreviewKey(e.target.value)} aria-label="Xem trước tin gửi cho">
+                  {recipients.map((r) => (
+                    <option key={r.key} value={r.key}>
+                      {r.name || 'SĐT khác'} – {maskPhone(r.phone)}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            )}
           </div>
-        </>
-      )}
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm break-words whitespace-pre-line text-slate-700">
+            {previewRecipient ? contentFor(previewRecipient) : 'Chọn người nhận để xem trước nội dung.'}
+          </div>
+          <p className="mt-1 text-xs text-slate-500">Mỗi người nhận có nội dung riêng theo tên học sinh. Tin chỉ gửi một chiều, không có phản hồi.</p>
+        </div>
+      </>
 
       {error && <Alert type="error">{error}</Alert>}
 
       {/* ----- Nút ----- */}
       <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
-        {mode === 'modal' && <Button variant="secondary" onClick={onCancel} disabled={sending}>{cancelText}</Button>}
-        {mode === 'page' && step === 2 && (
-          <>
-            <Button variant="secondary" onClick={onBack}>Quay lại</Button>
-            <Button onClick={goToPreview}>Tiếp tục</Button>
-          </>
-        )}
-        {mode === 'page' && step === 3 && <Button variant="secondary" onClick={backToRecipients} disabled={sending}>Quay lại</Button>}
-        {showPreview && (
-          <Button onClick={handleSend} loading={sending}>
-            <Send size={16} /> Gửi qua Zalo
-          </Button>
-        )}
+        <Button variant="secondary" onClick={onCancel} disabled={sending}>{cancelText}</Button>
+        <Button onClick={handleSend} loading={sending}>
+          <Send size={16} /> Gửi qua Zalo
+        </Button>
       </div>
     </div>
   )
