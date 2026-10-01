@@ -133,7 +133,7 @@ export function learningDashboard(db, memberships) {
   const soon = addDays(todayISO(), 3)
   const todo = items
     .filter((x) => x.status === 'todo')
-    .map((x) => ({ ...x, urgent: x.assignment.dueAt.slice(0, 10) <= soon })) // còn <= 3 ngày
+    .map((x) => ({ ...x, urgent: !!x.assignment.dueAt && x.assignment.dueAt.slice(0, 10) <= soon })) // còn <= 3 ngày (flashcard không có hạn)
   const graded = items
     .filter((x) => x.submission?.gradedAt)
     .sort((a, b) => b.submission.gradedAt.localeCompare(a.submission.gradedAt))

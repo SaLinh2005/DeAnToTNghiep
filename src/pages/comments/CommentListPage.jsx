@@ -1,4 +1,6 @@
-// Dạy học – Nhận xét (/day-hoc/nhan-xet): nhận xét theo buổi và theo giai đoạn của các lớp gia sư dạy (UC13)
+// Dạy học – Nhận xét (/day-hoc/nhan-xet) – UC13, 2 tab:
+//   - "Nhật ký học tập" (mặc định, 01/10/2026): bảng theo buổi của từng học sinh – xem LearningJournal.jsx
+//   - "Danh sách nhận xét": nhận xét theo buổi và theo giai đoạn của các lớp gia sư dạy
 // Lọc theo lớp, học sinh, loại. Mỗi dòng: học sinh, lớp, loại, thời gian, trích nội dung, "Đã sửa lúc..." nếu có.
 // Nhận xét theo buổi -> mở chi tiết buổi để sửa; nhận xét giai đoạn -> mở chi tiết nhận xét.
 import { useState } from 'react'
@@ -12,6 +14,8 @@ import { LinkButton } from '../../components/common/Button'
 import Select from '../../components/common/Select'
 import Badge from '../../components/common/Badge'
 import EmptyState from '../../components/common/EmptyState'
+import Tabs from '../../components/common/Tabs'
+import LearningJournal from './LearningJournal'
 
 const KINDS = {
   session: { label: 'Theo buổi', color: 'blue' },
@@ -24,6 +28,34 @@ function excerpt(text, max = 140) {
 }
 
 export default function CommentListPage() {
+  const [tab, setTab] = useState('journal')
+  return (
+    <>
+      <PageHeader
+        title="Nhận xét"
+        description="Nhật ký học tập theo từng buổi, nhận xét theo buổi và nhận xét giai đoạn của học sinh các lớp bạn dạy."
+        actions={
+          <LinkButton to="/day-hoc/nhan-xet/moi">
+            <Plus size={16} /> Thêm nhận xét giai đoạn
+          </LinkButton>
+        }
+      />
+      <Tabs
+        className="mb-4"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { value: 'journal', label: 'Nhật ký học tập' },
+          { value: 'list', label: 'Danh sách nhận xét' },
+        ]}
+      />
+      {tab === 'journal' ? <LearningJournal /> : <CommentList />}
+    </>
+  )
+}
+
+// Danh sách nhận xét theo buổi + giai đoạn, lọc lớp / học sinh / loại
+function CommentList() {
   const { db } = useData()
   const { currentUser } = useAuth()
   const [classId, setClassId] = useState('')
@@ -43,16 +75,6 @@ export default function CommentListPage() {
 
   return (
     <>
-      <PageHeader
-        title="Nhận xét"
-        description="Nhận xét theo buổi và nhận xét giai đoạn của học sinh các lớp bạn dạy."
-        actions={
-          <LinkButton to="/day-hoc/nhan-xet/moi">
-            <Plus size={16} /> Thêm nhận xét giai đoạn
-          </LinkButton>
-        }
-      />
-
       <div className="mb-4 grid gap-2 sm:grid-cols-3">
         <Select
           value={classId}

@@ -65,7 +65,7 @@ export default function ClassHistory({ classItem, profile, sessionLink }) {
         emptyText="Tháng này không có buổi học nào."
         renderExtra={(session) => (
           <div className="flex items-center gap-2 sm:justify-end">
-            {getComment(db, session.id, profile.id) && (
+            {getComment(db, session.id, profile.id)?.content && (
               <span className="inline-flex items-center gap-1 text-xs text-brand-700">
                 <MessageSquareText size={14} /> Có nhận xét
               </span>

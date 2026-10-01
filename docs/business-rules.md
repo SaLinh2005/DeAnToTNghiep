@@ -222,7 +222,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-BT-15 | UC10 Làm bài tập | Giao diện làm bài: Trắc nghiệm – chọn 1 đáp án mỗi câu, hiện số câu đã làm. Tự luận – ô câu trả lời (tối đa 5000 ký tự) và / hoặc file bài làm, ít nhất 1 trong 2 (MSG-BT-40); đề có file thì tải file đề. Flashcard – bấm để lật thẻ, nút Trước / Sau, đánh dấu Đã thuộc / Chưa thuộc (thẻ không đánh dấu = chưa thuộc), thanh tiến độ, nút "Hoàn thành". Nút tải file đính kèm / file đề chỉ hiện khi đề có file. | Làm bài tập |
 | BR-BT-16 | UC10 Làm bài tập | File bài làm tự luận: chỉ nhận PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB (MSG-BT-31, MSG-BT-32); bản demo lưu tệp trong trình duyệt nên chỉ nhận tối đa 1 MB mỗi tệp (MSG-BT-33). Được nộp nhiều tệp. | Làm bài tập |
 | BR-BT-17 | UC10 Làm bài tập | Nộp phải qua hộp xác nhận: Trắc nghiệm, Flashcard – MSG-BT-41, MSG-BT-42; Tự luận – MSG-BT-43. Quá hạn (kể cả vừa hết hạn lúc bấm nộp) → không làm / nộp được. Lớp đã kết thúc → không nộp được. | Làm bài tập |
-| BR-BT-18 | UC10 Làm bài tập | Sửa bài đã nộp: Trắc nghiệm, Flashcard nộp 1 lần, không sửa được. Tự luận: nút "Sửa bài nộp" chỉ hiện khi CHƯA ĐẾN HẠN NỘP VÀ GIA SƯ CHƯA CHẤM; mở lại bài cũ để sửa (đổi câu trả lời, thêm / xóa file), vẫn cần ít nhất 1 trong 2; Lưu → ghi đè bài cũ, cập nhật thời gian sửa, hiện "Đã sửa lúc ...". Đã chấm hoặc quá hạn → khóa, chỉ xem. | Làm bài tập |
+| BR-BT-18 | UC10 Làm bài tập | Sửa bài đã nộp: Trắc nghiệm nộp 1 lần, không sửa được. Flashcard: học lại không giới hạn (BR-BT-36). Tự luận: nút "Sửa bài nộp" chỉ hiện khi CHƯA ĐẾN HẠN NỘP VÀ GIA SƯ CHƯA CHẤM; mở lại bài cũ để sửa (đổi câu trả lời, thêm / xóa file), vẫn cần ít nhất 1 trong 2; Lưu → ghi đè bài cũ, cập nhật thời gian sửa, hiện "Đã sửa lúc ...". Đã chấm hoặc quá hạn → khóa, chỉ xem. | Làm bài tập |
 | BR-BT-19 | UC10 Làm bài tập | Nộp xong học sinh thấy điểm (flashcard: số thẻ đã thuộc) và nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn từng câu. | Làm bài tập |
 | BR-BT-20 | UC10 Làm bài tập | "Bài tập của con": phụ huynh chỉ xem, có bộ chọn con (BR-HT-05). Danh sách như BR-BT-14 kèm nhận xét của gia sư; không mở làm bài, không sửa. | Bài tập của con (`/con/bai-tap`) |
 | BR-BT-21 | UC9, UC10 | Quyền: gia sư chỉ thấy bài của lớp mình; học sinh chỉ thấy bài giao cho mình; phụ huynh chỉ thấy bài của con đã liên kết. Mở id không thuộc quyền → "không tìm thấy" (BR-CHUNG-09). | Mọi trang Bài tập |
@@ -240,6 +240,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-BT-33 | UC9 (9.2) | Hộp thoại "Tạo bằng AI" có thanh tiến trình 3 bước; trên điện thoại hiện toàn màn hình (nội dung tự cuộn, nút luôn ở dưới), trên máy tính là hộp thoại giữa màn hình. Đang phân tích / đang tạo câu hỏi thì không đóng được hộp thoại. | Hộp thoại Tạo bằng AI |
 | BR-BT-34 | UC9 (9.1), UC10 Làm bài tập | Trắc nghiệm có thể đặt "Thời gian làm bài (phút)" (không bắt buộc, 1-180). Học sinh bấm "Bắt đầu làm bài" thì hệ thống ghi giờ bắt đầu và đếm ngược "Còn lại `<mm:ss>`"; rời trang không dừng giờ. Thời gian còn tới hạn nộp ít hơn thời gian làm bài thì hiện cảnh báo ngay trên nút "Bắt đầu làm bài" (MSG-BT-83), không cần xác nhận. Hết giờ (hoặc tới hạn nộp trước khi hết giờ) → hệ thống tự nộp các đáp án đã chọn đúng lúc đó (MSG-BT-82). Bài không đặt thời gian làm như cũ. Giờ bắt đầu và đáp án đang chọn lưu ở bảng quizAttempts (bản chạy thử: tự nộp khi trang đang mở hoặc khi học sinh mở lại bài). | Tạo / Sửa bài tập, Làm bài tập |
 | BR-BT-35 | UC9 (9.1 Tạo bài tập) | Gắn bài với buổi học: gia sư tạo bài từ mục "Bài tập gắn buổi" của Chi tiết buổi học, hệ thống chọn sẵn lớp và buổi đó. | Chi tiết buổi học, Tạo bài tập |
+| BR-BT-36 | UC9 (9.1), UC10 Làm bài tập | Flashcard KHÔNG có hạn nộp (01/10/2026): form ẩn ô Hạn nộp, hiện MSG-BT-84; danh sách / chi tiết ghi hạn nộp "Không giới hạn"; không bao giờ Quá hạn (luôn ở tab Còn hạn / Cần làm); báo cáo, tóm tắt giai đoạn xếp bài theo ngày tạo. Học sinh làm lần đầu như cũ; sau đó bấm "Học lại" ở khung Kết quả (lớp đang dạy) bao nhiêu lần cũng được: thẻ đánh dấu lại từ đầu, "Hoàn thành" → hộp xác nhận MSG-BT-42 → ghi đè kết quả lần trước, tăng số lần học, toast MSG-BT-86; nhận xét của gia sư giữ nguyên. Kết quả hiện "Đã học `<n>` lần · Lần gần nhất: `<dd/mm/yyyy HH:mm>`" (MSG-BT-85); cột Điểm của gia sư "Thuộc x/y thẻ · `<n>` lần". Tin Zalo của bài flashcard không ghi hạn nộp. | Tạo / Sửa bài tập, Làm bài tập, Bài tập, Chi tiết bài tập |
 
 ### 1.13. BR-HP – Học phí
 
@@ -266,7 +267,7 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 
 | Mã | Use Case | Quy tắc | Màn hình áp dụng |
 |---|---|---|---|
-| BR-NX-01 | UC13 Đánh giá nhận xét học sinh | Trang Nhận xét: mọi nhận xét theo buổi và theo giai đoạn của các lớp gia sư dạy, mới nhất trước (theo ngày buổi học / đến ngày). Lọc theo lớp, học sinh (học sinh có nhận xét), loại (Theo buổi / Theo giai đoạn). Mỗi dòng: học sinh, loại, lớp, thời gian (ngày giờ buổi học hoặc từ ngày – đến ngày), trích nội dung (tối đa 140 ký tự), "Đã sửa lúc ..." nếu có. Bấm nhận xét buổi → Chi tiết buổi (sửa tại đó); nhận xét giai đoạn → Chi tiết nhận xét. | Nhận xét (`/day-hoc/nhan-xet`) |
+| BR-NX-01 | UC13 Đánh giá nhận xét học sinh | Trang Nhận xét có 2 tab: "Nhật ký học tập" (mặc định – BR-NX-11 đến BR-NX-14) và "Danh sách nhận xét": mọi nhận xét theo buổi (có nội dung) và theo giai đoạn của các lớp gia sư dạy, lọc theo lớp, học sinh, loại (Theo buổi / Theo giai đoạn); mỗi dòng: học sinh, lớp, loại, thời gian, trích nội dung, "Đã sửa lúc ..." nếu có. | Nhận xét (`/day-hoc/nhan-xet`) |
 | BR-NX-02 | UC13 (13.2 Nhận xét giai đoạn) | Nút "Thêm nhận xét giai đoạn" ở trang Nhận xét, Chi tiết học sinh (chọn sẵn học sinh và lớp đang học đầu tiên; chỉ hiện khi học sinh đang học ít nhất 1 lớp đang dạy) và tab Học sinh của Chi tiết lớp (chọn sẵn lớp; chỉ lớp đang dạy có học sinh). Chỉ chọn lớp đang dạy; không có lớp nào → MSG-NX-13. | Nhận xét, Chi tiết học sinh, Chi tiết lớp – tab Học sinh, Thêm nhận xét giai đoạn (`/day-hoc/nhan-xet/moi`) |
 | BR-NX-03 | UC13 (13.2) | Bắt buộc: Lớp, Học sinh (đang trong lớp), Từ ngày, Đến ngày (≥ Từ ngày), Nội dung (tối đa 2000 ký tự). Không bắt buộc: Điểm mạnh, Cần cải thiện (mỗi ô tối đa 1000 ký tự). Mặc định Từ ngày = ngày 1 tháng hiện tại, Đến ngày = hôm nay. | Thêm / Sửa nhận xét giai đoạn |
 | BR-NX-04 | UC13 (13.2) | Khung "Tóm tắt giai đoạn" tự tính theo lớp, học sinh, khoảng ngày: số buổi Có mặt / Vắng có phép / Vắng không phép (buổi chưa hủy đã điểm danh trong khoảng); số bài được giao (bài đã giao cho học sinh có hạn nộp trong khoảng) / đã nộp; điểm trung bình các bài đã chấm có điểm (làm tròn 1 chữ số, chưa có → "Chưa có"). Hiện ở form, chi tiết và phiếu in. | Thêm / Sửa nhận xét giai đoạn, Chi tiết nhận xét, Phiếu nhận xét |
@@ -276,6 +277,11 @@ Tài liệu ghi lại các quy tắc đã cài đặt trong prototype, cập nh�
 | BR-NX-08 | UC13 (13.4 Tải nhận xét) | "Tải nhận xét" mở trang in phiếu nhận xét và tự gọi hộp thoại in của trình duyệt (window.print). Phiếu gồm: tên gia sư, lớp, học sinh, giai đoạn, tóm tắt giai đoạn, nội dung, điểm mạnh, cần cải thiện, ngày lập. Khi in, CSS @media print ẩn menu, header và các nút; trang có hướng dẫn MSG-NX-14 và nút "In / Lưu PDF". | Phiếu nhận xét (`/day-hoc/nhan-xet/:id/in`) |
 | BR-NX-09 | UC14 (14.4 Xem nhận xét của gia sư) | Học sinh (Chi tiết lớp tôi học) và phụ huynh (Quá trình học tập, có bộ chọn con) xem phần "Nhận xét giai đoạn" của CHÍNH học sinh đó trong lớp đang xem, mới nhất trước, chỉ xem. | Chi tiết lớp tôi học (`/hoc-tap/lop/:id`), Quá trình học tập (`/con/qua-trinh`) |
 | BR-NX-10 | UC13, UC14 | Gia sư chỉ thấy nhận xét các lớp mình dạy; mở nhận xét không thuộc quyền → "không tìm thấy" (MSG-NX-11). Học sinh chỉ thấy của mình; phụ huynh chỉ thấy của con đã liên kết. | Mọi màn hình Nhận xét |
+| BR-NX-11 | UC13 (13.1 Nhận xét theo buổi, 13.3) | Tab "Nhật ký học tập": cột trái là danh sách học sinh theo lớp (lớp đang dạy trước; mỗi lớp thu gọn được, hiện số học sinh; học sinh đã rời lớp ghi "Đã rời lớp"), tìm theo họ tên, lọc theo lớp. Bên phải: các học sinh cùng lớp (bấm để chuyển, nút trước / sau), chọn tháng (mặc định tháng này), nút "Xuất ảnh", "Xuất Excel". Mặc định chọn học sinh đầu tiên của lớp đầu tiên. | Nhận xét (`/day-hoc/nhan-xet`) – tab Nhật ký học tập |
+| BR-NX-12 | UC13 (13.1, 13.3) | Bảng nhật ký của 1 học sinh trong 1 lớp, 1 tháng – mỗi buổi 1 dòng (bỏ buổi đã hủy, buổi học sinh chưa vào / đã rời lớp): STT (Buổi `<số>` hoặc "Học bù", giờ học, học phí/buổi nếu lớp Theo buổi có mức phí), Ngày (thứ, dd/mm; vắng thì ghi loại vắng), Nội dung (nội dung đã dạy viết hoa + "BTVN:" tên các bài tập gắn buổi đã giao cho học sinh; chưa có thì "Chưa ghi nội dung." / "Sắp tới"), BTVN (%), Ý thức, Nhận xét, Ghi chú, Sửa. Tiêu đề bảng: "`<tên học sinh>` – `<tên lớp>` \| Tháng mm/yyyy". | Nhận xét – tab Nhật ký học tập |
+| BR-NX-13 | UC13 (13.1, 13.3) | BTVN (%) do hệ thống tự tính từ các bài tập gắn buổi đã giao cho học sinh: bài có điểm → điểm × 10%; flashcard → % thẻ đã thuộc (lần học mới nhất); quá hạn chưa nộp → 0%; chưa tới hạn / chờ chấm → chưa tính; lấy trung bình, làm tròn số nguyên. Không có bài → "-"; có bài nhưng chưa tính được → "Chưa có". Màu: ≥ 80% xanh, 50–79% vàng, < 50% đỏ. | Nhận xét – tab Nhật ký học tập |
+| BR-NX-14 | UC13 (13.1, 13.3) | Nút bút chì (chỉ buổi đã tới ngày học của lớp đang dạy) mở hộp sửa 1 dòng: Ý thức (Tốt / Khá / Trung bình / Chưa tốt, không bắt buộc), Nhận xét (tối đa 1000 ký tự), Ghi chú (tối đa 500 ký tự). Ý thức, ghi chú, nhận xét lưu cùng bảng nhận xét theo buổi (sessionComments thêm attitude, note). Nhận xét đã lưu không xóa được (MSG-NX-22); ý thức, ghi chú xóa được. Nội dung đã dạy, bài tập sửa ở Chi tiết buổi học. Học sinh / phụ huynh thấy Ý thức ở Xem buổi học; Ghi chú chỉ gia sư thấy (và có trong ảnh / Excel xuất ra). | Nhận xét – tab Nhật ký học tập, Xem buổi học (HS/PH) |
+| BR-NX-15 | UC13 (13.4 Tải nhận xét) | "Xuất ảnh": tải bảng của học sinh đang xem thành ảnh PNG (không có cột Sửa) để gửi phụ huynh. "Xuất Excel": tải tệp CSV (mở bằng Excel, giữ tiếng Việt) gồm STT, Ngày, Giờ, Học phí/buổi, Điểm danh, Nội dung, BTVN, BTVN (%), Ý thức, Nhận xét, Ghi chú. Tháng không có buổi thì 2 nút bị khóa. | Nhận xét – tab Nhật ký học tập |
 
 ### 1.15. BR-BC – Báo cáo thống kê
 
@@ -472,8 +478,8 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-ZL-09 | Thông tin | Mỗi người nhận có nội dung riêng theo tên học sinh. Tin chỉ gửi một chiều, không có phản hồi. / Chọn người nhận để xem trước nội dung. | Khung Xem trước nội dung |
 | MSG-ZL-10 | Nội dung tin | [Sổ Gia Sư] `<lời chào>` `<nội dung theo mẫu>` Ghi chú: `<ghi chú thêm>`. Lời chào: "Chào `<tên học sinh>`," (học sinh) / "Kính gửi phụ huynh em `<tên học sinh>`," (phụ huynh) / "Chào bạn," (SĐT khác của link lớp) | Mọi tin gửi qua Zalo (phần Ghi chú chỉ có khi có nhập) |
 | MSG-ZL-11 | Nội dung – Thay đổi lịch học | lớp "`<tên lớp>`" dời buổi học `<thời gian cũ>` sang `<thời gian mới>`. Lý do: `<lý do>`. Link học online: `<link>` / lớp "`<tên lớp>`" hủy buổi học `<thời gian>`. Lý do: `<lý do>`. / lớp "`<tên lớp>`" có buổi học bù vào `<thời gian>`. (`<ghi chú buổi bù>`) Link học online: `<link>` | Mẫu Thay đổi lịch học (phần lý do, ghi chú, link chỉ có khi có dữ liệu) |
-| MSG-ZL-12 | Nội dung – Giao bài tập | lớp "`<tên lớp>`" có bài tập mới "`<tiêu đề>`" (`<loại bài>`), hạn nộp `<hạn nộp>`. Vào mục "Bài tập của tôi" trên Sổ Gia Sư để làm bài. | Mẫu Giao bài tập |
-| MSG-ZL-13 | Nội dung – Nhắc nộp bài | em `<tên>` chưa nộp bài tập "`<tiêu đề>`" của lớp "`<tên lớp>`", hạn nộp `<hạn nộp>`. | Mẫu Nhắc nộp bài |
+| MSG-ZL-12 | Nội dung – Giao bài tập | lớp "`<tên lớp>`" có bài tập mới "`<tiêu đề>`" (`<loại bài>`)(, hạn nộp `<hạn nộp>` – không có với flashcard). Vào mục "Bài tập của tôi" trên Sổ Gia Sư để làm bài. | Mẫu Giao bài tập |
+| MSG-ZL-13 | Nội dung – Nhắc nộp bài | em `<tên>` chưa nộp (flashcard: chưa học) bài tập "`<tiêu đề>`" của lớp "`<tên lớp>`"(, hạn nộp `<hạn nộp>` – không có với flashcard). | Mẫu Nhắc nộp bài |
 | MSG-ZL-14 | Nội dung – Nhắc học phí | học phí tháng `<mm/yyyy>` lớp "`<tên lớp>`" của em `<tên>`: phải thu `<số tiền>`, đã đóng `<số tiền>`, còn nợ `<số tiền>`. Vui lòng thanh toán trực tiếp cho gia sư. | Mẫu Nhắc học phí |
 | MSG-ZL-15 | Nội dung – Gửi nhận xét | nhận xét buổi học `<thời gian>` lớp "`<tên lớp>`" của em `<tên>`: `<nhận xét>` / nhận xét giai đoạn `<dd/mm/yyyy – dd/mm/yyyy>` lớp "`<tên lớp>`" của em `<tên>`: `<nội dung>`. Điểm mạnh: `<điểm mạnh>`. Cần cải thiện: `<cần cải thiện>`. | Mẫu Gửi nhận xét |
 | MSG-ZL-16 | Nội dung – Link liên kết | gia sư `<tên gia sư>` mời bạn tham gia lớp "`<tên lớp>`" (`<môn>`, `<lịch cố định>`). Bấm link để đăng nhập và xác nhận: `<link>` / gia sư `<tên gia sư>` mời em `<tên>` liên kết tài khoản Sổ Gia Sư với hồ sơ học sinh của mình. Bấm link để đăng nhập và xác nhận: `<link>` / gia sư `<tên gia sư>` mời phụ huynh liên kết để theo dõi việc học của em `<tên>`. Bấm link để đăng nhập và xác nhận: `<link>` | Mẫu Link liên kết (link lớp / link hồ sơ / link phụ huynh) |
@@ -599,7 +605,7 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BT-39 | Gợi ý | Gõ câu trả lời và/hoặc tải lên file bài làm (ít nhất 1 trong 2). | Khung Làm bài / Sửa bài nộp của bài Tự luận |
 | MSG-BT-40 | Lỗi | Vui lòng nhập câu trả lời hoặc tải file bài làm. | Tự luận: bấm Nộp bài / Lưu bài nộp khi chưa có câu trả lời lẫn file bài làm |
 | MSG-BT-41 | Xác nhận | Bạn còn `<số>` câu chưa làm. Sau khi nộp sẽ không sửa được. | Nộp bài trắc nghiệm (câu đầu chỉ có khi còn câu chưa làm) |
-| MSG-BT-42 | Xác nhận | Bạn đã thuộc `<x>`/`<y>` thẻ. Sau khi nộp sẽ không sửa được. | Bấm "Hoàn thành" flashcard |
+| MSG-BT-42 | Xác nhận | Bạn đã thuộc `<x>`/`<y>` thẻ. Bạn có thể học lại bất cứ lúc nào. | Bấm "Hoàn thành" flashcard (lần đầu hoặc khi học lại) |
 | MSG-BT-43 | Xác nhận | Bạn vẫn sửa được trước hạn nộp nếu gia sư chưa chấm. | Nộp bài tự luận |
 | MSG-BT-44 | Toast | Đã nộp bài | Nộp bài thành công |
 | MSG-BT-45 | Toast lỗi | Đã quá hạn nộp bài. Bạn không nộp được nữa. | Bấm nộp đúng lúc vừa hết hạn |
@@ -641,6 +647,10 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-BT-81 | Thông tin | Còn lại `<mm:ss>` | Đồng hồ đếm ngược khi làm bài trắc nghiệm có thời gian |
 | MSG-BT-82 | Toast | Đã hết giờ làm bài. Hệ thống đã tự nộp bài. | Hết thời gian làm bài (hoặc tới hạn nộp) |
 | MSG-BT-83 | Cảnh báo | Chỉ còn `<số>` phút tới hạn nộp, ít hơn thời gian làm bài (`<số>` phút). Hệ thống sẽ tự nộp bài lúc tới hạn. | Bài trắc nghiệm có thời gian, chưa bắt đầu, thời gian còn tới hạn nộp ít hơn thời gian làm bài (hiện trên nút "Bắt đầu làm bài") |
+| MSG-BT-84 | Thông tin | Flashcard không có hạn nộp: học sinh học lại bao nhiêu lần cũng được, hệ thống lưu kết quả lần mới nhất. | Form Tạo / Sửa bài tập khi loại bài là Flashcard (thay ô Hạn nộp) |
+| MSG-BT-85 | Thông tin | Đã học `<n>` lần · Lần gần nhất: `<dd/mm/yyyy HH:mm>` / Thuộc `<x>`/`<y>` thẻ · `<n>` lần / Hạn nộp: Không giới hạn | Kết quả flashcard của học sinh; cột Điểm của gia sư (khi học từ 2 lần); hạn nộp của bài flashcard |
+| MSG-BT-86 | Toast | Đã lưu kết quả học lại | Hoàn thành khi học lại flashcard |
+| MSG-BT-87 | Nút | Học lại | Khung Kết quả của bài flashcard đã làm (lớp đang dạy) |
 
 `<hạn nộp>` có dạng `Thứ 4, 30/09/2026 21:00`.
 
@@ -710,6 +720,16 @@ Lỗi Họ tên và SĐT của hồ sơ dùng lại MSG-TK-16, MSG-TK-17, MSG-TK
 | MSG-NX-14 | Thông tin | Chọn "Lưu dưới dạng PDF" để tải về máy. | Trang phiếu nhận xét (không in ra) |
 | MSG-NX-15 | Nội dung phiếu | Sổ Gia Sư · PHIẾU NHẬN XÉT GIAI ĐOẠN · Gia sư / Lớp / Học sinh / Giai đoạn · Tóm tắt giai đoạn · Nhận xét · Điểm mạnh · Cần cải thiện (trống: —) · Ngày lập: `<dd/mm/yyyy>` · Gia sư `<tên>` | Phiếu nhận xét khi in |
 | MSG-NX-16 | Thông tin | Chưa có nhận xét giai đoạn. | Học sinh / phụ huynh: lớp chưa có nhận xét giai đoạn |
+| MSG-NX-17 | Nhãn | Nhật ký học tập / Danh sách nhận xét | Tab của trang Nhận xét |
+| MSG-NX-18 | Nhãn | Tốt / Khá / Trung bình / Chưa tốt / -- Chưa đánh giá -- | Ý thức của học sinh trong buổi |
+| MSG-NX-19 | Trống | Bạn chưa có lớp nào (mô tả: Tạo lớp và thêm học sinh để ghi nhật ký học tập.) / Chọn học sinh để xem nhật ký học tập / Tháng này học sinh không có buổi học nào. / Không tìm thấy học sinh. / Lớp chưa có học sinh. | Tab Nhật ký học tập: chưa có lớp / chưa chọn học sinh / tháng không có buổi / tìm không có kết quả / lớp trống |
+| MSG-NX-20 | Thông tin | BTVN: điểm trung bình các bài tập gắn buổi quy ra % (flashcard tính % thẻ đã thuộc, quá hạn chưa nộp = 0%). Chỉ sửa được buổi đã tới ngày học của lớp đang dạy. | Dưới bảng nhật ký |
+| MSG-NX-21 | Gợi ý | Nhận xét đã lưu chỉ sửa được, không xóa được. / Nội dung đã dạy và bài tập sửa ở chi tiết buổi học. | Hộp sửa 1 dòng nhật ký |
+| MSG-NX-22 | Lỗi | Không xóa được nhận xét đã lưu. Hãy sửa nội dung thay vì để trống. | Hộp sửa nhật ký: để trống nhận xét đã lưu |
+| MSG-NX-23 | Toast | Đã lưu nhật ký buổi học | Lưu hộp sửa nhật ký |
+| MSG-NX-24 | Toast | Đã xuất ảnh nhật ký / Đã xuất file Excel | Bấm Xuất ảnh / Xuất Excel thành công |
+| MSG-NX-25 | Toast lỗi | Không xuất được ảnh. Vui lòng thử lại. | Trình duyệt không tạo được ảnh |
+| MSG-NX-26 | Thông tin | Ý thức: `<Tốt / Khá / Trung bình / Chưa tốt>` | Xem buổi học của học sinh / phụ huynh (khi gia sư đã đánh giá) |
 
 ### 2.15. MSG-BC – Báo cáo thống kê
 
@@ -875,7 +895,7 @@ Không có ô nhập. Chỉ có nút "Xác nhận tham gia" (link lớp) / "Xác
 | Tiêu đề | Không | Chữ, tối đa 150 ký tự; trống → "Bài tập ngày `<dd/mm>`" | BR-BT-02 |
 | Loại bài | Có (chọn sẵn) | Chọn: Trắc nghiệm / Tự luận / Flashcard (mặc định Trắc nghiệm) | BR-BT-01 |
 | Mô tả | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-BT-02, BR-CHUNG-05 |
-| Hạn nộp | Có (mặc định 7 ngày sau, 21:00) | Ngày + giờ | Sau thời điểm hiện tại – BR-BT-02 |
+| Hạn nộp | Có (mặc định 7 ngày sau, 21:00); Flashcard không có ô này | Ngày + giờ | Sau thời điểm hiện tại – BR-BT-02; Flashcard – BR-BT-36 |
 | File đính kèm (Trắc nghiệm, Flashcard) / File đề (Tự luận) | Không (Tự luận: có nếu không nhập Đề bài) | Nhiều tệp, mọi định dạng, mỗi tệp tối đa 20 MB | BR-BT-02, BR-BT-03 |
 | Thời gian làm bài (Trắc nghiệm) | Không | Số nguyên phút, từ 1 đến 180; để trống = không giới hạn | BR-BT-34 |
 | Câu hỏi (Trắc nghiệm) | Có (≥ 1 câu hợp lệ; câu trống tự bỏ qua) | Chữ nhiều dòng, tối đa 500 ký tự | BR-BT-03 |
@@ -948,6 +968,14 @@ Bài đã có bài nộp: chỉ sửa Tiêu đề, Mô tả, Hạn nộp – BR-
 | Điểm mạnh | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-NX-03, BR-CHUNG-05 |
 | Cần cải thiện | Không | Chữ nhiều dòng, tối đa 1000 ký tự | BR-NX-03, BR-CHUNG-05 |
 | Tóm tắt giai đoạn | – (tự tính) | Số buổi theo điểm danh, số bài đã nộp / được giao, điểm trung bình | BR-NX-04 |
+
+### 3.24. Sửa 1 dòng Nhật ký học tập (hộp thoại, tab Nhật ký học tập)
+
+| Tên trường | Bắt buộc | Kiểu/định dạng | Quy tắc kiểm tra |
+|---|---|---|---|
+| Ý thức | Không | Chọn: Tốt / Khá / Trung bình / Chưa tốt (mặc định -- Chưa đánh giá --) | BR-NX-14 |
+| Nhận xét | Không (đã lưu thì không để trống được) | Chữ nhiều dòng, tối đa 1000 ký tự | BR-NX-14 (MSG-NX-22) |
+| Ghi chú | Không | Chữ nhiều dòng, tối đa 500 ký tự | BR-NX-14 |
 
 ### 3.22. Gửi thông báo (`/day-hoc/gui-zalo` – tab Gửi thông báo)
 

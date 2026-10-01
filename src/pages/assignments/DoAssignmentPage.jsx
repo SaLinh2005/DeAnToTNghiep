@@ -4,11 +4,12 @@
 // - Đã nộp: xem bài làm, điểm, nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn.
 // - Tự luận: gõ câu trả lời và/hoặc tải file bài làm (ít nhất 1 trong 2).
 // - Sửa bài nộp: chỉ Tự luận, khi chưa đến hạn VÀ gia sư chưa chấm.
+// - Flashcard: không có hạn nộp, bấm "Học lại" bao nhiêu lần cũng được; lưu kết quả lần mới nhất + số lần học.
 // - Trắc nghiệm có thời gian làm bài (BR-BT-34): bấm "Bắt đầu làm bài" mới hiện câu hỏi và tính giờ;
 //   đáp án lưu ngay khi chọn (rời trang không mất, không dừng giờ); hết giờ hoặc tới hạn nộp thì tự nộp.
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, SearchX, Pencil, Timer } from 'lucide-react'
+import { ArrowLeft, SearchX, Pencil, Timer, RotateCcw } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
@@ -17,7 +18,7 @@ import { nowLocal } from '../../utils/dates'
 import { getMyMemberships } from '../../utils/relations'
 import {
   ASSIGNMENT_TYPES, STUDENT_STATUS, formatDue, isExpired, getStudentAssignments, canEditSubmission,
-  createSubmission, getSubmission, getAttempt, createAttempt, attemptEndMs, minutesToDue, formatCountdown,
+  createSubmission, getSubmission, relearnSubmission, formatDateTime, getAttempt, createAttempt, attemptEndMs, minutesToDue, formatCountdown,
 } from '../../utils/assignments'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
@@ -147,7 +148,7 @@ export default function DoAssignmentPage() {
     }
     if (type === 'flashcard') {
       const known = Object.values(work.marks).filter(Boolean).length
-      return `Bạn đã thuộc ${known}/${assignment.content.cards.length} thẻ. Sau khi nộp sẽ không sửa được.`
+      return `Bạn đã thuộc ${known}/${assignment.content.cards.length} thẻ. Bạn có thể học lại bất cứ lúc nào.`
     }
     return 'Bạn vẫn sửa được trước hạn nộp nếu gia sư chưa chấm.'
   }
@@ -167,7 +168,18 @@ export default function DoAssignmentPage() {
       showToast('Đã quá hạn nộp bài. Bạn không nộp được nữa.', 'error')
       return
     }
-    if (getSubmission(db, assignment.id, profile.id)) {
+    const existing = getSubmission(db, assignment.id, profile.id)
+    // Flashcard học lại: ghi đè kết quả lần trước, tăng số lần học
+    if (existing && type === 'flashcard') {
+      const remembered = Object.keys(work.marks).filter((cardId) => work.marks[cardId])
+      const updated = relearnSubmission(existing, remembered)
+      setDb((old) => ({ ...old, submissions: old.submissions.map((s) => (s.id === updated.id ? updated : s)) }))
+      setSaving(false)
+      setEditing(false)
+      showToast('Đã lưu kết quả học lại')
+      return
+    }
+    if (existing) {
       setSaving(false) // đã nộp rồi (vd nộp ở tab khác) -> không nộp lần 2
       return
     }
@@ -210,6 +222,12 @@ export default function DoAssignmentPage() {
     setSaving(false)
     setEditing(false)
     showToast('Đã cập nhật bài nộp')
+  }
+
+  // Flashcard: học lại từ đầu (chưa đánh dấu thẻ nào)
+  function startRelearn() {
+    setWork(emptyWork(null))
+    setEditing(true)
   }
 
   function startEdit() {
@@ -331,11 +349,15 @@ export default function DoAssignmentPage() {
 
       {/* ----- Đang sửa bài đã nộp ----- */}
       {submission && editing && (
-        <Card title="Sửa bài nộp" className="mt-4">
+        <Card title={type === 'flashcard' ? 'Học lại' : 'Sửa bài nộp'} className="mt-4">
           {renderWork()}
           <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="secondary" onClick={() => setEditing(false)} disabled={saving}>Hủy</Button>
-            <Button onClick={handleSaveEdit} loading={saving}>Lưu bài nộp</Button>
+            {type === 'flashcard' ? (
+              <Button onClick={handleSubmitClick} loading={saving}>Hoàn thành</Button>
+            ) : (
+              <Button onClick={handleSaveEdit} loading={saving}>Lưu bài nộp</Button>
+            )}
           </div>
         </Card>
       )}
@@ -343,7 +365,18 @@ export default function DoAssignmentPage() {
       {/* ----- Đã nộp: kết quả + bài làm ----- */}
       {submission && !editing && (
         <>
-          <Card title="Kết quả" className="mt-4">
+          <Card
+            title="Kết quả"
+            className="mt-4"
+            actions={
+              type === 'flashcard' &&
+              !classEnded && (
+                <Button variant="secondary" className="px-3 py-1.5" onClick={startRelearn}>
+                  <RotateCcw size={16} /> Học lại
+                </Button>
+              )
+            }
+          >
             {submission.gradedAt ? (
               <div className="space-y-2">
                 {type !== 'flashcard' && (
@@ -354,6 +387,9 @@ export default function DoAssignmentPage() {
                 {type === 'flashcard' && (
                   <p className="text-sm">
                     Đã thuộc <strong>{submission.remembered.length}/{assignment.content.cards.length}</strong> thẻ
+                    <span className="block text-xs text-slate-500">
+                      Đã học {submission.attempts || 1} lần · Lần gần nhất: {formatDateTime(submission.updatedAt || submission.submittedAt)}
+                    </span>
                   </p>
                 )}
                 <p className="text-sm">

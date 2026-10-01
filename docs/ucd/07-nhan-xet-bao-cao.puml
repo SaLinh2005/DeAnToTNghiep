@@ -9,10 +9,10 @@ actor "Zalo" as ZL <<Hệ thống ngoài>>
 
 rectangle "Sổ Gia Sư" {
   package "UC13 Đánh giá nhận xét học sinh" {
-    usecase "13.1 Nhận xét theo buổi" as U131
+    usecase "13.1 Nhận xét theo buổi\n(Nhật ký học tập: ý thức, nhận xét, ghi chú)" as U131
     usecase "13.2 Nhận xét giai đoạn" as U132
     usecase "13.3 Cập nhật nhận xét" as U133
-    usecase "13.4 Tải nhận xét" as U134
+    usecase "13.4 Tải nhận xét\n(phiếu in, xuất ảnh, xuất Excel)" as U134
   }
   package "UC14 Xem nhận xét" {
     usecase "14.4 Xem nhận xét của gia sư" as U144

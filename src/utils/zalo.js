@@ -101,7 +101,7 @@ export function targetOptions(db, template, classItem) {
       .filter((a) => a.classId === classId && a.status === 'assigned')
       .filter((a) => template === 'assignment' || (!isExpired(a) && reminderProfiles(db, a).length > 0))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .map((a) => ({ key: a.id, label: `${a.title} · Hạn nộp ${formatDue(a)}`, target: { assignment: a } }))
+      .map((a) => ({ key: a.id, label: `${a.title} · Hạn nộp: ${formatDue(a)}`, target: { assignment: a } }))
   }
 
   if (template === 'fee_reminder') {
@@ -114,6 +114,7 @@ export function targetOptions(db, template, classItem) {
   if (template === 'comment') {
     const options = []
     db.sessionComments.forEach((comment) => {
+      if (!comment.content) return // chỉ có ý thức / ghi chú (Nhật ký học tập), chưa có nhận xét để gửi
       const session = db.sessions.find((s) => s.id === comment.sessionId && s.classId === classId)
       const profile = db.studentProfiles.find((p) => p.id === comment.studentId)
       if (session && profile) {
@@ -198,11 +199,11 @@ function templateBody(db, { template, classItem, target, profile, tutorName }) {
   }
   if (template === 'assignment') {
     const a = target.assignment
-    return `${className} có bài tập mới "${a.title}" (${ASSIGNMENT_TYPES[a.type].label}), hạn nộp ${formatDue(a)}. Vào mục "Bài tập của tôi" trên Sổ Gia Sư để làm bài.`
+    return `${className} có bài tập mới "${a.title}" (${ASSIGNMENT_TYPES[a.type].label})${a.dueAt ? `, hạn nộp ${formatDue(a)}` : ''}. Vào mục "Bài tập của tôi" trên Sổ Gia Sư để làm bài.`
   }
   if (template === 'assignment_reminder') {
     const a = target.assignment
-    return `em ${profile.fullName} chưa nộp bài tập "${a.title}" của ${className}, hạn nộp ${formatDue(a)}.`
+    return `em ${profile.fullName} chưa ${a.type === 'flashcard' ? 'học' : 'nộp'} bài tập "${a.title}" của ${className}${a.dueAt ? `, hạn nộp ${formatDue(a)}` : ''}.`
   }
   if (template === 'fee_reminder') {
     const member = db.classMembers.find((m) => m.classId === classItem.id && m.studentId === profile.id)

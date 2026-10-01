@@ -291,6 +291,41 @@ export function saveComments(db, session, contentMap) {
   return { db: { ...saved.db, sessionComments: comments }, session: saved.session }
 }
 
+// Ý thức học tập của học sinh trong buổi (nhập ở Nhật ký học tập – 01/10/2026)
+export const ATTITUDES = {
+  good: 'Tốt',
+  fair: 'Khá',
+  average: 'Trung bình',
+  poor: 'Chưa tốt',
+}
+export const LOG_NOTE_MAX = 500 // ghi chú 1 học sinh / buổi
+
+// Lưu 1 dòng nhật ký của 1 học sinh trong 1 buổi: { attitude, content (nhận xét), note }.
+// Nhận xét theo buổi + ý thức + ghi chú cùng nằm trong bảng sessionComments.
+// Nhận xét đã lưu KHÔNG xóa được (để trống -> giữ nguyên nhận xét cũ); ý thức, ghi chú xóa được.
+// Trả về { db, session } hoặc { error }.
+export function saveSessionLog(db, session, studentId, { attitude, content, note }) {
+  const old = getComment(db, session.id, studentId)
+  const text = content.trim()
+  if (old?.content && !text) return { error: 'Không xóa được nhận xét đã lưu. Hãy sửa nội dung thay vì để trống.' }
+  const data = { attitude: attitude || null, content: text, note: note.trim() || null }
+  // Chưa có gì để lưu
+  if (!old && !data.attitude && !data.content && !data.note) return { db, session }
+
+  const saved = materialize(db, session)
+  const sessionId = saved.session.id
+  const now = nowLocal()
+  let comments = saved.db.sessionComments
+  const existing = comments.find((c) => c.sessionId === sessionId && c.studentId === studentId)
+  if (existing) {
+    const changed = existing.content !== data.content || (existing.attitude || null) !== data.attitude || (existing.note || null) !== data.note
+    if (changed) comments = comments.map((c) => (c === existing ? { ...c, ...data, updatedAt: now } : c))
+  } else {
+    comments = [...comments, { id: newId('n'), sessionId, studentId, ...data, createdAt: now, updatedAt: now }]
+  }
+  return { db: { ...saved.db, sessionComments: comments }, session: saved.session }
+}
+
 // ---------------------------------------------------------------------
 // 6. TÀI LIỆU CỦA BUỔI (lưu dạng dataUrl trong trình duyệt – chỉ là mô phỏng)
 // ---------------------------------------------------------------------

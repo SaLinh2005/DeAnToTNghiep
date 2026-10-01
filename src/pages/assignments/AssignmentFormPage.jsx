@@ -189,7 +189,9 @@ export default function AssignmentFormPage() {
 
     // Ô để trống -> dùng giá trị mặc định
     const title = form.title.trim() || defaultTitle()
-    const dueAt = form.dueAt || defaultDueAt()
+    // Flashcard không có hạn nộp (học lại không giới hạn)
+    const type = locked ? assignment.type : form.type
+    const dueAt = type === 'flashcard' ? null : form.dueAt || defaultDueAt()
 
     let nextDb = db
     let saved
@@ -322,17 +324,23 @@ export default function AssignmentFormPage() {
               />
             </FormField>
 
-            <FormField label="Hạn nộp" htmlFor="dueAt" error={errors.dueAt} hint="Mặc định 7 ngày sau. Phải sau thời điểm hiện tại.">
-              <TextInput
-                id="dueAt"
-                type="datetime-local"
-                value={form.dueAt}
-                min={nowLocal()}
-                onChange={(e) => setField('dueAt', e.target.value)}
-                error={errors.dueAt}
-                className="sm:max-w-xs"
-              />
-            </FormField>
+            {form.type === 'flashcard' ? (
+              <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+                Flashcard không có hạn nộp: học sinh học lại bao nhiêu lần cũng được, hệ thống lưu kết quả lần mới nhất.
+              </p>
+            ) : (
+              <FormField label="Hạn nộp" htmlFor="dueAt" error={errors.dueAt} hint="Mặc định 7 ngày sau. Phải sau thời điểm hiện tại.">
+                <TextInput
+                  id="dueAt"
+                  type="datetime-local"
+                  value={form.dueAt}
+                  min={nowLocal()}
+                  onChange={(e) => setField('dueAt', e.target.value)}
+                  error={errors.dueAt}
+                  className="sm:max-w-xs"
+                />
+              </FormField>
+            )}
 
             {/* Tự luận: file đề nằm ở phần Nội dung */}
             {form.type !== 'essay' && (

@@ -34,11 +34,11 @@ export default function SessionComments({ session, classItem, editable }) {
   if (students.length === 0) return <p className="text-sm text-slate-500">Lớp chưa có học sinh.</p>
 
   const saved = (profile) => getComment(db, session.id, profile.id)
-  const savedComments = students.map((p) => ({ profile: p, comment: saved(p) })).filter((x) => x.comment)
+  const savedComments = students.map((p) => ({ profile: p, comment: saved(p) })).filter((x) => x.comment?.content)
 
   async function handleSave() {
     // Không có chức năng xóa nhận xét: nhận xét đã lưu không được để trống
-    const cleared = students.filter((p) => saved(p) && !contentMap[p.id].trim())
+    const cleared = students.filter((p) => saved(p)?.content && !contentMap[p.id].trim())
     if (cleared.length > 0) {
       setError(`Không xóa được nhận xét đã lưu (${cleared.map((p) => p.fullName).join(', ')}). Hãy sửa nội dung thay vì để trống.`)
       return

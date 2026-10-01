@@ -8,7 +8,7 @@
 //   - status: 'draft' (Nháp, học sinh chưa thấy) | 'assigned' (Đã giao)
 //   - assignTo: 'class' (cả lớp) | 'students' (chọn từng học sinh)
 //   - studentIds: hồ sơ được giao. Giao cả lớp -> lấy các học sinh đang trong lớp LÚC GIAO.
-//   - dueAt, createdAt: 'YYYY-MM-DDTHH:mm' (giờ máy)
+//   - dueAt, createdAt: 'YYYY-MM-DDTHH:mm' (giờ máy). Flashcard KHÔNG có hạn nộp: dueAt = null (học lại không giới hạn)
 //   - aiGenerated: true nếu có dùng "Tạo bằng AI" (GĐ5e); aiSource: { fileName, docTitle, sectionTitles, level } hoặc null
 //   - timeLimit: thời gian làm bài trắc nghiệm (phút, 1-180) hoặc null = không giới hạn
 //   - Câu hỏi / thẻ / đề bài thêm từ AI có thêm ai: true (hiện nhãn "AI" trong form – chỉ gia sư thấy)
@@ -20,7 +20,8 @@
 // Bài nộp: { id, assignmentId, studentId, submittedAt, updatedAt, answers, files, score,
 //            comment, gradedAt, remembered }
 //   - answers: trắc nghiệm { questionId: vị trí đáp án đã chọn }; tự luận: câu trả lời (chữ, có thể trống nếu nộp file)
-//   - remembered: flashcard – id các thẻ học sinh đánh dấu Đã thuộc
+//   - remembered: flashcard – id các thẻ học sinh đánh dấu Đã thuộc (lần học mới nhất)
+//   - attempts: flashcard – số lần đã học (bấm "Học lại" thì tăng, ghi đè kết quả lần trước)
 //   - Trắc nghiệm, Flashcard: hệ thống ghi nhận kết quả ngay khi nộp (gradedAt = lúc nộp)
 // =====================================================================
 import { nowLocal, formatDateTime, formatDayDate, addDays } from './dates'
@@ -66,11 +67,18 @@ export function newId(prefix) {
 // 1. HẠN NỘP, TRẠNG THÁI
 // ---------------------------------------------------------------------
 export function isExpired(assignment, now = nowLocal()) {
+  if (!assignment.dueAt) return false // flashcard: không có hạn nộp
   return now > assignment.dueAt
+}
+
+// Ngày dùng để xếp bài vào tháng / khoảng thời gian (báo cáo, tóm tắt): hạn nộp, không có thì ngày tạo
+export function refDate(assignment) {
+  return assignment.dueAt || assignment.createdAt
 }
 
 // 'Thứ 3, 29/09/2026 21:00'
 export function formatDue(assignment) {
+  if (!assignment.dueAt) return 'Không giới hạn'
   const [date, time] = assignment.dueAt.split('T')
   return `${formatDayDate(date)} ${time}`
 }
@@ -139,7 +147,8 @@ export function countCorrect(assignment, answers) {
 export function resultText(assignment, submission) {
   if (!submission) return ''
   if (assignment.type === 'flashcard') {
-    return `Thuộc ${submission.remembered.length}/${assignment.content.cards.length} thẻ`
+    const times = submission.attempts > 1 ? ` · ${submission.attempts} lần` : ''
+    return `Thuộc ${submission.remembered.length}/${assignment.content.cards.length} thẻ${times}`
   }
   return submission.score !== null ? `${submission.score}/10` : ''
 }
@@ -194,7 +203,7 @@ export function formFromAssignment(a) {
     title: a.title,
     description: a.description || '',
     type: a.type,
-    dueAt: a.dueAt,
+    dueAt: a.dueAt || defaultDueAt(), // flashcard không có hạn: để sẵn mặc định nếu đổi sang loại khác
     assignTo: a.assignTo,
     studentIds: a.studentIds,
     attachments: a.attachments,
@@ -244,7 +253,9 @@ export function cleanCards(cards) {
 export function validateAssignmentForm(form, { checkDue, limited }) {
   const errors = {}
   if (form.title.trim().length > TITLE_MAX) errors.title = `Tiêu đề tối đa ${TITLE_MAX} ký tự.`
-  if (checkDue && form.dueAt && form.dueAt <= nowLocal()) errors.dueAt = 'Hạn nộp phải sau thời điểm hiện tại.'
+  if (form.type !== 'flashcard' && checkDue && form.dueAt && form.dueAt <= nowLocal()) {
+    errors.dueAt = 'Hạn nộp phải sau thời điểm hiện tại.'
+  }
   if (limited) return errors
 
   if (form.assignTo === 'students' && form.studentIds.length === 0) {
@@ -315,7 +326,14 @@ export function createSubmission(assignment, profileId, data) {
     comment: null,
     gradedAt: isAuto ? now : null, // trắc nghiệm / flashcard: có kết quả ngay khi nộp
     remembered: data.remembered || [],
+    ...(assignment.type === 'flashcard' ? { attempts: 1 } : {}),
   }
+}
+
+// Flashcard: học lại -> ghi đè kết quả lần trước, tăng số lần học (nhận xét của gia sư giữ nguyên)
+export function relearnSubmission(submission, remembered) {
+  const now = nowLocal()
+  return { ...submission, remembered, updatedAt: now, gradedAt: now, attempts: (submission.attempts || 1) + 1 }
 }
 
 // Điểm: số từ 0 đến 10, tối đa 1 chữ số thập phân (vd 8 hoặc 8.5; nhận cả dấu phẩy 8,5)
@@ -342,7 +360,7 @@ export function getStudentAssignments(db, memberships) {
       })
   })
   // Hạn nộp gần nhất lên trước
-  return result.sort((a, b) => a.assignment.dueAt.localeCompare(b.assignment.dueAt))
+  return result.sort((a, b) => (a.assignment.dueAt || '9999').localeCompare(b.assignment.dueAt || '9999'))
 }
 
 // ---------------------------------------------------------------------

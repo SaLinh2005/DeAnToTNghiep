@@ -5,9 +5,13 @@
 //   { id, tutorId, classId, studentId, fromDate, toDate, content, strengths, improvements, createdAt, updatedAt }
 //   createdAt / updatedAt: 'YYYY-MM-DDTHH:mm'. KHÔNG có chức năng xóa nhận xét.
 // =====================================================================
-import { formatDate } from './format'
+import { formatDate, formatMoney, todayISO } from './format'
 import { formatDateTime, nowLocal } from './dates'
-import { formatSessionTime, findSession } from './sessions'
+import {
+  formatSessionTime, findSession, listClassSessions, getSessionNumbers, getComment, getAttendanceMap, ATTITUDES,
+} from './sessions'
+import { refDate, getSubmission, isExpired } from './assignments'
+import { monthRange, formatDayDate } from './dates'
 
 export const PERIOD_CONTENT_MAX = 2000
 export const PERIOD_NOTE_MAX = 1000 // Điểm mạnh, Cần cải thiện
@@ -56,8 +60,8 @@ export function periodSummary(db, classId, studentId, fromDate, toDate) {
       a.classId === classId &&
       a.status === 'assigned' &&
       a.studentIds.includes(studentId) &&
-      a.dueAt.slice(0, 10) >= fromDate &&
-      a.dueAt.slice(0, 10) <= toDate
+      refDate(a).slice(0, 10) >= fromDate &&
+      refDate(a).slice(0, 10) <= toDate
   )
   result.assigned = assignments.length
   const submissions = db.submissions.filter(
@@ -122,6 +126,7 @@ export function listTutorComments(db, tutorId) {
   const rows = []
 
   db.sessionComments.forEach((comment) => {
+    if (!comment.content) return // chỉ có ý thức / ghi chú, chưa có nhận xét
     const session = findSession(db, comment.sessionId)
     const classItem = session && findClass(session.classId)
     const profile = findProfile(comment.studentId)
@@ -157,4 +162,92 @@ export function listTutorComments(db, tutorId) {
   })
 
   return rows.sort((a, b) => b.sortDate.localeCompare(a.sortDate) || (b.comment.updatedAt || '').localeCompare(a.comment.updatedAt || ''))
+}
+
+// ---------------------------------------------------------------------
+// NHẬT KÝ HỌC TẬP (01/10/2026): bảng theo buổi của 1 học sinh trong 1 lớp, 1 tháng
+// Cột: Buổi (số, giờ, học phí/buổi), Ngày, Nội dung (đã dạy + bài tập gắn buổi), BTVN %, Ý thức, Nhận xét, Ghi chú.
+// ---------------------------------------------------------------------
+const ATTENDANCE_LABELS = { present: 'Có mặt', excused: 'Vắng có phép', unexcused: 'Vắng không phép' }
+
+// % BTVN của 1 học sinh trong 1 buổi, tính từ các bài tập gắn buổi đã giao cho em đó:
+//   bài có điểm -> điểm × 10 %; flashcard -> % thẻ đã thuộc; quá hạn chưa nộp -> 0 %;
+//   chưa tới hạn / chờ chấm -> chưa tính. Kết quả: { percent: số | null, label: '80%' | 'Chưa có' | '-' }
+export function homeworkPercent(db, assignments, studentId) {
+  if (assignments.length === 0) return { percent: null, label: '-' }
+  const values = []
+  assignments.forEach((a) => {
+    const sub = getSubmission(db, a.id, studentId)
+    if (a.type === 'flashcard') {
+      if (sub) values.push((sub.remembered.length / a.content.cards.length) * 100)
+    } else if (sub && sub.score !== null) {
+      values.push(sub.score * 10)
+    } else if (!sub && isExpired(a)) {
+      values.push(0)
+    }
+  })
+  if (values.length === 0) return { percent: null, label: 'Chưa có' }
+  const percent = Math.round(values.reduce((sum, x) => sum + x, 0) / values.length)
+  return { percent, label: `${percent}%` }
+}
+
+// Các dòng nhật ký của 1 học sinh (member = dòng classMembers) trong tháng 'YYYY-MM'.
+// Bỏ buổi đã hủy và buổi học sinh chưa vào / đã rời lớp.
+export function studentJournal(db, classItem, member, month) {
+  const { from, to } = monthRange(`${month}-01`)
+  const numbers = getSessionNumbers(db, classItem, to)
+  const unitPrice = member.customFee ?? classItem.feeAmount
+  const feeText =
+    classItem.feeType === 'per_session' && unitPrice !== null && unitPrice !== undefined ? formatMoney(unitPrice) : null
+  const today = todayISO()
+
+  return listClassSessions(db, classItem, from, to)
+    .filter((s) => s.status !== 'cancelled')
+    .filter((s) => s.date >= member.joinedAt && (member.status === 'active' || !member.removedAt || s.date <= member.removedAt))
+    .map((session) => {
+      const assignments = db.assignments.filter(
+        (a) => a.sessionId === session.id && a.status === 'assigned' && a.studentIds.includes(member.studentId)
+      )
+      const comment = getComment(db, session.id, member.studentId)
+      const attendance = getAttendanceMap(db, session.id)[member.studentId] || null
+      return {
+        session,
+        number: numbers[session.id] || null,
+        feeText,
+        started: session.date <= today, // chưa tới ngày học thì chưa nhận xét được (BR-BH-02)
+        attendance,
+        attendanceLabel: attendance ? ATTENDANCE_LABELS[attendance] : null,
+        content: session.content || '',
+        assignments,
+        homework: homeworkPercent(db, assignments, member.studentId),
+        comment,
+        attitudeLabel: comment?.attitude ? ATTITUDES[comment.attitude] : '',
+      }
+    })
+}
+
+// Bảng nhật ký -> nội dung tệp CSV (mở bằng Excel). Thêm BOM để Excel đọc đúng tiếng Việt.
+export function journalCsv({ profile, classItem, month, rows }) {
+  const cell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`
+  const [year, mm] = month.split('-')
+  const lines = [
+    [`NHẬT KÝ HỌC TẬP – ${profile.fullName} – ${classItem.name} – Tháng ${mm}/${year}`],
+    [],
+    ['STT', 'Ngày', 'Giờ', 'Học phí/buổi', 'Điểm danh', 'Nội dung', 'BTVN', 'BTVN (%)', 'Ý thức', 'Nhận xét', 'Ghi chú'],
+    ...rows.map((r) => [
+      r.number ? `Buổi ${r.number}` : '',
+      formatDayDate(r.session.date),
+      `${r.session.start}-${r.session.end}`,
+      r.feeText || '',
+      r.attendanceLabel || '',
+      r.content,
+      r.assignments.map((a) => a.title).join('; '),
+      r.homework.label,
+      r.attitudeLabel,
+      r.comment?.content || '',
+      r.comment?.note || '',
+    ]),
+  ]
+  const BOM = '\uFEFF'
+  return BOM + lines.map((line) => line.map(cell).join(',')).join('\r\n')
 }

@@ -20,7 +20,7 @@ Luôn trả lời người dùng bằng tiếng Việt, ngắn gọn, trực ti�
 
 ## Công nghệ và cấu trúc
 
-React 18 + Vite 5 + React Router 6 + Tailwind CSS 4 (plugin @tailwindcss/vite) + lucide-react + recharts (biểu đồ, GĐ5h). Font Be Vietnam Pro.
+React 18 + Vite 5 + React Router 6 + Tailwind CSS 4 (plugin @tailwindcss/vite) + lucide-react + recharts (biểu đồ, GĐ5h) + html-to-image (Xuất ảnh nhật ký học tập, 01/10/2026). Font Be Vietnam Pro.
 Màu: brand-* (xanh bảng đen), chalk-* (vàng phấn), ink, paper – khai báo trong src/index.css.
 
 ```
@@ -151,6 +151,12 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
 
 ## Nhận xét (UC13 Đánh giá nhận xét học sinh, GĐ5g)
 
+- Trang /day-hoc/nhan-xet có 2 tab (01/10/2026): "Nhật ký học tập" (mặc định, pages/comments/LearningJournal.jsx) và "Danh sách nhận xét".
+  Nhật ký học tập: cột trái học sinh theo lớp (tìm, lọc lớp); bảng 1 học sinh × 1 lớp × 1 tháng, mỗi buổi 1 dòng:
+  STT (buổi, giờ, học phí/buổi) | Ngày | Nội dung (đã dạy + BTVN) | BTVN % (tự tính từ bài gắn buổi) | Ý thức | Nhận xét | Ghi chú | Sửa.
+  Ý thức (Tốt/Khá/Trung bình/Chưa tốt), Ghi chú lưu thêm ở sessionComments (attitude, note); sửa bằng bút chì (buổi đã tới ngày, lớp đang dạy).
+  Xuất ảnh (PNG, html-to-image) và Xuất Excel (CSV). Tính toán ở utils/comments.js (studentJournal, homeworkPercent, journalCsv).
+
 - Trang /day-hoc/nhan-xet (gia sư, chỉ lớp mình dạy): danh sách nhận xét theo buổi và theo giai đoạn; lọc lớp, học sinh, loại.
   Mỗi dòng: học sinh, lớp, loại, thời gian (ngày buổi học hoặc từ ngày - đến ngày), trích nội dung, "Đã sửa lúc..." nếu có.
 - 13.2 Nhận xét giai đoạn (bảng periodComments): nút "Thêm nhận xét giai đoạn" ở trang Nhận xét, Chi tiết học sinh,
@@ -174,6 +180,8 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
     tải file bài làm (ít nhất 1 trong 2; PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB; bản demo 1 MB). Chấm 0-10 + nhận xét.
   + Flashcard: bộ thẻ mặt trước/mặt sau. Học sinh lật thẻ, tự đánh dấu Đã thuộc/Chưa thuộc, bấm Hoàn thành.
     Không chấm điểm, ghi nhận tỷ lệ thẻ đã thuộc. Gia sư có thể nhận xét.
+    KHÔNG có hạn nộp (dueAt = null, không bao giờ Quá hạn); học sinh bấm "Học lại" bao nhiêu lần cũng được,
+    lưu kết quả lần mới nhất + submissions.attempts (số lần học) – BR-BT-36 (01/10/2026).
 - Bài tập thuộc 1 lớp; gắn buổi học là tùy chọn. Giao cho cả lớp (các học sinh đang trong lớp LÚC GIAO) hoặc chọn từng học sinh.
 - Trạng thái bài: Nháp / Đã giao. Học sinh chỉ thấy bài đã giao cho mình. Quá hạn không nộp được.
 - Form Tạo/Sửa bài tập giảm bắt buộc, dùng mặc định: lớp chọn sẵn; tiêu đề trống -> "Bài tập ngày dd/mm"; hạn nộp mặc định
@@ -182,7 +190,7 @@ Tên UC dùng trong docs/business-rules.md (cột Use Case):
   tự luận thiếu cả đề lẫn file đề, chọn học sinh mà chưa tick, tệp > 20 MB (xem MSG-BT trong docs/business-rules.md).
 - Trạng thái của từng học sinh: Chưa nộp / Đã nộp (chờ chấm) / Đã chấm / Quá hạn.
   Trắc nghiệm và Flashcard được hệ thống ghi nhận kết quả ngay khi nộp nên chuyển thẳng sang Đã chấm.
-- Sửa bài đã nộp: Trắc nghiệm, Flashcard nộp 1 lần, không sửa được. Tự luận được sửa khi CHƯA ĐẾN HẠN NỘP
+- Sửa bài đã nộp: Trắc nghiệm nộp 1 lần, không sửa được (Flashcard học lại không giới hạn). Tự luận được sửa khi CHƯA ĐẾN HẠN NỘP
   VÀ GIA SƯ CHƯA CHẤM (ghi đè bài cũ, hiện "Đã sửa lúc ...").
 - Bài đã có bài nộp: không xóa được; chỉ sửa được Tiêu đề, Mô tả, Hạn nộp. Chưa ai nộp thì sửa và xóa thoải mái.
 - Nút tải file đính kèm của đề chỉ hiện khi bài có file đính kèm. File đính kèm của đề tối đa 20 MB/tệp (bản demo 1 MB).
@@ -301,3 +309,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] 30/09/2026: Thời gian làm bài trắc nghiệm (BR-BT-34): ô số phút, nút "Bắt đầu làm bài", đồng hồ đếm ngược, tự nộp; bảng quizAttempts (DATA_VERSION 13).
 - [x] 30/09/2026: Tạo lớp chỉ bắt buộc Tên lớp, mức phí / lịch cố định / môn học được để trống, thêm học sinh ngay trong form tạo lớp.
 - [x] 30/09/2026: Bỏ Quên mật khẩu và Đổi mật khẩu (route, trang, menu, link, hàm OTP; tài liệu đánh dấu Bỏ).
+- [x] 01/10/2026: Nhận xét dạng bảng "Nhật ký học tập" (ý thức, ghi chú, BTVN %, xuất ảnh / Excel); Flashcard không hạn nộp, học lại không giới hạn (DATA_VERSION 14).

@@ -23,6 +23,7 @@ rectangle "Sổ Gia Sư" {
     usecase "10.3 Làm và nộp bài" as U103
     usecase "Sửa bài đã nộp (Tự luận)" as U10b
     usecase "Xem kết quả bài làm" as U10c
+    usecase "Học lại flashcard\n(không hạn nộp)" as U10e
     usecase "Xem bài tập của con" as U10d
   }
   usecase "UC16 Gửi thông báo qua Zalo" as U16
@@ -45,6 +46,7 @@ HS -- U10a
 HS -- U103
 HS -- U10b
 HS -- U10c
+HS -- U10e
 PH -- U10d
 U16 -- ZL
 @enduml

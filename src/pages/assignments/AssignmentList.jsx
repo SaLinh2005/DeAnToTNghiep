@@ -57,7 +57,9 @@ export default function AssignmentList({ assignments, showClassFilter = false })
   const shown = filtered
     .filter((a) => groupOf(a) === tab)
     .sort((a, b) =>
-      tab === 'open' ? a.dueAt.localeCompare(b.dueAt) : tab === 'expired' ? b.dueAt.localeCompare(a.dueAt) : b.createdAt.localeCompare(a.createdAt)
+      tab === 'open'
+        ? (a.dueAt || '9999').localeCompare(b.dueAt || '9999') // flashcard không có hạn -> xếp cuối
+        : tab === 'expired' ? b.dueAt.localeCompare(a.dueAt) : b.createdAt.localeCompare(a.createdAt)
     )
 
   return (

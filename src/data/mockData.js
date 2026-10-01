@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 13
+export const DATA_VERSION = 14
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -328,14 +328,15 @@ for (let date = '2026-08-01'; date <= '2026-08-31'; date = addDays(date, 7)) {
 // 10. NHẬN XÉT THEO BUỔI (mỗi học sinh 1 nhận xét / buổi). createdAt / updatedAt: 'YYYY-MM-DDTHH:mm'
 //     updatedAt khác createdAt = đã sửa (hiện "Đã sửa lúc ..."). Không có chức năng xóa nhận xét.
 // ---------------------------------------------------------------------
+// attitude (ý thức: good | fair | average | poor), note (ghi chú) – thêm 01/10/2026 cho Nhật ký học tập
 const sessionComments = [
-  { id: 'n1', sessionId: 's9', studentId: 'p1', content: 'Làm đề tốt, 8/10 câu đúng. Cần trình bày lời giải gọn hơn.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-24T20:30' },
-  { id: 'n2', sessionId: 's9', studentId: 'p2', content: 'Vắng không phép, cần tự làm lại đề luyện tập và nộp vào buổi sau.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-24T20:30' },
-  { id: 'n3', sessionId: 's9', studentId: 'p3', content: 'Tiến bộ ở dạng toán chuyển động, còn nhầm dấu khi chuyển vế.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-25T08:15' },
-  { id: 'n4', sessionId: 's8', studentId: 'p1', content: 'Hiểu bài nhanh, chủ động hỏi bài.', createdAt: '2026-09-22T20:30', updatedAt: '2026-09-22T20:30' },
-  { id: 'n5', sessionId: 's12', studentId: 'p4', content: 'Na làm bài cẩn thận, cần luyện thêm tính nhẩm.', createdAt: '2026-09-12T20:30', updatedAt: '2026-09-12T20:30' },
-  { id: 'n6', sessionId: 's19', studentId: 'p5', content: 'Bài viết có ý tốt, cần đa dạng cấu trúc câu hơn.', createdAt: '2026-09-23T20:30', updatedAt: '2026-09-23T20:30' },
-  { id: 'n7', sessionId: 's19', studentId: 'p6', content: 'Cần luyện thêm cách viết mở bài cho Task 2.', createdAt: '2026-09-23T20:30', updatedAt: '2026-09-23T20:30' },
+  { id: 'n1', sessionId: 's9', studentId: 'p1', attitude: 'good', note: 'Chuẩn bị thi giữa kỳ', content: 'Làm đề tốt, 8/10 câu đúng. Cần trình bày lời giải gọn hơn.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-24T20:30' },
+  { id: 'n2', sessionId: 's9', studentId: 'p2', attitude: 'poor', note: 'Đã báo phụ huynh', content: 'Vắng không phép, cần tự làm lại đề luyện tập và nộp vào buổi sau.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-24T20:30' },
+  { id: 'n3', sessionId: 's9', studentId: 'p3', attitude: 'fair', content: 'Tiến bộ ở dạng toán chuyển động, còn nhầm dấu khi chuyển vế.', createdAt: '2026-09-24T20:30', updatedAt: '2026-09-25T08:15' },
+  { id: 'n4', sessionId: 's8', studentId: 'p1', attitude: 'good', content: 'Hiểu bài nhanh, chủ động hỏi bài.', createdAt: '2026-09-22T20:30', updatedAt: '2026-09-22T20:30' },
+  { id: 'n5', sessionId: 's12', studentId: 'p4', attitude: 'good', content: 'Na làm bài cẩn thận, cần luyện thêm tính nhẩm.', createdAt: '2026-09-12T20:30', updatedAt: '2026-09-12T20:30' },
+  { id: 'n6', sessionId: 's19', studentId: 'p5', attitude: 'fair', content: 'Bài viết có ý tốt, cần đa dạng cấu trúc câu hơn.', createdAt: '2026-09-23T20:30', updatedAt: '2026-09-23T20:30' },
+  { id: 'n7', sessionId: 's19', studentId: 'p6', attitude: 'average', content: 'Cần luyện thêm cách viết mở bài cho Task 2.', createdAt: '2026-09-23T20:30', updatedAt: '2026-09-23T20:30' },
 ]
 
 // ---------------------------------------------------------------------
@@ -433,7 +434,7 @@ const assignments = [
   assignment({
     id: 'as5', tutorId: 'u3', classId: 'c3', sessionId: 's19', type: 'flashcard',
     title: 'Từ vựng Writing Task 2 – Education', description: 'Lật từng thẻ, tự đánh dấu từ đã thuộc rồi bấm Hoàn thành.',
-    dueAt: dueIn(5, '22:00'), studentIds: ['p5', 'p6'], createdAt: '2026-09-23T21:00',
+    dueAt: null, studentIds: ['p5', 'p6'], createdAt: '2026-09-23T21:00', // flashcard: không có hạn nộp
     content: {
       cards: [
         { id: 't1', front: 'curriculum', back: 'chương trình học' },
@@ -484,7 +485,7 @@ const assignments = [
   }),
   assignment({
     id: 'as10', tutorId: 'u2', classId: 'c2', type: 'flashcard',
-    title: 'Thuật ngữ về tập hợp', dueAt: '2026-08-28T20:00', studentIds: ['p4'], createdAt: '2026-08-15T11:00',
+    title: 'Thuật ngữ về tập hợp', dueAt: null, studentIds: ['p4'], createdAt: '2026-08-15T11:00',
     content: {
       cards: [
         { id: 't1', front: 'Tập hợp', back: 'Nhóm các đối tượng xác định' },
@@ -571,7 +572,7 @@ const submissions = [
   // as5 flashcard: Nam thuộc 5/6 thẻ
   submission({
     id: 'b5', assignmentId: 'as5', studentId: 'p5', submittedAt: '2026-09-24T15:00',
-    remembered: ['t1', 't2', 't3', 't5', 't6'], gradedAt: '2026-09-24T15:00',
+    remembered: ['t1', 't2', 't3', 't5', 't6'], gradedAt: '2026-09-26T19:00', updatedAt: '2026-09-26T19:00', attempts: 2, // học lại 1 lần
   }),
   // Bài nộp tháng 7, 8 (GĐ5h). Bảo không nộp as13 -> quá hạn
   submission({

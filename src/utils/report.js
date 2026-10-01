@@ -8,7 +8,7 @@ import { todayISO } from './format'
 import { monthRange, addMonths } from './dates'
 import { listClassSessions } from './sessions'
 import { calcMonthFee } from './fee'
-import { getSubmission, studentStatus } from './assignments'
+import { getSubmission, studentStatus, refDate } from './assignments'
 
 export const MAX_RANGE_MONTHS = 12
 export const LOW_ATTENDANCE_RATE = 80 // tỷ lệ có mặt dưới mức này tô màu cảnh báo
@@ -262,8 +262,8 @@ export function resultReport(db, scope) {
     (a) =>
       classIds.includes(a.classId) &&
       a.status === 'assigned' &&
-      a.dueAt.slice(0, 10) >= scope.from &&
-      a.dueAt.slice(0, 10) <= scope.to &&
+      refDate(a).slice(0, 10) >= scope.from &&
+      refDate(a).slice(0, 10) <= scope.to &&
       (!scope.studentId || a.studentIds.includes(scope.studentId))
   )
 
@@ -279,7 +279,7 @@ export function resultReport(db, scope) {
         const submission = getSubmission(db, assignment.id, studentId)
         const status = studentStatus(assignment, submission)
         addPair(totals, assignment, submission, status)
-        const month = byMonth[assignment.dueAt.slice(0, 7)]
+        const month = byMonth[refDate(assignment).slice(0, 7)]
         if (month) addPair(month, assignment, submission, status)
         const key = `${assignment.classId}-${studentId}`
         if (!byStudent[key]) byStudent[key] = { classId: assignment.classId, studentId, ...emptyResult() }

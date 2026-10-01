@@ -407,7 +407,7 @@
       <li>Lớp: chọn sẵn lớp đang dạy đầu tiên (chỉ liệt kê lớp đang dạy); Buổi học: không gắn buổi.</li>
       <li>Tiêu đề: để trống, gợi ý “Để trống sẽ tự đặt "Bài tập ngày &lt;dd/mm&gt;".” (MSG-BT-06).</li>
       <li>Loại bài: Trắc nghiệm “Tự động chấm” (chọn sẵn) / Tự luận “Gia sư chấm” / Flashcard “Không chấm điểm” (MSG-BT-55).</li>
-      <li>Mô tả: trống; Hạn nộp: 7 ngày sau lúc 21:00, gợi ý “Mặc định 7 ngày sau. Phải sau thời điểm hiện tại.” (MSG-BT-08); File đính kèm: trống.</li>
+      <li>Mô tả: trống; Hạn nộp: 7 ngày sau lúc 21:00, gợi ý “Mặc định 7 ngày sau. Phải sau thời điểm hiện tại.” (MSG-BT-08) – loại Flashcard không có ô Hạn nộp, hiện “Flashcard không có hạn nộp: học sinh học lại bao nhiêu lần cũng được, hệ thống lưu kết quả lần mới nhất.” (MSG-BT-84); File đính kèm: trống.</li>
       <li>Nội dung theo loại bài; Giao cho: Cả lớp, kèm “Giao cho &lt;số&gt; học sinh đang trong lớp lúc giao bài. Học sinh vào lớp sau sẽ không có bài này.” (MSG-BT-18).</li>
     </ul>
   </li>
@@ -606,7 +606,7 @@
     </ul>
   </li>
   <li>Học sinh bấm “Nộp bài” (Flashcard: “Hoàn thành”).</li>
-  <li>Hệ thống kiểm tra bài làm theo loại và hiển thị hộp xác nhận: Trắc nghiệm – “Bạn còn &lt;số&gt; câu chưa làm. Sau khi nộp sẽ không sửa được.” (MSG-BT-41, câu đầu chỉ có khi còn câu chưa làm); Flashcard – “Bạn đã thuộc &lt;x&gt;/&lt;y&gt; thẻ. Sau khi nộp sẽ không sửa được.” (MSG-BT-42); Tự luận – “Bạn vẫn sửa được trước hạn nộp nếu gia sư chưa chấm.” (MSG-BT-43).</li>
+  <li>Hệ thống kiểm tra bài làm theo loại và hiển thị hộp xác nhận: Trắc nghiệm – “Bạn còn &lt;số&gt; câu chưa làm. Sau khi nộp sẽ không sửa được.” (MSG-BT-41, câu đầu chỉ có khi còn câu chưa làm); Flashcard – “Bạn đã thuộc &lt;x&gt;/&lt;y&gt; thẻ. Bạn có thể học lại bất cứ lúc nào.” (MSG-BT-42); Tự luận – “Bạn vẫn sửa được trước hạn nộp nếu gia sư chưa chấm.” (MSG-BT-43).</li>
   <li>Học sinh bấm xác nhận.</li>
   <li>Hệ thống kiểm tra lại hạn nộp, lưu bài làm; Trắc nghiệm tự chấm (số câu đúng / tổng câu × 10, câu bỏ trống tính sai), Flashcard ghi nhận thẻ đã thuộc.</li>
   <li>Hệ thống hiển thị thông báo “Đã nộp bài” (MSG-BT-44) và khung “Kết quả”: điểm (Trắc nghiệm) / số thẻ đã thuộc (Flashcard) / “Bài đã nộp, đang chờ gia sư chấm.” (MSG-BT-48, Tự luận) cùng bài làm “Nộp lúc &lt;dd/mm/yyyy HH:mm&gt;” (MSG-BT-50); Trắc nghiệm hiện đáp án đúng và đáp án đã chọn.</li>
@@ -624,7 +624,14 @@
   </li>
   <li>1b. Bài đã được chấm: hệ thống hiển thị điểm, “Nhận xét của gia sư” (chưa có thì “Chưa có nhận xét.” – MSG-BT-51) và khóa sửa với “Gia sư đã chấm bài nên bạn không sửa bài nộp được nữa.” (MSG-BT-49).</li>
   <li>1c. Đã hết hạn nộp mà đã nộp (Tự luận chưa chấm): hệ thống chỉ cho xem, hiển thị “Đã hết hạn nộp nên bạn không sửa bài nộp được nữa.” (MSG-BT-49).</li>
-  <li>3a. Trắc nghiệm, Flashcard nộp 1 lần, không sửa được sau khi nộp.</li>
+  <li>3a. Trắc nghiệm nộp 1 lần, không sửa được sau khi nộp.</li>
+  <li>3c. Flashcard học lại (không có hạn nộp, không giới hạn số lần):
+    <ul class="ma">
+      <li>3c1. Ở khung Kết quả, học sinh bấm “Học lại” (lớp đang dạy); hệ thống mở bộ thẻ, chưa đánh dấu thẻ nào.</li>
+      <li>3c2. Học sinh lật thẻ, đánh dấu và bấm “Hoàn thành”; hệ thống hỏi “Bạn đã thuộc &lt;x&gt;/&lt;y&gt; thẻ. Bạn có thể học lại bất cứ lúc nào.” (MSG-BT-42).</li>
+      <li>3c3. Học sinh xác nhận; hệ thống ghi đè kết quả lần trước, tăng số lần học, hiển thị “Đã lưu kết quả học lại” (MSG-BT-86) và “Đã học &lt;n&gt; lần · Lần gần nhất: &lt;dd/mm/yyyy HH:mm&gt;” (MSG-BT-85); nhận xét của gia sư giữ nguyên.</li>
+    </ul>
+  </li>
   <li>3b. Bài trắc nghiệm có thời gian làm bài:
     <ul class="ma">
       <li>3b1. Hệ thống hiển thị “Thời gian làm bài: &lt;số&gt; phút. Giờ bắt đầu tính khi bấm "Bắt đầu làm bài".” (MSG-BT-80) và nút “Bắt đầu làm bài”; chưa hiện câu hỏi.</li>
@@ -654,7 +661,8 @@
   <li>BR-BT-15: Giao diện làm bài riêng cho từng loại; Tự luận cần câu trả lời hoặc file bài làm; nút tải đề chỉ hiện khi đề có file.</li>
   <li>BR-BT-16: File bài làm PDF, DOCX, XLSX, PPTX, JPG, PNG, tối đa 20 MB; nộp được nhiều tệp.</li>
   <li>BR-BT-17: Nộp qua hộp xác nhận; quá hạn hoặc lớp đã kết thúc không nộp được.</li>
-  <li>BR-BT-18: Trắc nghiệm, Flashcard nộp 1 lần; Tự luận sửa được khi chưa đến hạn và gia sư chưa chấm, ghi đè bài cũ, hiện “Đã sửa lúc ...”.</li>
+  <li>BR-BT-36: Flashcard không có hạn nộp, học lại không giới hạn, lưu kết quả lần mới nhất.</li>
+  <li>BR-BT-18: Trắc nghiệm nộp 1 lần; Tự luận sửa được khi chưa đến hạn và gia sư chưa chấm, ghi đè bài cũ, hiện “Đã sửa lúc ...”.</li>
   <li>BR-BT-13: Trắc nghiệm tự chấm; Trắc nghiệm, Flashcard chuyển thẳng sang Đã chấm.</li>
   <li>BR-BT-34: Trắc nghiệm có thời gian (1–180 phút): bấm “Bắt đầu làm bài” mới tính giờ, sát hạn nộp thì hiện cảnh báo trước khi bắt đầu (không cần xác nhận), rời trang không dừng giờ, hết giờ hoặc tới hạn nộp thì hệ thống tự nộp.</li>
   <li>BR-BT-19: Nộp xong thấy điểm / số thẻ đã thuộc và nhận xét; trắc nghiệm hiện đáp án đúng và đáp án đã chọn.</li>

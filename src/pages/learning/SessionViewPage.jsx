@@ -7,7 +7,7 @@ import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { formatDayDate } from '../../utils/dates'
 import { getMyMemberships } from '../../utils/relations'
-import { findSession, sessionBadges, isMoved, getComment, getSessionNumbers } from '../../utils/sessions'
+import { findSession, sessionBadges, isMoved, getComment, getSessionNumbers, ATTITUDES } from '../../utils/sessions'
 import PageHeader from '../../components/common/PageHeader'
 import Card from '../../components/common/Card'
 import Badge from '../../components/common/Badge'
@@ -80,7 +80,8 @@ export default function SessionViewPage({ mode }) {
             <StudentAttendanceBadge db={db} session={session} profileId={profile.id} />
           </Card>
           <Card title="Nhận xét của gia sư">
-            {comment ? <p className="text-sm whitespace-pre-line">{comment.content}</p> : <p className="text-sm text-slate-500">Chưa có nhận xét.</p>}
+            {comment?.content ? <p className="text-sm whitespace-pre-line">{comment.content}</p> : <p className="text-sm text-slate-500">Chưa có nhận xét.</p>}
+            {comment?.attitude && <p className="mt-1 text-sm text-slate-600">Ý thức: {ATTITUDES[comment.attitude]}</p>}
           </Card>
           <Card title="Nội dung đã dạy">
             {session.content ? (
