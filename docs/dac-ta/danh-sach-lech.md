@@ -35,9 +35,9 @@ Phần lớn khác biệt là do bản hiện tại chỉ có front-end (không 
 |---|---|---|---|---|
 | 1.1, 1.2 | NFR | Mật khẩu được mã hóa khi lưu, đăng nhập so với bản đã mã hóa. | Mật khẩu lưu dạng chữ thường trong dữ liệu trình duyệt. | src/data/mockData.js, src/utils/auth.js, src/pages/auth/RegisterPage.jsx |
 | 3.2 | 4 | Khóa tài khoản kết thúc phiên đăng nhập trên mọi thiết bị. | Chỉ đăng xuất các tab của cùng trình duyệt (dữ liệu không dùng chung giữa các máy). | src/context/AuthContext.jsx, src/utils/storage.js |
-| 5.4, 6.3, 6.4, 9.6, 13.1, 13.2 | Gửi Zalo | Hệ thống gửi yêu cầu tới Zalo; Zalo gửi thông báo tới SĐT người nhận; Zalo báo lỗi → MSG-ZL-24. | Không kết nối Zalo; chỉ lưu lịch sử gửi (zaloMessages); không có trường hợp lỗi. | src/components/common/ZaloComposer.jsx, src/utils/zalo.js |
+| 5.4, 6.2 (hủy), 6.3, 9.6, 13.1, 13.2 | Gửi Zalo | Hệ thống gửi yêu cầu tới Zalo; Zalo gửi thông báo tới SĐT người nhận; Zalo báo lỗi → MSG-ZL-24. | Không kết nối Zalo; chỉ lưu lịch sử gửi (zaloMessages); không có trường hợp lỗi. | src/components/common/ZaloComposer.jsx, src/utils/zalo.js |
 | 7.2 | 2a5, NFR | Tệp lưu trên máy chủ, mọi định dạng, tối đa 20 MB (MSG-BH-20). | Tệp đọc thành dataUrl lưu trong trình duyệt, tối đa 1 MB, báo MSG-BH-09 (thông báo có chữ "Bản demo"). | src/utils/sessions.js (MAX_DOCUMENT_SIZE), src/pages/sessions/SessionDocuments.jsx |
-| 6.4 | 4d | Ngày học bù không được trước hôm nay (MSG-LD-15). | Chỉ chặn ngày trước ngày bắt đầu lớp; vẫn thêm được buổi bù vào ngày đã qua. | src/utils/sessions.js, src/pages/sessions/SessionTimeModal.jsx |
+| 6.3 | 4d | Ngày học bù không được trước hôm nay (MSG-LD-15). | Chỉ chặn ngày trước ngày bắt đầu lớp; vẫn thêm được buổi bù vào ngày đã qua. | src/utils/sessions.js, src/pages/sessions/SessionTimeModal.jsx |
 
 ## Sau khi làm thời gian làm bài trắc nghiệm (30/09/2026)
 

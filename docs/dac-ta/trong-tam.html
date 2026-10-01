@@ -229,15 +229,15 @@
 </table>
 
 <!-- =========================================================== 6.2 =========================================================== -->
-<p class="caption">Bảng: Đặc tả UC 6.2 Dời buổi học</p>
+<p class="caption">Bảng: Đặc tả UC 6.2 Thay đổi buổi học</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>6.2</td></tr>
-<tr><td class="k">Use case name</td><td>Dời buổi học</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn dời một buổi học sang ngày giờ khác và báo cho học sinh, phụ huynh để lịch học luôn đúng khi tôi hoặc học sinh bận đột xuất.</td></tr>
+<tr><td class="k">Use case ID</td><td>6.2 (gồm dời buổi học và hủy buổi học; UC16 extend 6.2)</td></tr>
+<tr><td class="k">Use case name</td><td>Thay đổi buổi học</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn dời một buổi học sang ngày giờ khác hoặc hủy buổi không dạy được, rồi báo cho học sinh, phụ huynh để lịch học luôn đúng khi tôi hoặc học sinh bận đột xuất.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Dời buổi” trên trang Chi tiết buổi học (mở từ Lịch dạy, tab Buổi học của lớp hoặc Trang chủ).</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm nút “Dời buổi” hoặc “Hủy buổi” trên trang Chi tiết buổi học (mở từ Lịch dạy, tab Buổi học của lớp hoặc Trang chủ).</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
   <li>Gia sư đã đăng nhập và là gia sư của lớp.</li>
@@ -246,8 +246,9 @@
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Buổi học mang ngày giờ mới, giữ ngày giờ gốc và lý do; hiển thị nhãn “Đã dời” và dòng “Dời từ &lt;ngày giờ gốc&gt;” ở lịch dạy, chi tiết buổi, lịch học của học sinh / phụ huynh.</li>
-  <li>Số thứ tự buổi (“Buổi &lt;số&gt;”) được tính lại theo thời gian.</li>
+  <li>Dời buổi: buổi học mang ngày giờ mới, giữ ngày giờ gốc và lý do; hiển thị nhãn “Đã dời” và dòng “Dời từ &lt;ngày giờ gốc&gt;” ở lịch dạy, chi tiết buổi, lịch học của học sinh / phụ huynh.</li>
+  <li>Hủy buổi: buổi học ở trạng thái Đã hủy (lưu lý do nếu có): không điểm danh, không tính học phí, không hoàn tác.</li>
+  <li>Số thứ tự buổi (“Buổi &lt;số&gt;”) được tính lại theo thời gian; buổi hủy không đánh số.</li>
   <li>Nếu gia sư gửi thông báo: học sinh / phụ huynh được chọn nhận tin qua Zalo; tin được lưu vào lịch sử gửi.</li>
 </ul>
 </td></tr>
@@ -259,19 +260,29 @@
   <li>Hệ thống kiểm tra ngày giờ mới.</li>
   <li>Hệ thống kiểm tra ngày giờ mới không trùng buổi học chưa hủy khác của gia sư.</li>
   <li>Hệ thống lưu thời gian mới cho buổi học, hiển thị thông báo “Đã dời buổi học” (MSG-LD-06).</li>
-  <li>Hệ thống mở hộp “Gửi qua Zalo” với lời dẫn “Đã dời buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-LD-08), mẫu Thay đổi lịch học đã điền sẵn buổi vừa dời (extend UC16 Gửi thông báo qua Zalo).</li>
+  <li>Hệ thống mở hộp “Gửi qua Zalo” với lời dẫn “Đã dời buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-LD-08), mẫu Thay đổi lịch học đã điền sẵn buổi vừa thay đổi (extend UC16 Gửi thông báo qua Zalo).</li>
   <li>Gia sư chọn người nhận và bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo tới SĐT của từng người nhận (theo UC16).</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
-  <li>3a. Gia sư bấm “Hủy” trong hộp thoại: hệ thống đóng hộp thoại, không đổi gì, use case kết thúc.</li>
-  <li>8a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; buổi học vẫn đã được dời, use case kết thúc.</li>
+  <li>1a. Hủy buổi học:
+    <ul class="ma">
+      <li>1a1. Gia sư bấm “Hủy buổi”.</li>
+      <li>1a2. Hệ thống hiển thị hộp “Hủy buổi học” với câu xác nhận “Hủy buổi học &lt;thời gian buổi&gt; của lớp &lt;tên lớp&gt;? Buổi đã hủy không tính học phí và không điểm danh được. Thao tác này không hoàn tác được.” (MSG-LD-07) và ô “Lý do hủy” (không bắt buộc, tối đa 200 ký tự).</li>
+      <li>1a3. Gia sư nhập lý do (nếu có) và bấm “Hủy buổi học”.</li>
+      <li>1a4. Hệ thống lưu buổi học ở trạng thái Đã hủy và hiển thị thông báo “Đã hủy buổi học” (MSG-LD-06).</li>
+      <li>1a5. Hệ thống mở hộp “Gửi qua Zalo” với lời dẫn “Đã hủy buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-LD-08), mẫu Thay đổi lịch học đã điền sẵn buổi vừa hủy (extend UC16); nội dung “lớp "&lt;tên lớp&gt;" hủy buổi học &lt;thời gian&gt;. Lý do: &lt;lý do&gt;.” (MSG-ZL-11). Tiếp tục bước 8.</li>
+      <li>1a6. Gia sư bấm “Không hủy” ở bước 1a3: hệ thống đóng hộp, buổi giữ nguyên, use case kết thúc.</li>
+    </ul>
+  </li>
+  <li>3a. Gia sư bấm “Hủy” trong hộp thoại Dời buổi học: hệ thống đóng hộp thoại, không đổi gì, use case kết thúc.</li>
+  <li>8a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; buổi học vẫn đã được dời / hủy, use case kết thúc.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
-  <li>1a. Nếu buổi đã hủy, đã điểm danh hoặc lớp đã kết thúc thì hệ thống không hiển thị nút “Dời buổi”; buổi đã điểm danh hiện “Buổi học đã điểm danh nên không dời / hủy được nữa.” (MSG-BH-05).</li>
+  <li>1b. Nếu buổi đã hủy, đã điểm danh hoặc lớp đã kết thúc thì hệ thống không hiển thị nút “Dời buổi” và “Hủy buổi”; buổi đã điểm danh hiện “Buổi học đã điểm danh nên không dời / hủy được nữa.” (MSG-BH-05).</li>
   <li>4a. Nếu Ngày học mới bỏ trống thì hệ thống hiển thị thông báo “Vui lòng chọn ngày học.” (MSG-LD-01).</li>
   <li>4b. Nếu Ngày học mới trước ngày bắt đầu lớp thì hệ thống hiển thị thông báo “Ngày học không được trước ngày bắt đầu lớp (&lt;dd/mm/yyyy&gt;).” (MSG-LD-02).</li>
   <li>4c. Nếu thiếu giờ hoặc giờ kết thúc không sau giờ bắt đầu thì hệ thống hiển thị thông báo “Vui lòng chọn giờ bắt đầu và giờ kết thúc.” / “Giờ kết thúc phải sau giờ bắt đầu.” (MSG-LD-03).</li>
@@ -279,23 +290,26 @@
   <li>4e. Nếu Ngày học mới trước hôm nay thì hệ thống hiển thị thông báo “Ngày học mới không được trước hôm nay.” (MSG-LD-15).</li>
   <li>5a. Nếu ngày giờ mới trùng buổi học chưa hủy khác của gia sư thì hệ thống hiển thị thông báo “Trùng giờ với buổi học lớp &lt;tên lớp&gt; (&lt;thứ&gt;, &lt;dd/mm/yyyy&gt;, &lt;giờ bắt đầu&gt;-&lt;giờ kết thúc&gt;).” (MSG-LD-05).</li>
   <li>Với 4a–4e, 5a: hệ thống không lưu; gia sư sửa và quay lại bước 3.</li>
+  <li>8b. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
   <li>BR-LD-03: Chỉ dời buổi chưa hủy, chưa điểm danh của lớp đang dạy; ngày, giờ bắt đầu, giờ kết thúc bắt buộc, lý do không bắt buộc; thời gian mới phải khác thời gian hiện tại; hiện “Dời từ &lt;ngày giờ gốc&gt;”.</li>
+  <li>BR-LD-04: Chỉ hủy buổi chưa hủy, chưa điểm danh của lớp đang dạy; qua hộp xác nhận; lý do không bắt buộc; không điểm danh, không tính học phí, không hoàn tác.</li>
   <li>BR-LD-06: Ngày học không trước ngày bắt đầu lớp; ngày học mới khi dời không trước hôm nay; giờ kết thúc sau giờ bắt đầu; không trùng giờ buổi chưa hủy khác của gia sư.</li>
-  <li>BR-LD-07: Sau khi dời mở hộp Gửi qua Zalo (mẫu Thay đổi lịch học), có thể “Không gửi”.</li>
+  <li>BR-LD-07: Sau khi dời / hủy mở hộp Gửi qua Zalo (mẫu Thay đổi lịch học), có thể “Không gửi”.</li>
   <li>BR-LD-09: Số buổi đánh theo thứ tự thời gian, buổi hủy không đánh số.</li>
   <li>BR-DD-04: Buổi đã điểm danh không dời / hủy được nữa.</li>
+  <li>BR-HP-02: Buổi hủy không tính học phí.</li>
   <li>BR-ZL-07: Hộp Gửi qua Zalo dùng chung, điền sẵn mẫu và đối tượng.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
   <li>Hiệu năng: kiểm tra trùng giờ và lưu trong ≤ 3 giây.</li>
-  <li>Tính nhất quán: buổi đã dời hiển thị đúng ở lịch dạy của gia sư và lịch học của học sinh / phụ huynh ngay sau khi lưu.</li>
-  <li>Khả dụng: ô ngày giờ điền sẵn thời gian hiện tại của buổi để gia sư chỉ sửa phần cần đổi.</li>
+  <li>Tính nhất quán: buổi đã dời / hủy hiển thị đúng ở lịch dạy của gia sư, lịch học của học sinh / phụ huynh và trong tính học phí ngay sau khi lưu.</li>
+  <li>Khả dụng: ô ngày giờ điền sẵn thời gian hiện tại của buổi để gia sư chỉ sửa phần cần đổi; nút “Hủy buổi học” có màu cảnh báo.</li>
   <li>Giao diện: hộp thoại dùng tốt trên điện thoại (≥ 360px) và máy tính.</li>
 </ul>
 </td></tr>
@@ -821,7 +835,7 @@
 <p class="caption">Bảng: Đặc tả UC 16 Gửi thông báo qua Zalo</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>UC16 (extend tới 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2)</td></tr>
+<tr><td class="k">Use case ID</td><td>UC16 (extend tới 5.4, 6.2, 6.3, 9.3, 9.6, 11.1, 13.1, 13.2)</td></tr>
 <tr><td class="k">Use case name</td><td>Gửi thông báo qua Zalo</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn gửi thông báo theo mẫu (thay đổi lịch, giao bài, nhắc nộp bài, nhắc học phí, nhận xét, link liên kết) tới học sinh, phụ huynh qua Zalo để họ nắm thông tin kịp thời mà tôi không phải soạn tin thủ công.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài nhận yêu cầu và gửi thông báo tới người nhận).</td></tr>
@@ -829,7 +843,7 @@
 <tr><td class="k">Triggers</td><td>
 <ul>
   <li>Gia sư mở “Gửi qua Zalo” trên menu Dạy học (tab Gửi thông báo); hoặc</li>
-  <li>Use case khác mở hộp “Gửi qua Zalo” điền sẵn mẫu và đối tượng (UC16 extend tới 5.4 Chia sẻ link liên kết, 6.2 Dời buổi học, 6.3 Hủy buổi học, 6.4 Thêm buổi học bù, 9.3 Giao bài tập, 9.6 Theo dõi nộp bài – nhắc nộp, 11.1 Xem học phí và công nợ – nhắc học phí, 13.1 Nhận xét theo buổi, 13.2 Nhận xét theo giai đoạn).</li>
+  <li>Use case khác mở hộp “Gửi qua Zalo” điền sẵn mẫu và đối tượng (UC16 extend tới 5.4 Chia sẻ link liên kết, 6.2 Thay đổi buổi học, 6.3 Thêm buổi học bù, 9.3 Giao bài tập, 9.6 Theo dõi nộp bài – nhắc nộp, 11.1 Xem học phí và công nợ – nhắc học phí, 13.1 Nhận xét theo buổi, 13.2 Nhận xét theo giai đoạn).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Pre-conditions</td><td>

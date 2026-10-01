@@ -280,9 +280,9 @@ U16 -- ZL
 
 ## UC6 Quản lý lịch dạy
 
-- **Elip:** 6.1 Xem lịch dạy; 6.2 Dời buổi học; 6.3 Hủy buổi học; 6.4 Thêm buổi học bù; UC16 Gửi thông báo qua Zalo
+- **Elip:** 6.1 Xem lịch dạy; 6.2 Thay đổi buổi học (dời / hủy); 6.3 Thêm buổi học bù; UC16 Gửi thông báo qua Zalo
 - **Actor:** Gia sư, Zalo
-- **Quan hệ:** UC16 extend 6.2; UC16 extend 6.3; UC16 extend 6.4
+- **Quan hệ:** UC16 extend 6.2; UC16 extend 6.3
 - **Tệp:** `docs/ucd/06-uc6-lich-day.puml` → `docs/ucd/png/06-uc6-lich-day.png`
 
 ```plantuml
@@ -308,9 +308,8 @@ actor "Zalo" as ZL <<Hệ thống ngoài>>
 rectangle "Sổ Gia Sư" {
   package "UC6 Quản lý lịch dạy" {
     usecase "6.1 Xem lịch dạy" as U61
-    usecase "6.2 Dời buổi học" as U62
-    usecase "6.3 Hủy buổi học" as U63
-    usecase "6.4 Thêm buổi học bù" as U64
+    usecase "6.2 Thay đổi buổi học\n(dời / hủy buổi)" as U62
+    usecase "6.3 Thêm buổi học bù" as U63
   }
   usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
@@ -318,10 +317,8 @@ rectangle "Sổ Gia Sư" {
 GS -- U61
 GS -- U62
 GS -- U63
-GS -- U64
 U16 ..> U62 : <<extend>>
 U16 ..> U63 : <<extend>>
-U16 ..> U64 : <<extend>>
 U16 -- ZL
 @enduml
 ```
@@ -553,9 +550,9 @@ U16 -- ZL
 
 ## UC16 Gửi thông báo qua Zalo
 
-- **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
+- **Elip:** UC16 Gửi thông báo qua Zalo; Các UC được extend: 5.4, 6.2, 6.3, 9.3, 9.6, 11.1, 13.1, 13.2
 - **Actor:** Gia sư, Zalo
-- **Quan hệ:** UC16 extend 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
+- **Quan hệ:** UC16 extend 5.4, 6.2, 6.3, 9.3, 9.6, 11.1, 13.1, 13.2
 - **Tệp:** `docs/ucd/16-uc16-zalo.puml` → `docs/ucd/png/16-uc16-zalo.png`
 
 ```plantuml
@@ -581,9 +578,8 @@ actor "Zalo" as ZL <<Hệ thống ngoài>>
 rectangle "Sổ Gia Sư" {
   usecase "UC16 Gửi thông báo qua Zalo" as U16
   usecase "5.4 Chia sẻ link liên kết" as U54
-  usecase "6.2 Dời buổi học" as U62
-  usecase "6.3 Hủy buổi học" as U63
-  usecase "6.4 Thêm buổi học bù" as U64
+  usecase "6.2 Thay đổi buổi học" as U62
+  usecase "6.3 Thêm buổi học bù" as U63
   usecase "9.3 Giao bài tập" as U93
   usecase "9.6 Theo dõi nộp bài" as U96
   usecase "11.1 Xem học phí và công nợ" as U111
@@ -596,7 +592,6 @@ U16 -- ZL
 U16 ..> U54 : <<extend>>
 U16 ..> U62 : <<extend>>
 U16 ..> U63 : <<extend>>
-U16 ..> U64 : <<extend>>
 U16 ..> U93 : <<extend>>
 U16 ..> U96 : <<extend>>
 U16 ..> U111 : <<extend>>

@@ -1086,7 +1086,7 @@
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
   <li>4a. Gia sư bấm một buổi: chuyển sang UC7.1 Xem chi tiết buổi học.</li>
-  <li>4b. Gia sư bấm “Thêm buổi học bù”: chuyển sang UC6.4.</li>
+  <li>4b. Gia sư bấm “Thêm buổi học bù”: chuyển sang UC6.3 Thêm buổi học bù.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
@@ -1112,70 +1112,10 @@
 </table>
 
 <!-- ---------- 6.3 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 6.3 Hủy buổi học</p>
+<p class="caption">Bảng: Đặc tả UC 6.3 Thêm buổi học bù</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
 <tr><td class="k">Use case ID</td><td>6.3</td></tr>
-<tr><td class="k">Use case name</td><td>Hủy buổi học</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn hủy một buổi học không dạy được và báo cho học sinh, phụ huynh để buổi đó không điểm danh, không tính học phí.</td></tr>
-<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
-<tr><td class="k">Priority</td><td>Trung bình</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm “Hủy buổi” ở trang Chi tiết buổi học.</td></tr>
-<tr><td class="k">Pre-conditions</td><td>
-<ul>
-  <li>Gia sư là gia sư của lớp; lớp đang dạy; buổi chưa hủy và chưa điểm danh.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Post-conditions</td><td>
-<ul>
-  <li>Buổi học ở trạng thái Đã hủy (lưu lý do nếu có): không điểm danh, không tính học phí, không hoàn tác; các buổi sau được đánh số lại.</li>
-  <li>Nếu gia sư gửi thông báo: người nhận được tin qua Zalo; tin lưu vào lịch sử gửi.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Main flow</td><td>
-<ol>
-  <li>Gia sư bấm “Hủy buổi”.</li>
-  <li>Hệ thống hiển thị hộp “Hủy buổi học” với câu xác nhận “Hủy buổi học &lt;thời gian buổi&gt; của lớp &lt;tên lớp&gt;? Buổi đã hủy không tính học phí và không điểm danh được. Thao tác này không hoàn tác được.” (MSG-LD-07) và ô “Lý do hủy” (không bắt buộc, tối đa 200 ký tự).</li>
-  <li>Gia sư nhập lý do (nếu có) và bấm “Hủy buổi học”.</li>
-  <li>Hệ thống lưu buổi học ở trạng thái Đã hủy và hiển thị thông báo “Đã hủy buổi học” (MSG-LD-06).</li>
-  <li>Hệ thống mở hộp “Gửi qua Zalo” với lời dẫn “Đã hủy buổi học. Bạn có thể gửi thông báo cho học sinh / phụ huynh qua Zalo.” (MSG-LD-08), mẫu Thay đổi lịch học đã điền sẵn buổi vừa hủy (extend UC16).</li>
-  <li>Gia sư chọn người nhận và bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo “lớp "&lt;tên lớp&gt;" hủy buổi học &lt;thời gian&gt;. Lý do: &lt;lý do&gt;.” (MSG-ZL-11) tới SĐT của từng người nhận.</li>
-</ol>
-</td></tr>
-<tr><td class="k">Alternative flows</td><td>
-<ul class="ma">
-  <li>3a. Gia sư bấm “Không hủy”: hệ thống đóng hộp, buổi giữ nguyên.</li>
-  <li>6a. Gia sư bấm “Không gửi”: hệ thống đóng hộp Gửi qua Zalo; buổi vẫn đã hủy.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Exception flows</td><td>
-<ul class="ma">
-  <li>1a. Nếu buổi đã hủy, đã điểm danh hoặc lớp đã kết thúc thì hệ thống không hiển thị nút “Hủy buổi”; buổi đã điểm danh hiện “Buổi học đã điểm danh nên không dời / hủy được nữa.” (MSG-BH-05).</li>
-  <li>6b. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
-</ul>
-</td></tr>
-<tr><td class="k">Business rules</td><td>
-<ul>
-  <li>BR-LD-04: Chỉ hủy buổi chưa hủy, chưa điểm danh của lớp đang dạy; qua hộp xác nhận; lý do không bắt buộc; không điểm danh, không tính học phí, không hoàn tác.</li>
-  <li>BR-LD-07: Sau khi hủy mở hộp Gửi qua Zalo, có thể “Không gửi”.</li>
-  <li>BR-LD-09: Buổi hủy không đánh số.</li>
-  <li>BR-HP-02: Buổi hủy không tính học phí.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Non-functional requirement</td><td>
-<ul>
-  <li>Tính nhất quán: buổi đã hủy hiển thị ngay ở lịch dạy, lịch học của học sinh / phụ huynh và không còn trong tính học phí.</li>
-  <li>Hiệu năng: phản hồi ≤ 3 giây.</li>
-  <li>Giao diện: nút “Hủy buổi học” có màu cảnh báo; dùng tốt trên điện thoại (≥ 360px).</li>
-</ul>
-</td></tr>
-</table>
-
-<!-- ---------- 6.4 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 6.4 Thêm buổi học bù</p>
-<table>
-<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>6.4</td></tr>
 <tr><td class="k">Use case name</td><td>Thêm buổi học bù</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn thêm buổi học bù ngoài lịch cố định và báo cho học sinh, phụ huynh để bù lại buổi đã nghỉ.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi thông báo – extend UC16).</td></tr>
@@ -1273,7 +1213,7 @@
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
   <li>3a. Gia sư bấm “Tạo bài tập” ở khung “Bài tập gắn buổi” (extend UC9.1 Tạo bài tập): hệ thống mở form Tạo bài tập với lớp và buổi học đã chọn sẵn.</li>
-  <li>3b. Gia sư bấm “Dời buổi” / “Hủy buổi”: chuyển sang UC6.2 / UC6.3.</li>
+  <li>3b. Gia sư bấm “Dời buổi” / “Hủy buổi”: chuyển sang UC6.2 Thay đổi buổi học.</li>
   <li>3c. Gia sư bấm “Về lịch dạy”: hệ thống quay lại Lịch dạy.</li>
 </ul>
 </td></tr>

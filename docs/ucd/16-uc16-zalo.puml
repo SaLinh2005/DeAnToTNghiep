@@ -8,9 +8,8 @@ actor "Zalo" as ZL <<Hệ thống ngoài>>
 rectangle "Sổ Gia Sư" {
   usecase "UC16 Gửi thông báo qua Zalo" as U16
   usecase "5.4 Chia sẻ link liên kết" as U54
-  usecase "6.2 Dời buổi học" as U62
-  usecase "6.3 Hủy buổi học" as U63
-  usecase "6.4 Thêm buổi học bù" as U64
+  usecase "6.2 Thay đổi buổi học" as U62
+  usecase "6.3 Thêm buổi học bù" as U63
   usecase "9.3 Giao bài tập" as U93
   usecase "9.6 Theo dõi nộp bài" as U96
   usecase "11.1 Xem học phí và công nợ" as U111
@@ -23,7 +22,6 @@ U16 -- ZL
 U16 ..> U54 : <<extend>>
 U16 ..> U62 : <<extend>>
 U16 ..> U63 : <<extend>>
-U16 ..> U64 : <<extend>>
 U16 ..> U93 : <<extend>>
 U16 ..> U96 : <<extend>>
 U16 ..> U111 : <<extend>>

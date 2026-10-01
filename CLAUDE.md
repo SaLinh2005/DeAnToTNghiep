@@ -68,7 +68,7 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
 - UC4 Quản lý lớp học: 4.1 Tạo lớp học (5.1 extend), 4.2 Xem lớp học, 4.3 Cập nhật lớp học, 4.4 Gỡ học sinh ra khỏi lớp,
   4.5 Thêm học sinh vào lớp (chọn hồ sơ có sẵn hoặc tạo mới; 5.1 extend), 4.6 Kết thúc / Mở lại lớp học
 - UC5 Quản lý thông tin học sinh: 5.1 Thêm hồ sơ học sinh, 5.2 Xem hồ sơ học sinh, 5.3 Cập nhật hồ sơ, 5.4 Chia sẻ link liên kết (UC16 extend)
-- UC6 Quản lý lịch dạy: 6.1 Xem lịch dạy, 6.2 Dời buổi học, 6.3 Hủy buổi học, 6.4 Thêm buổi học bù (6.2, 6.3, 6.4: UC16 extend)
+- UC6 Quản lý lịch dạy: 6.1 Xem lịch dạy, 6.2 Thay đổi buổi học (gồm dời và hủy buổi), 6.3 Thêm buổi học bù (6.2, 6.3: UC16 extend)
 - UC7 Quản lý buổi học: 7.1 Xem chi tiết buổi học (9.1 extend), 7.2 Cập nhật nội dung và tài liệu buổi học
 - UC8 Điểm danh (1 UC; sửa điểm danh là Alternative flow)
 - UC9 Quản lý bài tập: 9.1 Tạo bài tập (9.2 extend; lưu nháp, hoặc bấm "Giao bài" thì thực hiện 9.3), 9.2 Đề xuất bài tập bằng AI,
@@ -84,7 +84,7 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
   cả hai UC16 extend; sửa nhận xét là Alternative flow
 - UC14 Theo dõi quá trình học tập (1 UC – học sinh, phụ huynh)
 - UC15 Theo dõi lịch học (1 UC – học sinh, phụ huynh)
-- UC16 Gửi thông báo qua Zalo – extend tới: 5.4, 6.2, 6.3, 6.4, 9.3, 9.6, 11.1, 13.1, 13.2
+- UC16 Gửi thông báo qua Zalo – extend tới: 5.4, 6.2, 6.3, 9.3, 9.6, 11.1, 13.1, 13.2
 - UC17 Theo dõi học phí (1 UC – học sinh, phụ huynh: chỉ xem)
 Đặc tả: docs/dac-ta/trong-tam.html (UC2, 4.1, 6.2, UC8, 9.1 gồm 9.2, 9.7, 10.1, 11.1, 11.4, UC16), phu-luc-1.html (UC1–UC7 còn lại),
 phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt). Sơ đồ: docs/dac-ta/ucd-can-sua.md, docs/ucd/.
@@ -327,3 +327,4 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] 01/10/2026: Nhận xét dạng bảng "Nhật ký học tập" (ý thức, ghi chú, BTVN %, xuất ảnh / Excel); Flashcard không hạn nộp, học lại không giới hạn (DATA_VERSION 14).
 - [x] 01/10/2026: Rút gọn use case con (tài liệu: CLAUDE.md, business-rules, đặc tả trọng tâm / phụ lục 1, 2 / rút gọn, UCD).
 - [x] 01/10/2026: Bỏ "Link tham gia lớp": chỉ còn link hồ sơ, link phụ huynh; bỏ mẫu Zalo link lớp; UC16 không còn extend 4.5 (DATA_VERSION 15).
+- [x] 01/10/2026: Gộp 6.2 Dời buổi học + 6.3 Hủy buổi học thành 6.2 Thay đổi buổi học; Thêm buổi học bù đổi thành 6.3 (chỉ tài liệu).
