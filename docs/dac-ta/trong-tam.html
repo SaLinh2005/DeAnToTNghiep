@@ -125,10 +125,42 @@
 </table>
 
 <!-- =========================================================== 4.1 =========================================================== -->
+<p class="caption">Bảng: Quy tắc nghiệp vụ UC4</p>
+<table>
+<colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+<tr><td class="k">ID</td><td class="k">Business rules</td></tr>
+<tr><td>BR-LH-01</td><td>Mọi người dùng thường tạo được lớp (nút “Tạo lớp” luôn hiện). Tạo lớp đầu tiên thì menu “Dạy học” tự hiện. Tạo lớp xong chuyển tới Chi tiết lớp.</td></tr>
+<tr><td>BR-LH-02</td><td>Gia sư chỉ xem / sửa lớp do mình tạo; lớp của gia sư khác hiển thị “không tìm thấy”.</td></tr>
+<tr><td>BR-LH-03</td><td>Không có loại lớp 1-1 / lớp ghép; lớp thêm bao nhiêu học sinh cũng được.</td></tr>
+<tr><td>BR-LH-04</td><td>Chỉ Tên lớp bắt buộc (tối đa 100 ký tự). Các ô khác để trống thì dùng mặc định: Ngày bắt đầu = hôm nay, Hình thức học phí = Theo buổi; Môn học, Ngày kết thúc dự kiến, Link học online, Ghi chú để trống là chưa cập nhật.</td></tr>
+<tr><td>BR-LH-05</td><td>Hình thức học phí: Theo buổi / Theo tháng / Theo khóa. Mức phí để trống = “Chưa thiết lập học phí”, lớp không phát sinh học phí; nhập thì là số nguyên ≥ 0.</td></tr>
+<tr><td>BR-LH-06</td><td>Ngày kết thúc dự kiến (nếu nhập) phải từ ngày bắt đầu trở đi.</td></tr>
+<tr><td>BR-LH-07</td><td>Lịch cố định không bắt buộc; không có dòng nào thì lớp không có buổi học, hiển thị “Chưa có lịch cố định”. Mỗi dòng: Thứ + Giờ bắt đầu + Giờ kết thúc; dòng chưa chọn giờ tự bỏ qua; giờ kết thúc phải sau giờ bắt đầu; các dòng của cùng lớp không trùng giờ.</td></tr>
+<tr><td>BR-LH-08</td><td>Lịch cố định của các lớp đang dạy của cùng 1 gia sư không được trùng giờ (giờ kết thúc lớp này bằng giờ bắt đầu lớp kia thì không tính là trùng). Áp dụng khi tạo, sửa và mở lại lớp.</td></tr>
+<tr><td>BR-LH-09</td><td>Quy tắc tính phí khi vắng chỉ có với hình thức Theo buổi. Vắng có phép và Vắng không phép mỗi loại chọn Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N nguyên 1–31); mỗi loại có N riêng và đếm riêng. Mặc định: Vắng có phép = Không tính, Vắng không phép = Luôn tính. Theo tháng / Theo khóa: ẩn quy tắc, gợi ý điều chỉnh học phí ở trang Học phí.</td></tr>
+<tr><td>BR-LH-10</td><td>Danh sách lớp có 2 tab Đang dạy / Đã kết thúc, tìm theo tên lớp, môn; mỗi lớp hiện tên, môn, lịch cố định, số học sinh đang trong lớp, hình thức và mức học phí.</td></tr>
+<tr><td>BR-LH-11</td><td>Kết thúc lớp phải qua hộp xác nhận; lớp chuyển “Đã kết thúc”, ngày kết thúc = hôm nay; lớp đã kết thúc chỉ xem được (ẩn Sửa, Thêm học sinh, Gỡ khỏi lớp, Thêm lại, Link liên kết tài khoản).</td></tr>
+<tr><td>BR-LH-12</td><td>Lớp đã kết thúc được mở lại qua hộp xác nhận, vẫn kiểm tra trùng lịch (BR-LH-08); hợp lệ thì lớp “Đang dạy”, ngày kết thúc để trống.</td></tr>
+<tr><td>BR-LH-13</td><td>Thêm học sinh: chọn nhiều hồ sơ có sẵn của gia sư (ẩn hồ sơ đã từng ở trong lớp) hoặc tạo hồ sơ mới (chỉ bắt buộc Họ tên). Học sinh vào lớp ngay. Học sinh không tự vào lớp được; tài khoản học sinh gắn vào hồ sơ bằng link hồ sơ.</td></tr>
+<tr><td>BR-LH-14</td><td>Mỗi học sinh trong lớp có nhãn “Đã liên kết” / “Chưa liên kết tài khoản”; học sinh chưa liên kết có nút “Link liên kết tài khoản”.</td></tr>
+<tr><td>BR-LH-15</td><td>Gỡ học sinh phải qua hộp xác nhận, chỉ đổi trạng thái thành đã gỡ (lưu ngày gỡ), không xóa dữ liệu; học sinh đã gỡ nằm ở mục “Đã gỡ khỏi lớp” với nút “Thêm lại”.</td></tr>
+<tr><td>BR-LH-16</td><td>Hồ sơ học sinh vẫn điểm danh, tính học phí được dù chưa có / chưa liên kết tài khoản.</td></tr>
+<tr><td>BR-LH-17</td><td>Link học online không bắt buộc; nhập thì phải là đường link http:// hoặc https://. Link chỉ hiện dạng chữ kèm nút “Sao chép link”, không bấm mở trang.</td></tr>
+<tr><td>BR-LH-18</td><td>Sửa lịch cố định: các buổi đã có thay đổi (đã dời, đã hủy, đã điểm danh, có nội dung / tài liệu / nhận xét, học bù) giữ nguyên; các buổi theo lịch chưa có thay đổi được suy ra lại theo lịch mới.</td></tr>
+<tr><td>BR-LH-19</td><td>Form Tạo lớp có phần Học sinh (không bắt buộc): chọn hồ sơ có sẵn hoặc tạo hồ sơ mới. Dữ liệu lớp có lỗi thì không lưu gì (kể cả hồ sơ mới); hợp lệ thì lưu lớp → lưu hồ sơ mới (kèm link hồ sơ, link phụ huynh) → thêm tất cả vào lớp. Form Sửa lớp không có phần này.</td></tr>
+<tr><td>BR-LH-20</td><td>Lớp chưa có mức phí / lịch cố định / môn học không gây lỗi ở màn hình khác: hiển thị “Chưa thiết lập học phí”, “Chưa có lịch cố định”; không có học phí, không có buổi học.</td></tr>
+<tr><td>BR-HP-05</td><td>Học phí phát sinh từ tháng học sinh vào lớp. Gỡ khỏi lớp / kết thúc lớp: không phát sinh từ tháng sau thời điểm đó; thêm lại học sinh / mở lại lớp thì tính tiếp.</td></tr>
+<tr><td>BR-HP-09</td><td>Tháng đã chốt học phí lưu cố định số tiền; đổi mức phí, hình thức học phí, quy tắc vắng sau đó chỉ ảnh hưởng các tháng chưa chốt.</td></tr>
+<tr><td>BR-LD-01</td><td>Buổi học theo lịch cố định được hệ thống tự suy ra từ ngày bắt đầu lớp; lớp đã kết thúc thì tới ngày kết thúc.</td></tr>
+<tr><td>BR-ZL-12, BR-ZL-13, BR-ZL-14</td><td>Sửa lịch cố định của lớp đang dạy và lưu thành công, ô “Tự động gửi thông báo qua Zalo” đang tick (mặc định đã tick) → hệ thống tự gửi lịch mới và ngày áp dụng cho học sinh đang trong lớp và phụ huynh (mỗi người 1 tin); người không có SĐT được ghi “Không có SĐT”.</td></tr>
+<tr><td>BR-CHUNG-08</td><td>Không có chức năng xóa lớp, xóa hồ sơ học sinh; “Gỡ” / “Kết thúc” chỉ đổi trạng thái.</td></tr>
+<tr><td>BR-CHUNG-09</td><td>Mở lớp của người khác qua đường dẫn → hiển thị “không tìm thấy”, không lộ dữ liệu.</td></tr>
+</table>
+
 <p class="caption">Bảng: Đặc tả UC 4.1 Tạo lớp học</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>4.1</td></tr>
+<tr><td class="k">Use case ID</td><td>4.1 (5.1 Thêm hồ sơ học sinh extend 4.1)</td></tr>
 <tr><td class="k">Use case name</td><td>Tạo lớp học</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn tạo lớp học nhanh (chỉ cần tên lớp), bổ sung lịch học, học phí và học sinh khi cần, để bắt đầu quản lý buổi học, bài tập và học phí của lớp.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư (mọi tài khoản người dùng thường).</td></tr>
@@ -142,7 +174,7 @@
 <tr><td class="k">Post-conditions</td><td>
 <ul>
   <li>Lớp mới được tạo với trạng thái Đang dạy, thuộc gia sư tạo lớp.</li>
-  <li>Có lịch cố định: các buổi học theo lịch được hệ thống tự sinh từ ngày bắt đầu lớp. Không có lịch: lớp chưa có buổi học nào, hiển thị “Chưa có lịch cố định”.</li>
+  <li>Có lịch cố định: các buổi học theo lịch được hệ thống tự suy ra từ ngày bắt đầu lớp. Không có lịch: lớp chưa có buổi học nào, hiển thị “Chưa có lịch cố định”.</li>
   <li>Không nhập mức phí: lớp chưa phát sinh học phí, hiển thị “Chưa thiết lập học phí”.</li>
   <li>Học sinh được chọn / tạo trong form (nếu có) đã ở trong lớp; hồ sơ mới được tạo kèm link hồ sơ và link phụ huynh.</li>
   <li>Nếu đây là lớp đầu tiên, menu “Dạy học” tự hiện.</li>
@@ -151,9 +183,9 @@
 <tr><td class="k">Main flow</td><td>
 <ol>
   <li>Gia sư bấm “Tạo lớp”.</li>
-  <li>Hệ thống hiển thị form “Tạo lớp học” với dòng “Chỉ Tên lớp là bắt buộc, các ô khác bổ sung sau cũng được.” (MSG-LH-39) gồm:
+  <li>Hệ thống hiển thị form “Tạo lớp học” với dòng “Chỉ Tên lớp là bắt buộc, các ô khác bổ sung sau cũng được.” (MSG-LH-39), gồm:
     <ul>
-      <li>Thông tin lớp: Tên lớp (*), Môn học (có gợi ý), Ngày bắt đầu (mặc định hôm nay), Ngày kết thúc dự kiến, Link học online, Ghi chú.</li>
+      <li>Thông tin lớp: Tên lớp (*), Môn học (có gợi ý), Ngày bắt đầu (mặc định hôm nay, gợi ý “Mặc định hôm nay.”), Ngày kết thúc dự kiến, Link học online, Ghi chú.</li>
       <li>Lịch cố định: chưa có dòng nào, hiển thị “Chưa có lịch cố định. Lớp chưa có buổi học nào cho tới khi thêm lịch.” (MSG-LH-37) và nút “Thêm buổi”.</li>
       <li>Học phí: Hình thức học phí (mặc định Theo buổi), Mức phí (gợi ý “Để trống nếu chưa thiết lập học phí.” – MSG-LH-36), Quy tắc tính phí khi vắng (Vắng có phép = Không tính, Vắng không phép = Luôn tính).</li>
       <li>Học sinh (không bắt buộc, MSG-LH-41): 2 tab “Chọn từ hồ sơ có sẵn” và “Tạo hồ sơ mới”.</li>
@@ -170,18 +202,18 @@
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
   <li>3a. Thêm lịch cố định: gia sư bấm “Thêm buổi”, chọn Thứ, Giờ bắt đầu, Giờ kết thúc cho mỗi dòng; bấm nút xóa để bỏ dòng (xóa được hết).</li>
-  <li>3b. Hình thức Theo buổi – quy tắc tính phí khi vắng: với Vắng có phép và Vắng không phép, gia sư chọn Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng; chọn “vượt N buổi” thì ô N hiện ngay bên cạnh để nhập. Hệ thống hiển thị giải thích (MSG-LH-40): mỗi loại vắng có N riêng và đếm riêng.</li>
+  <li>3b. Hình thức Theo buổi – quy tắc tính phí khi vắng: với Vắng có phép và Vắng không phép, gia sư chọn Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng; chọn “Chỉ tính khi vượt N buổi trong tháng” thì ô “N (buổi/tháng)” hiện ngay bên cạnh để nhập. Hệ thống hiển thị giải thích “Có mặt: luôn tính. Buổi bị hủy: không tính. Mỗi loại vắng đếm riêng số buổi trong tháng; "vượt N buổi" nghĩa là N buổi đầu không tính, từ buổi thứ N+1 mới tính.” (MSG-LH-40).</li>
   <li>3c. Gia sư chọn Theo tháng hoặc Theo khóa: hệ thống ẩn quy tắc tính phí khi vắng (không lưu) và hiển thị gợi ý “Khi học sinh nghỉ, bạn có thể điều chỉnh học phí ở trang Học phí.” (MSG-LH-38).</li>
   <li>3d. Chọn học sinh từ hồ sơ có sẵn: gia sư tìm theo họ tên / SĐT và đánh dấu các hồ sơ; hệ thống hiển thị mỗi học sinh đã chọn dạng thẻ nhỏ có nút bỏ ra; bỏ đánh dấu thì thẻ bị bỏ; 1 hồ sơ không chọn được 2 lần.</li>
   <li>3e. Tạo hồ sơ mới (extend UC5.1 Thêm hồ sơ học sinh):
     <ul class="ma">
       <li>3e1. Gia sư chọn tab “Tạo hồ sơ mới”; hệ thống hiển thị form rút gọn: Họ tên học sinh (*), SĐT học sinh, Tên phụ huynh, SĐT phụ huynh.</li>
-      <li>3e2. Gia sư nhập và bấm “Thêm”; hệ thống kiểm tra, đưa học sinh vào danh sách thẻ của lớp đang tạo (CHƯA lưu hồ sơ), xóa trắng form rút gọn để nhập em khác.</li>
+      <li>3e2. Gia sư nhập và bấm “Thêm”; hệ thống kiểm tra, đưa học sinh vào danh sách thẻ của lớp đang tạo (chưa lưu hồ sơ), xóa trắng form rút gọn để nhập em khác.</li>
     </ul>
   </li>
-  <li>3f. Gia sư để trống các ô không bắt buộc: hệ thống dùng giá trị mặc định (ngày bắt đầu hôm nay, hình thức Theo buổi); môn học, ngày kết thúc dự kiến, link, ghi chú lưu là chưa cập nhật.</li>
+  <li>3f. Gia sư để trống các ô không bắt buộc: hệ thống dùng giá trị mặc định (ngày bắt đầu hôm nay, hình thức Theo buổi, chưa thiết lập học phí, chưa có lịch cố định); môn học, ngày kết thúc dự kiến, link học online, ghi chú lưu là chưa cập nhật.</li>
   <li>4a. Gia sư bấm “Hủy”: hệ thống quay lại danh sách lớp, không lưu gì.</li>
-  <li>7a. Có học sinh trong danh sách: sau khi lưu lớp, hệ thống lưu các hồ sơ mới (kèm link hồ sơ, link phụ huynh) rồi thêm tất cả học sinh vào lớp như UC4.5 (vào lớp ngay, giữ trạng thái liên kết tài khoản của hồ sơ có sẵn); bước 8 hiển thị “Đã tạo lớp và thêm &lt;n&gt; học sinh” (MSG-LH-11).</li>
+  <li>7a. Có học sinh trong danh sách: sau khi lưu lớp, hệ thống lưu các hồ sơ mới (kèm link hồ sơ, link phụ huynh) rồi thêm tất cả học sinh vào lớp như khi thêm học sinh ở UC4.3 (vào lớp ngay, giữ trạng thái liên kết tài khoản của hồ sơ có sẵn); bước 8 hiển thị “Đã tạo lớp và thêm &lt;n&gt; học sinh” (MSG-LH-11).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
@@ -204,16 +236,16 @@
 <ul>
   <li>BR-LH-01: Mọi người dùng thường tạo được lớp; lớp đầu tiên làm hiện menu “Dạy học”; tạo lớp xong chuyển Chi tiết lớp.</li>
   <li>BR-LH-03: Không có loại lớp 1-1 / lớp ghép.</li>
-  <li>BR-LH-04: Chỉ Tên lớp bắt buộc; các ô khác dùng mặc định; chỉ dùng các câu lỗi đã quy định.</li>
+  <li>BR-LH-04: Chỉ Tên lớp bắt buộc; các ô khác dùng mặc định.</li>
   <li>BR-LH-05: Mức phí trống = chưa thiết lập học phí; nhập thì số nguyên ≥ 0.</li>
   <li>BR-LH-06: Ngày kết thúc dự kiến ≥ Ngày bắt đầu.</li>
   <li>BR-LH-07: Lịch cố định không bắt buộc; dòng trống bỏ qua; giờ kết thúc sau giờ bắt đầu; các dòng không trùng giờ.</li>
   <li>BR-LH-08: Lịch cố định các lớp đang dạy của cùng gia sư không được trùng giờ.</li>
-  <li>BR-LH-09: Quy tắc tính phí khi vắng chỉ với Theo buổi; mỗi loại vắng có N riêng, đếm riêng (ví dụ: có phép “vượt 2”, vắng có phép 3 buổi → tính 1 buổi).</li>
+  <li>BR-LH-09: Quy tắc tính phí khi vắng chỉ với Theo buổi; mỗi loại vắng có N riêng, đếm riêng.</li>
   <li>BR-LH-17: Link học online không bắt buộc, nhập thì phải là link hợp lệ.</li>
-  <li>BR-LH-19: Phần Học sinh trong form tạo lớp; lớp lỗi thì không lưu gì; hợp lệ thì lưu lớp → hồ sơ mới → thêm vào lớp như UC4.5.</li>
-  <li>BR-LH-13, BR-HS-02: Học sinh vào lớp ngay; hồ sơ mới tự tạo link hồ sơ và link phụ huynh.</li>
-  <li>BR-LD-01: Buổi học theo lịch cố định được tự sinh từ ngày bắt đầu lớp.</li>
+  <li>BR-LH-19: Phần Học sinh trong form Tạo lớp; dữ liệu lớp lỗi thì không lưu gì; hợp lệ thì lưu lớp → hồ sơ mới → thêm vào lớp.</li>
+  <li>BR-LH-13, BR-LH-16: Học sinh vào lớp ngay; hồ sơ chưa liên kết tài khoản vẫn điểm danh, tính học phí được.</li>
+  <li>BR-LD-01: Buổi học theo lịch cố định được tự suy ra từ ngày bắt đầu lớp.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
@@ -688,7 +720,7 @@
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
 <tr><td class="k">Use case ID</td><td>11.1 (gồm nhắc học phí; UC16 extend 11.1)</td></tr>
 <tr><td class="k">Use case name</td><td>Xem học phí và công nợ</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem học phí phát sinh theo tháng và công nợ của từng học sinh (và nhắc học phí khi cần) để biết ai đã đóng, ai còn nợ bao nhiêu.</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn xem tình hình học phí theo tháng (có bao nhiêu học sinh còn nợ, ai đã đóng, ai còn nợ bao nhiêu) và nhắc học phí khi cần.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi nhắc học phí – extend UC16).</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
 <tr><td class="k">Triggers</td><td>Gia sư mở “Học phí” trên menu Dạy học, tab Học phí của Chi tiết lớp, hoặc mục học phí trong “Việc cần làm” ở Trang chủ.</td></tr>
@@ -707,53 +739,47 @@
 <ol>
   <li>Gia sư mở trang Học phí.</li>
   <li>Hệ thống hiển thị tháng hiện tại, bộ lọc Lớp, Trạng thái, 4 thẻ số Phải thu / Đã thu / Còn nợ / Số học sinh còn nợ (MSG-HP-02) và bảng: Học sinh, Lớp, Số buổi tính tiền (lớp theo buổi), Phải thu, Đã thu, Còn nợ, Trạng thái (Tạm tính / Chưa đóng / Đóng một phần / Đã đóng đủ – MSG-HP-03).</li>
-  <li>Hệ thống tính học phí phát sinh của từng học sinh trong tháng theo hình thức của lớp:
-    <ul>
-      <li>Theo buổi: chỉ tính buổi đã điểm danh; Có mặt luôn tính; Vắng có phép / Vắng không phép theo quy tắc của lớp, mỗi loại vắng có N riêng và đếm riêng (Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng); buổi hủy không tính; buổi bù tính như buổi thường. Tiền gốc = số buổi tính tiền × đơn giá.</li>
-      <li>Theo tháng: mỗi tháng còn trong lớp tính đủ 1 tháng; vắng không tự trừ.</li>
-      <li>Theo khóa: tính 1 lần vào tháng học sinh vào lớp.</li>
-      <li>Đơn giá là mức phí riêng của học sinh nếu có, không thì mức phí lớp; lớp chưa thiết lập mức phí thì không phát sinh học phí. Phải thu = tiền gốc + các khoản điều chỉnh. Tháng đã chốt lấy số đã chốt.</li>
-    </ul>
-  </li>
+  <li>Hệ thống lấy học phí của từng học sinh theo cách tính ở UC11.3 Tính học phí (tháng chưa chốt là Tạm tính, tháng đã chốt lấy số đã chốt), trừ các khoản đã thu để ra Còn nợ và trạng thái.</li>
   <li>Gia sư bấm vào dòng một học sinh.</li>
   <li>Hệ thống hiển thị Chi tiết học phí: mức phí đang áp dụng, chọn tháng (các tháng có học phí, mới nhất trước), bảng điểm danh trong tháng (lớp theo buổi) có cột Tính tiền / Không tính, tiền gốc, điều chỉnh kèm lý do, phải thu, đã thu, còn nợ, trạng thái, lịch sử thanh toán; tháng đã chốt hiện “Đã chốt ngày &lt;dd/mm/yyyy&gt;. Sửa điểm danh hoặc mức phí sau khi chốt không làm đổi số tiền tháng này.” (MSG-HP-16), tháng chưa chốt hiện “Tạm tính – chưa chốt. Chỉ ghi nhận thanh toán được sau khi chốt học phí tháng.” (MSG-HP-17).</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
-  <li>2a. Gia sư đổi tháng (tháng trước / sau / “Tháng này”), lọc theo lớp hoặc trạng thái: hệ thống tính lại bảng và 4 thẻ số.</li>
+  <li>2a. Gia sư đổi tháng (tháng trước / sau / “Tháng này”), lọc theo lớp hoặc trạng thái (vd Chưa đóng, Đóng một phần để xem các học sinh còn nợ): hệ thống cập nhật bảng và 4 thẻ số.</li>
   <li>2b. Lớp theo buổi có buổi đã tới ngày chưa điểm danh: hệ thống chưa tính tiền buổi đó và hiển thị “Có buổi đã tới ngày nhưng chưa điểm danh, chưa được tính tiền.” (MSG-HP-05).</li>
   <li>5a. Học sinh đã bị gỡ khỏi lớp: hệ thống hiển thị “Học sinh đã bị gỡ khỏi lớp ngày &lt;dd/mm/yyyy&gt;; học phí không phát sinh từ tháng sau thời điểm đó.” (MSG-HP-13).</li>
-  <li>5b. Nhắc học phí (tháng đã chốt còn nợ – extend UC16 Gửi thông báo qua Zalo):
+  <li>5h. Quản lý mã QR nhận học phí: ở khung “Mã QR nhận học phí” của trang Học phí, gia sư bấm “Tải ảnh QR” (hoặc “Đổi ảnh QR”) và chọn ảnh PNG / JPG; hệ thống lưu mã QR (mỗi gia sư 1 mã, dùng chung mọi lớp) và hiển thị “Đã lưu mã QR” / “Đã đổi mã QR” (MSG-HP-43). Bấm “Xóa mã QR” → hộp xác nhận “Xóa mã QR nhận học phí? Học sinh, phụ huynh sẽ không thấy mã này nữa.” (MSG-HP-44) → “Đã xóa mã QR”. Học sinh, phụ huynh thấy mã QR này ở trang học phí của mình (UC17).</li>
+  <li>5b. Gửi thông báo học phí (tháng đã chốt còn nợ – extend UC16 Gửi thông báo qua Zalo):
     <ul class="ma">
-      <li>5b1. Gia sư bấm “Nhắc học phí qua Zalo” ở Chi tiết học phí (1 học sinh) hoặc “Nhắc tất cả học sinh còn nợ” ở trang Học phí / tab Học phí (theo từng lớp).</li>
-      <li>5b2. Hệ thống mở hộp “Gửi qua Zalo” mẫu Nhắc học phí, nội dung gồm tháng, lớp, phải thu, đã đóng, còn nợ (MSG-ZL-14); với mỗi học sinh hệ thống chọn sẵn SĐT phụ huynh, không có SĐT phụ huynh thì chọn SĐT học sinh.</li>
-      <li>5b3. Gia sư bấm “Gửi qua Zalo”; hệ thống gửi yêu cầu tới Zalo, Zalo gửi thông báo tới SĐT người nhận (theo UC16).</li>
+      <li>5b1. Gia sư bấm “Gửi qua Zalo” ở trang Học phí / tab Học phí (theo từng lớp – gửi mọi học sinh còn nợ của lớp) hoặc ở Chi tiết học phí (1 học sinh).</li>
+      <li>5b2. Hệ thống gửi ngay, không mở hộp thoại: mỗi học sinh 1 tin tới SĐT phụ huynh, không có SĐT phụ huynh thì SĐT học sinh; nội dung nhiều dòng “Chào anh/chị, học phí tháng &lt;mm/yyyy&gt; của bé &lt;tên&gt; – lớp &lt;tên lớp&gt;:” kèm 💰 Học phí, 💵 Đã đóng, 📌 Còn lại và lời nhắc “Anh/chị sắp xếp thanh toán giúp em nhé. Cảm ơn anh/chị ạ!” (MSG-ZL-14); gia sư đã có mã QR nhận học phí thì tin kèm ảnh mã QR.</li>
+      <li>5b3. Zalo gửi thông báo tới SĐT người nhận; hệ thống hiển thị “Đã gửi thông báo học phí qua Zalo tới &lt;n&gt; người.” (MSG-HP-48).</li>
     </ul>
   </li>
-  <li>5c. Gia sư đặt mức phí riêng hoặc thêm / xóa điều chỉnh: chuyển sang UC11.2 Điều chỉnh học phí.</li>
-  <li>5d. Gia sư chốt / mở chốt học phí tháng: chuyển sang UC11.3 Chốt học phí tháng.</li>
-  <li>5e. Gia sư ghi nhận hoặc xóa khoản thu: chuyển sang UC11.4 Ghi nhận thanh toán.</li>
+  <li>5c. Gia sư đặt mức phí riêng hoặc thêm / xóa điều chỉnh: chuyển sang UC11.3 Tính học phí (điều chỉnh trước khi chốt).</li>
+  <li>5d. Gia sư chốt / mở chốt học phí tháng: chuyển sang UC11.3 Tính học phí.</li>
+  <li>5e. Gia sư ghi nhận hoặc xóa khoản thu: chuyển sang UC11.2 Ghi nhận thanh toán học phí.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
+  <li>5h1. Nếu ảnh QR không phải PNG / JPG thì hệ thống hiển thị “Chỉ nhận ảnh PNG, JPG.” (MSG-HP-45); ảnh lớn hơn giới hạn thì hiển thị thông báo quá dung lượng (MSG-HP-46); hệ thống không lưu.</li>
   <li>2c. Nếu tháng không có học phí nào thì hệ thống hiển thị “Không có học phí nào trong tháng &lt;mm/yyyy&gt;.” (MSG-HP-01).</li>
   <li>5f. Nếu mở chi tiết học phí không thuộc gia sư thì hệ thống hiển thị “Không tìm thấy học phí” kèm “Học sinh hoặc lớp không tồn tại, hoặc lớp không thuộc về bạn.” (MSG-HP-12).</li>
   <li>5g. Nếu học sinh chưa có tháng nào phát sinh học phí thì hệ thống hiển thị “Chưa phát sinh học phí” (MSG-HP-15).</li>
-  <li>5b4. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
+  <li>5b4. Nếu học sinh không có SĐT phụ huynh lẫn học sinh thì hệ thống không gửi cho em đó và thêm vào thông báo “Không có SĐT: &lt;tên, ...&gt;.” (MSG-HP-48).</li>
+  <li>5b5. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
-  <li>BR-HP-01: Kỳ tính phí theo tháng; không có thanh toán online.</li>
-  <li>BR-HP-02, BR-HP-03: Cách tính theo buổi; buổi chưa điểm danh chưa tính và có cảnh báo.</li>
-  <li>BR-HP-04, BR-HP-05: Theo tháng / theo khóa; phát sinh từ tháng vào lớp, gỡ khỏi lớp / kết thúc lớp không phát sinh từ tháng sau.</li>
+  <li>BR-HP-01 – BR-HP-05: Cách tính học phí (xem UC11.3 Tính học phí); BR-HP-03: buổi chưa điểm danh chưa tính và có cảnh báo.</li>
   <li>BR-HP-09: Chưa chốt là tạm tính; tháng đã chốt lấy số đã chốt.</li>
   <li>BR-HP-11: Trạng thái Tạm tính / Chưa đóng / Đóng một phần / Đã đóng đủ.</li>
   <li>BR-HP-12, BR-HP-13: Nội dung trang Học phí và Chi tiết học phí.</li>
-  <li>BR-HP-14, BR-ZL-03: Nhắc học phí qua hộp Gửi qua Zalo dùng chung; gửi phụ huynh, không có SĐT thì gửi học sinh.</li>
-  <li>BR-LH-05: Lớp chưa thiết lập mức phí không phát sinh học phí.</li>
+  <li>BR-HP-17, BR-HP-19: Mỗi gia sư 1 mã QR nhận học phí (tải / đổi / xóa ở trang Học phí); tin Nhắc học phí theo mẫu nhiều dòng, kèm ảnh QR nếu có.</li>
+  <li>BR-HP-14: Nút “Gửi qua Zalo” gửi ngay thông báo học phí, không mở hộp thoại; gửi phụ huynh, không có SĐT thì gửi học sinh.</li>
   <li>BR-HP-16: Tiền dạng 1.200.000đ.</li>
 </ul>
 </td></tr>
@@ -767,16 +793,16 @@
 </td></tr>
 </table>
 
-<!-- ---------- 11.4 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 11.4 Ghi nhận thanh toán</p>
+<!-- ---------- 11.2 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 11.2 Ghi nhận thanh toán học phí</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>11.4</td></tr>
-<tr><td class="k">Use case name</td><td>Ghi nhận thanh toán</td></tr>
+<tr><td class="k">Use case ID</td><td>11.2</td></tr>
+<tr><td class="k">Use case name</td><td>Ghi nhận thanh toán học phí</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn ghi nhận các khoản học sinh đã đóng (kể cả đóng nhiều lần) cho tháng đã chốt để công nợ luôn chính xác.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư.</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm “Ghi nhận thanh toán” ở Chi tiết học phí của 1 học sinh, tháng đã chốt còn nợ.</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư bấm “Ghi nhận thanh toán” ngay trên dòng học sinh còn nợ ở bảng của trang Học phí / tab Học phí của lớp, hoặc ở Chi tiết học phí của 1 học sinh (tháng đã chốt còn nợ).</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
   <li>Gia sư đã đăng nhập và là gia sư của lớp.</li>
@@ -836,7 +862,7 @@
 <p class="caption">Bảng: Đặc tả UC 16 Gửi thông báo qua Zalo</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>UC16 (extend tới 4.3, 5.4, 6.1, 6.2, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2; 2 kiểu kích hoạt: theo sự kiện và theo thời gian; không có màn hình riêng)</td></tr>
+<tr><td class="k">Use case ID</td><td>UC16 (extend tới 4.3, 5.4, 6.1, 6.2, 9.1, 9.3, 9.6, 11.1, 11.3, UC13; 2 kiểu kích hoạt: theo sự kiện và theo thời gian; không có màn hình riêng)</td></tr>
 <tr><td class="k">Use case name</td><td>Gửi thông báo qua Zalo</td></tr>
 <tr><td class="k">Description</td><td>Là một gia sư, tôi muốn hệ thống gửi thông báo theo mẫu (thay đổi lịch, giao bài, nhắc hạn nộp, nhắc nộp bài, nhắc học phí, nhận xét, link liên kết) tới học sinh, phụ huynh qua Zalo – tự động khi tôi thay đổi lịch / giao bài và trước hạn nộp, hoặc do tôi tự chọn gửi – để họ nắm thông tin kịp thời mà tôi không phải soạn tin thủ công.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài nhận yêu cầu và gửi thông báo tới người nhận).</td></tr>
@@ -844,7 +870,7 @@
 <tr><td class="k">Triggers</td><td>
 <ul>
   <li>Theo sự kiện – gửi tự động: gia sư lưu thành công một thao tác có ô “Tự động gửi thông báo qua Zalo” đang tick: 4.3 sửa lịch cố định, 6.1 dời / hủy buổi, 6.2 thêm buổi học bù, 9.1 / 9.3 giao bài.</li>
-  <li>Theo sự kiện – gửi thủ công: gia sư bấm nút gửi Zalo ngay tại màn hình của use case khác: 5.4 Chia sẻ link liên kết (“Gửi qua Zalo” ở khu vực link), 9.6 Theo dõi nộp bài (“Nhắc nộp” / “Nhắc tất cả chưa nộp”), 11.1 Xem học phí và công nợ (“Nhắc học phí qua Zalo” / “Nhắc tất cả học sinh còn nợ”), 13.1 Nhận xét theo buổi, 13.2 Nhận xét theo giai đoạn (“Gửi qua Zalo”), Chi tiết bài tập (“Gửi qua Zalo” – gửi lại thông báo giao bài). Không có màn hình gửi thông báo riêng.</li>
+  <li>Theo sự kiện – gửi thủ công: gia sư bấm nút gửi Zalo ngay tại màn hình của use case khác: 5.4 Chia sẻ link liên kết (“Gửi qua Zalo” ở khu vực link), 9.6 Theo dõi nộp bài (“Nhắc nộp” / “Nhắc tất cả chưa nộp”), 11.1 Xem học phí và công nợ, 11.3 Tính học phí (nút “Gửi qua Zalo” thông báo học phí – gửi ngay, không mở hộp), UC13 Đánh giá nhận xét học sinh – nhận xét theo buổi, theo giai đoạn (“Gửi qua Zalo”), Chi tiết bài tập (“Gửi qua Zalo” – gửi lại thông báo giao bài). Không có màn hình gửi thông báo riêng.</li>
   <li>Theo thời gian – nhắc hạn nộp: một bài tập đã giao còn 3 giờ tới hạn nộp mà có học sinh chưa nộp.</li>
 </ul>
 </td></tr>
@@ -866,8 +892,8 @@
 <tr><td class="k">Main flow</td><td>
 <p>Gửi thủ công ngay tại màn hình chức năng:</p>
 <ol>
-  <li>Gia sư bấm nút gửi Zalo ở màn hình chức năng (vd “Nhắc nộp” ở Chi tiết bài tập, “Nhắc học phí qua Zalo” ở Chi tiết học phí, “Gửi qua Zalo” ở nhận xét hoặc khu vực link của hồ sơ).</li>
-  <li>Hệ thống mở hộp “Gửi qua Zalo” ngay trên màn hình đó, đã điền sẵn mẫu, lớp, đối tượng (và học sinh nếu nhắc 1 em); hiển thị danh sách người nhận theo mẫu, mỗi em có ô “Học sinh” và “Phụ huynh” kèm SĐT đã che (MSG-ZL-04), nút “Chọn tất cả”; tự đánh dấu sẵn người nhận có SĐT (Nhắc học phí, Link cho phụ huynh ưu tiên phụ huynh, các mẫu khác ưu tiên học sinh).</li>
+  <li>Gia sư bấm nút gửi Zalo ở màn hình chức năng (vd “Nhắc nộp” ở Chi tiết bài tập, “Gửi qua Zalo” ở nhận xét hoặc khu vực link của hồ sơ).</li>
+  <li>Hệ thống mở hộp “Gửi qua Zalo” ngay trên màn hình đó, đã điền sẵn mẫu, lớp, đối tượng (và học sinh nếu nhắc 1 em); hiển thị danh sách người nhận theo mẫu, mỗi em có ô “Học sinh” và “Phụ huynh” kèm SĐT đã che (MSG-ZL-04), nút “Chọn tất cả”; tự đánh dấu sẵn người nhận có SĐT (Link cho phụ huynh ưu tiên phụ huynh, các mẫu khác ưu tiên học sinh).</li>
   <li>Gia sư chọn / bỏ chọn người nhận.</li>
   <li>Hệ thống hiển thị ô “Ghi chú thêm” (không bắt buộc, tối đa 200 ký tự) và nội dung xem trước đã điền thông tin thật, dạng “[Sổ Gia Sư] &lt;lời chào&gt; &lt;nội dung theo mẫu&gt; Ghi chú: &lt;ghi chú thêm&gt;.” (MSG-ZL-10, nội dung theo mẫu MSG-ZL-11 đến MSG-ZL-16), chọn được người nhận để xem tin gửi cho người đó.</li>
   <li>Gia sư nhập ghi chú (nếu có) và bấm “Gửi qua Zalo”.</li>
@@ -895,6 +921,7 @@
       <li>1b4. Hệ thống ghi lại các tin đã gửi (cách gửi Tự động) và đánh dấu từng học sinh đã được nhắc cho bài này.</li>
     </ul>
   </li>
+  <li>1c. Thông báo học phí (từ 11.1, 11.3): gia sư bấm “Gửi qua Zalo” ở trang Học phí (theo lớp) hoặc Chi tiết học phí; hệ thống bỏ qua bước 2–5, gửi ngay mẫu Nhắc học phí cho mỗi học sinh còn nợ 1 tin (SĐT phụ huynh, không có thì học sinh; kèm ảnh mã QR nếu có) rồi làm tiếp bước 6–8 với thông báo “Đã gửi thông báo học phí qua Zalo tới &lt;n&gt; người.” (MSG-HP-48).</li>
   <li>2a. Gửi link từ khu vực link của 1 hồ sơ (link hồ sơ, link phụ huynh): hộp có thêm ô “SĐT khác (không bắt buộc)” với gợi ý “Dùng khi người nhận chưa có trong danh sách.” (MSG-ZL-23).</li>
   <li>3a. Gia sư bấm “Chọn tất cả” / “Bỏ chọn tất cả”: hệ thống đánh dấu / bỏ mọi ô có SĐT.</li>
   <li>5a. Gia sư bấm “Hủy”: hệ thống đóng hộp, không gửi; gia sư vẫn ở màn hình chức năng.</li>

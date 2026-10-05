@@ -35,6 +35,14 @@ export function checkFile(file, forSubmission) {
   return ''
 }
 
+// Ảnh mã QR nhận học phí của gia sư: chỉ PNG, JPG; bản demo tối đa 1 MB
+export const QR_WRONG_TYPE_MESSAGE = 'Chỉ nhận ảnh PNG, JPG.'
+export function checkImageFile(file) {
+  if (!['png', 'jpg', 'jpeg'].includes(extensionOf(file.name))) return QR_WRONG_TYPE_MESSAGE
+  if (file.size > DEMO_MAX_SIZE) return DEMO_TOO_LARGE_MESSAGE
+  return ''
+}
+
 function readFileAsDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()

@@ -5,7 +5,8 @@
 //   schedule            Thay đổi lịch học  -> { session } (buổi đã dời / hủy / học bù)
 //   assignment          Giao bài tập       -> { assignment }
 //   assignment_reminder Nhắc nộp bài       -> { assignment }
-//   fee_reminder        Nhắc học phí       -> { month } (tháng đã chốt còn nợ)
+//   fee_reminder        Nhắc học phí       -> { month } (tháng đã chốt còn nợ) – tin nhiều dòng theo mẫu riêng (feeReminderMessage),
+//                                           kèm ảnh mã QR của gia sư nếu đã tải lên (users[].paymentQr)
 //   comment             Gửi nhận xét       -> { kind: 'session', comment, session } | { kind: 'period', comment }
 //   link                Link liên kết      -> { linkType: 'profile' | 'parent' } (link lớp đã bỏ)
 //
@@ -162,7 +163,38 @@ function templateBody(db, { template, classItem, target, profile, tutorName }) {
   return `gia sư ${tutorName} mời phụ huynh liên kết để theo dõi việc học của em ${profile.fullName}. Bấm link để đăng nhập và xác nhận: ${url}`
 }
 
+// Mã QR nhận học phí của gia sư dạy lớp (null nếu chưa tải lên)
+export function tutorPaymentQr(db, classItem) {
+  return db.users.find((u) => u.id === classItem?.tutorId)?.paymentQr || null
+}
+
+// Tin "Nhắc học phí" (nhiều dòng, gửi học sinh hay phụ huynh đều dùng chung câu này):
+// [Sổ Gia Sư]
+// Chào anh/chị, học phí tháng 10/2026 của bé <tên> – lớp <tên lớp>:
+// 💰 Học phí / 💵 Đã đóng / 📌 Còn lại
+// Anh/chị sắp xếp thanh toán giúp em nhé. Cảm ơn anh/chị ạ!
+// (+ dòng quét mã QR nếu gia sư có mã QR, + Ghi chú nếu có)
+function feeReminderMessage(db, { classItem, target, profile, note }) {
+  const member = db.classMembers.find((m) => m.classId === classItem.id && m.studentId === profile.id)
+  const fee = calcMonthFee(db, classItem, member, target.month)
+  const lines = [
+    '[Sổ Gia Sư]',
+    '',
+    `Chào anh/chị, học phí ${monthLabel(target.month).toLowerCase()} của bé ${profile.fullName} – lớp ${classItem.name}:`,
+    '',
+    `💰 Học phí: ${formatMoney(fee.totalAmount)}`,
+    `💵 Đã đóng: ${formatMoney(fee.paidAmount)}`,
+    `📌 Còn lại: ${formatMoney(fee.remaining)}`,
+    '',
+    'Anh/chị sắp xếp thanh toán giúp em nhé. Cảm ơn anh/chị ạ!',
+  ]
+  if (tutorPaymentQr(db, classItem)) lines.push('Anh/chị có thể quét mã QR đính kèm để chuyển khoản.')
+  if (note && note.trim()) lines.push(`Ghi chú: ${note.trim()}`)
+  return lines.join('\n')
+}
+
 export function buildTemplateMessage(db, { template, classItem, target, profile, recipientType, note, tutorName }) {
+  if (template === 'fee_reminder' && profile) return feeReminderMessage(db, { classItem, target, profile, note })
   let greeting = 'Chào bạn,'
   if (profile) greeting = recipientType === 'parent' ? `Kính gửi phụ huynh em ${profile.fullName},` : `Chào ${profile.fullName},`
   const extra = note && note.trim() ? ` Ghi chú: ${note.trim()}` : ''
@@ -183,7 +215,7 @@ export function targetLabel(db, template, classItem, target) {
 // 5. BẢN GHI zaloMessages
 // ---------------------------------------------------------------------
 let counter = 0
-export function makeZaloRecord({ tutorId, classId, template, toName, toPhone, recipientType, content, mode = 'manual', status = 'sent' }) {
+export function makeZaloRecord({ tutorId, classId, template, toName, toPhone, recipientType, content, mode = 'manual', status = 'sent', withQr = false }) {
   counter += 1
   return {
     id: `z${Date.now()}_${counter}`,
@@ -197,6 +229,7 @@ export function makeZaloRecord({ tutorId, classId, template, toName, toPhone, re
     sentAt: nowLocal(),
     mode,
     status,
+    withQr, // tin có kèm ảnh mã QR nhận học phí của gia sư
   }
 }
 
@@ -253,6 +286,42 @@ export function withZaloSummary(message, result) {
   if (!result) return message
   const extra = result.noPhone > 0 ? `, ${result.noPhone} người không có SĐT` : ''
   return `${message}. Đã gửi Zalo tới ${result.sent} người${extra}.`
+}
+
+// Gửi thông báo học phí bằng 1 nút "Gửi qua Zalo" (không mở hộp thoại) – UC11 (11.1, 11.3):
+// mỗi học sinh 1 tin, gửi SĐT phụ huynh, không có thì SĐT học sinh; kèm ảnh mã QR nếu gia sư đã tải lên.
+// profiles: các học sinh còn nợ của tháng đã chốt. Trả về { db, sent, noPhoneNames }
+export function sendFeeNotice(db, { classItem, month, profiles }) {
+  const withQr = !!tutorPaymentQr(db, classItem)
+  const target = { month }
+  const records = profiles.map((profile) => {
+    const parent = parentContact(db, profile)
+    const student = studentContact(db, profile)
+    const to = parent.phone ? { recipientType: 'parent', ...parent } : student.phone ? { recipientType: 'student', ...student } : { recipientType: 'parent', ...parent }
+    return makeZaloRecord({
+      tutorId: classItem.tutorId,
+      classId: classItem.id,
+      template: 'fee_reminder',
+      toName: to.name,
+      toPhone: to.phone,
+      recipientType: to.recipientType,
+      content: buildTemplateMessage(db, { template: 'fee_reminder', classItem, target, profile, recipientType: to.recipientType }),
+      status: to.phone ? 'sent' : 'no_phone',
+      withQr,
+    })
+  })
+  const noPhoneNames = profiles.filter((p, i) => records[i].status === 'no_phone').map((p) => p.fullName)
+  return {
+    db: { ...db, zaloMessages: [...(db.zaloMessages || []), ...records] },
+    sent: records.length - noPhoneNames.length,
+    noPhoneNames,
+  }
+}
+
+// Toast sau khi bấm "Gửi qua Zalo" ở học phí
+export function feeNoticeToast(result) {
+  const extra = result.noPhoneNames.length > 0 ? ` Không có SĐT: ${result.noPhoneNames.join(', ')}.` : ''
+  return `Đã gửi thông báo học phí qua Zalo tới ${result.sent} người.${extra}`
 }
 
 // Nhắc hạn nộp tự động: bài đã giao, còn <= 3 giờ tới hạn (chưa quá hạn), học sinh CHƯA NỘP.

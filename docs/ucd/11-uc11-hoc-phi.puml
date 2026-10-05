@@ -5,20 +5,19 @@ title UC11 Quản lý học phí
 actor "Gia sư" as GS
 actor "Zalo" as ZL <<Hệ thống ngoài>>
 
-rectangle "Sổ Gia Sư" {
-  package "UC11 Quản lý học phí" {
-    usecase "11.1 Xem học phí và công nợ" as U111
-    usecase "11.2 Điều chỉnh học phí" as U112
-    usecase "11.3 Chốt học phí tháng" as U113
-    usecase "11.4 Ghi nhận thanh toán" as U114
-  }
+rectangle "Hệ thống hỗ trợ quản lý công việc cho gia sư tự do" {
+  usecase "UC11 Quản lý học phí" as UB
+  usecase "11.1 Xem học phí\nvà công nợ" as U111
+  usecase "11.2 Ghi nhận thanh toán học phí" as U112
+  usecase "11.3 Tính học phí" as U113
   usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
 
-GS -- U111
-GS -- U112
-GS -- U113
-GS -- U114
+GS -- UB
+U111 ..> UB : <<extend>>
+U112 ..> UB : <<extend>>
+U113 ..> UB : <<extend>>
+U16 ..> U113 : <<extend>>
 U16 ..> U111 : <<extend>>
 U16 -- ZL
 @enduml

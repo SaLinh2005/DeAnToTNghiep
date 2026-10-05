@@ -4,15 +4,15 @@ title UC7 Quản lý buổi học
 
 actor "Gia sư" as GS
 
-rectangle "Sổ Gia Sư" {
-  package "UC7 Quản lý buổi học" {
-    usecase "7.1 Xem chi tiết buổi học" as U71
-    usecase "7.2 Cập nhật nội dung\nvà tài liệu buổi học" as U72
-  }
+rectangle "Hệ thống hỗ trợ quản lý công việc cho gia sư tự do" {
+  usecase "UC7 Quản lý buổi học" as UB
+  usecase "7.1 Xem chi tiết buổi học" as U71
+  usecase "7.2 Cập nhật nội dung\nvà tài liệu buổi học" as U72
   usecase "9.1 Tạo bài tập" as U91
 }
 
-GS -- U71
-GS -- U72
+GS -- UB
+U71 ..> UB : <<extend>>
+U72 ..> UB : <<extend>>
 U91 ..> U71 : <<extend>>
 @enduml

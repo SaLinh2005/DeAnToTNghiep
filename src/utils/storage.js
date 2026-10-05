@@ -1,12 +1,16 @@
 // Đọc / ghi dữ liệu vào LocalStorage của trình duyệt
 import { initialData, DATA_VERSION, withDeadlineDemo } from '../data/mockData'
+import { withFeeDemo } from '../data/demoFee'
+import { withTutorDemo } from '../data/demoTutor'
 
 export const DB_KEY = 'sogiasu_db'
 
 // Tạo bản sao mới của dữ liệu gốc (để không sửa trực tiếp vào mockData)
 // + bài tập demo hạn nộp sau 2 giờ (để thấy nhắc hạn nộp tự động)
+// + điểm danh / chốt học phí demo theo ngày hôm nay (data/demoFee.js)
+// + bài tập, bài nộp, nhận xét của tài khoản demo 3 vai trò thutrang (data/demoTutor.js)
 export function getInitialData() {
-  return withDeadlineDemo(JSON.parse(JSON.stringify(initialData)))
+  return withDeadlineDemo(withTutorDemo(withFeeDemo(JSON.parse(JSON.stringify(initialData)))))
 }
 
 export function loadDb() {

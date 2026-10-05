@@ -5,7 +5,7 @@ title UC16 Gửi thông báo qua Zalo
 actor "Gia sư" as GS
 actor "Zalo" as ZL <<Hệ thống ngoài>>
 
-rectangle "Sổ Gia Sư" {
+rectangle "Hệ thống hỗ trợ quản lý công việc cho gia sư tự do" {
   usecase "UC16 Gửi thông báo qua Zalo" as U16
   usecase "4.3 Cập nhật lớp học" as U43
   usecase "5.4 Chia sẻ link liên kết" as U54
@@ -15,8 +15,8 @@ rectangle "Sổ Gia Sư" {
   usecase "9.3 Giao bài tập" as U93
   usecase "9.6 Theo dõi nộp bài" as U96
   usecase "11.1 Xem học phí và công nợ" as U111
-  usecase "13.1 Nhận xét theo buổi" as U131
-  usecase "13.2 Nhận xét theo giai đoạn" as U132
+  usecase "11.3 Tính học phí" as U113
+  usecase "UC13 Đánh giá nhận xét học sinh" as U13
 }
 
 note right of U16
@@ -24,7 +24,7 @@ note right of U16
   1) Theo sự kiện: tự động khi lưu
      4.3, 6.1, 6.2, 9.1, 9.3;
      thủ công ngay tại màn hình
-     5.4, 9.6, 11.1, 13.1, 13.2
+     5.4, 9.6, 11.1, 11.3, UC13
   2) Theo thời gian: nhắc hạn nộp
      khi còn 3 giờ tới hạn
 end note
@@ -39,6 +39,6 @@ U16 ..> U91 : <<extend>>
 U16 ..> U93 : <<extend>>
 U16 ..> U96 : <<extend>>
 U16 ..> U111 : <<extend>>
-U16 ..> U131 : <<extend>>
-U16 ..> U132 : <<extend>>
+U16 ..> U113 : <<extend>>
+U16 ..> U13 : <<extend>>
 @enduml

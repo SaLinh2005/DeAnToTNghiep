@@ -6,6 +6,7 @@ import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import PageHeader from '../../components/common/PageHeader'
 import FeeSummary from './FeeSummary'
+import { PaymentQrCard } from './PaymentQr'
 
 export default function TutorFeesPage() {
   const { db } = useData()
@@ -22,6 +23,8 @@ export default function TutorFeesPage() {
         title="Học phí"
         description="Tính học phí theo tháng, chốt học phí, ghi nhận khoản đã thu và nhắc học sinh còn nợ."
       />
+      {/* Mã QR nhận học phí (1 mã / gia sư) */}
+      <PaymentQrCard />
       <FeeSummary key={`${month}-${classId}`} classes={classes} showClassFilter initialMonth={month} initialClassId={classId} />
     </>
   )

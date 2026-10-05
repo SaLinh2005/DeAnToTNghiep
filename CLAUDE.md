@@ -25,6 +25,10 @@ Màu: brand-* (xanh bảng đen), chalk-* (vàng phấn), ink, paper – khai b�
 
 ```
 src/data/mockData.js        Mock data gốc (tăng DATA_VERSION khi đổi cấu trúc)
+src/data/demoFee.js         Dữ liệu demo học phí theo NGÀY HÔM NAY (DATA_VERSION 17): điểm danh buổi đã qua của lớp đang dạy, chốt tháng trước
+                            (trừ lớp c6 Tiếng Anh 7) + thanh toán mẫu (em 1 đóng đủ, em 2 một phần, còn lại nợ); gọi trong storage.js getInitialData
+src/data/demoTutor.js       Tài khoản demo 3 vai trò thutrang (u13, DATA_VERSION 18): bài tập, bài nộp, nhận xét buổi / giai đoạn của 4 lớp c7-c10,
+                            sinh theo ngày hôm nay (chạy sau withFeeDemo); lớp c7-c10 chốt đủ mọi tháng đã qua
 src/data/aiSampleDocs.js    Tài liệu mẫu theo môn cho "Tạo bằng AI" (GĐ5e): Tiếng Anh, Toán, Hóa học
 src/data/aiQuestionBank.js  Bộ câu hỏi soạn sẵn theo phần × mức độ × loại bài (GĐ5e)
 src/utils/storage.js        LocalStorage
@@ -67,8 +71,9 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
   (KHÔNG có quên mật khẩu, đổi mật khẩu – bỏ 30/09/2026)
 - UC2 Xác nhận liên kết (1 UC, gồm xem lời mời; include 1.2 Đăng nhập; 1.1 Đăng ký extend UC2)
 - UC3 Quản lý tài khoản người dùng: 3.1 Xem / tìm tài khoản, 3.2 Khóa / Mở khóa tài khoản
-- UC4 Quản lý lớp học: 4.1 Tạo lớp học (5.1 extend), 4.2 Xem lớp học, 4.3 Cập nhật lớp học (UC16 extend: đổi lịch cố định), 4.4 Gỡ học sinh ra khỏi lớp,
-  4.5 Thêm học sinh vào lớp (chọn hồ sơ có sẵn hoặc tạo mới; 5.1 extend), 4.6 Kết thúc / Mở lại lớp học
+- UC4 Quản lý lớp học (05/10/2026 – 4 UC con theo UCD mới): 4.1 Tạo lớp học (5.1 extend), 4.2 Xem lớp học,
+  4.3 Cập nhật lớp học (main: sửa thông tin / lịch / học phí; alt: thêm học sinh – chọn hồ sơ có sẵn hoặc tạo mới, gỡ học sinh,
+  thêm lại học sinh đã gỡ; 5.1 extend; UC16 extend: đổi lịch cố định), 4.4 Kết thúc / Mở lại lớp học. Đặc tả riêng: docs/dac-ta/UC4.html
 - UC5 Quản lý thông tin học sinh: 5.1 Thêm hồ sơ học sinh, 5.2 Xem hồ sơ học sinh, 5.3 Cập nhật hồ sơ, 5.4 Chia sẻ link liên kết (UC16 extend)
 - UC6 Quản lý lịch dạy (chỉ thao tác): 6.1 Thay đổi buổi học (gồm dời và hủy buổi), 6.2 Thêm buổi học bù
   (6.1, 6.2 extend UC15 Xem lịch – thao tác từ lịch; UC16 extend 6.1, 6.2)
@@ -80,20 +85,20 @@ sửa lại, tìm...) nằm trong Main / Alternative flows. Dùng đúng mã nà
   9.7 Chấm và nhận xét bài làm
 - UC10 Làm bài tập: 10.1 Làm bài tập (gồm xem danh sách, xem / tải đề, nộp, sửa bài trước hạn khi chưa chấm, học lại flashcard),
   10.2 Xem điểm và nhận xét (học sinh; phụ huynh xem bài tập của con)
-- UC11 Quản lý học phí: 11.1 Xem học phí và công nợ (gồm nhắc học phí; UC16 extend), 11.2 Điều chỉnh học phí (mức phí riêng, điều chỉnh),
-  11.3 Chốt học phí tháng (gồm mở chốt), 11.4 Ghi nhận thanh toán
+- UC11 Quản lý học phí (02/10/2026): 11.1 Xem học phí và công nợ (xem ai còn nợ, bao nhiêu; gồm nhắc học phí; UC16 extend), 11.2 Ghi nhận thanh toán học phí (ghi nhận thanh toán),
+  11.3 Tính học phí (đặc tả ghi cách tính theo buổi / tháng / khóa; gồm điều chỉnh – mức phí riêng, cộng / trừ – trước khi chốt, và mở chốt; UC16 extend: nút "Gửi qua Zalo" thông báo số tiền)
 - UC12 Xem báo cáo thống kê (1 UC)
-- UC13 Đánh giá nhận xét học sinh: 13.1 Nhận xét theo buổi (nhật ký học tập), 13.2 Nhận xét theo giai đoạn (gồm tải phiếu nhận xét);
-  cả hai UC16 extend; sửa nhận xét là Alternative flow
+- UC13 Đánh giá nhận xét học sinh (1 UC, 1 đặc tả – 02/10/2026): main flow nhận xét theo buổi (nhật ký học tập); nhận xét theo giai đoạn
+  (gồm tải phiếu nhận xét) và sửa nhận xét là Alternative flow; UC16 extend UC13
 - UC14 Theo dõi quá trình học tập (1 UC – học sinh, phụ huynh)
 - UC15 Xem lịch (1 UC – actor Người dùng: gia sư, học sinh, phụ huynh; 1 lịch chung gộp lịch dạy, lịch học, lịch của con – 01/10/2026,
   thay cho 6.1 Xem lịch dạy và UC15 Theo dõi lịch học cũ)
-- UC16 Gửi thông báo qua Zalo – extend tới: 4.3, 5.4, 6.1, 6.2, 9.1, 9.3, 9.6, 11.1, 13.1, 13.2.
+- UC16 Gửi thông báo qua Zalo – extend tới: 4.3, 5.4, 6.1, 6.2, 9.1, 9.3, 9.6, 11.1, 11.3, UC13.
   2 kiểu kích hoạt: theo sự kiện (gửi tự động khi lưu, hoặc gia sư gửi thủ công ngay tại màn hình) và theo thời gian (nhắc hạn nộp 3 giờ trước hạn).
   Không có trang Gửi qua Zalo / Lịch sử gửi riêng.
 - UC17 Theo dõi học phí (1 UC – học sinh, phụ huynh: chỉ xem)
-Đặc tả: docs/dac-ta/trong-tam.html (UC2, 4.1, 6.1, UC8, 9.1 gồm 9.2, 9.7, 10.1, 11.1, 11.4, UC16), phu-luc-1.html (UC1–UC7 còn lại),
-phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt). Sơ đồ: docs/dac-ta/ucd-can-sua.md, docs/ucd/.
+Đặc tả: docs/dac-ta/UC4.html (UC4 đủ 4.1–4.4), trong-tam.html (UC2, 4.1, 6.1, UC8, 9.1 gồm 9.2, 9.7, 10.1, 11.1, 11.2, UC16), phu-luc-1.html (UC1–UC7 còn lại),
+phu-luc-2.html (UC9–UC17 còn lại, gồm UC13 gộp 1 đặc tả), phu-luc-rut-gon.html (bảng tóm tắt). Sơ đồ: docs/dac-ta/ucd-can-sua.md, docs/ucd/.
 
 ## Actor
 
@@ -147,7 +152,7 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
   không sinh buổi, "Chưa có lịch cố định"; dòng chưa chọn giờ tự bỏ qua. Quy tắc tính phí khi vắng chỉ với Theo buổi, mỗi loại vắng
   có N riêng, đếm riêng. Lỗi lớp chỉ dùng MSG-LH-01, 02, 06, 09, 10, 30-33 (xem docs/business-rules.md).
   Form TẠO lớp có phần "Học sinh" (không bắt buộc): chọn hồ sơ có sẵn / tạo hồ sơ mới (extend 5.1); chỉ lưu khi bấm "Tạo lớp"
-  và lớp hợp lệ, thêm vào lớp giống UC 4.5 (utils/classes.js addMembersToClass). Form SỬA lớp không có phần này.
+  và lớp hợp lệ, thêm vào lớp giống thêm học sinh ở UC 4.3 (utils/classes.js addMembersToClass). Form SỬA lớp không có phần này.
   Toast "Đã tạo lớp" / "Đã tạo lớp và thêm <n> học sinh" rồi chuyển Chi tiết lớp.
 - Link học online (không bắt buộc): gia sư dán link Google Meet/Zoom... khi tạo/sửa lớp, cho học sinh học online. Học sinh/phụ huynh xem link này ở màn hình lớp của mình (GĐ5c).
   Link CHỈ HIỆN dạng chữ + nút "Sao chép link" (components/common/OnlineLinkText.jsx) – KHÔNG bấm mở trang; người dùng tự dán vào trình duyệt.
@@ -185,12 +190,12 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
 
 - Trang /day-hoc/nhan-xet (gia sư, chỉ lớp mình dạy): danh sách nhận xét theo buổi và theo giai đoạn; lọc lớp, học sinh, loại.
   Mỗi dòng: học sinh, lớp, loại, thời gian (ngày buổi học hoặc từ ngày - đến ngày), trích nội dung, "Đã sửa lúc..." nếu có.
-- 13.2 Nhận xét giai đoạn (bảng periodComments): nút "Thêm nhận xét giai đoạn" ở trang Nhận xét, Chi tiết học sinh,
+- Nhận xét giai đoạn (bảng periodComments): nút "Thêm nhận xét giai đoạn" ở trang Nhận xét, Chi tiết học sinh,
   tab Học sinh của Chi tiết lớp. Bắt buộc Lớp, Học sinh (đang trong lớp), Từ ngày, Đến ngày (>= Từ ngày), Nội dung;
   không bắt buộc Điểm mạnh, Cần cải thiện. Khung "Tóm tắt giai đoạn" tự tính theo khoảng ngày: số buổi Có mặt / Vắng có phép /
   Vắng không phép; số bài được giao / đã nộp; điểm TB các bài đã chấm. Lưu xong có nút "Gửi qua Zalo" và "Tải nhận xét".
-- 13.3 Cập nhật: sửa được nhận xét buổi và nhận xét giai đoạn, lưu updatedAt, hiện "Đã sửa lúc <giờ>". KHÔNG có chức năng xóa nhận xét.
-- 13.4 Tải nhận xét: mở trang in (window.print) chỉ gồm phiếu nhận xét (tên gia sư, lớp, học sinh, giai đoạn, tóm tắt,
+- Cập nhật: sửa được nhận xét buổi và nhận xét giai đoạn, lưu updatedAt, hiện "Đã sửa lúc <giờ>". KHÔNG có chức năng xóa nhận xét.
+- Tải nhận xét: mở trang in (window.print) chỉ gồm phiếu nhận xét (tên gia sư, lớp, học sinh, giai đoạn, tóm tắt,
   nội dung, điểm mạnh, cần cải thiện, ngày lập); CSS @media print ẩn menu và header; hướng dẫn "Chọn 'Lưu dưới dạng PDF' để tải về máy".
 - 14.4 Học sinh, phụ huynh xem nhận xét giai đoạn (mới nhất trước, chỉ xem) trong Chi tiết lớp tôi học / Quá trình học tập.
   Phụ huynh có bộ chọn con; học sinh chỉ thấy của mình.
@@ -267,6 +272,15 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
 - Thanh toán (payments): nhiều lần, mỗi lần > 0 và không vượt số còn nợ của tháng. Nhập nhầm thì xóa (có xác nhận).
 - Trạng thái mỗi học sinh / lớp / tháng: Tạm tính / Chưa đóng / Đóng một phần / Đã đóng đủ.
 - Gia sư theo dõi công nợ, nhắc học phí qua Zalo (tháng đã chốt còn nợ). Học sinh, phụ huynh chỉ xem.
+  Thông báo học phí (02/10/2026): tháng đã chốt còn nợ có nút "Gửi qua Zalo" (trang Học phí theo lớp, Chi tiết học phí 1 học sinh),
+  bấm là GỬI NGAY, KHÔNG mở hộp thoại (utils/zalo.js sendFeeNotice): SĐT phụ huynh, không có thì học sinh, kèm QR; toast MSG-HP-48.
+  Chốt xong KHÔNG mở hộp nào (BR-HP-14, BR-HP-20).
+- Mã QR nhận học phí (01/10/2026): mỗi gia sư 1 mã QR dùng chung mọi lớp, lưu users[].paymentQr = { dataUrl, name, uploadedAt } | null
+  (pages/fees/PaymentQr.jsx). Gia sư tải / đổi / xóa ở khung "Mã QR nhận học phí" trang Học phí (ảnh PNG, JPG, bản demo ≤ 1 MB).
+  HS/PH thấy mã QR của gia sư các lớp đang học ở Học phí của tôi / của con. Tin Zalo Nhắc học phí tự kèm ảnh QR (zaloMessages.withQr).
+- Tin Zalo Nhắc học phí theo mẫu nhiều dòng (MSG-ZL-14), gửi học sinh hay phụ huynh đều chung 1 câu, KHÔNG có hạn thanh toán:
+  "[Sổ Gia Sư] / Chào anh/chị, học phí tháng mm/yyyy của bé <tên> – lớp <lớp>: / 💰 Học phí / 💵 Đã đóng / 📌 Còn lại /
+  Anh/chị sắp xếp thanh toán giúp em nhé. Cảm ơn anh/chị ạ!" (+ dòng quét mã QR nếu có, + Ghi chú nếu có).
 
 ## Gửi thông báo qua Zalo (UC16, GĐ5g) và báo cáo
 
@@ -292,11 +306,11 @@ phu-luc-2.html (UC9–UC17 còn lại), phu-luc-rut-gon.html (bảng tóm tắt)
     mẫu "Nhắc hạn nộp (tự động)"; mỗi học sinh 1 lần / bài (bảng deadlineReminders {assignmentId, studentId, sentAt});
     bài giao khi đã còn < 3 giờ (assignments.assignedAt) thì không nhắc. Hệ thống thật dùng bộ hẹn giờ ở Backend, bản Front-end
     mô phỏng: DataContext chạy kiểm tra khi mở web và mỗi 60 giây. Dữ liệu mẫu (nạp / đặt lại) có bài as_demo_deadline hạn = bây giờ + 2 giờ.
-- GỬI THỦ CÔNG (giữ hộp Gửi qua Zalo dùng chung ZaloSendModal – chọn người nhận + xem trước + ghi chú): nhắc học phí (11.1),
-  gửi nhận xét (13.1, 13.2), chia sẻ link liên kết (5.4), "Nhắc nộp" / "Nhắc tất cả chưa nộp" (9.6), nút "Gửi qua Zalo" ở Chi tiết bài tập
+- GỬI THỦ CÔNG (giữ hộp Gửi qua Zalo dùng chung ZaloSendModal – chọn người nhận + xem trước + ghi chú):
+  gửi nhận xét (UC13), chia sẻ link liên kết (5.4), "Nhắc nộp" / "Nhắc tất cả chưa nộp" (9.6), nút "Gửi qua Zalo" ở Chi tiết bài tập
   – điền sẵn mẫu và đối tượng.
   Link của 1 hồ sơ (khu vực link ở hồ sơ) cho nhập thêm "SĐT khác".
-- Nhắc học phí: gửi SĐT phụ huynh, không có thì gửi SĐT học sinh. Zalo báo lỗi → báo ngắn "Gửi thất bại cho: ..." (MSG-ZL-24).
+- Thông báo học phí: nút "Gửi qua Zalo" gửi ngay (không hộp thoại), SĐT phụ huynh, không có thì SĐT học sinh. Zalo báo lỗi → báo ngắn "Gửi thất bại cho: ..." (MSG-ZL-24).
 - Không có Zalo: nút "Sao chép link" để gia sư tự gửi qua Messenger, SMS... Chưa đăng nhập mà mở link → đăng nhập/đăng ký xong quay lại đúng link.
 
 ## Báo cáo thống kê (UC12 Xem báo cáo thống kê, GĐ5h)
@@ -353,4 +367,12 @@ Lưu ý git: commit đầu tiên 6359caf tên "Giai đoạn 2" nhưng thực ch�
 - [x] 01/10/2026: Gộp 6.2 Dời buổi học + 6.3 Hủy buổi học thành 6.2 Thay đổi buổi học; Thêm buổi học bù đổi thành 6.3 (chỉ tài liệu).
 - [x] 01/10/2026: Zalo gửi tự động (dời / hủy / bù, sửa lịch cố định, giao bài; ô tick mặc định) và nhắc hạn nộp 3 giờ trước hạn; Lịch sử gửi thêm Cách gửi, Trạng thái. Bảng deadlineReminders, assignments.assignedAt (DATA_VERSION 16).
 - [x] 01/10/2026: Lịch chung /lich (UC15 Xem lịch, actor Người dùng) thay 3 trang Lịch dạy / Lịch học / Lịch học của con; UC6 đánh lại số: 6.1 Thay đổi buổi học, 6.2 Thêm buổi học bù.
+- [x] 02/10/2026: UC11 còn 3 UC con: 11.1 Xem học phí và công nợ, 11.2 Ghi nhận thanh toán học phí, 11.3 Tính học phí (gồm điều chỉnh, mở chốt); chốt xong mở hộp Gửi qua Zalo (UC16 extend 11.3). Mọi UCD chi tiết vẽ lại: actor nối UC lớn, UC con <<extend>> UC lớn.
+- [x] 02/10/2026: Gộp 13.1 Nhận xét theo buổi + 13.2 Nhận xét theo giai đoạn thành 1 UC13 (1 đặc tả, không UCD chi tiết) – chỉ tài liệu.
+- [x] 01/10/2026: Mã QR nhận học phí của gia sư (tải ở trang Học phí, HS/PH xem, kèm tin Zalo); tin Nhắc học phí theo mẫu nhiều dòng mới.
+- [x] 05/10/2026: Đặc tả UC4 theo UCD mới (4.1 Tạo, 4.2 Xem, 4.3 Cập nhật gồm thêm / gỡ / thêm lại học sinh, 4.4 Kết thúc / Mở lại) – docs/dac-ta/UC4.html; chỉ tài liệu.
+- [x] 02/10/2026: Tài khoản demo 3 vai trò thutrang / matkhau123 (Đặng Thu Trang, u13): dạy 4 lớp c7-c10 từ tháng 7 (8 học sinh p14-p21),
+  học IELTS lớp c3 (hồ sơ p22), phụ huynh của Đặng Minh Khôi (p23, lớp Hóa c4); data/demoTutor.js (DATA_VERSION 18). Nút "Ghi nhận thanh toán" ngay trên dòng còn nợ ở bảng Học phí.
+- [x] 02/10/2026: Dữ liệu demo học phí: lớp c6 Tiếng Anh 7 - Nhóm chiều (cô Lan, 4 học sinh p10-p13, Khánh Linh không có SĐT), data/demoFee.js (DATA_VERSION 17).
+- [x] 02/10/2026: Học phí: nút "Gửi qua Zalo" gửi ngay thông báo số tiền (bỏ hộp Gửi qua Zalo ở học phí, chốt xong không mở hộp); đặc tả 11.3 ghi cách tính.
 - [x] 01/10/2026: Bỏ trang "Gửi qua Zalo" riêng (tab Gửi thông báo + Lịch sử gửi, mục menu, pages/zalo/): gửi ngay tại màn hình chức năng; không hiển thị lịch sử gửi.

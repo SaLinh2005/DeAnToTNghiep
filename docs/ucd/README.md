@@ -16,10 +16,9 @@ Mô tả chi tiết từng sơ đồ (elip, actor, extend) + code PlantUML: `doc
 | `09-uc9-bai-tap.puml` | UC9 Quản lý bài tập |
 | `10-uc10-lam-bai.puml` | UC10 Làm bài tập |
 | `11-uc11-hoc-phi.puml` | UC11 Quản lý học phí |
-| `13-uc13-nhan-xet.puml` | UC13 Đánh giá nhận xét học sinh |
 | `16-uc16-zalo.puml` | UC16 Gửi thông báo qua Zalo (extend tới 10 UC; 2 kiểu kích hoạt) |
 
-Không có UCD chi tiết (chỉ 1 UC, đã có trên sơ đồ tổng quát): UC2, UC8, UC12, UC14, UC15, UC17.
+Không có UCD chi tiết (chỉ 1 UC, đã có trên sơ đồ tổng quát): UC2, UC8, UC12, UC13, UC14, UC15, UC17.
 
 `_style.iuml`: kiểu chung (đen trắng, Times New Roman).
 
@@ -33,6 +32,7 @@ Không có UCD chi tiết (chỉ 1 UC, đã có trên sơ đồ tổng quát): U
 
 ## Quy ước quan hệ
 
+- Mỗi UCD chi tiết (02/10/2026): 1 UC lớn (vd “UC11 Quản lý học phí”), actor nối thẳng vào UC lớn; mỗi UC con vẽ mũi tên nét đứt `<<extend>>` từ UC con tới UC lớn.
 - `<<extend>>`: mũi tên từ UC mở rộng tới UC gốc. Vd: “UC16 Gửi thông báo qua Zalo” mở rộng “6.1 Thay đổi buổi học”; “5.1 Thêm hồ sơ học sinh” mở rộng “4.1 Tạo lớp học” và “4.5 Thêm học sinh vào lớp”; “9.3 Giao bài tập” mở rộng “9.1 Tạo bài tập” và “9.4 Cập nhật bài tập”.
 - `<<include>>`: “UC2 Xác nhận liên kết” bắt buộc “1.2 Đăng nhập”.
 - Mọi UC của Người dùng / Admin đều cần đăng nhập; không vẽ include tới 1.2 ở từng UC cho đỡ rối.

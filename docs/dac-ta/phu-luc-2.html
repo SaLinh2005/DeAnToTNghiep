@@ -24,7 +24,7 @@
 
 <h1>Phụ lục 2 – Đặc tả các Use Case UC9 đến UC17 (ngoài bản trọng tâm)</h1>
 
-<p>Các UC đã đặc tả ở bản trọng tâm (docs/dac-ta/trong-tam.html): UC2, 4.1, 6.1, UC8, 9.1 (gồm 9.2), 9.7, 10.1, 11.1, 11.4, UC16.</p>
+<p>Các UC đã đặc tả ở bản trọng tâm (docs/dac-ta/trong-tam.html): UC2, 4.1, 6.1, UC8, 9.1 (gồm 9.2), 9.7, 10.1, 11.1, 11.2, UC16.</p>
 
 <h2>UC9. Quản lý bài tập</h2>
 
@@ -354,131 +354,114 @@
 
 <h2>UC11. Quản lý học phí</h2>
 
-<!-- ---------- 11.2 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 11.2 Điều chỉnh học phí</p>
-<table>
-<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>11.2 (gồm đặt mức phí riêng, thêm / xóa điều chỉnh)</td></tr>
-<tr><td class="k">Use case name</td><td>Điều chỉnh học phí</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn đặt mức phí riêng cho từng học sinh và cộng / trừ học phí từng tháng (có lý do) để học phí đúng với thỏa thuận thực tế.</td></tr>
-<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
-<tr><td class="k">Priority</td><td>Trung bình</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm điều chỉnh” hoặc “Đặt mức phí riêng” ở Chi tiết học phí của 1 học sinh.</td></tr>
-<tr><td class="k">Pre-conditions</td><td>
-<ul>
-  <li>Gia sư là gia sư của lớp.</li>
-  <li>Điều chỉnh: tháng đang xem chưa chốt học phí.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Post-conditions</td><td>
-<ul>
-  <li>Điều chỉnh được cộng / trừ vào phải thu của tháng chưa chốt; học sinh, phụ huynh thấy điều chỉnh kèm lý do.</li>
-  <li>Mức phí riêng thay mức phí lớp cho các tháng chưa chốt của học sinh đó.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Main flow</td><td>
-<ol>
-  <li>Gia sư mở Chi tiết học phí (UC11.1) và chọn tháng chưa chốt.</li>
-  <li>Gia sư bấm “Thêm điều chỉnh”.</li>
-  <li>Hệ thống hiển thị hộp thoại “Thêm điều chỉnh – &lt;mm/yyyy&gt;” với ô Số tiền (*, số dương là khoản cộng, số âm là khoản trừ) và Lý do (*).</li>
-  <li>Gia sư nhập số tiền, lý do và bấm “Lưu”.</li>
-  <li>Hệ thống kiểm tra dữ liệu.</li>
-  <li>Hệ thống lưu điều chỉnh, hiển thị “Đã thêm điều chỉnh” (MSG-HP-34) và tính lại phải thu, còn nợ của tháng.</li>
-</ol>
-</td></tr>
-<tr><td class="k">Alternative flows</td><td>
-<ul class="ma">
-  <li>2a. Đặt mức phí riêng:
-    <ul class="ma">
-      <li>2a1. Gia sư bấm “Đặt mức phí riêng”; hệ thống hiển thị hộp thoại “Mức phí riêng – &lt;tên học sinh&gt;” với mức phí của lớp và ô Mức phí riêng (để trống = dùng mức phí của lớp; gợi ý “Không có – dùng mức phí của lớp · Mức phí riêng chỉ ảnh hưởng các tháng chưa chốt.” – MSG-HP-14).</li>
-      <li>2a2. Gia sư nhập số nguyên từ 0 trở lên (hoặc để trống) và bấm “Lưu”; hệ thống lưu và hiển thị “Đã lưu mức phí riêng” / “Đã bỏ mức phí riêng, dùng mức phí của lớp” (MSG-HP-29).</li>
-      <li>2a3. Dùng cả khi học sinh vào lớp theo khóa giữa khóa: gia sư đặt mức phí riêng thấp hơn (hệ thống không tự giảm).</li>
-    </ul>
-  </li>
-  <li>6a. Xóa điều chỉnh (tháng chưa chốt): gia sư bấm xóa ở 1 điều chỉnh, xác nhận “Xóa điều chỉnh &lt;±số tiền&gt; (&lt;lý do&gt;)?” (MSG-HP-26); hệ thống xóa và hiển thị “Đã xóa điều chỉnh” (MSG-HP-27).</li>
-  <li>4a. Gia sư bấm “Hủy”: hệ thống đóng hộp thoại, không lưu.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Exception flows</td><td>
-<ul class="ma">
-  <li>1a. Nếu tháng đã chốt thì hệ thống không cho thêm / xóa điều chỉnh; gia sư phải mở chốt trước (UC11.3).</li>
-  <li>5a. Nếu Số tiền bỏ trống / bằng 0 hoặc không phải số nguyên / làm phải thu âm, hoặc thiếu lý do thì hệ thống hiển thị “Vui lòng nhập số tiền.” (MSG-HP-30) / “Số tiền phải là số nguyên khác 0 (số âm là khoản trừ).” (MSG-HP-31) / “Khoản trừ làm phải thu nhỏ hơn 0.” (MSG-HP-32) / “Vui lòng nhập lý do điều chỉnh.” (MSG-HP-33); không lưu.</li>
-  <li>2a4. Nếu mức phí riêng không phải số nguyên từ 0 trở lên thì hệ thống hiển thị “Mức phí phải là số nguyên từ 0 trở lên.” (MSG-HP-28).</li>
-</ul>
-</td></tr>
-<tr><td class="k">Business rules</td><td>
-<ul>
-  <li>BR-HP-06: Mức phí riêng (số nguyên ≥ 0, trống = mức lớp) chỉ ảnh hưởng tháng chưa chốt; dùng khi học sinh vào giữa khóa.</li>
-  <li>BR-HP-07: Điều chỉnh theo tháng chưa chốt, số tiền nguyên khác 0, lý do bắt buộc, phải thu không âm; xóa có xác nhận; học sinh, phụ huynh thấy kèm lý do.</li>
-  <li>BR-HP-09: Tháng đã chốt không đổi.</li>
-  <li>BR-HP-16: Tiền dạng 1.200.000đ, điều chỉnh có dấu +/−.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Non-functional requirement</td><td>
-<ul>
-  <li>Toàn vẹn dữ liệu: tháng đã chốt không bị ảnh hưởng bởi mức phí riêng hay điều chỉnh mới.</li>
-  <li>Hiệu năng: lưu ≤ 3 giây.</li>
-  <li>Giao diện: hộp thoại dùng tốt trên điện thoại (≥ 360px).</li>
-</ul>
-</td></tr>
-</table>
+<p>UC11 gồm 3 use case con: 11.1 Xem học phí và công nợ, 11.2 Ghi nhận thanh toán học phí (bản trọng tâm) và 11.3 Tính học phí (dưới đây – gồm cách tính học phí theo buổi / theo tháng / theo khóa, điều chỉnh trước khi chốt, chốt và mở chốt).</p>
 
 <!-- ---------- 11.3 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 11.3 Chốt học phí tháng</p>
+<p class="caption">Bảng: Đặc tả UC 11.3 Tính học phí</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>11.3 (gồm chốt theo lớp, chốt 1 học sinh, mở chốt)</td></tr>
-<tr><td class="k">Use case name</td><td>Chốt học phí tháng</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn chốt học phí từng tháng (và mở chốt khi cần sửa) để số tiền phải thu được cố định trước khi thu tiền.</td></tr>
-<tr><td class="k">Actors</td><td>Gia sư.</td></tr>
+<tr><td class="k">Use case ID</td><td>11.3 (gồm cách tính học phí theo buổi / theo tháng / theo khóa; điều chỉnh – mức phí riêng, cộng / trừ – trước khi chốt; chốt theo lớp, chốt 1 học sinh, mở chốt; UC16 extend 11.3)</td></tr>
+<tr><td class="k">Use case name</td><td>Tính học phí</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn hệ thống tự tính học phí tháng của từng học sinh theo hình thức học phí và điểm danh của lớp, cho tôi điều chỉnh khi cần rồi chốt để số tiền phải thu được cố định, sau đó báo học phí cho học sinh, phụ huynh.</td></tr>
+<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gia sư bấm “Gửi qua Zalo” sau khi chốt – extend UC16).</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm “Chốt học phí tháng” ở trang Học phí / tab Học phí của lớp, hoặc “Chốt học phí tháng này” ở Chi tiết học phí.</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư mở trang Học phí / tab Học phí của lớp / Chi tiết học phí của 1 học sinh để tính và chốt học phí tháng.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
-  <li>Gia sư là gia sư của lớp; tháng cần chốt là tháng hiện tại hoặc tháng trước đó.</li>
+  <li>Gia sư là gia sư của lớp; lớp đã thiết lập hình thức học phí và mức phí.</li>
+  <li>Chốt: tháng cần chốt là tháng hiện tại hoặc tháng trước đó. Điều chỉnh: tháng đang xem chưa chốt học phí.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Số buổi tính tiền, tiền gốc, tổng điều chỉnh, phải thu của từng học sinh được lưu cố định; sửa điểm danh hoặc mức phí sau đó không làm đổi tháng đã chốt.</li>
-  <li>Trạng thái chuyển Chưa đóng (hoặc Đã đóng đủ nếu phải thu = 0); gia sư ghi nhận thanh toán được (UC11.4).</li>
+  <li>Học phí tạm tính của từng học sinh được tính theo cách tính ở bước 2.</li>
+  <li>Sau khi chốt: số buổi tính tiền, tiền gốc, tổng điều chỉnh, phải thu của từng học sinh được lưu cố định; sửa điểm danh hoặc mức phí sau đó không làm đổi tháng đã chốt.</li>
+  <li>Trạng thái chuyển Chưa đóng (hoặc Đã đóng đủ nếu phải thu = 0); gia sư ghi nhận thanh toán được (UC11.2).</li>
+  <li>Điều chỉnh được cộng / trừ vào phải thu của tháng chưa chốt; mức phí riêng thay mức phí lớp cho các tháng chưa chốt; học sinh, phụ huynh thấy điều chỉnh kèm lý do.</li>
   <li>Mở chốt: tháng quay về Tạm tính.</li>
+  <li>Nếu gia sư gửi thông báo học phí: người nhận được tin qua Zalo.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
 <ol>
-  <li>Gia sư bấm “Chốt học phí tháng” của một lớp.</li>
+  <li>Gia sư mở trang Học phí (hoặc tab Học phí của lớp), chọn tháng và lớp cần tính.</li>
+  <li>Hệ thống tính học phí tháng của từng học sinh còn trong lớp theo hình thức học phí của lớp:
+    <ul>
+      <li>Đơn giá = mức phí riêng của học sinh nếu có, không thì mức phí của lớp.</li>
+      <li>Theo buổi: chỉ tính các buổi đã điểm danh trong tháng. Buổi Có mặt luôn tính. Mỗi loại vắng (Vắng có phép, Vắng không phép) tính theo quy tắc gia sư đặt cho lớp: Không tính / Luôn tính / Chỉ tính khi vượt N buổi trong tháng (N buổi vắng đầu không tính, từ buổi thứ N+1 mới tính); mỗi loại vắng có N riêng và đếm riêng. Buổi bị hủy không tính; buổi học bù tính như buổi thường. Tiền gốc = số buổi tính tiền × đơn giá.</li>
+      <li>Theo tháng: mỗi tháng học sinh còn trong lớp tính đủ 1 tháng, kể cả vào lớp giữa tháng; vắng không tự trừ. Tiền gốc = đơn giá.</li>
+      <li>Theo khóa: tính 1 lần vào tháng học sinh vào lớp; đóng được nhiều đợt. Tiền gốc = đơn giá.</li>
+      <li>Học sinh bị gỡ khỏi lớp hoặc lớp kết thúc: không phát sinh học phí từ tháng sau thời điểm đó; mở lại lớp / thêm lại học sinh thì tính tiếp.</li>
+      <li>Phải thu = tiền gốc + tổng các khoản điều chỉnh (cộng / trừ) của tháng.</li>
+      <li>Ví dụ lớp theo buổi, đơn giá 150.000đ, quy tắc Vắng có phép “Chỉ tính khi vượt 1 buổi”, Vắng không phép “Luôn tính”: trong tháng có 8 buổi Có mặt, 2 buổi Vắng có phép, 1 buổi Vắng không phép → số buổi tính tiền = 8 + 1 + 1 = 10, phải thu = 10 × 150.000đ = 1.500.000đ.</li>
+    </ul>
+    Hệ thống hiển thị số buổi tính tiền, phải thu với trạng thái Tạm tính; ở Chi tiết học phí của 1 học sinh có bảng điểm danh trong tháng với cột Tính tiền / Không tính và dòng “Tạm tính – chưa chốt. Chỉ ghi nhận thanh toán được sau khi chốt học phí tháng.” (MSG-HP-17).</li>
+  <li>Gia sư kiểm tra số tiền và bấm “Chốt học phí tháng” của lớp.</li>
   <li>Hệ thống hiển thị hộp xác nhận “Chốt học phí tháng &lt;mm/yyyy&gt; lớp &lt;tên lớp&gt;? Sau khi chốt, sửa điểm danh hoặc mức phí không làm đổi số tiền của tháng này.” kèm danh sách học sinh – phải thu (MSG-HP-06).</li>
   <li>Gia sư bấm “Chốt học phí”.</li>
   <li>Hệ thống lưu cố định học phí tháng của mọi học sinh chưa chốt của lớp và hiển thị “Đã chốt học phí tháng &lt;mm/yyyy&gt; lớp &lt;tên lớp&gt;” (MSG-HP-08).</li>
+  <li>Nếu còn học sinh nợ, hệ thống hiển thị nút “Gửi qua Zalo” của lớp (không mở hộp thoại).</li>
+  <li>Gia sư bấm “Gửi qua Zalo” (extend UC16 Gửi thông báo qua Zalo); hệ thống gửi ngay tới Zalo thông báo số tiền của từng học sinh còn nợ (MSG-ZL-14, kèm ảnh mã QR nếu có) – SĐT phụ huynh, không có thì SĐT học sinh – và hiển thị “Đã gửi thông báo học phí qua Zalo tới &lt;n&gt; người.” (MSG-HP-48).</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
-  <li>2a. Còn buổi chưa điểm danh: hộp xác nhận thêm “Còn &lt;n&gt; buổi chưa điểm danh, chưa được tính tiền. Bạn vẫn có thể chốt.” (MSG-HP-07); gia sư vẫn chốt được.</li>
-  <li>1a. Chốt 1 học sinh: ở Chi tiết học phí tháng chưa chốt, gia sư bấm “Chốt học phí tháng này”, xác nhận “Chốt học phí tháng &lt;mm/yyyy&gt; của &lt;tên&gt;: phải thu &lt;số tiền&gt;? ...” (MSG-HP-20); hệ thống chốt và hiển thị “Đã chốt học phí tháng &lt;mm/yyyy&gt;” (MSG-HP-08).</li>
-  <li>1b. Mở chốt (tháng đã chốt chưa có khoản thu): gia sư bấm “Mở chốt”, xác nhận “Mở chốt học phí tháng &lt;mm/yyyy&gt;? Số tiền sẽ quay về tạm tính theo điểm danh, mức phí và điều chỉnh hiện tại.” (MSG-HP-21); hệ thống xóa bản chốt và hiển thị “Đã mở chốt học phí tháng &lt;mm/yyyy&gt;” (MSG-HP-22).</li>
-  <li>3a. Gia sư bấm hủy trong hộp xác nhận: hệ thống đóng hộp, không chốt.</li>
+  <li>2a. Lớp theo buổi có buổi đã tới ngày mà chưa điểm danh: hệ thống chưa tính tiền buổi đó và hiển thị “Có buổi đã tới ngày nhưng chưa điểm danh, chưa được tính tiền.” (MSG-HP-05).</li>
+  <li>2b. Tháng đã chốt: hệ thống không tính lại mà lấy số đã chốt và hiển thị “Đã chốt ngày &lt;dd/mm/yyyy&gt;. Sửa điểm danh hoặc mức phí sau khi chốt không làm đổi số tiền tháng này.” (MSG-HP-16); muốn tính lại thì mở chốt (3d).</li>
+  <li>2c. Lớp chưa thiết lập mức phí: hệ thống không phát sinh học phí cho lớp đó.</li>
+  <li>3a. Điều chỉnh trước khi chốt (tháng chưa chốt, ở Chi tiết học phí của 1 học sinh):
+    <ul class="ma">
+      <li>3a1. Gia sư bấm “Thêm điều chỉnh”; hệ thống hiển thị hộp thoại “Thêm điều chỉnh – &lt;mm/yyyy&gt;” với ô Số tiền (*, số dương là khoản cộng, số âm là khoản trừ) và Lý do (*).</li>
+      <li>3a2. Gia sư nhập số tiền, lý do và bấm “Lưu” (bấm “Hủy” thì đóng hộp, không lưu); hệ thống kiểm tra, lưu điều chỉnh, hiển thị “Đã thêm điều chỉnh” (MSG-HP-34) và tính lại phải thu, còn nợ của tháng (bước 2).</li>
+      <li>3a3. Xóa điều chỉnh: gia sư bấm xóa ở 1 điều chỉnh, xác nhận “Xóa điều chỉnh &lt;±số tiền&gt; (&lt;lý do&gt;)?” (MSG-HP-26); hệ thống xóa và hiển thị “Đã xóa điều chỉnh” (MSG-HP-27).</li>
+    </ul>
+  </li>
+  <li>3b. Đặt mức phí riêng:
+    <ul class="ma">
+      <li>3b1. Gia sư bấm “Đặt mức phí riêng”; hệ thống hiển thị hộp thoại “Mức phí riêng – &lt;tên học sinh&gt;” với mức phí của lớp và ô Mức phí riêng (để trống = dùng mức phí của lớp; gợi ý “Không có – dùng mức phí của lớp · Mức phí riêng chỉ ảnh hưởng các tháng chưa chốt.” – MSG-HP-14).</li>
+      <li>3b2. Gia sư nhập số nguyên từ 0 trở lên (hoặc để trống) và bấm “Lưu”; hệ thống lưu, hiển thị “Đã lưu mức phí riêng” / “Đã bỏ mức phí riêng, dùng mức phí của lớp” (MSG-HP-29) và tính lại học phí các tháng chưa chốt (bước 2).</li>
+      <li>3b3. Dùng cả khi học sinh vào lớp theo khóa giữa khóa: gia sư đặt mức phí riêng thấp hơn (hệ thống không tự giảm).</li>
+    </ul>
+  </li>
+  <li>3c. Chốt 1 học sinh: ở Chi tiết học phí tháng chưa chốt, gia sư bấm “Chốt học phí tháng này”, xác nhận “Chốt học phí tháng &lt;mm/yyyy&gt; của &lt;tên&gt;: phải thu &lt;số tiền&gt;? ...” (MSG-HP-20); hệ thống chốt, hiển thị “Đã chốt học phí tháng &lt;mm/yyyy&gt;” (MSG-HP-08); nếu học sinh còn nợ thì hiện nút “Gửi qua Zalo” chỉ gửi cho học sinh đó (như bước 7–8).</li>
+  <li>3d. Mở chốt (tháng đã chốt chưa có khoản thu): gia sư bấm “Mở chốt”, xác nhận “Mở chốt học phí tháng &lt;mm/yyyy&gt;? Số tiền sẽ quay về tạm tính theo điểm danh, mức phí và điều chỉnh hiện tại.” (MSG-HP-21); hệ thống xóa bản chốt, hiển thị “Đã mở chốt học phí tháng &lt;mm/yyyy&gt;” (MSG-HP-22) và tính lại như bước 2.</li>
+  <li>4a. Còn buổi chưa điểm danh: hộp xác nhận thêm “Còn &lt;n&gt; buổi chưa điểm danh, chưa được tính tiền. Bạn vẫn có thể chốt.” (MSG-HP-07); gia sư vẫn chốt được.</li>
+  <li>5a. Gia sư bấm hủy trong hộp xác nhận: hệ thống đóng hộp, không chốt.</li>
+  <li>7a. Không còn học sinh nợ sau khi chốt (vd phải thu = 0): hệ thống không hiện nút “Gửi qua Zalo”.</li>
+  <li>8a. Gia sư không bấm “Gửi qua Zalo”: học phí vẫn đã chốt; gia sư gửi sau được bằng nút này khi xem công nợ (UC11.1).</li>
+  <li>8c. Học sinh không có SĐT phụ huynh lẫn học sinh: hệ thống không gửi cho em đó và thêm vào thông báo “Không có SĐT: &lt;tên, ...&gt;.” (MSG-HP-48).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
-  <li>1c. Nếu đang xem tháng sau tháng hiện tại thì hệ thống không có nút chốt và hiển thị “Chưa chốt được học phí của tháng sau tháng hiện tại.” (MSG-HP-04).</li>
-  <li>1b1. Nếu tháng đã có khoản thu thì hệ thống không cho mở chốt và hiển thị “Tháng đã có khoản thu nên không mở chốt được.” (MSG-HP-23).</li>
+  <li>3e. Nếu đang xem tháng sau tháng hiện tại thì hệ thống không có nút chốt và hiển thị “Chưa chốt được học phí của tháng sau tháng hiện tại.” (MSG-HP-04).</li>
+  <li>3a4. Nếu tháng đã chốt thì hệ thống không cho thêm / xóa điều chỉnh; gia sư phải mở chốt trước (3d).</li>
+  <li>3a5. Nếu Số tiền bỏ trống / bằng 0 hoặc không phải số nguyên / làm phải thu âm, hoặc thiếu lý do thì hệ thống hiển thị “Vui lòng nhập số tiền.” (MSG-HP-30) / “Số tiền phải là số nguyên khác 0 (số âm là khoản trừ).” (MSG-HP-31) / “Khoản trừ làm phải thu nhỏ hơn 0.” (MSG-HP-32) / “Vui lòng nhập lý do điều chỉnh.” (MSG-HP-33); không lưu.</li>
+  <li>3b4. Nếu mức phí riêng không phải số nguyên từ 0 trở lên thì hệ thống hiển thị “Mức phí phải là số nguyên từ 0 trở lên.” (MSG-HP-28).</li>
+  <li>3d1. Nếu tháng đã có khoản thu thì hệ thống không cho mở chốt và hiển thị “Tháng đã có khoản thu nên không mở chốt được.” (MSG-HP-23).</li>
+  <li>8b. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
 </ul>
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
+  <li>BR-HP-01: Kỳ tính phí theo tháng; không có thanh toán online.</li>
+  <li>BR-HP-02, BR-HP-03: Cách tính theo buổi (quy tắc vắng, N buổi); buổi chưa điểm danh chưa tính và có cảnh báo.</li>
+  <li>BR-HP-04, BR-HP-05: Theo tháng / theo khóa; phát sinh từ tháng vào lớp, gỡ khỏi lớp / kết thúc lớp không phát sinh từ tháng sau.</li>
+  <li>BR-LH-05: Lớp chưa thiết lập mức phí không phát sinh học phí.</li>
+  <li>BR-HP-06: Mức phí riêng (số nguyên ≥ 0, trống = mức lớp) chỉ ảnh hưởng tháng chưa chốt; dùng khi học sinh vào giữa khóa.</li>
+  <li>BR-HP-07: Điều chỉnh theo tháng chưa chốt, số tiền nguyên khác 0, lý do bắt buộc, phải thu không âm; xóa có xác nhận; học sinh, phụ huynh thấy kèm lý do.</li>
   <li>BR-HP-08: Chốt theo lớp hoặc từng học sinh; hộp xác nhận hiện số tiền sẽ chốt, cảnh báo buổi chưa điểm danh; chỉ chốt tháng hiện tại hoặc trước đó.</li>
   <li>BR-HP-09: Đã chốt lưu cố định; mở chốt khi chưa có khoản thu, có xác nhận.</li>
   <li>BR-HP-11: Trạng thái sau chốt.</li>
+  <li>BR-HP-16: Tiền dạng 1.200.000đ, điều chỉnh có dấu +/−.</li>
+  <li>BR-HP-20, BR-HP-14, BR-HP-19: Chốt xong không mở hộp thoại; còn nợ thì có nút “Gửi qua Zalo” gửi ngay; tin theo mẫu nhiều dòng, kèm ảnh QR nếu có.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
   <li>Toàn vẹn dữ liệu: số tiền đã chốt không đổi theo điểm danh, mức phí, điều chỉnh sửa sau đó.</li>
-  <li>Hiệu năng: chốt cả lớp ≤ 3 giây.</li>
-  <li>Giao diện: hộp xác nhận cuộn được khi lớp đông học sinh, dùng tốt trên điện thoại (≥ 360px).</li>
+  <li>Hiệu năng: chốt cả lớp ≤ 3 giây; lưu điều chỉnh ≤ 3 giây.</li>
+  <li>Giao diện: hộp xác nhận cuộn được khi lớp đông học sinh; các hộp thoại dùng tốt trên điện thoại (≥ 360px).</li>
 </ul>
 </td></tr>
 </table>
@@ -550,29 +533,31 @@
 
 <h2>UC13. Đánh giá nhận xét học sinh</h2>
 
-<!-- ---------- 13.1 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 13.1 Nhận xét theo buổi</p>
+<!-- ---------- UC13 ---------- -->
+<p class="caption">Bảng: Đặc tả UC 13 Đánh giá nhận xét học sinh</p>
 <table>
 <colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>13.1 (gồm nhật ký học tập, sửa nhận xét buổi, tải / xuất nhật ký; UC16 extend 13.1)</td></tr>
-<tr><td class="k">Use case name</td><td>Nhận xét theo buổi</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn ghi nhận xét, ý thức và ghi chú cho từng học sinh sau mỗi buổi học (xem dạng nhật ký theo tháng) để theo dõi tiến bộ và báo cho học sinh, phụ huynh.</td></tr>
+<tr><td class="k">Use case ID</td><td>UC13 (gồm nhận xét theo buổi – nhật ký học tập, nhận xét theo giai đoạn – tải phiếu nhận xét, sửa nhận xét; UC16 extend UC13)</td></tr>
+<tr><td class="k">Use case name</td><td>Đánh giá nhận xét học sinh</td></tr>
+<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn ghi nhận xét, ý thức, ghi chú cho từng học sinh sau mỗi buổi học (xem dạng nhật ký theo tháng) và viết nhận xét tổng kết theo giai đoạn (kèm tóm tắt chuyên cần, bài tập, điểm), rồi tải / gửi cho học sinh, phụ huynh để theo dõi và báo cáo tiến bộ.</td></tr>
 <tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi nhận xét – extend UC16).</td></tr>
 <tr><td class="k">Priority</td><td>Cao</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư mở “Nhận xét” trên menu Dạy học (tab Nhật ký học tập), hoặc khung “Nhận xét theo buổi” ở Chi tiết buổi học.</td></tr>
+<tr><td class="k">Triggers</td><td>Gia sư mở “Nhận xét” trên menu Dạy học (tab Nhật ký học tập), khung “Nhận xét theo buổi” ở Chi tiết buổi học, hoặc bấm “Thêm nhận xét giai đoạn” ở trang Nhận xét, Chi tiết học sinh, tab Học sinh của Chi tiết lớp.</td></tr>
 <tr><td class="k">Pre-conditions</td><td>
 <ul>
-  <li>Gia sư đã đăng nhập và có ít nhất 1 lớp; buổi cần nhận xét đã tới ngày học, chưa hủy, lớp đang dạy.</li>
+  <li>Gia sư đã đăng nhập và có ít nhất 1 lớp.</li>
+  <li>Nhận xét theo buổi: buổi đã tới ngày học, chưa hủy, lớp đang dạy. Nhận xét theo giai đoạn: có lớp đang dạy có học sinh.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Post-conditions</td><td>
 <ul>
-  <li>Nhận xét, ý thức, ghi chú của học sinh trong buổi được lưu (sửa thì lưu thời gian sửa).</li>
-  <li>Học sinh, phụ huynh thấy nhận xét và ý thức của chính học sinh đó (UC14); ghi chú chỉ gia sư thấy.</li>
-  <li>Nếu gửi qua Zalo: người nhận được tin; tin lưu vào lịch sử gửi.</li>
+  <li>Nhận xét theo buổi (nhận xét, ý thức, ghi chú) hoặc nhận xét theo giai đoạn được lưu; sửa thì lưu thời gian sửa; không có chức năng xóa nhận xét.</li>
+  <li>Học sinh, phụ huynh thấy nhận xét, ý thức và nhận xét giai đoạn của chính học sinh đó (UC14); ghi chú chỉ gia sư thấy.</li>
+  <li>Nếu gửi qua Zalo: người nhận được tin; hệ thống ghi lại tin đã gửi.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Main flow</td><td>
+<p>Nhận xét theo buổi (nhật ký học tập):</p>
 <ol>
   <li>Gia sư mở “Nhận xét”.</li>
   <li>Hệ thống hiển thị tab “Nhật ký học tập”: cột trái danh sách học sinh theo lớp (tìm theo tên, lọc theo lớp), chọn sẵn học sinh đầu tiên và tháng hiện tại; bảng nhật ký mỗi buổi 1 dòng: STT (Buổi &lt;số&gt;, giờ, học phí/buổi), Ngày, Nội dung (đã dạy + BTVN), BTVN (%), Ý thức, Nhận xét, Ghi chú, nút sửa.</li>
@@ -587,19 +572,37 @@
 <tr><td class="k">Alternative flows</td><td>
 <ul class="ma">
   <li>1a. Nhận xét cả buổi ở Chi tiết buổi học: khung “Nhận xét theo buổi” có 1 ô cho mỗi học sinh; gia sư nhập và bấm lưu; hệ thống lưu và hiển thị “Đã lưu nhận xét” (MSG-BH-13).</li>
-  <li>6a. Sửa nhận xét đã lưu (ở hộp sửa hoặc Chi tiết buổi): hệ thống lưu thời gian sửa và hiển thị “Đã sửa lúc &lt;dd/mm/yyyy HH:mm&gt;” (MSG-BH-19).</li>
-  <li>8a. Gửi nhận xét qua Zalo (extend UC16): ở Chi tiết buổi, gia sư bấm “Gửi qua Zalo” cạnh nhận xét đã lưu; hệ thống mở hộp Gửi qua Zalo mẫu Gửi nhận xét, nội dung “nhận xét buổi học &lt;thời gian&gt; lớp "&lt;tên lớp&gt;" của em &lt;tên&gt;: &lt;nhận xét&gt;” (MSG-ZL-15); gia sư gửi, hệ thống gửi yêu cầu tới Zalo, Zalo gửi tới SĐT người nhận.</li>
+  <li>1b. Nhận xét theo giai đoạn:
+    <ul class="ma">
+      <li>1b1. Gia sư bấm “Thêm nhận xét giai đoạn” (mở từ Chi tiết học sinh / tab Học sinh của lớp thì hệ thống chọn sẵn học sinh và lớp).</li>
+      <li>1b2. Hệ thống hiển thị form: Lớp (*, lớp đang dạy), Học sinh (*, đang trong lớp), Từ ngày (*, mặc định ngày 1 tháng hiện tại), Đến ngày (*, mặc định hôm nay), Nội dung (*, tối đa 2000 ký tự), Điểm mạnh, Cần cải thiện (tối đa 1000 ký tự mỗi ô) và khung “Tóm tắt giai đoạn” tự tính: điểm danh Có mặt / Vắng có phép / Vắng không phép, bài tập đã nộp / được giao, điểm trung bình các bài đã chấm (MSG-NX-09).</li>
+      <li>1b3. Gia sư chọn lớp, học sinh, khoảng ngày, nhập nhận xét và bấm “Lưu” (bấm “Hủy” thì quay lại trang trước, không lưu).</li>
+      <li>1b4. Hệ thống kiểm tra dữ liệu, lưu, hiển thị “Đã lưu nhận xét giai đoạn” (MSG-NX-10) và chuyển tới Chi tiết nhận xét có nút “Sửa”, “Gửi qua Zalo”, “Tải nhận xét”.</li>
+      <li>1b5. Tải nhận xét: gia sư bấm “Tải nhận xét”; hệ thống mở trang in phiếu nhận xét (tên gia sư, lớp, học sinh, giai đoạn, tóm tắt, nội dung, điểm mạnh, cần cải thiện, ngày lập – MSG-NX-15), tự mở hộp thoại in và hướng dẫn “Chọn "Lưu dưới dạng PDF" để tải về máy.” (MSG-NX-14); có nút “In / Lưu PDF”.</li>
+    </ul>
+  </li>
+  <li>2a. Gia sư mở tab “Danh sách nhận xét”: hệ thống liệt kê nhận xét theo buổi và theo giai đoạn, lọc theo lớp, học sinh, loại; bấm 1 dòng để mở buổi / nhận xét giai đoạn.</li>
+  <li>3a. Gia sư chuyển nhanh học sinh cùng lớp ở hàng trên (nút trước / sau) hoặc đổi tháng.</li>
+  <li>6a. Sửa nhận xét đã lưu:
+    <ul class="ma">
+      <li>6a1. Nhận xét theo buổi (ở hộp sửa hoặc Chi tiết buổi): hệ thống lưu thời gian sửa và hiển thị “Đã sửa lúc &lt;dd/mm/yyyy HH:mm&gt;” (MSG-BH-19).</li>
+      <li>6a2. Nhận xét theo giai đoạn: gia sư bấm “Sửa” (lớp đang dạy); đổi được khoảng ngày, nội dung, điểm mạnh, cần cải thiện (không đổi lớp, học sinh); lưu thì hiển thị “Đã cập nhật nhận xét giai đoạn” (MSG-NX-10) và “Đã sửa lúc &lt;dd/mm/yyyy HH:mm&gt;” (MSG-NX-03).</li>
+    </ul>
+  </li>
+  <li>8a. Gửi nhận xét qua Zalo (extend UC16): gia sư bấm “Gửi qua Zalo” cạnh nhận xét buổi đã lưu (Chi tiết buổi) hoặc ở Chi tiết nhận xét giai đoạn; hệ thống mở hộp Gửi qua Zalo mẫu Gửi nhận xét, nội dung “nhận xét buổi học &lt;thời gian&gt; lớp "&lt;tên lớp&gt;" của em &lt;tên&gt;: &lt;nhận xét&gt;” hoặc “nhận xét giai đoạn &lt;dd/mm/yyyy – dd/mm/yyyy&gt; lớp "&lt;tên lớp&gt;" của em &lt;tên&gt;: &lt;nội dung&gt;. Điểm mạnh: ... Cần cải thiện: ...” (MSG-ZL-15); gia sư gửi, hệ thống gửi yêu cầu tới Zalo, Zalo gửi tới SĐT người nhận.</li>
   <li>8b. Tải nhận xét buổi: ở Chi tiết buổi, gia sư bấm “Tải nhận xét (.txt)”; hệ thống tải tệp gồm nhận xét cả buổi (MSG-BH-16).</li>
   <li>8c. Xuất nhật ký: gia sư bấm “Xuất ảnh” (ảnh PNG của bảng, không có cột sửa) hoặc “Xuất Excel”; hệ thống tải tệp và hiển thị “Đã xuất ảnh nhật ký” / “Đã xuất file Excel” (MSG-NX-24).</li>
-  <li>3a. Gia sư chuyển nhanh học sinh cùng lớp ở hàng trên (nút trước / sau) hoặc đổi tháng.</li>
-  <li>2a. Gia sư mở tab “Danh sách nhận xét”: hệ thống liệt kê nhận xét theo buổi và theo giai đoạn, lọc theo lớp, học sinh, loại; bấm 1 dòng để mở buổi / nhận xét giai đoạn.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Exception flows</td><td>
 <ul class="ma">
+  <li>2b. Nếu chưa có lớp / chưa chọn học sinh / tháng không có buổi thì hệ thống hiển thị “Bạn chưa có lớp nào” / “Chọn học sinh để xem nhật ký học tập” / “Tháng này học sinh không có buổi học nào.” (MSG-NX-19).</li>
   <li>4a. Nếu buổi chưa tới ngày học hoặc lớp đã kết thúc thì hệ thống không hiển thị nút sửa (ở Chi tiết buổi hiển thị “Buổi học chưa diễn ra. Điểm danh, ghi nội dung và nhận xét được từ ngày học trở đi.” – MSG-BH-04).</li>
   <li>7a. Nếu để trống nhận xét đã lưu thì hệ thống hiển thị “Không xóa được nhận xét đã lưu. Hãy sửa nội dung thay vì để trống.” (MSG-NX-22) (ở Chi tiết buổi: “Không xóa được nhận xét đã lưu (&lt;tên, ...&gt;). Hãy sửa nội dung thay vì để trống.” – MSG-BH-18); không lưu.</li>
-  <li>2b. Nếu chưa có lớp / chưa chọn học sinh / tháng không có buổi thì hệ thống hiển thị “Bạn chưa có lớp nào” / “Chọn học sinh để xem nhật ký học tập” / “Tháng này học sinh không có buổi học nào.” (MSG-NX-19).</li>
+  <li>1b1a. Nếu gia sư không có lớp đang dạy nào thì hệ thống hiển thị “Bạn chưa có lớp đang dạy nào” (MSG-NX-13).</li>
+  <li>1b4a. Nếu thiếu lớp / học sinh / ngày, Đến ngày trước Từ ngày, hoặc thiếu nội dung thì hệ thống hiển thị “Vui lòng chọn lớp.” (MSG-NX-04) / “Vui lòng chọn học sinh.” (MSG-NX-05) / “Vui lòng chọn từ ngày.” / “Vui lòng chọn đến ngày.” (MSG-NX-06) / “Đến ngày phải bằng hoặc sau Từ ngày.” (MSG-NX-07) / “Vui lòng nhập nội dung nhận xét.” (MSG-NX-08); không lưu.</li>
+  <li>1b4b. Nếu nhận xét giai đoạn không tồn tại hoặc không thuộc lớp của gia sư thì hệ thống hiển thị “Không tìm thấy nhận xét” kèm “Nhận xét không tồn tại hoặc không thuộc lớp của bạn.” (MSG-NX-11).</li>
+  <li>6a3. Nếu lớp đã kết thúc thì nhận xét giai đoạn chỉ xem (“Lớp đã kết thúc nên nhận xét chỉ xem được.” – MSG-NX-12).</li>
   <li>8d. Nếu không tạo được ảnh thì hệ thống hiển thị “Không xuất được ảnh. Vui lòng thử lại.” (MSG-NX-25).</li>
   <li>8e. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
 </ul>
@@ -611,84 +614,20 @@
   <li>BR-NX-13: BTVN (%) tự tính từ bài tập gắn buổi.</li>
   <li>BR-NX-14: Hộp sửa Ý thức, Nhận xét, Ghi chú; ghi chú chỉ gia sư thấy.</li>
   <li>BR-NX-15: Xuất ảnh, Xuất Excel.</li>
-  <li>BR-NX-06, BR-NX-07: Sửa lưu thời gian sửa; không có chức năng xóa nhận xét.</li>
-  <li>BR-NX-10, BR-ZL-07: Chỉ lớp mình dạy; hộp Gửi qua Zalo dùng chung.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Non-functional requirement</td><td>
-<ul>
-  <li>Khả dụng: xem cả tháng của 1 học sinh trên 1 bảng; xuất ảnh để gửi phụ huynh.</li>
-  <li>Bảo mật: học sinh / phụ huynh chỉ thấy nhận xét của chính học sinh đó.</li>
-  <li>Hiệu năng: mở bảng nhật ký 1 tháng ≤ 2 giây; lưu ≤ 3 giây.</li>
-  <li>Giao diện: bảng cuộn ngang trên điện thoại (≥ 360px); danh sách học sinh xếp phía trên.</li>
-</ul>
-</td></tr>
-</table>
-
-<!-- ---------- 13.2 ---------- -->
-<p class="caption">Bảng: Đặc tả UC 13.2 Nhận xét theo giai đoạn</p>
-<table>
-<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
-<tr><td class="k">Use case ID</td><td>13.2 (gồm sửa và tải phiếu nhận xét; UC16 extend 13.2)</td></tr>
-<tr><td class="k">Use case name</td><td>Nhận xét theo giai đoạn</td></tr>
-<tr><td class="k">Description</td><td>Là một gia sư, tôi muốn viết nhận xét tổng kết một giai đoạn cho từng học sinh (kèm tóm tắt chuyên cần, bài tập, điểm) và tải / gửi cho phụ huynh để báo cáo tiến bộ của con.</td></tr>
-<tr><td class="k">Actors</td><td>Gia sư; Zalo (hệ thống bên ngoài, khi gửi nhận xét – extend UC16).</td></tr>
-<tr><td class="k">Priority</td><td>Trung bình</td></tr>
-<tr><td class="k">Triggers</td><td>Gia sư bấm “Thêm nhận xét giai đoạn” ở trang Nhận xét, Chi tiết học sinh hoặc tab Học sinh của Chi tiết lớp.</td></tr>
-<tr><td class="k">Pre-conditions</td><td>
-<ul>
-  <li>Gia sư có ít nhất 1 lớp đang dạy có học sinh.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Post-conditions</td><td>
-<ul>
-  <li>Nhận xét giai đoạn được lưu; học sinh, phụ huynh xem được (UC14).</li>
-  <li>Nếu gửi qua Zalo: người nhận được tin; tin lưu vào lịch sử gửi.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Main flow</td><td>
-<ol>
-  <li>Gia sư bấm “Thêm nhận xét giai đoạn”.</li>
-  <li>Hệ thống hiển thị form: Lớp (*, lớp đang dạy), Học sinh (*, đang trong lớp), Từ ngày (*, mặc định ngày 1 tháng hiện tại), Đến ngày (*, mặc định hôm nay), Nội dung (*, tối đa 2000 ký tự), Điểm mạnh, Cần cải thiện (tối đa 1000 ký tự mỗi ô) và khung “Tóm tắt giai đoạn” tự tính: điểm danh Có mặt / Vắng có phép / Vắng không phép, bài tập đã nộp / được giao, điểm trung bình các bài đã chấm (MSG-NX-09).</li>
-  <li>Gia sư chọn lớp, học sinh, khoảng ngày và nhập nhận xét.</li>
-  <li>Gia sư bấm “Lưu”.</li>
-  <li>Hệ thống kiểm tra dữ liệu.</li>
-  <li>Hệ thống lưu, hiển thị “Đã lưu nhận xét giai đoạn” (MSG-NX-10) và chuyển tới Chi tiết nhận xét có nút “Sửa”, “Gửi qua Zalo”, “Tải nhận xét”.</li>
-</ol>
-</td></tr>
-<tr><td class="k">Alternative flows</td><td>
-<ul class="ma">
-  <li>1a. Mở từ Chi tiết học sinh / tab Học sinh của lớp: hệ thống chọn sẵn học sinh và lớp (lớp đang học đầu tiên / lớp đang mở).</li>
-  <li>6a. Gửi qua Zalo (extend UC16): gia sư bấm “Gửi qua Zalo”; hệ thống mở hộp Gửi qua Zalo mẫu Gửi nhận xét, nội dung “nhận xét giai đoạn &lt;dd/mm/yyyy – dd/mm/yyyy&gt; lớp "&lt;tên lớp&gt;" của em &lt;tên&gt;: &lt;nội dung&gt;. Điểm mạnh: ... Cần cải thiện: ...” (MSG-ZL-15); gia sư gửi, hệ thống gửi yêu cầu tới Zalo, Zalo gửi tới SĐT người nhận.</li>
-  <li>6b. Tải nhận xét: gia sư bấm “Tải nhận xét”; hệ thống mở trang in phiếu nhận xét (tên gia sư, lớp, học sinh, giai đoạn, tóm tắt, nội dung, điểm mạnh, cần cải thiện, ngày lập – MSG-NX-15), tự mở hộp thoại in và hướng dẫn “Chọn "Lưu dưới dạng PDF" để tải về máy.” (MSG-NX-14); có nút “In / Lưu PDF”.</li>
-  <li>6c. Sửa nhận xét giai đoạn: gia sư bấm “Sửa” (lớp đang dạy); đổi được khoảng ngày, nội dung, điểm mạnh, cần cải thiện (không đổi lớp, học sinh); lưu thì hiển thị “Đã cập nhật nhận xét giai đoạn” (MSG-NX-10) và “Đã sửa lúc &lt;dd/mm/yyyy HH:mm&gt;” (MSG-NX-03).</li>
-  <li>4a. Gia sư bấm “Hủy”: hệ thống quay lại trang trước, không lưu.</li>
-</ul>
-</td></tr>
-<tr><td class="k">Exception flows</td><td>
-<ul class="ma">
-  <li>1b. Nếu gia sư không có lớp đang dạy nào thì hệ thống hiển thị “Bạn chưa có lớp đang dạy nào” (MSG-NX-13).</li>
-  <li>5a. Nếu thiếu lớp / học sinh / ngày, Đến ngày trước Từ ngày, hoặc thiếu nội dung thì hệ thống hiển thị “Vui lòng chọn lớp.” (MSG-NX-04) / “Vui lòng chọn học sinh.” (MSG-NX-05) / “Vui lòng chọn từ ngày.” / “Vui lòng chọn đến ngày.” (MSG-NX-06) / “Đến ngày phải bằng hoặc sau Từ ngày.” (MSG-NX-07) / “Vui lòng nhập nội dung nhận xét.” (MSG-NX-08); không lưu.</li>
-  <li>6d. Nếu nhận xét không tồn tại hoặc không thuộc lớp của gia sư thì hệ thống hiển thị “Không tìm thấy nhận xét” kèm “Nhận xét không tồn tại hoặc không thuộc lớp của bạn.” (MSG-NX-11).</li>
-  <li>6e. Nếu lớp đã kết thúc thì nhận xét chỉ xem (“Lớp đã kết thúc nên nhận xét chỉ xem được.” – MSG-NX-12).</li>
-  <li>6f. Nếu Zalo báo lỗi thì hệ thống hiển thị “Gửi thất bại cho: &lt;tên, ...&gt;. Vui lòng thử lại.” (MSG-ZL-24).</li>
-</ul>
-</td></tr>
-<tr><td class="k">Business rules</td><td>
-<ul>
-  <li>BR-NX-02, BR-NX-03: Nơi mở form; trường bắt buộc / không bắt buộc, giá trị mặc định.</li>
+  <li>BR-NX-02, BR-NX-03: Nơi mở form nhận xét giai đoạn; trường bắt buộc / không bắt buộc, giá trị mặc định.</li>
   <li>BR-NX-04: Tóm tắt giai đoạn tự tính.</li>
-  <li>BR-NX-05: Sau khi lưu có Sửa, Gửi qua Zalo, Tải nhận xét.</li>
-  <li>BR-NX-06, BR-NX-07: Sửa lưu thời gian sửa; không có chức năng xóa.</li>
+  <li>BR-NX-05: Sau khi lưu nhận xét giai đoạn có Sửa, Gửi qua Zalo, Tải nhận xét.</li>
+  <li>BR-NX-06, BR-NX-07: Sửa lưu thời gian sửa; không có chức năng xóa nhận xét.</li>
   <li>BR-NX-08: Phiếu in, lưu PDF.</li>
   <li>BR-NX-10, BR-ZL-07: Chỉ lớp mình dạy; hộp Gửi qua Zalo dùng chung.</li>
 </ul>
 </td></tr>
 <tr><td class="k">Non-functional requirement</td><td>
 <ul>
-  <li>Khả dụng: tóm tắt giai đoạn tự tính, gia sư chỉ cần viết nhận xét.</li>
-  <li>Hiệu năng: tính tóm tắt và lưu ≤ 3 giây.</li>
-  <li>Giao diện: phiếu in chỉ gồm nội dung phiếu (ẩn menu, nút); form dùng tốt trên điện thoại (≥ 360px).</li>
+  <li>Khả dụng: xem cả tháng của 1 học sinh trên 1 bảng; tóm tắt giai đoạn tự tính, gia sư chỉ cần viết nhận xét; xuất ảnh / phiếu PDF để gửi phụ huynh.</li>
+  <li>Bảo mật: học sinh / phụ huynh chỉ thấy nhận xét của chính học sinh đó.</li>
+  <li>Hiệu năng: mở bảng nhật ký 1 tháng ≤ 2 giây; tính tóm tắt và lưu ≤ 3 giây.</li>
+  <li>Giao diện: bảng cuộn ngang trên điện thoại (≥ 360px); phiếu in chỉ gồm nội dung phiếu (ẩn menu, nút).</li>
 </ul>
 </td></tr>
 </table>
@@ -862,6 +801,7 @@
   <li>Học sinh mở “Học phí của tôi”.</li>
   <li>Hệ thống hiển thị đầu trang: Tổng còn nợ (các tháng đã chốt) · Tạm tính các tháng chưa chốt, kèm “Học phí đóng trực tiếp cho gia sư, hệ thống không có thanh toán online.” (MSG-HP-40).</li>
   <li>Hệ thống hiển thị học phí theo từng lớp, từng tháng (mới nhất trước): số buổi tính tiền (lớp theo buổi) hoặc mức phí, tiền gốc, điều chỉnh kèm lý do, phải thu, đã đóng, còn nợ, trạng thái (MSG-HP-03), lịch sử thanh toán; tháng chưa chốt có nhãn “Tạm tính - có thể thay đổi”.</li>
+  <li>Nếu gia sư của lớp đã tải mã QR nhận học phí, hệ thống hiển thị khung “Mã QR chuyển khoản học phí”: ảnh mã QR kèm “Gia sư &lt;tên&gt;” và “Quét mã để chuyển khoản. Chuyển xong gia sư sẽ ghi nhận khoản đã đóng.” (MSG-HP-42).</li>
 </ol>
 </td></tr>
 <tr><td class="k">Alternative flows</td><td>
@@ -877,6 +817,7 @@
 </td></tr>
 <tr><td class="k">Business rules</td><td>
 <ul>
+  <li>BR-HP-18: Xem mã QR chuyển khoản của gia sư (chỉ xem).</li>
   <li>BR-HP-15: Chỉ xem; theo lớp, theo tháng; tổng còn nợ và tạm tính; không có nút thanh toán.</li>
   <li>BR-HP-11: Trạng thái học phí.</li>
   <li>BR-HP-16: Tiền dạng 1.200.000đ.</li>

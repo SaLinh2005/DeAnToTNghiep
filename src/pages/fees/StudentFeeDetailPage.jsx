@@ -1,9 +1,9 @@
 // Chi tiết học phí 1 học sinh trong 1 lớp – phía gia sư (/day-hoc/hoc-phi/:classId/:studentId?thang=YYYY-MM)
 // UC11 Quản lý học phí: mức phí riêng, chi tiết từng tháng, điều chỉnh, chốt / mở chốt,
-// ghi nhận / xóa thanh toán, nhắc học phí qua Zalo. Lớp không phải của mình -> "không tìm thấy".
+// ghi nhận / xóa thanh toán, nút "Gửi qua Zalo" (gửi ngay thông báo học phí, không mở hộp thoại). Lớp không phải của mình -> "không tìm thấy".
 import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, SearchX, Plus, Lock, Unlock, Wallet, BellRing, Pencil, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, SearchX, Plus, Lock, Unlock, Wallet, Send, Pencil, AlertTriangle } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
@@ -24,7 +24,7 @@ import InfoRow from '../../components/common/InfoRow'
 import Select from '../../components/common/Select'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
 import { FeeStatusBadge } from './FeeParts'
-import ZaloSendModal from '../../components/common/ZaloSendModal'
+import { sendFeeNotice, feeNoticeToast } from '../../utils/zalo'
 import FeeMonthBreakdown from './FeeMonthBreakdown'
 import { CustomFeeModal, AdjustmentModal, PaymentModal } from './FeeModals'
 
@@ -36,9 +36,10 @@ export default function StudentFeeDetailPage() {
   const { currentUser } = useAuth()
   const { showToast } = useToast()
 
-  const [modal, setModal] = useState(null) // 'customFee' | 'adjust' | 'payment' | 'zalo' | null
+  const [modal, setModal] = useState(null) // 'customFee' | 'adjust' | 'payment' | null
   const [confirm, setConfirm] = useState(null) // { type: 'close' | 'reopen' | 'deletePayment' | 'deleteAdjustment', item }
   const [busy, setBusy] = useState(false)
+  const [sending, setSending] = useState(false) // đang gửi Zalo
 
   const classItem = db.classes.find((c) => c.id === classId && c.tutorId === currentUser.id)
   const member = classItem && db.classMembers.find((m) => m.classId === classId && m.studentId === studentId)
@@ -90,6 +91,15 @@ export default function StudentFeeDetailPage() {
     setConfirm(null)
   }
 
+  // Bấm "Gửi qua Zalo": gửi ngay thông báo học phí tháng đang xem (UC16 extend 11.1, 11.3)
+  async function handleSend() {
+    setSending(true)
+    await wait(400)
+    const result = sendFeeNotice(db, { classItem, month, profiles: [profile] })
+    setDb(result.db)
+    setSending(false)
+    showToast(feeNoticeToast(result))
+  }
 
   // Câu hỏi trong hộp xác nhận
   let confirmMessage = ''
@@ -242,8 +252,8 @@ export default function StudentFeeDetailPage() {
                 <Button onClick={() => setModal('payment')}>
                   <Wallet size={16} /> Ghi nhận thanh toán
                 </Button>
-                <Button variant="secondary" onClick={() => setModal('zalo')}>
-                  <BellRing size={16} /> Nhắc học phí qua Zalo
+                <Button variant="secondary" loading={sending} onClick={handleSend}>
+                  <Send size={16} /> Gửi qua Zalo
                 </Button>
               </>
             )}
@@ -261,9 +271,6 @@ export default function StudentFeeDetailPage() {
 
       {modal === 'customFee' && <CustomFeeModal classItem={classItem} member={member} profile={profile} onClose={() => setModal(null)} />}
       {modal === 'adjust' && <AdjustmentModal classItem={classItem} member={member} month={month} fee={fee} onClose={() => setModal(null)} />}
-      {modal === 'zalo' && (
-        <ZaloSendModal template="fee_reminder" classItem={classItem} target={{ month }} profileIds={[profile.id]} onClose={() => setModal(null)} />
-      )}
       {modal === 'payment' && <PaymentModal classItem={classItem} member={member} month={month} fee={fee} onClose={() => setModal(null)} />}
 
       <ConfirmDialog

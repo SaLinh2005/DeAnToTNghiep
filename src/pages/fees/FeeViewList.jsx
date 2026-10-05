@@ -10,6 +10,7 @@ import Card from '../../components/common/Card'
 import EmptyState from '../../components/common/EmptyState'
 import { FeeStatusBadge } from './FeeParts'
 import FeeMonthBreakdown from './FeeMonthBreakdown'
+import { PaymentQrView } from './PaymentQr'
 
 export default function FeeViewList({ memberships }) {
   const { db } = useData()
@@ -58,6 +59,8 @@ export default function FeeViewList({ memberships }) {
           </div>
         </Card>
       ))}
+      {/* Mã QR chuyển khoản của gia sư (nếu gia sư đã tải lên) */}
+      <PaymentQrView memberships={memberships} />
       <p className="text-xs text-slate-500">Học phí đóng trực tiếp cho gia sư, hệ thống không có thanh toán online.</p>
     </div>
   )

@@ -5,18 +5,17 @@ title UC6 Quản lý lịch dạy
 actor "Gia sư" as GS
 actor "Zalo" as ZL <<Hệ thống ngoài>>
 
-rectangle "Sổ Gia Sư" {
-  package "UC6 Quản lý lịch dạy" {
-    usecase "6.1 Thay đổi buổi học\n(dời / hủy buổi)" as U61
-    usecase "6.2 Thêm buổi học bù" as U62
-  }
+rectangle "Hệ thống hỗ trợ quản lý công việc cho gia sư tự do" {
+  usecase "UC6 Quản lý lịch dạy" as UB
+  usecase "6.1 Thay đổi buổi học\n(dời / hủy buổi)" as U61
+  usecase "6.2 Thêm buổi học bù" as U62
   usecase "UC15 Xem lịch" as U15
   usecase "UC16 Gửi thông báo qua Zalo" as U16
 }
 
-GS -- U61
-GS -- U62
-GS -- U15
+GS -- UB
+U61 ..> UB : <<extend>>
+U62 ..> UB : <<extend>>
 U61 ..> U15 : <<extend>>
 U62 ..> U15 : <<extend>>
 U16 ..> U61 : <<extend>>

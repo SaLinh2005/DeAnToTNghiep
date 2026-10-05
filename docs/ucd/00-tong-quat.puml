@@ -14,7 +14,7 @@ GS -up-|> ND
 HS -up-|> ND
 PH -up-|> ND
 
-rectangle "Sổ Gia Sư" {
+rectangle "Hệ thống hỗ trợ quản lý công việc cho gia sư tự do" {
   usecase "UC1 Quản lý tài khoản cá nhân" as UC1
   usecase "UC2 Xác nhận liên kết" as UC2
   usecase "UC3 Quản lý tài khoản người dùng" as UC3

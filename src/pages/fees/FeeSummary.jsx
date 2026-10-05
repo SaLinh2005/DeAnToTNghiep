@@ -3,10 +3,12 @@
 // - Tab Học phí trong Chi tiết lớp: chỉ 1 lớp
 // Props: classes (các lớp được xem), showClassFilter, initialMonth (mặc định tháng hiện tại), initialClassId (lớp lọc sẵn)
 // Gồm: chọn tháng (mặc định tháng hiện tại), lọc lớp, lọc trạng thái, 4 thẻ số, bảng học sinh,
-//      nút "Chốt học phí tháng" theo lớp, nút "Nhắc tất cả học sinh còn nợ" (chỉ tháng đã chốt).
+//      nút "Chốt học phí tháng" theo lớp, nút "Gửi qua Zalo" theo lớp (chỉ tháng đã chốt còn nợ):
+//      bấm là gửi ngay thông báo học phí cho mọi học sinh còn nợ, không mở hộp thoại.
+//      Dòng học sinh đã chốt còn nợ có nút "Ghi nhận thanh toán" ngay trong bảng (mở hộp ghi nhận khoản phụ huynh đã nộp).
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Wallet, Lock, BellRing, AlertTriangle } from 'lucide-react'
+import { Wallet, Lock, Send, AlertTriangle, HandCoins } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 import { wait } from '../../utils/auth'
@@ -17,11 +19,12 @@ import {
 import Select from '../../components/common/Select'
 import Button from '../../components/common/Button'
 import EmptyState from '../../components/common/EmptyState'
-import ZaloSendModal from '../../components/common/ZaloSendModal'
+import { sendFeeNotice, feeNoticeToast } from '../../utils/zalo'
 import Modal from '../../components/common/Modal'
 import Alert from '../../components/common/Alert'
 import PeriodNav from '../sessions/PeriodNav'
 import { FeeStatusBadge, FeeStatCards } from './FeeParts'
+import { PaymentModal } from './FeeModals'
 
 export default function FeeSummary({ classes, showClassFilter = false, initialMonth = currentMonth(), initialClassId = '' }) {
   const { db, setDb } = useData()
@@ -31,7 +34,8 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
   const [classId, setClassId] = useState(initialClassId)
   const [status, setStatus] = useState('')
   const [closingClass, setClosingClass] = useState(null) // lớp đang mở hộp xác nhận chốt
-  const [remindClass, setRemindClass] = useState(null) // lớp đang mở hộp "Gửi qua Zalo" nhắc học phí
+  const [sendingId, setSendingId] = useState(null) // lớp đang gửi Zalo
+  const [payingRow, setPayingRow] = useState(null) // dòng học sinh đang mở hộp Ghi nhận thanh toán
   const [busy, setBusy] = useState(false)
 
   const shownClasses = classes.filter((c) => !classId || c.id === classId)
@@ -50,10 +54,21 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
   async function handleClose() {
     setBusy(true)
     await wait(400)
-    setDb((old) => closeClassMonth(old, closingClass.classItem, month))
+    setDb(closeClassMonth(db, closingClass.classItem, month))
     setBusy(false)
     showToast(`Đã chốt học phí ${monthLabel(month).toLowerCase()} lớp ${closingClass.classItem.name}`)
     setClosingClass(null)
+  }
+
+  // Bấm "Gửi qua Zalo" của 1 lớp: gửi ngay thông báo học phí cho các học sinh còn nợ (UC16 extend 11.1, 11.3)
+  async function handleSend(classItem) {
+    setSendingId(classItem.id)
+    await wait(400)
+    const profiles = debtRows.filter((r) => r.classItem.id === classItem.id).map((r) => r.profile)
+    const result = sendFeeNotice(db, { classItem, month, profiles })
+    setDb(result.db)
+    setSendingId(null)
+    showToast(feeNoticeToast(result))
   }
 
 
@@ -99,10 +114,10 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
                 <Lock size={16} /> Chốt học phí tháng{shownClasses.length > 1 ? ` – ${x.classItem.name}` : ''}
               </Button>
             ))}
-          {/* Nhắc học phí mở hộp "Gửi qua Zalo" theo từng lớp (mẫu Nhắc học phí) */}
+          {/* Gửi thông báo học phí qua Zalo theo từng lớp: bấm là gửi, không mở hộp thoại */}
           {debtClasses.map((c) => (
-            <Button key={c.id} variant="secondary" onClick={() => setRemindClass(c)}>
-              <BellRing size={16} /> Nhắc tất cả học sinh còn nợ{debtClasses.length > 1 ? ` – ${c.name}` : ''}
+            <Button key={c.id} variant="secondary" loading={sendingId === c.id} disabled={!!sendingId} onClick={() => handleSend(c)}>
+              <Send size={16} /> Gửi qua Zalo{debtClasses.length > 1 ? ` – ${c.name}` : ''}
             </Button>
           ))}
         </div>
@@ -124,39 +139,61 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
             <span className="col-span-1 text-right">Còn nợ</span>
             <span className="col-span-2 text-right">Trạng thái</span>
           </div>
-          {rows.map(({ classItem, profile, fee }) => (
-            <Link
-              key={`${classItem.id}-${profile.id}`}
-              to={`/day-hoc/hoc-phi/${classItem.id}/${profile.id}?thang=${month}`}
-              className="grid gap-1 px-4 py-3 text-sm hover:bg-slate-50 md:grid-cols-12 md:items-center md:gap-3"
-            >
-              {/* Điện thoại: dạng thẻ; máy tính: dạng bảng */}
-              <div className="flex items-start justify-between gap-2 md:col-span-3 md:block">
-                <p className="font-medium">{profile.fullName}</p>
-                <span className="md:hidden"><FeeStatusBadge status={fee.status} /></span>
-              </div>
-              <p className="text-slate-600 md:col-span-2">{classItem.name}</p>
-              <p className="text-slate-600 md:col-span-1 md:text-right">
-                <span className="md:hidden">Số buổi tính tiền: </span>
-                {classItem.feeType === 'per_session' ? fee.sessionCount : '—'}
-                {fee.unmarkedCount > 0 && !fee.closed && (
-                  <AlertTriangle size={14} className="ml-1 inline text-amber-600" aria-label="Còn buổi chưa điểm danh" />
+          {rows.map((row) => {
+            const { classItem, profile, fee } = row
+            return (
+              <div key={`${classItem.id}-${profile.id}`}>
+                <Link
+                  to={`/day-hoc/hoc-phi/${classItem.id}/${profile.id}?thang=${month}`}
+                  className="grid gap-1 px-4 py-3 text-sm hover:bg-slate-50 md:grid-cols-12 md:items-center md:gap-3"
+                >
+                  {/* Điện thoại: dạng thẻ; máy tính: dạng bảng */}
+                  <div className="flex items-start justify-between gap-2 md:col-span-3 md:block">
+                    <p className="font-medium">{profile.fullName}</p>
+                    <span className="md:hidden"><FeeStatusBadge status={fee.status} /></span>
+                  </div>
+                  <p className="text-slate-600 md:col-span-2">{classItem.name}</p>
+                  <p className="text-slate-600 md:col-span-1 md:text-right">
+                    <span className="md:hidden">Số buổi tính tiền: </span>
+                    {classItem.feeType === 'per_session' ? fee.sessionCount : '—'}
+                    {fee.unmarkedCount > 0 && !fee.closed && (
+                      <AlertTriangle size={14} className="ml-1 inline text-amber-600" aria-label="Còn buổi chưa điểm danh" />
+                    )}
+                  </p>
+                  <p className="md:col-span-2 md:text-right"><span className="text-slate-500 md:hidden">Phải thu: </span>{formatMoney(fee.totalAmount)}</p>
+                  <p className="text-brand-700 md:col-span-1 md:text-right"><span className="text-slate-500 md:hidden">Đã thu: </span>{formatMoney(fee.paidAmount)}</p>
+                  <p className={`md:col-span-1 md:text-right ${fee.remaining > 0 ? 'font-medium text-red-600' : ''}`}>
+                    <span className="font-normal text-slate-500 md:hidden">Còn nợ: </span>{formatMoney(fee.remaining)}
+                  </p>
+                  <div className="hidden md:col-span-2 md:block md:text-right"><FeeStatusBadge status={fee.status} /></div>
+                </Link>
+                {/* Tháng đã chốt còn nợ: ghi nhận khoản phụ huynh vừa nộp ngay tại bảng */}
+                {fee.closed && fee.remaining > 0 && (
+                  <div className="flex justify-end px-4 pb-3">
+                    <Button variant="secondary" className="px-3 py-1.5 text-xs" onClick={() => setPayingRow(row)}>
+                      <HandCoins size={14} /> Ghi nhận thanh toán
+                    </Button>
+                  </div>
                 )}
-              </p>
-              <p className="md:col-span-2 md:text-right"><span className="text-slate-500 md:hidden">Phải thu: </span>{formatMoney(fee.totalAmount)}</p>
-              <p className="text-brand-700 md:col-span-1 md:text-right"><span className="text-slate-500 md:hidden">Đã thu: </span>{formatMoney(fee.paidAmount)}</p>
-              <p className={`md:col-span-1 md:text-right ${fee.remaining > 0 ? 'font-medium text-red-600' : ''}`}>
-                <span className="font-normal text-slate-500 md:hidden">Còn nợ: </span>{formatMoney(fee.remaining)}
-              </p>
-              <div className="hidden md:col-span-2 md:block md:text-right"><FeeStatusBadge status={fee.status} /></div>
-            </Link>
-          ))}
+              </div>
+            )
+          })}
         </div>
       )}
       {rows.some((r) => r.fee.unmarkedCount > 0 && !r.fee.closed) && (
         <p className="mt-2 flex items-center gap-1 text-xs text-amber-700">
           <AlertTriangle size={14} /> Có buổi đã tới ngày nhưng chưa điểm danh, chưa được tính tiền.
         </p>
+      )}
+
+      {payingRow && (
+        <PaymentModal
+          classItem={payingRow.classItem}
+          member={payingRow.member}
+          month={month}
+          fee={payingRow.fee}
+          onClose={() => setPayingRow(null)}
+        />
       )}
 
       {/* ----- Xác nhận chốt tháng: hiện danh sách số tiền sẽ chốt ----- */}
@@ -192,9 +229,6 @@ export default function FeeSummary({ classes, showClassFilter = false, initialMo
         )}
       </Modal>
 
-      {remindClass && (
-        <ZaloSendModal template="fee_reminder" classItem={remindClass} target={{ month }} onClose={() => setRemindClass(null)} />
-      )}
     </div>
   )
 }

@@ -13,7 +13,7 @@ import { todayISO } from '../utils/format'
 import { addDays, weekDayOf, formatDayDate } from '../utils/dates'
 
 // Tăng số này khi đổi cấu trúc dữ liệu để LocalStorage tự nạp lại dữ liệu mới
-export const DATA_VERSION = 16 // 15: bỏ link lớp (type 'class'); 16: Zalo gửi tự động, bảng deadlineReminders
+export const DATA_VERSION = 18 // 15: bỏ link lớp (type 'class'); 16: Zalo gửi tự động, bảng deadlineReminders; 17: lớp c6 + dữ liệu học phí demo theo ngày hiện tại; 18: tài khoản demo 3 vai trò thutrang (u13)
 
 // ---------------------------------------------------------------------
 // 1. TÀI KHOẢN
@@ -55,6 +55,10 @@ const users = [
 
   // Học sinh lớp Hóa của thầy Nam, đã liên kết hồ sơ p9 bằng link hồ sơ (GĐ6 – để tài khoản nam.le đủ dữ liệu phía gia sư)
   { id: 'u12', fullName: 'Hoàng Tuấn Kiệt', username: 'tuankiet', phone: null, password: 'matkhau123', isAdmin: false, status: 'active', createdAt: '2026-09-10' },
+
+  // TÀI KHOẢN DEMO ĐỦ 3 VAI TRÒ (02/10/2026): Gia sư 4 lớp (c7-c10, dạy từ tháng 7) + Học sinh lớp IELTS của thầy Minh (hồ sơ p22)
+  // + Phụ huynh của Đặng Minh Khôi (p23, lớp Hóa của thầy Nam). Bài tập, bài nộp, nhận xét sinh ở data/demoTutor.js
+  { id: 'u13', fullName: 'Đặng Thu Trang', username: 'thutrang', phone: '0908246810', password: 'matkhau123', isAdmin: false, status: 'active', createdAt: '2026-06-20' },
 
   // Tài khoản bị Admin khóa
   { id: 'u11', fullName: 'Võ Thanh Tùng', username: 'tung.vo', phone: '0911000111', password: 'matkhau123', isAdmin: false, status: 'locked', createdAt: '2026-04-11' },
@@ -106,6 +110,41 @@ const classes = [
     schedule: [{ day: 1, start: '08:00', end: '09:30' }, { day: 5, start: '08:00', end: '09:30' }],
     startDate: '2026-06-01', expectedEndDate: '2026-08-15', endDate: '2026-08-15', status: 'ended', onlineLink: null, note: 'Lớp hè đã kết thúc',
   },
+  // 4 lớp của cô Trang (u13 – tài khoản demo 3 vai trò), dạy từ tháng 7/2026; mỗi lớp 1-3 học sinh
+  {
+    id: 'c7', tutorId: 'u13', name: 'Toán 7 - Nhóm nhỏ', subject: 'Toán',
+    feeType: 'per_session', feeAmount: 120000,
+    feeRules: { excused: { mode: 'over', limit: 1 }, unexcused: { mode: 'always', limit: 0 } },
+    schedule: [{ day: 2, start: '17:30', end: '19:00' }, { day: 5, start: '17:30', end: '19:00' }],
+    startDate: '2026-07-07', expectedEndDate: null, endDate: null, status: 'active', onlineLink: null, note: 'Học tại nhà cô Trang',
+  },
+  {
+    id: 'c8', tutorId: 'u13', name: 'Ngữ văn 9 - Luyện thi', subject: 'Ngữ văn',
+    feeType: 'monthly', feeAmount: 1000000, feeRules: null,
+    schedule: [{ day: 2, start: '19:30', end: '21:00' }, { day: 6, start: '14:00', end: '15:30' }],
+    startDate: '2026-07-04', expectedEndDate: null, endDate: null, status: 'active', onlineLink: 'https://meet.google.com/van9-luyen-thi', note: null,
+  },
+  {
+    id: 'c9', tutorId: 'u13', name: 'Tiếng Anh giao tiếp - Kèm 1-1', subject: 'Tiếng Anh',
+    feeType: 'per_session', feeAmount: 200000,
+    feeRules: { excused: { mode: 'none', limit: 0 }, unexcused: { mode: 'always', limit: 0 } },
+    schedule: [{ day: 4, start: '19:30', end: '21:00' }],
+    startDate: '2026-08-06', expectedEndDate: null, endDate: null, status: 'active', onlineLink: 'https://zoom.us/j/9876543210', note: 'Học online',
+  },
+  {
+    id: 'c10', tutorId: 'u13', name: 'Vật lý 8 - Cơ bản', subject: 'Vật lý',
+    feeType: 'course', feeAmount: 3000000, feeRules: null,
+    schedule: [{ day: 0, start: '09:00', end: '10:30' }],
+    startDate: '2026-07-05', expectedEndDate: '2026-12-27', endDate: null, status: 'active', onlineLink: null, note: 'Khóa 6 tháng',
+  },
+  // Lớp demo học phí (02/10/2026): 4 học sinh, tháng trước CHƯA chốt để gia sư tự bấm "Chốt học phí tháng" khi demo
+  {
+    id: 'c6', tutorId: 'u2', name: 'Tiếng Anh 7 - Nhóm chiều', subject: 'Tiếng Anh',
+    feeType: 'per_session', feeAmount: 100000,
+    feeRules: { excused: { mode: 'over', limit: 1 }, unexcused: { mode: 'always', limit: 0 } },
+    schedule: [{ day: 1, start: '17:00', end: '18:30' }, { day: 3, start: '17:00', end: '18:30' }],
+    startDate: '2026-08-03', expectedEndDate: null, endDate: null, status: 'active', onlineLink: null, note: 'Nhóm 4 bạn lớp 7',
+  },
 ]
 
 // ---------------------------------------------------------------------
@@ -127,6 +166,26 @@ const studentProfiles = [
 
   // Hồ sơ của thầy Nam (u4)
   { id: 'p8', tutorId: 'u4', userId: null, fullName: 'Võ Minh Thư', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Võ Văn Hùng', parentPhone: '0909123123', note: null },
+  // Hồ sơ lớp Tiếng Anh 7 của cô Lan (demo học phí): Khánh Linh không có SĐT nào (demo "Không có SĐT" khi gửi Zalo)
+  { id: 'p10', tutorId: 'u2', userId: null, fullName: 'Trần Minh Anh', birthYear: 2013, school: 'THCS Lê Lợi', grade: 'Lớp 7', phone: null, parentName: 'Trần Quốc Huy', parentPhone: '0912345678', note: null },
+  { id: 'p11', tutorId: 'u2', userId: null, fullName: 'Nguyễn Bảo Ngọc', birthYear: 2013, school: 'THCS Lê Lợi', grade: 'Lớp 7', phone: null, parentName: 'Nguyễn Thị Mai', parentPhone: '0938765432', note: null },
+  { id: 'p12', tutorId: 'u2', userId: null, fullName: 'Lê Gia Huy', birthYear: 2013, school: 'THCS Trưng Vương', grade: 'Lớp 7', phone: '0967123987', parentName: null, parentPhone: null, note: 'Chỉ có SĐT học sinh' },
+  { id: 'p13', tutorId: 'u2', userId: null, fullName: 'Phạm Khánh Linh', birthYear: 2013, school: 'THCS Trưng Vương', grade: 'Lớp 7', phone: null, parentName: null, parentPhone: null, note: 'Chưa có SĐT' },
+
+  // Hồ sơ của cô Trang (u13)
+  { id: 'p14', tutorId: 'u13', userId: null, fullName: 'Hồ Ngọc Hân', birthYear: 2013, school: 'THCS Kim Đồng', grade: 'Lớp 7', phone: null, parentName: 'Hồ Văn Lực', parentPhone: '0901112223', note: null },
+  { id: 'p15', tutorId: 'u13', userId: null, fullName: 'Vũ Đức Anh', birthYear: 2013, school: 'THCS Kim Đồng', grade: 'Lớp 7', phone: '0977000111', parentName: 'Vũ Thị Hoa', parentPhone: '0977000222', note: 'Hay quên làm bài tập' },
+  { id: 'p16', tutorId: 'u13', userId: null, fullName: 'Mai Gia Khánh', birthYear: 2013, school: 'THCS Nguyễn Du', grade: 'Lớp 7', phone: null, parentName: null, parentPhone: null, note: 'Chưa có SĐT' },
+  { id: 'p17', tutorId: 'u13', userId: null, fullName: 'Đinh Phương Thảo', birthYear: 2011, school: 'THCS Nguyễn Du', grade: 'Lớp 9', phone: null, parentName: 'Đinh Văn Toàn', parentPhone: '0915666777', note: null },
+  { id: 'p18', tutorId: 'u13', userId: null, fullName: 'Lý Thanh Tâm', birthYear: 2011, school: 'THCS Lê Lợi', grade: 'Lớp 9', phone: '0938111999', parentName: null, parentPhone: null, note: null },
+  { id: 'p19', tutorId: 'u13', userId: null, fullName: 'Ngô Hải Yến', birthYear: 2005, school: 'ĐH Kinh tế', grade: 'Sinh viên', phone: '0966777888', parentName: null, parentPhone: null, note: 'Mục tiêu giao tiếp khi đi làm thêm' },
+  { id: 'p20', tutorId: 'u13', userId: null, fullName: 'Trương Minh Nhật', birthYear: 2012, school: 'THCS Trưng Vương', grade: 'Lớp 8', phone: null, parentName: 'Trương Văn Phúc', parentPhone: '0903456789', note: null },
+  { id: 'p21', tutorId: 'u13', userId: null, fullName: 'Hà Bảo Châu', birthYear: 2012, school: 'THCS Trưng Vương', grade: 'Lớp 8', phone: null, parentName: 'Hà Thị Lan', parentPhone: '0919888777', note: null },
+  // Cô Trang (u13) là HỌC SINH lớp IELTS của thầy Minh (hồ sơ p22 do thầy Minh tạo, đã liên kết tài khoản u13)
+  { id: 'p22', tutorId: 'u3', userId: 'u13', fullName: 'Đặng Thu Trang', birthYear: 1996, school: null, grade: 'Người đi làm', phone: '0908246810', parentName: null, parentPhone: null, note: 'Mục tiêu IELTS 6.5 để đi du học' },
+  // Con của cô Trang học lớp Hóa của thầy Nam (u13 là PHỤ HUYNH)
+  { id: 'p23', tutorId: 'u4', userId: null, fullName: 'Đặng Minh Khôi', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Đặng Thu Trang', parentPhone: '0908246810', note: null },
+
   { id: 'p9', tutorId: 'u4', userId: 'u12', fullName: 'Hoàng Tuấn Kiệt', birthYear: 2010, school: 'THPT Hoàng Hoa Thám', grade: 'Lớp 10', phone: null, parentName: 'Hoàng Văn Sơn', parentPhone: '0935444555', note: null },
 ]
 
@@ -148,6 +207,20 @@ const classMembers = [
   { id: 'm8', classId: 'c4', studentId: 'p8', status: 'active', customFee: null, joinedAt: '2026-09-06', removedAt: null },
   { id: 'm9', classId: 'c4', studentId: 'p9', status: 'active', customFee: null, joinedAt: '2026-09-06', removedAt: null },
   { id: 'm10', classId: 'c5', studentId: 'p1', status: 'active', customFee: null, joinedAt: '2026-06-01', removedAt: null },
+  { id: 'm15', classId: 'c7', studentId: 'p14', status: 'active', customFee: null, joinedAt: '2026-07-07', removedAt: null },
+  { id: 'm16', classId: 'c7', studentId: 'p15', status: 'active', customFee: null, joinedAt: '2026-07-07', removedAt: null },
+  { id: 'm17', classId: 'c7', studentId: 'p16', status: 'active', customFee: 100000, joinedAt: '2026-08-04', removedAt: null },
+  { id: 'm18', classId: 'c8', studentId: 'p17', status: 'active', customFee: null, joinedAt: '2026-07-04', removedAt: null },
+  { id: 'm19', classId: 'c8', studentId: 'p18', status: 'active', customFee: null, joinedAt: '2026-07-04', removedAt: null },
+  { id: 'm20', classId: 'c9', studentId: 'p19', status: 'active', customFee: null, joinedAt: '2026-08-06', removedAt: null },
+  { id: 'm21', classId: 'c10', studentId: 'p20', status: 'active', customFee: null, joinedAt: '2026-07-05', removedAt: null },
+  { id: 'm22', classId: 'c10', studentId: 'p21', status: 'active', customFee: 2500000, joinedAt: '2026-08-02', removedAt: null }, // vào giữa khóa: mức phí riêng
+  { id: 'm23', classId: 'c3', studentId: 'p22', status: 'active', customFee: null, joinedAt: '2026-09-07', removedAt: null },
+  { id: 'm24', classId: 'c4', studentId: 'p23', status: 'active', customFee: null, joinedAt: '2026-09-06', removedAt: null },
+  { id: 'm11', classId: 'c6', studentId: 'p10', status: 'active', customFee: null, joinedAt: '2026-08-03', removedAt: null },
+  { id: 'm12', classId: 'c6', studentId: 'p11', status: 'active', customFee: null, joinedAt: '2026-08-03', removedAt: null },
+  { id: 'm13', classId: 'c6', studentId: 'p12', status: 'active', customFee: 90000, joinedAt: '2026-08-03', removedAt: null },
+  { id: 'm14', classId: 'c6', studentId: 'p13', status: 'active', customFee: null, joinedAt: '2026-09-14', removedAt: null },
 ]
 
 // ---------------------------------------------------------------------
@@ -158,6 +231,7 @@ const parentLinks = [
   { id: 'l2', studentId: 'p4', parentUserId: 'u4', linkedAt: '2026-08-02' },
   { id: 'l3', studentId: 'p2', parentUserId: 'u6', linkedAt: '2026-09-02' },
   { id: 'l4', studentId: 'p6', parentUserId: 'u6', linkedAt: '2026-09-08' },
+  { id: 'l5', studentId: 'p23', parentUserId: 'u13', linkedAt: '2026-09-07' }, // cô Trang là phụ huynh của Khôi
 ]
 
 // ---------------------------------------------------------------------
@@ -174,6 +248,10 @@ const inviteLinks = [
   { id: 'k7', code: 'q8d4s1ga', type: 'profile', tutorId: 'u2', classId: null, studentId: 'p3', active: true, createdAt: '2026-09-03' },
   { id: 'k8', code: 'w3e6r9tb', type: 'profile', tutorId: 'u3', classId: null, studentId: 'p7', active: true, createdAt: '2026-09-24' },
   { id: 'k9', code: 'y1u5i2oc', type: 'profile', tutorId: 'u4', classId: null, studentId: 'p8', active: true, createdAt: '2026-09-06' },
+  { id: 'k20', code: 'e7c6anh1', type: 'profile', tutorId: 'u2', classId: null, studentId: 'p10', active: true, createdAt: '2026-08-03' },
+  { id: 'k21', code: 'e7c6ngc2', type: 'profile', tutorId: 'u2', classId: null, studentId: 'p11', active: true, createdAt: '2026-08-03' },
+  { id: 'k22', code: 'e7c6huy3', type: 'profile', tutorId: 'u2', classId: null, studentId: 'p12', active: true, createdAt: '2026-08-03' },
+  { id: 'k23', code: 'e7c6lnh4', type: 'profile', tutorId: 'u2', classId: null, studentId: 'p13', active: true, createdAt: '2026-09-14' },
   { id: 'k10', code: 'a6s3d7fh', type: 'profile', tutorId: 'u4', classId: null, studentId: 'p9', active: false, createdAt: '2026-09-06' }, // Kiệt đã dùng link
 
   // Link phụ huynh (mỗi hồ sơ 1 link)
@@ -186,6 +264,31 @@ const inviteLinks = [
   { id: 'k17', code: 'ph7qan6t', type: 'parent', tutorId: 'u3', classId: null, studentId: 'p7', active: true, createdAt: '2026-09-24' },
   { id: 'k18', code: 'ph8thu4s', type: 'parent', tutorId: 'u4', classId: null, studentId: 'p8', active: true, createdAt: '2026-09-06' },
   { id: 'k19', code: 'ph9kit2r', type: 'parent', tutorId: 'u4', classId: null, studentId: 'p9', active: true, createdAt: '2026-09-06' },
+  // Link của các hồ sơ liên quan tài khoản demo cô Trang (u13); p22 đã liên kết tài khoản nên link hồ sơ hết hiệu lực
+  { id: 'k28', code: 'hs14trg8', type: 'profile', tutorId: 'u13', classId: null, studentId: 'p14', active: true, createdAt: '2026-07-07' },
+  { id: 'k29', code: 'ph14trg9', type: 'parent', tutorId: 'u13', classId: null, studentId: 'p14', active: true, createdAt: '2026-07-07' },
+  { id: 'k30', code: 'hs15trg0', type: 'profile', tutorId: 'u13', classId: null, studentId: 'p15', active: true, createdAt: '2026-07-07' },
+  { id: 'k31', code: 'ph15trg1', type: 'parent', tutorId: 'u13', classId: null, studentId: 'p15', active: true, createdAt: '2026-07-07' },
+  { id: 'k32', code: 'hs16trg2', type: 'profile', tutorId: 'u13', classId: null, studentId: 'p16', active: true, createdAt: '2026-08-04' },
+  { id: 'k33', code: 'ph16trg3', type: 'parent', tutorId: 'u13', classId: null, studentId: 'p16', active: true, createdAt: '2026-08-04' },
+  { id: 'k34', code: 'hs17trg4', type: 'profile', tutorId: 'u13', classId: null, studentId: 'p17', active: true, createdAt: '2026-07-04' },
+  { id: 'k35', code: 'ph17trg5', type: 'parent', tutorId: 'u13', classId: null, studentId: 'p17', active: true, createdAt: '2026-07-04' },
+  { id: 'k36', code: 'hs18trg6', type: 'profile', tutorId: 'u13', classId: null, studentId: 'p18', active: true, createdAt: '2026-07-04' },
+  { id: 'k37', code: 'ph18trg7', type: 'parent', tutorId: 'u13', classId: null, studentId: 'p18', active: true, createdAt: '2026-07-04' },
+  { id: 'k38', code: 'hs19trg8', type: 'profile', tutorId: 'u13', classId: null, studentId: 'p19', active: true, createdAt: '2026-08-06' },
+  { id: 'k39', code: 'ph19trg9', type: 'parent', tutorId: 'u13', classId: null, studentId: 'p19', active: true, createdAt: '2026-08-06' },
+  { id: 'k40', code: 'hs20trg0', type: 'profile', tutorId: 'u13', classId: null, studentId: 'p20', active: true, createdAt: '2026-07-05' },
+  { id: 'k41', code: 'ph20trg1', type: 'parent', tutorId: 'u13', classId: null, studentId: 'p20', active: true, createdAt: '2026-07-05' },
+  { id: 'k42', code: 'hs21trg2', type: 'profile', tutorId: 'u13', classId: null, studentId: 'p21', active: true, createdAt: '2026-08-02' },
+  { id: 'k43', code: 'ph21trg3', type: 'parent', tutorId: 'u13', classId: null, studentId: 'p21', active: true, createdAt: '2026-08-02' },
+  { id: 'k44', code: 'hs22trg4', type: 'profile', tutorId: 'u3', classId: null, studentId: 'p22', active: false, createdAt: '2026-09-07' },
+  { id: 'k45', code: 'ph22trg5', type: 'parent', tutorId: 'u3', classId: null, studentId: 'p22', active: true, createdAt: '2026-09-07' },
+  { id: 'k46', code: 'hs23trg6', type: 'profile', tutorId: 'u4', classId: null, studentId: 'p23', active: true, createdAt: '2026-09-06' },
+  { id: 'k47', code: 'ph23trg7', type: 'parent', tutorId: 'u4', classId: null, studentId: 'p23', active: true, createdAt: '2026-09-06' },
+  { id: 'k24', code: 'pha1nh5q', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p10', active: true, createdAt: '2026-08-03' },
+  { id: 'k25', code: 'phn2gc6p', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p11', active: true, createdAt: '2026-08-03' },
+  { id: 'k26', code: 'phh3uy7o', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p12', active: true, createdAt: '2026-08-03' },
+  { id: 'k27', code: 'phl4nh8n', type: 'parent', tutorId: 'u2', classId: null, studentId: 'p13', active: true, createdAt: '2026-09-14' },
 ]
 
 // ---------------------------------------------------------------------
@@ -279,15 +382,15 @@ const attendance = [
   ...attend('s11', { p4: P }),
   ...attend('s12', { p4: P }),
   ...attend('s13', { p4: E }),
-  ...attend('s14', { p5: P, p6: P }),
-  ...attend('s15', { p5: P, p6: E }),
-  ...attend('s16', { p5: P, p6: P }),
-  ...attend('s17', { p5: U, p6: P }),
-  ...attend('s18', { p5: P, p6: P }),
-  ...attend('s19', { p5: P, p6: P }), // Quân (p7) vào lớp từ 24/09
-  ...attend('s20', { p8: P, p9: P }),
-  ...attend('s21', { p8: P, p9: U }),
-  ...attend('s22', { p8: P, p9: P }),
+  ...attend('s14', { p5: P, p6: P, p22: P }),
+  ...attend('s15', { p5: P, p6: E, p22: P }),
+  ...attend('s16', { p5: P, p6: P, p22: E }),
+  ...attend('s17', { p5: U, p6: P, p22: P }),
+  ...attend('s18', { p5: P, p6: P, p22: P }),
+  ...attend('s19', { p5: P, p6: P, p22: P }), // Quân (p7) vào lớp từ 24/09
+  ...attend('s20', { p8: P, p9: P, p23: P }),
+  ...attend('s21', { p8: P, p9: U, p23: P }),
+  ...attend('s22', { p8: P, p9: P, p23: U }),
 ]
 
 // Lớp c5 – Toán 8 hè (Thứ 2, Thứ 6, 08:00-09:30, 01/06 – 15/08/2026): sinh tự động các buổi và điểm danh
@@ -427,7 +530,7 @@ const assignments = [
   assignment({
     id: 'as5', tutorId: 'u3', classId: 'c3', sessionId: 's19', type: 'flashcard',
     title: 'Từ vựng Writing Task 2 – Education', description: 'Lật từng thẻ, tự đánh dấu từ đã thuộc rồi bấm Hoàn thành.',
-    dueAt: null, studentIds: ['p5', 'p6'], createdAt: '2026-09-23T21:00', // flashcard: không có hạn nộp
+    dueAt: null, studentIds: ['p5', 'p6', 'p22'], createdAt: '2026-09-23T21:00', // flashcard: không có hạn nộp
     content: {
       cards: [
         { id: 't1', front: 'curriculum', back: 'chương trình học' },
@@ -500,7 +603,7 @@ const assignments = [
   assignment({
     id: 'as16', tutorId: 'u3', classId: 'c3', type: 'quiz', timeLimit: 15, // làm trong 15 phút (thử chức năng tính giờ)
     title: 'Trắc nghiệm thì hiện tại hoàn thành', description: 'Chọn 1 đáp án đúng cho mỗi câu.',
-    dueAt: dueIn(3, '22:00'), studentIds: ['p5', 'p6', 'p7'], createdAt: '2026-09-26T21:30',
+    dueAt: dueIn(3, '22:00'), studentIds: ['p5', 'p6', 'p7', 'p22'], createdAt: '2026-09-26T21:30',
     content: {
       questions: [
         { id: 'q1', text: 'I ___ this film before.', options: ['has seen', 'have seen', 'see', 'seeing'], correctIndex: 1 },
@@ -513,7 +616,7 @@ const assignments = [
   // GĐ6: thêm bài cho lớp Hóa để tài khoản nam.le (gia sư + học sinh + phụ huynh) có đủ dữ liệu
   assignment({
     id: 'as14', tutorId: 'u4', classId: 'c4', sessionId: 's20', type: 'quiz',
-    title: 'Luyện tập: Thành phần nguyên tử - Dễ', dueAt: '2026-09-19T21:00', studentIds: ['p8', 'p9'], createdAt: '2026-09-13T16:00',
+    title: 'Luyện tập: Thành phần nguyên tử - Dễ', dueAt: '2026-09-19T21:00', studentIds: ['p8', 'p9', 'p23'], createdAt: '2026-09-13T16:00',
     aiGenerated: true,
     aiSource: { fileName: 'Hoa10-Bai1-Thanh-phan-nguyen-tu.pdf', docTitle: 'Hóa học 10 – Cấu tạo nguyên tử', sectionTitles: ['Thành phần nguyên tử'], level: 'easy' },
     content: {
@@ -527,7 +630,7 @@ const assignments = [
   }),
   assignment({
     id: 'as15', tutorId: 'u4', classId: 'c4', sessionId: 's22', type: 'essay',
-    title: 'Xác định số hạt trong nguyên tử', dueAt: dueIn(5, '21:00'), studentIds: ['p8', 'p9'], createdAt: '2026-09-20T16:10',
+    title: 'Xác định số hạt trong nguyên tử', dueAt: dueIn(5, '21:00'), studentIds: ['p8', 'p9', 'p23'], createdAt: '2026-09-20T16:10',
     content: { prompt: 'Nguyên tử Al có Z = 13, A = 27. Tính số proton, neutron, electron và tổng số hạt. Trình bày lời giải.' },
   }),
 ]
@@ -594,6 +697,15 @@ const submissions = [
   submission({
     id: 'b12', assignmentId: 'as15', studentId: 'p9', submittedAt: '2026-09-27T20:30',
     answers: 'Al có Z = 13 nên có 13 proton và 13 electron. Số neutron N = A - Z = 27 - 13 = 14. Tổng số hạt = 13 + 13 + 14 = 40.',
+  }),
+  // Cô Trang (p22) học flashcard IELTS; con Khôi (p23) làm trắc nghiệm Hóa được 10
+  submission({
+    id: 'b13', assignmentId: 'as5', studentId: 'p22', submittedAt: '2026-09-25T22:00',
+    remembered: ['t1', 't2', 't3', 't4'], gradedAt: '2026-09-25T22:00', attempts: 1,
+  }),
+  submission({
+    id: 'b14', assignmentId: 'as14', studentId: 'p23', submittedAt: '2026-09-17T19:00',
+    answers: { q1: 1, q2: 2, q3: 0, q4: 3 }, score: 10, comment: 'Rất tốt!', gradedAt: '2026-09-17T19:00',
   }),
   // as6 tự luận CÒN HẠN, CHƯA CHẤM: Nam đã nộp -> thử chức năng "Sửa bài nộp" (đăng nhập nam.le)
   submission({

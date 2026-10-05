@@ -17,7 +17,7 @@ import { useToast } from '../../context/ToastContext'
 import { maskPhone, wait } from '../../utils/auth'
 import { PHONE_REGEX } from '../../utils/validation'
 import {
-  NOTE_MAX, candidateProfiles, studentContact, parentContact, prefersParent, buildTemplateMessage, makeZaloRecord,
+  NOTE_MAX, tutorPaymentQr, candidateProfiles, studentContact, parentContact, prefersParent, buildTemplateMessage, makeZaloRecord,
 } from '../../utils/zalo'
 import Button from './Button'
 import FormField from './FormField'
@@ -93,6 +93,9 @@ export default function ZaloComposer({
     .filter((p) => !studentContact(db, p).phone && !parentContact(db, p).phone)
     .map((p) => p.fullName)
 
+  // Mã QR gửi kèm: chỉ với mẫu Nhắc học phí và gia sư đã tải ảnh QR
+  const paymentQr = template === 'fee_reminder' ? tutorPaymentQr(db, classItem) : null
+
   function contentFor(recipient) {
     return buildTemplateMessage(db, {
       template,
@@ -154,6 +157,7 @@ export default function ZaloComposer({
         toPhone: r.phone,
         recipientType: r.recipientType,
         content: contentFor(r),
+        withQr: !!paymentQr,
       })
     )
     setDb((old) => ({ ...old, zaloMessages: [...(old.zaloMessages || []), ...records] }))
@@ -237,6 +241,16 @@ export default function ZaloComposer({
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm break-words whitespace-pre-line text-slate-700">
             {previewRecipient ? contentFor(previewRecipient) : 'Chọn người nhận để xem trước nội dung.'}
           </div>
+          {/* Nhắc học phí: kèm ảnh mã QR của gia sư (nếu đã tải lên ở trang Học phí) */}
+          {paymentQr && (
+            <div className="mt-2 flex items-center gap-3 rounded-lg border border-slate-200 p-2">
+              <img src={paymentQr.dataUrl} alt="Mã QR đính kèm" className="h-20 w-20 rounded object-contain" />
+              <p className="text-xs text-slate-500">Ảnh mã QR nhận học phí được gửi kèm tin nhắn.</p>
+            </div>
+          )}
+          {template === 'fee_reminder' && !paymentQr && (
+            <p className="mt-2 text-xs text-slate-500">Chưa có mã QR nhận học phí. Tải ảnh QR ở trang Học phí để gửi kèm tin nhắn.</p>
+          )}
           <p className="mt-1 text-xs text-slate-500">Mỗi người nhận có nội dung riêng theo tên học sinh. Tin chỉ gửi một chiều, không có phản hồi.</p>
         </div>
       </>
