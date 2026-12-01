@@ -6,15 +6,15 @@
 //   id dạng 'v~<classId>~<ngày>~<giờ bắt đầu>'.
 // - Chỉ khi có thay đổi (dời, hủy, điểm danh, nội dung, tài liệu, nhận xét) mới lưu
 //   thành bản ghi thật trong bảng sessions (hàm materialize).
-// - Buổi học bù luôn là bản ghi thật (type 'makeup').
+// - Buổi gia sư tự thêm ("Thêm buổi học", trước 13/10/2026 gọi là buổi học bù) luôn là bản ghi thật (type 'makeup').
 // =====================================================================
 import { todayISO, formatDate, dayLabel } from './format'
 import { addDays, weekDayOf, formatDayDate, nowLocal } from './dates'
 
+// Điểm danh 2 trạng thái (29/10/2026: bỏ Vắng có phép / Vắng không phép, chỉ còn Vắng)
 export const ATTENDANCE_OPTIONS = [
   { value: 'present', label: 'Có mặt', color: 'green' },
-  { value: 'excused', label: 'Vắng có phép', color: 'yellow' },
-  { value: 'unexcused', label: 'Vắng không phép', color: 'red' },
+  { value: 'absent', label: 'Vắng', color: 'red' },
 ]
 
 export function attendanceOption(status) {
@@ -65,12 +65,15 @@ export function sortSessions(list) {
 // Các buổi của 1 lớp trong khoảng ngày [from, to] (gồm buổi ảo + buổi đã lưu)
 export function listClassSessions(db, classItem, from, to) {
   const stored = db.sessions.filter((s) => s.classId === classItem.id)
-  const result = stored.filter((s) => s.date >= from && s.date <= to)
-
-  // Buổi theo lịch cố định: từ ngày bắt đầu lớp; lớp đã kết thúc thì tới ngày kết thúc
-  const start = from > classItem.startDate ? from : classItem.startDate
   let end = to
   if (classItem.status === 'ended' && classItem.endDate && classItem.endDate < end) end = classItem.endDate
+  // Lớp đã kết thúc: không hiện buổi sau ngày kết thúc (kể cả buổi đã lưu như buổi thêm; mở lại lớp thì hiện lại)
+  const result = stored.filter((s) => s.date >= from && s.date <= end)
+
+  // Buổi theo lịch cố định: từ ngày bắt đầu lớp và từ ngày lịch hiện tại có hiệu lực (scheduleFrom –
+  // đặt khi sửa lịch cố định / mở lại lớp; các buổi trước đó đã được lưu lại theo lịch cũ)
+  let start = from > classItem.startDate ? from : classItem.startDate
+  if (classItem.scheduleFrom && classItem.scheduleFrom > start) start = classItem.scheduleFrom
 
   for (let date = start; date <= end; date = addDays(date, 1)) {
     const day = weekDayOf(date)
@@ -88,7 +91,7 @@ export function listClassSessions(db, classItem, from, to) {
 }
 
 // Đánh số buổi của 1 lớp: "Buổi 1, Buổi 2..." theo thứ tự thời gian từ ngày bắt đầu lớp tới ngày upTo.
-// Buổi đã hủy KHÔNG được đánh số; buổi học bù có đánh số như buổi thường.
+// Buổi đã hủy KHÔNG được đánh số; buổi thêm có đánh số như buổi thường.
 // Kết quả: { [sessionId]: số buổi }
 export function getSessionNumbers(db, classItem, upTo) {
   const numbers = {}
@@ -129,6 +132,19 @@ export function materialize(db, session) {
   return { db: { ...db, sessions: [...db.sessions, stored] }, session: stored }
 }
 
+// Giữ lại các buổi theo lịch HIỆN TẠI của lớp từ ngày bắt đầu tới untilDate (lưu buổi ảo thành bản ghi thật),
+// dùng trước khi đổi lịch cố định / mở lại lớp để buổi cũ không bị suy lại theo lịch mới. Trả về db mới.
+export function keepPastSessions(db, classItem, untilDate) {
+  if (untilDate < classItem.startDate) return db
+  let next = db
+  listClassSessions(db, classItem, classItem.startDate, untilDate)
+    .filter((s) => s.virtual)
+    .forEach((s) => {
+      next = materialize(next, s).db
+    })
+  return next
+}
+
 // Cập nhật 1 buổi (tự lưu buổi ảo trước). Trả về { db, session }.
 export function updateSession(db, session, changes) {
   const saved = materialize(db, session)
@@ -149,11 +165,11 @@ export function isMoved(session) {
   )
 }
 
-// Nhãn hiển thị của buổi: Đã hủy / Học bù / Đã dời
+// Nhãn hiển thị của buổi: Đã hủy / Buổi thêm / Đã dời
 export function sessionBadges(session) {
   const badges = []
   if (session.status === 'cancelled') badges.push({ label: 'Đã hủy', color: 'red' })
-  if (session.type === 'makeup') badges.push({ label: 'Học bù', color: 'blue' })
+  if (session.type === 'makeup') badges.push({ label: 'Buổi thêm', color: 'blue' })
   if (isMoved(session)) badges.push({ label: 'Đã dời', color: 'yellow' })
   return badges
 }
@@ -169,10 +185,10 @@ export function hasAttendance(db, sessionId) {
 }
 
 // ---------------------------------------------------------------------
-// 3. DỜI / HỦY / HỌC BÙ
+// 3. DỜI / HỦY / THÊM BUỔI
 // ---------------------------------------------------------------------
 
-// Kiểm tra ô ngày giờ (dời buổi, thêm buổi bù). Trả về object lỗi.
+// Kiểm tra ô ngày giờ (dời buổi, thêm buổi học). Trả về object lỗi.
 export function validateSessionTime(form, classItem) {
   const errors = { date: '', time: '' }
   if (!form.date) errors.date = 'Vui lòng chọn ngày học.'
@@ -196,17 +212,45 @@ export function findTimeConflict(db, tutorId, { date, start, end }, excludeSessi
   return `Trùng giờ với buổi học lớp ${className} (${dayLabel(weekDayOf(date))}, ${formatDate(date)}, ${clash.start}-${clash.end}).`
 }
 
-// Buổi còn dời / hủy được không: chưa hủy và chưa điểm danh
+// Buổi còn hủy được không: chưa hủy và chưa điểm danh
 export function canMoveOrCancel(db, session) {
   return session.status !== 'cancelled' && !hasAttendance(db, session.id)
 }
 
+// Buổi còn dời được không: chưa điểm danh. Buổi ĐÃ HỦY vẫn dời được (dời sang ngày giờ khác để học lại – 11/10/2026).
+export function canMove(db, session) {
+  return !hasAttendance(db, session.id)
+}
+
+// Dời buổi sang ngày giờ mới. Buổi đã hủy mà được dời thì trở lại bình thường (status 'scheduled').
 export function rescheduleSession(db, session, { date, start, end, note }) {
-  return updateSession(db, session, { date, start, end, note: note.trim() || null })
+  return updateSession(db, session, { date, start, end, note: note.trim() || null, status: 'scheduled' })
 }
 
 export function cancelSession(db, session, note) {
   return updateSession(db, session, { status: 'cancelled', note: note.trim() || null })
+}
+
+// ----- XÓA BUỔI HỌC (30/10/2026 – thêm lại) -----
+// Chỉ xóa được BUỔI TỰ THÊM ("Buổi thêm") chưa điểm danh. Buổi theo lịch cố định không xóa (không học thì "Hủy buổi").
+// Buổi còn bài tập đã giao thì phải xóa bài tập đó trước (tránh mất bài làm của học sinh).
+export function canDeleteSession(db, session) {
+  return session.type === 'makeup' && !hasAttendance(db, session.id)
+}
+
+// Số bài tập đã giao gắn buổi này
+export function countSessionAssignments(db, sessionId) {
+  return db.assignments.filter((a) => a.sessionId === sessionId).length
+}
+
+// Xóa buổi + tài liệu gắn buổi (chỉ bỏ liên kết, tệp vẫn ở menu Tài liệu) + nhận xét của buổi. Trả về db mới.
+export function deleteSession(db, sessionId) {
+  return {
+    ...db,
+    sessions: db.sessions.filter((s) => s.id !== sessionId),
+    sessionDocuments: db.sessionDocuments.filter((d) => d.sessionId !== sessionId),
+    sessionComments: db.sessionComments.filter((c) => c.sessionId !== sessionId),
+  }
 }
 
 export function addMakeupSession(db, classItem, { date, start, end, note }) {
@@ -242,7 +286,7 @@ export function getSessionStudents(db, session) {
   return db.studentProfiles.filter((p) => ids.includes(p.id))
 }
 
-// { studentId: 'present' | 'excused' | 'unexcused' }
+// { studentId: 'present' | 'absent' }
 export function getAttendanceMap(db, sessionId) {
   const map = {}
   db.attendance.filter((a) => a.sessionId === sessionId).forEach((a) => (map[a.studentId] = a.status))
@@ -263,11 +307,31 @@ export function saveAttendance(db, session, statusMap) {
   return { db: { ...saved.db, attendance }, session: saved.session }
 }
 
+// Lưu điểm danh của RIÊNG 1 học sinh trong buổi (bảng điểm danh của lớp – bấm ô nào lưu ô đó).
+// Điểm danh của các học sinh khác giữ nguyên. Trả về { db, session }.
+export function setStudentAttendance(db, session, studentId, status) {
+  const saved = materialize(db, session)
+  const sessionId = saved.session.id
+  const record = { id: newId('a'), sessionId, studentId, status }
+  const others = saved.db.attendance.filter((a) => !(a.sessionId === sessionId && a.studentId === studentId))
+  return { db: { ...saved.db, attendance: [...others, record] }, session: saved.session }
+}
+
 // ---------------------------------------------------------------------
 // 5. NHẬN XÉT THEO BUỔI
 // ---------------------------------------------------------------------
+// Học sinh VẮNG buổi này (22/11/2026: vắng VẪN nhận xét được, chỉ KHÔNG đánh giá ý thức – không có mặt thì không đánh giá được)
+export function isAbsent(db, sessionId, studentId) {
+  const status = getAttendanceMap(db, sessionId)[studentId]
+  return status === 'absent'
+}
+
+// Nhận xét (ý thức + nhận xét) của 1 học sinh trong 1 buổi.
+// Học sinh vắng buổi đó -> ẩn ý thức (nếu trước đó lỡ nhập), vẫn giữ nhận xét.
 export function getComment(db, sessionId, studentId) {
-  return db.sessionComments.find((c) => c.sessionId === sessionId && c.studentId === studentId) || null
+  const comment = db.sessionComments.find((c) => c.sessionId === sessionId && c.studentId === studentId) || null
+  if (comment && isAbsent(db, sessionId, studentId)) return { ...comment, attitude: null }
+  return comment
 }
 
 // Lưu nhận xét của nhiều học sinh: { studentId: 'nội dung' }. Nội dung trống -> bỏ qua (không xóa nhận xét đã có).
@@ -298,19 +362,19 @@ export const ATTITUDES = {
   average: 'Trung bình',
   poor: 'Chưa tốt',
 }
-export const LOG_NOTE_MAX = 500 // ghi chú 1 học sinh / buổi
-
-// Lưu 1 dòng nhật ký của 1 học sinh trong 1 buổi: { attitude, content (nhận xét), note }.
-// Nhận xét theo buổi + ý thức + ghi chú cùng nằm trong bảng sessionComments.
-// Nhận xét đã lưu KHÔNG xóa được (để trống -> giữ nguyên nhận xét cũ); ý thức, ghi chú xóa được.
+// Lưu 1 dòng nhật ký của 1 học sinh trong 1 buổi: { attitude, content (nhận xét) }.
+// Nhận xét theo buổi + ý thức cùng nằm trong bảng sessionComments (22/10/2026: BỎ ghi chú – cột note cũ nếu có giữ nguyên, không hiện nữa).
+// Nhận xét đã lưu KHÔNG xóa được (để trống -> giữ nguyên nhận xét cũ); ý thức xóa được.
+// Học sinh vắng: chỉ lưu nhận xét, ý thức luôn để trống.
 // Trả về { db, session } hoặc { error }.
-export function saveSessionLog(db, session, studentId, { attitude, content, note }) {
+export function saveSessionLog(db, session, studentId, { attitude, content }) {
+  const absent = isAbsent(db, session.id, studentId)
   const old = getComment(db, session.id, studentId)
   const text = content.trim()
   if (old?.content && !text) return { error: 'Không xóa được nhận xét đã lưu. Hãy sửa nội dung thay vì để trống.' }
-  const data = { attitude: attitude || null, content: text, note: note.trim() || null }
+  const data = { attitude: absent ? null : attitude || null, content: text }
   // Chưa có gì để lưu
-  if (!old && !data.attitude && !data.content && !data.note) return { db, session }
+  if (!old && !data.attitude && !data.content) return { db, session }
 
   const saved = materialize(db, session)
   const sessionId = saved.session.id
@@ -318,29 +382,39 @@ export function saveSessionLog(db, session, studentId, { attitude, content, note
   let comments = saved.db.sessionComments
   const existing = comments.find((c) => c.sessionId === sessionId && c.studentId === studentId)
   if (existing) {
-    const changed = existing.content !== data.content || (existing.attitude || null) !== data.attitude || (existing.note || null) !== data.note
+    const changed = existing.content !== data.content || (existing.attitude || null) !== data.attitude
     if (changed) comments = comments.map((c) => (c === existing ? { ...c, ...data, updatedAt: now } : c))
   } else {
-    comments = [...comments, { id: newId('n'), sessionId, studentId, ...data, createdAt: now, updatedAt: now }]
+    comments = [...comments, { id: newId('n'), sessionId, studentId, ...data, note: null, createdAt: now, updatedAt: now }]
   }
   return { db: { ...saved.db, sessionComments: comments }, session: saved.session }
 }
 
 // ---------------------------------------------------------------------
-// 6. TÀI LIỆU CỦA BUỔI (lưu dạng dataUrl trong trình duyệt – chỉ là mô phỏng)
+// 6. TÀI LIỆU CỦA BUỔI (24/10/2026): buổi học chỉ CHỌN tài liệu đã tải lên ở menu "Tài liệu"
+//    (bảng documents, xem utils/documents.js). sessionDocuments: { id, sessionId, documentId, addedAt }
 // ---------------------------------------------------------------------
+// Trả về tài liệu của buổi kèm thông tin tệp: { id (id dòng gắn buổi), documentId, name, size, mimeType, dataUrl, uploadedAt }
 export function getDocuments(db, sessionId) {
-  return db.sessionDocuments.filter((d) => d.sessionId === sessionId)
+  return db.sessionDocuments
+    .filter((d) => d.sessionId === sessionId)
+    .map((d) => {
+      const file = db.documents.find((doc) => doc.id === d.documentId)
+      return file ? { ...file, id: d.id, documentId: file.id } : null
+    })
+    .filter(Boolean) // tài liệu đã bị xóa khỏi menu Tài liệu thì bỏ qua
 }
 
-export function addDocument(db, session, { name, size, mimeType, dataUrl }) {
+// Gắn 1 tài liệu (đã có trong menu Tài liệu) vào buổi học
+export function addDocument(db, session, documentId) {
   const saved = materialize(db, session)
-  const doc = { id: newId('d'), sessionId: saved.session.id, name, size, mimeType, dataUrl, uploadedAt: todayISO() }
-  return { db: { ...saved.db, sessionDocuments: [...saved.db.sessionDocuments, doc] }, session: saved.session }
+  const link = { id: newId('d'), sessionId: saved.session.id, documentId, addedAt: todayISO() }
+  return { db: { ...saved.db, sessionDocuments: [...saved.db.sessionDocuments, link] }, session: saved.session }
 }
 
-export function removeDocument(db, docId) {
-  return { ...db, sessionDocuments: db.sessionDocuments.filter((d) => d.id !== docId) }
+// Bỏ tài liệu khỏi buổi học (tệp vẫn còn trong menu Tài liệu)
+export function removeDocument(db, sessionDocId) {
+  return { ...db, sessionDocuments: db.sessionDocuments.filter((d) => d.id !== sessionDocId) }
 }
 
 // 1536 -> '1.5 KB'

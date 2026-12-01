@@ -9,20 +9,20 @@ export const CLASS_NAME_MAX = 100
 export const ABSENCE_MODES = [
   { value: 'none', label: 'Không tính' },
   { value: 'always', label: 'Luôn tính' },
-  { value: 'over', label: 'Chỉ tính khi vượt N buổi trong tháng' },
+  { value: 'over', label: 'Chỉ tính khi vượt N buổi trong kỳ' },
 ]
 
-// Quy tắc mặc định: Vắng có phép = Không tính, Vắng không phép = Luôn tính
+// Quy tắc mặc định khi VẮNG (29/10/2026: chỉ còn 1 loại vắng – bỏ có phép / không phép): Không tính
 export const DEFAULT_FEE_RULES = {
-  excused: { mode: 'none', limit: 0 },
-  unexcused: { mode: 'always', limit: 0 },
+  absent: { mode: 'none', limit: 0 },
 }
 
-// Mô tả quy tắc tính phí 1 loại vắng: { mode: 'over', limit: 2 } -> 'Chỉ tính khi vượt 2 buổi/tháng'
+// Mô tả quy tắc tính phí khi vắng: { mode: 'over', limit: 1 } -> 'Tính phí từ buổi vắng thứ 2'
+// (31/10/2026: trước là 'Chỉ tính khi vượt 1 buổi/kỳ' – N buổi vắng đầu trong kỳ không tính, từ buổi thứ N+1 mới tính)
 export function describeAbsenceRule(rule) {
   if (!rule || rule.mode === 'none') return 'Không tính'
   if (rule.mode === 'always') return 'Luôn tính'
-  return `Chỉ tính khi vượt ${rule.limit} buổi/tháng`
+  return `Tính phí từ buổi vắng thứ ${Number(rule.limit) + 1}`
 }
 
 // 2 khoảng giờ có giao nhau không ('18:00'-'19:30' và '19:00'-'20:00' -> có)
@@ -42,7 +42,7 @@ export function validateScheduleRows(rows) {
   const rowErrors = rows.map((row) => {
     if (isBlankScheduleRow(row)) return ''
     // Thiếu 1 trong 2 giờ, hoặc giờ kết thúc không sau giờ bắt đầu
-    if (!row.start || !row.end || row.end <= row.start) return 'Giờ kết thúc phải sau giờ bắt đầu.'
+    if (!row.start || !row.end || row.end <= row.start) return 'Giờ kết thúc phải sau giờ bắt đầu'
     return ''
   })
   // Trùng giờ giữa các dòng hợp lệ trong cùng lớp
@@ -52,7 +52,7 @@ export function validateScheduleRows(rows) {
     for (let i = 0; i < index; i++) {
       const other = rows[i]
       if (!rowErrors[i] && !isBlankScheduleRow(other) && Number(other.day) === Number(row.day) && isTimeOverlap(row, other)) {
-        overlapError = 'Các buổi trong lịch cố định bị trùng giờ.'
+        overlapError = 'Lịch bị trùng giờ.'
       }
     }
   })
@@ -72,7 +72,7 @@ export function findScheduleConflict(db, tutorId, schedule, excludeClassId = nul
         (o) => Number(o.day) === Number(slot.day) && isTimeOverlap(slot, o)
       )
       if (clash) {
-        return `Trùng lịch với lớp ${other.name} (${dayLabel(clash.day)}, ${clash.start}-${clash.end}).`
+        return `Trùng lịch với lớp ${other.name} (${dayLabel(clash.day)}, ${clash.start}-${clash.end})`
       }
     }
   }
@@ -90,7 +90,7 @@ export function countActiveMembers(db, classId) {
 }
 
 // Thêm các hồ sơ học sinh vào lớp (UC4 – 4.5), dùng chung cho hộp thoại "Thêm học sinh" và form Tạo lớp.
-// Học sinh vào lớp NGAY (đang học, chưa có mức phí riêng). Trả về db mới.
+// Học sinh vào lớp NGAY (đang học). Trả về db mới.
 export function addMembersToClass(db, classId, profileIds) {
   const today = todayISO()
   const stamp = Date.now()

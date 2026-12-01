@@ -3,28 +3,37 @@ import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { getRelations } from '../utils/relations'
-import ForbiddenPage from '../pages/ForbiddenPage'
+import ForbiddenPage from '../pages/TrangKhongCoQuyen'
 
 // Trang Đăng nhập / Đăng ký: chỉ dành cho người CHƯA đăng nhập.
-// Đã đăng nhập -> chuyển vào trong (Admin vào /admin, người dùng thường vào /).
+// Đã đăng nhập -> chuyển vào Trang chủ (Admin -> trang Quản trị).
 export function GuestOnly({ children }) {
   const { currentUser } = useAuth()
   if (currentUser) return <Navigate to={currentUser.isAdmin ? '/admin' : '/'} replace />
   return children
 }
 
-// Trang chỉ cần đăng nhập (mọi loại tài khoản, kể cả Admin) – dùng cho trang mở link /lien-ket/:code.
+// Trang của Admin (19/11/2026). Chưa đăng nhập -> Đăng nhập; tài khoản thường -> trang 403.
+export function RequireAdmin({ children }) {
+  const { currentUser } = useAuth()
+  if (!currentUser) return <Navigate to="/dang-nhap" replace />
+  if (!currentUser.isAdmin) return <ForbiddenPage />
+  return children
+}
+
+// Trang chỉ cần đăng nhập – dùng cho trang mở link /lien-ket/:code.
 // Chưa đăng nhập -> về trang Đăng nhập, đăng nhập (hoặc đăng ký) xong quay lại đúng link.
 export function RequireLogin({ children }) {
   const { currentUser } = useAuth()
   const location = useLocation()
   if (!currentUser) return <Navigate to="/dang-nhap" replace state={{ from: location.pathname }} />
+  if (currentUser.isAdmin) return <Navigate to="/admin" replace /> // Admin không liên kết hồ sơ
   return children
 }
 
 // Trang của người dùng thường.
 // Chưa đăng nhập -> về trang Đăng nhập (ghi nhớ trang đang mở để đăng nhập xong quay lại,
-// vd bấm link liên kết /lien-ket/<mã> gia sư gửi). Admin vào đây -> chuyển về trang Admin.
+// vd bấm link liên kết /lien-ket/<mã> gia sư gửi). Admin vào trang người dùng -> chuyển về trang Quản trị.
 export function RequireUser({ children }) {
   const { currentUser } = useAuth()
   const location = useLocation()
@@ -34,16 +43,6 @@ export function RequireUser({ children }) {
     return <Navigate to="/dang-nhap" replace state={from ? { from } : undefined} />
   }
   if (currentUser.isAdmin) return <Navigate to="/admin" replace />
-  return children
-}
-
-// Trang chỉ dành cho Admin.
-// Chưa đăng nhập -> về trang Đăng nhập. Người dùng thường -> trang 403.
-export function RequireAdmin({ children }) {
-  const { currentUser } = useAuth()
-  const location = useLocation()
-  if (!currentUser) return <Navigate to="/dang-nhap" replace state={{ from: location.pathname }} />
-  if (!currentUser.isAdmin) return <ForbiddenPage standalone />
   return children
 }
 

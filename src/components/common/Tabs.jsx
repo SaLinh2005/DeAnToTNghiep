@@ -1,9 +1,10 @@
 // Thanh tab dùng chung
+// 14/11/2026: thêm overflow-y-hidden – trước đó viền -mb-px của nút làm hiện thanh cuộn dọc (mũi tên ▲▼) bên phải thanh tab
 // Cách dùng:
 //   <Tabs tabs={[{ value: 'active', label: 'Đang dạy', count: 3 }]} value={tab} onChange={setTab} />
 export default function Tabs({ tabs, value, onChange, className = '' }) {
   return (
-    <div className={`overflow-x-auto border-b border-slate-200 ${className}`}>
+    <div className={`overflow-x-auto overflow-y-hidden border-b border-slate-200 ${className}`}>
       <div role="tablist" className="flex min-w-max gap-1">
         {tabs.map((tab) => {
           const active = tab.value === value

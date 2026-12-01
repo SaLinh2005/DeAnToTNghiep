@@ -1,51 +1,39 @@
 // Khai báo toàn bộ đường dẫn (route) của website
-import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
-import { userMenu, adminMenu } from './components/layout/menuConfig'
+import { userMenu } from './components/layout/menuConfig'
 import UserLayout from './components/layout/UserLayout'
-import AdminLayout from './components/layout/AdminLayout'
 import AuthLayout from './components/layout/AuthLayout'
-import { RequireUser, RequireAdmin, RequireRelation, GuestOnly, RequireLogin } from './routes/guards'
-import HomePage from './pages/HomePage'
-import PlaceholderPage from './pages/PlaceholderPage'
-import NotFoundPage from './pages/NotFoundPage'
-import AdminHomePage from './pages/admin/AdminHomePage'
-import AccountListPage from './pages/admin/AccountListPage'
-import AccountDetailPage from './pages/admin/AccountDetailPage'
-import LoginPage from './pages/auth/LoginPage'
-import RegisterPage from './pages/auth/RegisterPage'
-import ProfilePage from './pages/account/ProfilePage'
-import ClassListPage from './pages/classes/ClassListPage'
-import ClassFormPage from './pages/classes/ClassFormPage'
-import ClassDetailPage from './pages/classes/ClassDetailPage'
-import StudentListPage from './pages/students/StudentListPage'
-import StudentFormPage from './pages/students/StudentFormPage'
-import StudentDetailPage from './pages/students/StudentDetailPage'
-import JoinLinkPage from './pages/links/JoinLinkPage'
-import SchedulePage from './pages/sessions/SchedulePage'
-import SessionDetailPage from './pages/sessions/SessionDetailPage'
-import MyClassesPage from './pages/learning/MyClassesPage'
-import MyClassDetailPage from './pages/learning/MyClassDetailPage'
-import SessionViewPage from './pages/learning/SessionViewPage'
-import ChildProgressPage from './pages/learning/ChildProgressPage'
-import TutorAssignmentsPage from './pages/assignments/TutorAssignmentsPage'
-import AssignmentFormPage from './pages/assignments/AssignmentFormPage'
-import AssignmentDetailPage from './pages/assignments/AssignmentDetailPage'
-import MyAssignmentsPage from './pages/assignments/MyAssignmentsPage'
-import DoAssignmentPage from './pages/assignments/DoAssignmentPage'
-import ChildAssignmentsPage from './pages/assignments/ChildAssignmentsPage'
-import TutorFeesPage from './pages/fees/TutorFeesPage'
-import StudentFeeDetailPage from './pages/fees/StudentFeeDetailPage'
-import MyFeesPage from './pages/fees/MyFeesPage'
-import ChildFeesPage from './pages/fees/ChildFeesPage'
-import CommentListPage from './pages/comments/CommentListPage'
-import PeriodCommentFormPage from './pages/comments/PeriodCommentFormPage'
-import PeriodCommentDetailPage from './pages/comments/PeriodCommentDetailPage'
-import PeriodCommentPrintPage from './pages/comments/PeriodCommentPrintPage'
-import Loading from './components/common/Loading'
+import AdminLayout from './components/layout/AdminLayout'
+import { RequireUser, RequireRelation, GuestOnly, RequireLogin, RequireAdmin } from './routes/guards'
+import HomePage from './pages/TrangChu'
+import PlaceholderPage from './pages/TrangChuaLam'
+import NotFoundPage from './pages/TrangKhongTimThay'
+import LoginPage from './pages/dang-nhap/DangNhap'
+import RegisterPage from './pages/dang-nhap/DangKy'
+import ProfilePage from './pages/tai-khoan/ThongTinCaNhan'
+import ClassListPage from './pages/lop-hoc/DanhSachLop'
+import ClassFormPage from './pages/lop-hoc/FormLopHoc'
+import ClassDetailPage from './pages/lop-hoc/ChiTietLop'
+import StudentListPage from './pages/hoc-sinh/DanhSachHocSinh'
+import StudentFormPage from './pages/hoc-sinh/FormHocSinh'
+import StudentDetailPage from './pages/hoc-sinh/ChiTietHocSinh'
+import JoinLinkPage from './pages/lien-ket/MoLinkLienKet'
+import SchedulePage from './pages/lich-buoi-hoc/TrangLich'
+import SessionDetailPage from './pages/lich-buoi-hoc/ChiTietBuoiHoc'
+import LearningHubPage, { OldLearningRedirect } from './pages/hoc-tap/TrangHocTap'
+import SessionViewPage from './pages/hoc-tap/XemBuoiHoc'
+import AssignmentFormPage from './pages/bai-tap/FormBaiTap'
+import TutorAssignmentsPage from './pages/bai-tap/BaiTapGiaSu'
+import AssignmentDetailPage from './pages/bai-tap/ChiTietBaiTap'
+import DoAssignmentPage from './pages/bai-tap/LamBaiTap'
+import DocumentsPage from './pages/tai-lieu/TaiLieu'
+import TutorFeesPage from './pages/hoc-phi/TrangHocPhi'
+import StudentFeeDetailPage from './pages/hoc-phi/ChiTietHocPhi'
+import CommentListPage from './pages/nhan-xet/TrangNhanXet'
+import AdminHomePage from './pages/quan-tri/TongQuanAdmin'
+import AccountListPage from './pages/quan-tri/DanhSachTaiKhoan'
+import AccountDetailPage from './pages/quan-tri/ChiTietTaiKhoan'
 
-// Trang Báo cáo (GĐ5h) dùng thư viện biểu đồ recharts khá nặng -> chỉ tải khi mở trang
-const ReportPage = lazy(() => import('./pages/reports/ReportPage'))
 
 // Lấy tất cả mục menu có "phase" (chưa làm) để tạo trang tạm
 function placeholderRoutes(menu) {
@@ -107,21 +95,6 @@ export default function App() {
         <Route path="/lien-ket/:code" element={<JoinLinkPage />} />
       </Route>
 
-      {/* ----- Khu vực Admin ----- */}
-      <Route
-        element={
-          <RequireAdmin>
-            <AdminLayout />
-          </RequireAdmin>
-        }
-      >
-        <Route path="/admin" element={<AdminHomePage />} />
-        <Route path="/admin/tai-khoan" element={<AccountListPage />} />
-        <Route path="/admin/tai-khoan/:id" element={<AccountDetailPage />} />
-        <Route path="/admin/tai-khoan-ca-nhan" element={<ProfilePage />} />
-        {placeholderRoutes(adminMenu)}
-      </Route>
-
       {/* ----- Khu vực người dùng thường ----- */}
       <Route
         element={
@@ -148,45 +121,47 @@ export default function App() {
         <Route path="/day-hoc/buoi/:id" element={tutorOnly(<SessionDetailPage />)} />
 
         {/* Dạy học – Bài tập (UC9) */}
+        {/* Trang Bài tập: bài tập của mọi lớp (21/10/2026 – thay tab Bài tập của lớp) */}
         <Route path="/day-hoc/bai-tap" element={tutorOnly(<TutorAssignmentsPage />)} />
+        {/* Tạo bài ở trang Bài tập (chọn lớp trong form) hoặc Nội dung buổi học (?lop=&buoi=): chỉ soạn nội dung, lưu thành bài chưa giao */}
         <Route path="/day-hoc/bai-tap/moi" element={tutorOnly(<AssignmentFormPage key="create" />)} />
         <Route path="/day-hoc/bai-tap/:id" element={tutorOnly(<AssignmentDetailPage />)} />
         <Route path="/day-hoc/bai-tap/:id/sua" element={tutorOnly(<AssignmentFormPage key="edit" />)} />
+
+        {/* Dạy học – Tài liệu (24/10/2026): tải lên, tìm, tải xuống, xóa; chọn dùng ở Nội dung buổi học */}
+        <Route path="/day-hoc/tai-lieu" element={tutorOnly(<DocumentsPage />)} />
 
         {/* Dạy học – Học phí (UC11) */}
         <Route path="/day-hoc/hoc-phi" element={tutorOnly(<TutorFeesPage />)} />
         <Route path="/day-hoc/hoc-phi/:classId/:studentId" element={tutorOnly(<StudentFeeDetailPage />)} />
 
-        {/* Dạy học – Nhận xét (UC13). Gửi Zalo (UC16) làm ngay tại các màn hình, không có trang riêng */}
+        {/* Dạy học – Nhận xét (UC13) */}
         <Route path="/day-hoc/nhan-xet" element={tutorOnly(<CommentListPage />)} />
-        <Route path="/day-hoc/nhan-xet/moi" element={tutorOnly(<PeriodCommentFormPage key="create" />)} />
-        <Route path="/day-hoc/nhan-xet/:id" element={tutorOnly(<PeriodCommentDetailPage />)} />
-        <Route path="/day-hoc/nhan-xet/:id/sua" element={tutorOnly(<PeriodCommentFormPage key="edit" />)} />
-        <Route path="/day-hoc/nhan-xet/:id/in" element={tutorOnly(<PeriodCommentPrintPage />)} />
+        {/* Bỏ Thư viện (21/10/2026): đường dẫn cũ chuyển về trang Tài liệu (24/10/2026) */}
+        <Route path="/day-hoc/kho-tai-lieu/*" element={<Navigate to="/day-hoc/tai-lieu" replace />} />
+        {/* Đường dẫn con cũ của trang Nhận xét chuyển về trang Nhận xét (24/10/2026) */}
+        <Route path="/day-hoc/nhan-xet/*" element={<Navigate to="/day-hoc/nhan-xet" replace />} />
 
-        {/* Dạy học – Báo cáo thống kê (UC12) */}
-        <Route
-          path="/day-hoc/bao-cao"
-          element={tutorOnly(
-            <Suspense fallback={<Loading />}>
-              <ReportPage />
-            </Suspense>
-          )}
-        />
+        {/* Báo cáo thống kê (UC12): nằm trên Trang chủ (25/10/2026) – đường dẫn cũ chuyển về Trang chủ */}
+        <Route path="/day-hoc/bao-cao" element={<Navigate to="/" replace />} />
 
-        {/* Học tập – phía học sinh */}
-        <Route path="/hoc-tap/lop" element={studentOnly(<MyClassesPage />)} />
-        <Route path="/hoc-tap/lop/:id" element={studentOnly(<MyClassDetailPage />)} />
+        {/* Học tập – phía học sinh: 1 trang "Học tập của tôi" (Tổng quan | Bài tập | Học phí – 25/10/2026) */}
+        <Route path="/hoc-tap" element={studentOnly(<LearningHubPage key="student" mode="student" />)} />
         <Route path="/hoc-tap/buoi/:id" element={studentOnly(<SessionViewPage mode="student" />)} />
-        <Route path="/hoc-tap/bai-tap" element={studentOnly(<MyAssignmentsPage />)} />
         <Route path="/hoc-tap/bai-tap/:id" element={studentOnly(<DoAssignmentPage />)} />
-        <Route path="/hoc-tap/hoc-phi" element={studentOnly(<MyFeesPage />)} />
+        {/* Đường dẫn cũ -> trang mới */}
+        <Route path="/hoc-tap/lop" element={<OldLearningRedirect to="/hoc-tap" />} />
+        <Route path="/hoc-tap/lop/:id" element={<OldLearningRedirect to="/hoc-tap" byId />} />
+        <Route path="/hoc-tap/bai-tap" element={<OldLearningRedirect to="/hoc-tap" tab="bai-tap" />} />
+        <Route path="/hoc-tap/hoc-phi" element={<OldLearningRedirect to="/hoc-tap" tab="hoc-phi" />} />
 
-        {/* Con của tôi – phía phụ huynh */}
-        <Route path="/con/qua-trinh" element={parentOnly(<ChildProgressPage />)} />
+        {/* Con của tôi – phía phụ huynh: 1 trang "Học tập của con" (chọn con + Tổng quan | Bài tập | Học phí – 25/10/2026) */}
+        <Route path="/con" element={parentOnly(<LearningHubPage key="parent" mode="parent" />)} />
         <Route path="/con/buoi/:id" element={parentOnly(<SessionViewPage mode="parent" />)} />
-        <Route path="/con/bai-tap" element={parentOnly(<ChildAssignmentsPage />)} />
-        <Route path="/con/hoc-phi" element={parentOnly(<ChildFeesPage />)} />
+        {/* Đường dẫn cũ -> trang mới (giữ ?con=) */}
+        <Route path="/con/qua-trinh" element={<OldLearningRedirect to="/con" />} />
+        <Route path="/con/bai-tap" element={<OldLearningRedirect to="/con" tab="bai-tap" />} />
+        <Route path="/con/hoc-phi" element={<OldLearningRedirect to="/con" tab="hoc-phi" />} />
 
         {/* Dạy học – Hồ sơ học sinh (UC5) */}
         <Route path="/day-hoc/hoc-sinh" element={tutorOnly(<StudentListPage />)} />
@@ -195,6 +170,20 @@ export default function App() {
         <Route path="/day-hoc/hoc-sinh/:id/sua" element={tutorOnly(<StudentFormPage key="edit" />)} />
         <Route path="/tai-khoan" element={<ProfilePage />} />
         {placeholderRoutes(userMenu)}
+      </Route>
+
+      {/* ----- Khu vực Admin (19/11/2026 – làm lại theo yêu cầu giảng viên): quản lý tài khoản ----- */}
+      <Route
+        element={
+          <RequireAdmin>
+            <AdminLayout />
+          </RequireAdmin>
+        }
+      >
+        <Route path="/admin" element={<AdminHomePage />} />
+        <Route path="/admin/tai-khoan" element={<AccountListPage />} />
+        <Route path="/admin/tai-khoan/:id" element={<AccountDetailPage />} />
+        <Route path="/admin/thong-tin-ca-nhan" element={<ProfilePage />} />
       </Route>
 
       {/* ----- Không tìm thấy trang ----- */}

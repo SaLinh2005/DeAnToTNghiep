@@ -1,15 +1,15 @@
 // =====================================================================
-// TRANG CHỦ (GĐ4 – Dashboard): gom số liệu cho các khối Dạy học / Học tập / Con của tôi.
+// TRANG CHỦ (GĐ4 – Dashboard): gom số liệu cho khối Dạy học.
+// 25/10/2026: Trang chủ CHỈ dành cho gia sư – bỏ khối Học tập / Con của tôi (learningDashboard, childDashboard, upcomingSessions).
 // KHÔNG tự tính lại kiểu khác: mọi số dùng chung hàm của các trang chi tiết
 // (sessions.js, assignments.js, fee.js, report.js, relations.js) để số liệu luôn khớp.
 // =====================================================================
 import { todayISO } from './format'
 import { addDays, monthRange, nowLocal } from './dates'
 import { listSessionsForClasses, getAttendanceMap, hasAttendance } from './sessions'
-import { countSubmissions, getStudentAssignments } from './assignments'
-import { listClassMonthFees, listStudentFeeMonths, shiftMonth, currentMonth } from './fee'
+import { countSubmissions } from './assignments'
+import { listStudentFees, listClassOpenPeriods, closingReminder } from './fee'
 import { attendanceReport, feeReport, monthsBetween } from './report'
-import { getMembershipsOfProfiles } from './relations'
 
 // Thời điểm hiện tại 'HH:mm'
 function nowTime() {
@@ -23,7 +23,7 @@ function isPast(session, today) {
 
 // Còn nợ học phí của 1 học sinh ở 1 lớp: cộng các tháng ĐÃ CHỐT còn nợ (tháng tạm tính chưa phải nợ) – như trang Học phí
 function closedDebt(db, classItem, member) {
-  return listStudentFeeMonths(db, classItem, member)
+  return listStudentFees(db, classItem, member)
     .filter((fee) => fee.closed && fee.remaining > 0)
     .reduce((sum, fee) => sum + fee.remaining, 0)
 }
@@ -62,11 +62,18 @@ export function tutorDashboard(db, tutorId) {
     .filter((x) => x.pending > 0)
   const pendingCount = pendingAssignments.reduce((sum, x) => sum + x.pending, 0)
 
-  // Việc cần làm 3: lớp còn học sinh chưa chốt học phí THÁNG TRƯỚC (như nút "Chốt học phí tháng" của trang Học phí)
-  const lastMonth = shiftMonth(currentMonth(), -1)
+  // Việc cần làm 3 (24/11/2026): lớp cần chốt / sắp đến lúc chốt học phí – cùng quy tắc nhắc chốt của bảng Học phí (fee.js closingReminder):
+  // theo buổi: đủ số buổi / tuần × 4; theo tháng: từ ngày 25 hoặc còn tháng trước chưa chốt. level 'due' = có em cần chốt, 'soon' = chỉ sắp đến lúc.
   const unclosedClasses = classes
-    .map((c) => ({ classItem: c, count: listClassMonthFees(db, c, lastMonth).filter((r) => !r.fee.closed).length }))
+    .map((c) => {
+      const reminders = listClassOpenPeriods(db, c)
+        .map((r) => closingReminder(c, r.member, r.fee))
+        .filter(Boolean)
+      const level = reminders.some((x) => x.level === 'due') ? 'due' : reminders.length > 0 ? 'soon' : null
+      return { classItem: c, count: reminders.length, level }
+    })
     .filter((x) => x.count > 0)
+    .sort((a, b) => (a.level === b.level ? 0 : a.level === 'due' ? -1 : 1)) // lớp cần chốt lên trước
 
   // Việc cần làm 4: học sinh còn nợ học phí (các tháng đã chốt)
   const debtors = classes
@@ -89,6 +96,8 @@ export function tutorDashboard(db, tutorId) {
   const scope = thisMonthScope(classes)
   const attendance = attendanceReport(db, scope)
   const fee = feeReport(db, scope)
+  // Thẻ "Học sinh" (14/11/2026): tổng số hồ sơ học sinh của gia sư + số em đang học (đang trong ≥ 1 lớp đang dạy)
+  const profileCount = db.studentProfiles.filter((p) => p.tutorId === tutorId).length
   const studentIds = new Set(
     db.classMembers.filter((m) => m.status === 'active' && activeClasses.some((c) => c.id === m.classId)).map((m) => m.studentId)
   )
@@ -99,77 +108,19 @@ export function tutorDashboard(db, tutorId) {
     unmarkedSessions,
     pendingAssignments,
     pendingCount,
-    lastMonth,
     unclosedClasses,
     debtors,
     debtorCount,
     debtTotal,
     summary: {
       activeClassCount: activeClasses.length,
-      studentCount: studentIds.size,
-      attendanceRate: attendance.rate,
+      studentCount: studentIds.size, // số học sinh đang học
+      profileCount,
+      attendanceRate: attendance.rate, // null khi tháng này chưa điểm danh
+      absentCount: attendance.absent,
+      attendedCount: attendance.total,
       paid: fee.paid,
       total: fee.total,
     },
-  }
-}
-
-// ---------------------------------------------------------------------
-// 2. KHỐI HỌC TẬP (và dùng lại cho từng con)
-// memberships: [{ classItem, profile }]
-// ---------------------------------------------------------------------
-// Buổi học trong 7 ngày tới (gồm hôm nay), tối đa `limit` buổi
-export function upcomingSessions(db, memberships, limit = 5) {
-  const today = todayISO()
-  const classes = memberships.map((m) => m.classItem)
-  return listSessionsForClasses(db, classes, today, addDays(today, 6))
-    .filter((s) => s.date > today || s.end > nowTime())
-    .slice(0, limit)
-    .map((session) => ({ session, classItem: classes.find((c) => c.id === session.classId) }))
-}
-
-export function learningDashboard(db, memberships) {
-  const items = getStudentAssignments(db, memberships) // cùng hàm với trang Bài tập của tôi
-  const soon = addDays(todayISO(), 3)
-  const todo = items
-    .filter((x) => x.status === 'todo')
-    .map((x) => ({ ...x, urgent: !!x.assignment.dueAt && x.assignment.dueAt.slice(0, 10) <= soon })) // còn <= 3 ngày (flashcard không có hạn)
-  const graded = items
-    .filter((x) => x.submission?.gradedAt)
-    .sort((a, b) => b.submission.gradedAt.localeCompare(a.submission.gradedAt))
-
-  // Học phí còn nợ: như "Tổng còn nợ (các tháng đã chốt)" của trang Học phí của tôi / của con
-  const debt = memberships.reduce((sum, { classItem, profile }) => {
-    const member = db.classMembers.find((m) => m.classId === classItem.id && m.studentId === profile.id)
-    return sum + (member ? closedDebt(db, classItem, member) : 0)
-  }, 0)
-
-  return { upcoming: upcomingSessions(db, memberships), todo, recentResults: graded.slice(0, 3), latestGraded: graded[0] || null, debt }
-}
-
-// ---------------------------------------------------------------------
-// 3. THẺ CỦA 1 CON (con = kết quả getChildren, gộp các hồ sơ cùng 1 tài khoản)
-// ---------------------------------------------------------------------
-export function childDashboard(db, child) {
-  const memberships = getMembershipsOfProfiles(db, child.profiles)
-  const learning = learningDashboard(db, memberships)
-
-  // Tỷ lệ có mặt tháng này: cộng số liệu trang Báo cáo của từng lớp (mỗi lớp 1 hồ sơ)
-  let present = 0
-  let total = 0
-  memberships.forEach(({ classItem, profile }) => {
-    const report = attendanceReport(db, thisMonthScope([classItem], profile.id))
-    present += report.present
-    total += report.total
-  })
-
-  const nextSession = upcomingSessions(db, memberships, 20).find((x) => x.session.status !== 'cancelled') || null
-  return {
-    classCount: memberships.length,
-    nextSession,
-    attendanceRate: total > 0 ? Math.round((present / total) * 1000) / 10 : null,
-    todoCount: learning.todo.length,
-    latestGraded: learning.latestGraded,
-    debt: learning.debt,
   }
 }

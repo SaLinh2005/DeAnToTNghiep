@@ -2,12 +2,14 @@
 // - Máy tính: 2 cột (bên trái giới thiệu, bên phải là form)
 // - Điện thoại: 1 cột (logo nhỏ phía trên, form bên dưới)
 import { Outlet } from 'react-router-dom'
-import { CalendarCheck, ClipboardList, Wallet } from 'lucide-react'
+import { CalendarCheck, ClipboardList, MessageSquareText, Wallet } from 'lucide-react'
 
+// 14/11/2026: viết lại theo chức năng của hệ thống (mọi tài khoản đều là gia sư)
 const highlights = [
-  { icon: CalendarCheck, text: 'Lịch dạy, điểm danh và nhận xét từng buổi' },
-  { icon: ClipboardList, text: 'Giao bài tập, theo dõi nộp bài và chấm điểm' },
-  { icon: Wallet, text: 'Tính học phí tự động, theo dõi công nợ' },
+  { icon: CalendarCheck, text: 'Quản lý lớp học, lịch dạy và điểm danh' },
+  { icon: ClipboardList, text: 'Giao bài tập, chấm điểm, soạn đề nhanh bằng AI' },
+  { icon: MessageSquareText, text: 'Nhận xét từng buổi và theo giai đoạn' },
+  { icon: Wallet, text: 'Tính học phí, ghi nhận thanh toán, theo dõi công nợ' },
 ]
 
 function Logo({ light = false }) {
@@ -36,7 +38,7 @@ export default function AuthLayout() {
             Quản lý việc dạy kèm <br /> gọn gàng trong một cuốn sổ.
           </h2>
           <p className="mt-3 text-brand-100">
-            Dành cho gia sư tự do, học sinh và phụ huynh – dùng chung một tài khoản.
+            Công cụ dành cho gia sư tự do. Học sinh và phụ huynh cũng xem được lịch học, bài tập, nhận xét và học phí.
           </p>
           <ul className="mt-8 space-y-4">
             {highlights.map((item) => {

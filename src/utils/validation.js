@@ -10,11 +10,14 @@ export const USERNAME_REGEX = /^[a-z0-9._]{4,30}$/
 // Số điện thoại: đúng 10 chữ số, bắt đầu bằng số 0
 export const PHONE_REGEX = /^0\d{9}$/
 
+// Email (29/10/2026): dạng ten@mien.xx, không có khoảng trắng
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const EMAIL_MAX = 100
+
 export const FULL_NAME_MAX = 50
 // Giới hạn độ dài các ô chữ khác (GĐ6 – rà soát): tránh dán đoạn quá dài vào ô ngắn
-export const SUBJECT_MAX = 50 // môn học
 export const SHORT_TEXT_MAX = 100 // trường học
-export const GRADE_MAX = 30 // lớp / khối
+export const GRADE_MAX = 30 // lớp
 export const LINK_MAX = 300 // link học online
 export const NOTE_MAX = 500 // ghi chú lớp, ghi chú hồ sơ
 export const MONEY_INPUT_MAX = 15 // ô nhập tiền (tối đa 12 chữ số + dấu chấm)
@@ -55,15 +58,13 @@ export function validateConfirmPassword(password, confirm) {
   return ''
 }
 
-// ----- Số điện thoại (không bắt buộc) -----
+// ----- Email (không bắt buộc – 29/10/2026) -----
 // excludeUserId: bỏ qua chính tài khoản đang sửa khi kiểm tra trùng
-export function validatePhone(value, users, excludeUserId = null) {
-  const phone = value.trim()
-  if (!phone) return '' // Bỏ trống thì hợp lệ
-  if (!PHONE_REGEX.test(phone)) return 'Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.'
-  if (users.some((u) => u.id !== excludeUserId && u.phone === phone)) {
-    return 'Số điện thoại đã được sử dụng bởi tài khoản khác.'
-  }
+export function validateEmail(value, users, excludeUserId = null) {
+  const email = value.trim().toLowerCase()
+  if (!email) return '' // Bỏ trống thì hợp lệ
+  if (email.length > EMAIL_MAX || !EMAIL_REGEX.test(email)) return 'Email không hợp lệ.'
+  if (users.some((u) => u.id !== excludeUserId && u.email === email)) return 'Email đã được sử dụng bởi tài khoản khác.'
   return ''
 }
 
@@ -76,7 +77,7 @@ export function hasErrors(errors) {
 export function validatePhoneFormat(value) {
   const phone = value.trim()
   if (!phone) return ''
-  if (!PHONE_REGEX.test(phone)) return 'Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.'
+  if (!PHONE_REGEX.test(phone)) return 'SĐT gồm 10 số, bắt đầu bằng 0.'
   return ''
 }
 

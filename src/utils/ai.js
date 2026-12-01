@@ -1,12 +1,13 @@
 // =====================================================================
 // AI ĐỀ XUẤT BÀI TẬP (GĐ5e – UC9 9.2) – CHỈ MÔ PHỎNG, không gọi API thật.
-// - "Phân tích tài liệu": lấy tài liệu mẫu theo môn của lớp (data/aiSampleDocs.js).
+// - "Phân tích tài liệu": đoán môn từ tên tệp, lấy tài liệu mẫu của môn đó (data/aiSampleDocs.js).
 // - "Đề xuất": lấy câu hỏi soạn sẵn theo phần + mức độ + loại bài (data/aiQuestionBank.js).
 // - Tham khảo kết quả học tập: điểm các bài đã chấm gần đây để gợi ý mức độ.
 // =====================================================================
 import { aiQuestionBank } from '../data/aiQuestionBank'
-import { findSampleDoc } from '../data/aiSampleDocs'
+import { findSampleDoc, aiSampleDocs } from '../data/aiSampleDocs'
 import { newId } from './assignments'
+import { normalizeText } from './format'
 
 export const AI_LEVELS = {
   easy: 'Dễ',
@@ -39,9 +40,23 @@ export function checkAiDocument(file) {
   return ''
 }
 
-// "Phân tích" tài liệu: trả về tài liệu mẫu theo môn của lớp (không có -> null)
-export function analyzeDocument(subject) {
-  return findSampleDoc(subject)
+// "Phân tích" tài liệu (mô phỏng): đoán môn từ TÊN TỆP tài liệu (24/10/2026 – lớp không còn ô Môn học),
+// rồi lấy tài liệu mẫu của môn đó. Không đoán được thì dùng tài liệu mẫu đầu tiên.
+const SUBJECT_KEYWORDS = [
+  { subject: 'Tiếng Anh', words: ['anh', 'english', 'ielts', 'toeic', 'writing', 'reading', 'grammar', 'vocab'] },
+  { subject: 'Hóa học', words: ['hoa', 'chem'] },
+  { subject: 'Toán', words: ['toan', 'math', 'dai so', 'hinh hoc', 'phuong trinh'] },
+]
+
+function guessSubject(fileName) {
+  // 'De-on-tap_Hoa.pdf' -> 'de on tap hoa pdf' (bỏ dấu, chữ thường)
+  const text = ` ${normalizeText(fileName).replace(/[^a-z0-9]+/g, ' ')} `
+  const found = SUBJECT_KEYWORDS.find((item) => item.words.some((w) => text.includes(` ${w}`)))
+  return found ? found.subject : null
+}
+
+export function analyzeDocument(fileName) {
+  return findSampleDoc(guessSubject(fileName)) || aiSampleDocs[0]
 }
 
 // ---------------------------------------------------------------------
@@ -62,7 +77,7 @@ export function suggestLevel(average) {
 
 export function getLearningReference(db, classId, profileIds) {
   const classAssignments = db.assignments.filter((a) => a.classId === classId && a.status === 'assigned')
-  // Bài làm đã chấm, có điểm (flashcard không có điểm) của các học sinh cần xem
+  // Bài làm đã chấm, có điểm của các học sinh cần xem
   const graded = db.submissions.filter(
     (s) => s.gradedAt && s.score !== null && profileIds.includes(s.studentId) && classAssignments.some((a) => a.id === s.assignmentId)
   )
@@ -94,14 +109,13 @@ export function getLearningReference(db, classId, profileIds) {
 // ---------------------------------------------------------------------
 // 3. ĐỀ XUẤT CÂU HỎI TỪ BỘ CÂU HỎI SOẠN SẴN
 // ---------------------------------------------------------------------
-// Tất cả câu / thẻ / đề của 1 phần, 1 mức độ, 1 loại bài
-// Kết quả: [{ bankId, sectionId, level, data }] (data: câu hỏi / thẻ / chữ đề bài)
+// Tất cả câu hỏi / đề của 1 phần, 1 mức độ, 1 loại bài
+// Kết quả: [{ bankId, sectionId, level, data }] (data: câu hỏi / chữ đề bài)
 function bankItems(sectionId, level, type) {
   return aiQuestionBank
     .filter((e) => e.sectionId === sectionId && e.level === level && e.type === type)
     .flatMap((e) => {
       if (type === 'quiz') return e.questions.map((x) => ({ bankId: x.id, sectionId, level, data: x }))
-      if (type === 'flashcard') return e.cards.map((x) => ({ bankId: x.id, sectionId, level, data: x }))
       return [{ bankId: e.id, sectionId, level, data: e.prompt }]
     })
 }
@@ -115,23 +129,15 @@ function candidates(sectionId, level, type, exclude) {
   })
 }
 
-// Đề xuất câu / thẻ / đề bài.
-//   type: loại bài của form; sections: [{ id, title }]; level; count (chỉ trắc nghiệm, flashcard)
+// Đề xuất câu hỏi / đề bài.
+//   type: loại bài của form; sections: [{ id, title }]; level; count (chỉ trắc nghiệm)
 //   exclude: bankId của lần đề xuất vừa rồi (bấm "Tạo lại" thì tránh trùng nếu còn câu khác)
 // Kết quả: { items: [{ bankId, sectionTitle, level, data }], note }
 export function generateSuggestions({ type, sections, level, count, exclude = [] }) {
   const titleOf = (sectionId) => sections.find((s) => s.id === sectionId).title
   const lists = sections.map((s) => candidates(s.id, level, type, exclude))
 
-  // Tự luận: lấy 1 đề bài (ưu tiên đề đúng mức độ, chưa vừa đưa), xen kẽ giữa các phần
-  if (type === 'essay') {
-    const all = sections.flatMap((s) => bankItems(s.id, level, type))
-    const fresh = all.filter((x) => !exclude.includes(x.bankId))
-    const picked = fresh[0] || all[0] || lists.flat()[0]
-    return { items: picked ? [{ ...picked, sectionTitle: titleOf(picked.sectionId) }] : [], note: '' }
-  }
-
-  // Trắc nghiệm / Flashcard: chia đều số câu giữa các phần
+  // Trắc nghiệm và Tự luận (17/11/2026 – tự luận cũng đề xuất nhiều câu): chia đều số câu giữa các phần
   const chosen = []
   const used = lists.map(() => 0) // đã lấy bao nhiêu ứng viên của mỗi phần
   sections.forEach((_, i) => {
@@ -153,7 +159,7 @@ export function generateSuggestions({ type, sections, level, count, exclude = []
     })
   }
 
-  const unit = type === 'quiz' ? 'câu' : 'thẻ'
+  const unit = 'câu'
   const exact = chosen.filter((x) => x.level === level).length
   const extra = chosen.length - exact
   let note = ''
@@ -164,10 +170,10 @@ export function generateSuggestions({ type, sections, level, count, exclude = []
   return { items: chosen.map((x) => ({ ...x, sectionTitle: titleOf(x.sectionId) })), note }
 }
 
-// Đổi 1 câu / thẻ đề xuất thành câu / thẻ của form (id mới, có nhãn AI)
+// Đổi 1 câu đề xuất thành câu hỏi của form (id mới, có nhãn AI)
 export function toFormItem(type, suggestion) {
-  const prefix = type === 'quiz' ? 'q' : 't'
-  return { ...suggestion.data, id: newId(prefix), ai: true }
+  if (type === 'essay') return { id: newId('e'), text: suggestion.data, ai: true } // tự luận: data là chữ đề của câu
+  return { ...suggestion.data, id: newId('q'), ai: true }
 }
 
 // Tiêu đề gợi ý: 'Luyện tập: Hiện tại đơn, Quá khứ đơn - Dễ'

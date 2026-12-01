@@ -35,6 +35,19 @@ export function checkFile(file, forSubmission) {
   return ''
 }
 
+// Tài liệu của gia sư (menu Tài liệu – 24/11/2026): chỉ PDF, DOCX, JPG, PNG, tối đa 20 MB
+// (bản demo lưu trong trình duyệt nên vẫn chặn thêm ở 1 MB)
+export const DOCUMENT_EXTENSIONS = ['pdf', 'docx', 'jpg', 'jpeg', 'png']
+export const DOCUMENT_ACCEPT = DOCUMENT_EXTENSIONS.map((ext) => `.${ext}`).join(',')
+export const DOCUMENT_INVALID_MESSAGE = 'Tệp phải có định dạng PDF, DOCX, JPG, PNG và không quá 20MB'
+export function checkDocumentFile(file) {
+  if (!DOCUMENT_EXTENSIONS.includes(extensionOf(file.name)) || file.size > SUBMISSION_MAX_SIZE) {
+    return DOCUMENT_INVALID_MESSAGE
+  }
+  if (file.size > DEMO_MAX_SIZE) return DEMO_TOO_LARGE_MESSAGE
+  return ''
+}
+
 // Ảnh mã QR nhận học phí của gia sư: chỉ PNG, JPG; bản demo tối đa 1 MB
 export const QR_WRONG_TYPE_MESSAGE = 'Chỉ nhận ảnh PNG, JPG.'
 export function checkImageFile(file) {

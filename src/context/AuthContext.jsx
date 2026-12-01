@@ -5,6 +5,7 @@
 //   (tài khoản bị khóa giữa chừng cũng coi như đã đăng xuất)
 import { createContext, useContext, useEffect, useState } from 'react'
 import { useData } from './DataContext'
+import { isLocked } from '../utils/auth'
 
 const AuthContext = createContext(null)
 const USER_KEY = 'sogiasu_current_user'
@@ -20,10 +21,10 @@ export function AuthProvider({ children }) {
   }, [currentUserId])
 
   const foundUser = db.users.find((u) => u.id === currentUserId)
-  // Chỉ tính là đang đăng nhập khi tài khoản còn tồn tại và chưa bị khóa
-  const currentUser = foundUser && foundUser.status === 'active' ? foundUser : null
+  // Chỉ tính là đang đăng nhập khi tài khoản còn tồn tại và KHÔNG bị khóa (19/11/2026: có lại Admin khóa tài khoản)
+  const currentUser = foundUser && !isLocked(foundUser) ? foundUser : null
 
-  // Tài khoản bị khóa hoặc không còn tồn tại -> tự đăng xuất
+  // Tài khoản không còn tồn tại / vừa bị khóa -> tự đăng xuất
   useEffect(() => {
     if (currentUserId && !currentUser) setCurrentUserId(null)
   }, [currentUserId, currentUser])

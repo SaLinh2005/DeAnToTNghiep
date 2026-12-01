@@ -2,7 +2,7 @@
 import { NavLink, Link } from 'react-router-dom'
 import { Plus, X } from 'lucide-react'
 
-export default function Sidebar({ groups, open, onClose, showCreateClass }) {
+export default function Sidebar({ groups, open, onClose, showCreateClass, homePath = '/' }) {
   return (
     <>
       {/* Lớp nền mờ khi mở menu trên điện thoại */}
@@ -15,7 +15,7 @@ export default function Sidebar({ groups, open, onClose, showCreateClass }) {
       >
         {/* Logo */}
         <div className="flex h-16 items-center justify-between px-5">
-          <Link to="/" className="flex items-center gap-2" onClick={onClose}>
+          <Link to={homePath} className="flex items-center gap-2" onClick={onClose}>
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-sm font-bold text-white">S</span>
             <span className="text-lg font-semibold">Sổ Gia Sư</span>
           </Link>
@@ -24,7 +24,7 @@ export default function Sidebar({ groups, open, onClose, showCreateClass }) {
           </button>
         </div>
 
-        {/* Nút Tạo lớp: luôn hiện với người dùng thường (không phải Admin) */}
+        {/* Nút Tạo lớp: luôn hiện */}
         {showCreateClass && (
           <div className="px-4 pb-2">
             <Link

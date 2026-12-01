@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Mô tả cơ sở dữ liệu – Sổ Gia Sư</title>
+<style>body{font-family:"Times New Roman",serif;font-size:13pt;margin:24px}
+table{border-collapse:collapse;width:100%;margin:4px 0 6px}th,td{border:1px solid #000;padding:3px 6px;vertical-align:top}
+th{background:#d9d9d9;text-align:center}td.c{text-align:center}p.cap{font-weight:bold;margin:18px 0 4px}p.note{margin:0 0 10px;font-style:italic}</style>
+</head><body>
+<h2>MÔ TẢ CƠ SỞ DỮ LIỆU – SỔ GIA SƯ (SQL Server)</h2>
+<p class="cap">Bảng 1: VaiTro – Danh mục vai trò: Quản trị viên, Gia sư, Học sinh, Phụ huynh</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã vai trò</td></tr>
+<tr><td class="c">2</td><td>Ten_Vai_Tro</td><td>NVARCHAR(30)</td><td>UNIQUE, NOT NULL</td><td>Tên vai trò</td></tr>
+</table>
+<p class="cap">Bảng 2: TaiKhoan – Tài khoản đăng nhập (gồm tài khoản ngân hàng nhận học phí của gia sư; mã QR tự tạo, không lưu)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã tài khoản</td></tr>
+<tr><td class="c">2</td><td>Ho_Ten</td><td>NVARCHAR(50)</td><td>NOT NULL</td><td>Họ tên người dùng</td></tr>
+<tr><td class="c">3</td><td>Ten_Dang_Nhap</td><td>VARCHAR(50)</td><td>UNIQUE, NOT NULL</td><td>Tên đăng nhập</td></tr>
+<tr><td class="c">4</td><td>Email</td><td>VARCHAR(100)</td><td>UNIQUE, NULL</td><td>Email, dùng để đăng nhập thay tên đăng nhập (không bắt buộc)</td></tr>
+<tr><td class="c">5</td><td>Mat_Khau</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Chuỗi băm của mật khẩu (bcrypt), không lưu mật khẩu gốc; mật khẩu gốc ≥ 8 ký tự, có chữ và số</td></tr>
+<tr><td class="c">6</td><td>Ngay_Dang_Ky</td><td>DATE</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Ngày đăng ký</td></tr>
+<tr><td class="c">7</td><td>Trang_Thai</td><td>NVARCHAR(20)</td><td>NOT NULL, DEFAULT N&#x27;Hoạt động&#x27;, CHECK (Trang_Thai IN (N&#x27;Hoạt động&#x27;, N&#x27;Đã khóa&#x27;))</td><td>Hoạt động / Đã khóa (quản trị viên khóa)</td></tr>
+<tr><td class="c">8</td><td>Ngan_Hang</td><td>NVARCHAR(100)</td><td>UNIQUE, NULL</td><td>Ngân hàng nhận học phí</td></tr>
+<tr><td class="c">9</td><td>So_Tai_Khoan</td><td>VARCHAR(20)</td><td>UNIQUE, NULL</td><td>Số tài khoản ngân hàng</td></tr>
+<tr><td class="c">10</td><td>Chu_Tai_Khoan</td><td>NVARCHAR(100)</td><td>NULL</td><td>Tên chủ tài khoản</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK ((Ngan_Hang IS NULL AND So_Tai_Khoan IS NULL AND Chu_Tai_Khoan IS NULL) OR (Ngan_Hang IS NOT NULL AND So_Tai_Khoan IS NOT NULL AND Chu_Tai_Khoan IS NOT NULL)); UNIQUE (Ngan_Hang, So_Tai_Khoan) khi có số tài khoản</p>
+<p class="cap">Bảng 3: TaiKhoanVaiTro – Vai trò của từng tài khoản (1 tài khoản có thể nhiều vai trò)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>Tai_Khoan_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Mã tài khoản (TaiKhoan.ID)</td></tr>
+<tr><td class="c">2</td><td>Vai_Tro_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Mã vai trò (VaiTro.ID)</td></tr>
+</table>
+<p class="cap">Bảng 4: HoSoHocSinh – Hồ sơ học sinh do gia sư tạo (chưa cần tài khoản)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã hồ sơ</td></tr>
+<tr><td class="c">2</td><td>Gia_Su_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Gia sư tạo hồ sơ (TaiKhoan.ID)</td></tr>
+<tr><td class="c">3</td><td>Ho_Ten</td><td>NVARCHAR(50)</td><td>NOT NULL</td><td>Họ tên học sinh</td></tr>
+<tr><td class="c">4</td><td>Nam_Sinh</td><td>SMALLINT</td><td>NULL, CHECK (Nam_Sinh &gt;= 1900)</td><td>Năm sinh</td></tr>
+<tr><td class="c">5</td><td>Truong</td><td>NVARCHAR(100)</td><td>NULL</td><td>Trường đang học</td></tr>
+<tr><td class="c">6</td><td>Lop</td><td>NVARCHAR(30)</td><td>NULL</td><td>Lớp</td></tr>
+<tr><td class="c">7</td><td>So_Dien_Thoai</td><td>VARCHAR(10)</td><td>NULL</td><td>Số điện thoại học sinh</td></tr>
+<tr><td class="c">8</td><td>Dia_Chi</td><td>NVARCHAR(200)</td><td>NULL</td><td>Địa chỉ học sinh</td></tr>
+<tr><td class="c">9</td><td>Ghi_Chu</td><td>NVARCHAR(500)</td><td>NULL</td><td>Ghi chú</td></tr>
+</table>
+
+<p class="cap">Bảng 5: PhuHuynh – Thông tin liên hệ phụ huynh của hồ sơ (1 hồ sơ nhiều phụ huynh, tối đa 5)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã phụ huynh</td></tr>
+<tr><td class="c">2</td><td>Ho_So_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Hồ sơ học sinh (HoSoHocSinh.ID)</td></tr>
+<tr><td class="c">3</td><td>Ho_Ten</td><td>NVARCHAR(50)</td><td>NULL</td><td>Tên phụ huynh</td></tr>
+<tr><td class="c">4</td><td>So_Dien_Thoai</td><td>VARCHAR(10)</td><td>NULL</td><td>Số điện thoại phụ huynh</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK (Ho_Ten IS NOT NULL OR So_Dien_Thoai IS NOT NULL)</p>
+<p class="cap">Bảng 6: LinkLienKet – Link liên kết của hồ sơ: link hồ sơ (cho học sinh) và link phụ huynh</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã link</td></tr>
+<tr><td class="c">2</td><td>Ho_So_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Hồ sơ học sinh (HoSoHocSinh.ID)</td></tr>
+<tr><td class="c">3</td><td>Ma_Duong_Dan</td><td>VARCHAR(20)</td><td>UNIQUE, NOT NULL</td><td>Mã trong đường dẫn /lien-ket/&lt;mã&gt;</td></tr>
+<tr><td class="c">4</td><td>Loai_Link</td><td>NVARCHAR(20)</td><td>NOT NULL, CHECK (Loai_Link IN (N&#x27;Hồ sơ&#x27;, N&#x27;Phụ huynh&#x27;))</td><td>Hồ sơ / Phụ huynh</td></tr>
+<tr><td class="c">5</td><td>Ngay_Tao</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Ngày tạo link</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: UNIQUE (Ho_So_ID, Loai_Link)</p>
+<p class="cap">Bảng 7: LienKetHoSo – Tài khoản đã bấm Xác nhận link (học sinh gắn hồ sơ / phụ huynh liên kết con)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>Tai_Khoan_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Tài khoản xác nhận (TaiKhoan.ID)</td></tr>
+<tr><td class="c">2</td><td>Link_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Link đã xác nhận (LinkLienKet.ID)</td></tr>
+<tr><td class="c">3</td><td>Ngay_Lien_Ket</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Thời điểm xác nhận</td></tr>
+</table>
+<p class="cap">Bảng 8: LopHoc – Lớp học của gia sư (học phí của lớp ở ChinhSachHocPhi)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã lớp</td></tr>
+<tr><td class="c">2</td><td>Gia_Su_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Gia sư dạy lớp (TaiKhoan.ID)</td></tr>
+<tr><td class="c">3</td><td>Ten_Lop</td><td>NVARCHAR(100)</td><td>NOT NULL</td><td>Tên lớp</td></tr>
+<tr><td class="c">4</td><td>Ngay_Bat_Dau</td><td>DATE</td><td>NULL</td><td>Ngày bắt đầu</td></tr>
+<tr><td class="c">5</td><td>Ngay_Ket_Thuc</td><td>DATE</td><td>NULL</td><td>Ngày kết thúc (trống = đang dạy)</td></tr>
+<tr><td class="c">6</td><td>Link_Hoc_Online</td><td>VARCHAR(300)</td><td>NULL</td><td>Link Google Meet / Zoom</td></tr>
+<tr><td class="c">7</td><td>Ghi_Chu</td><td>NVARCHAR(500)</td><td>NULL</td><td>Ghi chú</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK (Ngay_Ket_Thuc IS NULL OR Ngay_Ket_Thuc &gt;= Ngay_Bat_Dau)</p>
+<p class="cap">Bảng 9: LichHoc – Lịch cố định lặp hằng tuần của lớp (Thu_Trong_Tuan: 2 = Thứ 2 ... 8 = Chủ nhật)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã lịch</td></tr>
+<tr><td class="c">2</td><td>Lop_Hoc_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Lớp (LopHoc.ID)</td></tr>
+<tr><td class="c">3</td><td>Thu_Trong_Tuan</td><td>TINYINT</td><td>NOT NULL, CHECK (Thu_Trong_Tuan BETWEEN 2 AND 8)</td><td>Thứ trong tuần (2–8)</td></tr>
+<tr><td class="c">4</td><td>Gio_Bat_Dau</td><td>TIME(0)</td><td>NOT NULL</td><td>Giờ bắt đầu</td></tr>
+<tr><td class="c">5</td><td>Gio_Ket_Thuc</td><td>TIME(0)</td><td>NOT NULL</td><td>Giờ kết thúc</td></tr>
+<tr><td class="c">6</td><td>Ngay_Ap_Dung</td><td>DATE</td><td>NOT NULL</td><td>Áp dụng từ ngày (sửa lịch: lịch mới áp dụng từ ngày lưu)</td></tr>
+<tr><td class="c">7</td><td>Ngay_Ket_Thuc</td><td>DATE</td><td>NULL</td><td>Hết áp dụng (trống = đang dùng)</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK (Gio_Ket_Thuc &gt; Gio_Bat_Dau)</p>
+<p class="cap">Bảng 10: ThanhVienLop – Học sinh (hồ sơ) trong lớp – xóa khỏi lớp chỉ ghi Ngay_Roi_Lop, thêm lại thì xóa Ngay_Roi_Lop</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã thành viên</td></tr>
+<tr><td class="c">2</td><td>Lop_Hoc_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Lớp (LopHoc.ID)</td></tr>
+<tr><td class="c">3</td><td>Ho_So_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Hồ sơ học sinh (HoSoHocSinh.ID)</td></tr>
+<tr><td class="c">4</td><td>Ngay_Tham_Gia</td><td>DATE</td><td>NOT NULL</td><td>Ngày vào lớp</td></tr>
+<tr><td class="c">5</td><td>Ngay_Roi_Lop</td><td>DATE</td><td>NULL</td><td>Ngày rời lớp (trống = đang học)</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: UNIQUE (Lop_Hoc_ID, Ho_So_ID); CHECK (Ngay_Roi_Lop IS NULL OR Ngay_Roi_Lop &gt;= Ngay_Tham_Gia)</p>
+<p class="cap">Bảng 11: BuoiHoc – Từng buổi học: theo lịch cố định hoặc buổi gia sư tự thêm</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã buổi</td></tr>
+<tr><td class="c">2</td><td>Lop_Hoc_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Lớp (LopHoc.ID)</td></tr>
+<tr><td class="c">3</td><td>Ngay_Hoc</td><td>DATE</td><td>NOT NULL</td><td>Ngày học</td></tr>
+<tr><td class="c">4</td><td>Gio_Bat_Dau</td><td>TIME(0)</td><td>NOT NULL</td><td>Giờ bắt đầu</td></tr>
+<tr><td class="c">5</td><td>Gio_Ket_Thuc</td><td>TIME(0)</td><td>NOT NULL</td><td>Giờ kết thúc</td></tr>
+<tr><td class="c">6</td><td>Loai_Buoi</td><td>NVARCHAR(20)</td><td>NOT NULL, DEFAULT N&#x27;Theo lịch&#x27;, CHECK (Loai_Buoi IN (N&#x27;Theo lịch&#x27;, N&#x27;Buổi thêm&#x27;))</td><td>Theo lịch / Buổi thêm</td></tr>
+<tr><td class="c">7</td><td>Trang_Thai</td><td>NVARCHAR(20)</td><td>NOT NULL, DEFAULT N&#x27;Bình thường&#x27;, CHECK (Trang_Thai IN (N&#x27;Bình thường&#x27;, N&#x27;Đã hủy&#x27;))</td><td>Bình thường / Đã hủy</td></tr>
+<tr><td class="c">8</td><td>Noi_Dung</td><td>NVARCHAR(MAX)</td><td>NULL</td><td>Nội dung đã dạy</td></tr>
+<tr><td class="c">9</td><td>Ly_Do</td><td>NVARCHAR(200)</td><td>NULL</td><td>Lý do thêm / dời / hủy buổi</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK (Gio_Ket_Thuc &gt; Gio_Bat_Dau)</p>
+<p class="cap">Bảng 12: DiemDanh – Điểm danh 1 học sinh trong 1 buổi</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>Buoi_Hoc_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Buổi học (BuoiHoc.ID)</td></tr>
+<tr><td class="c">2</td><td>Thanh_Vien_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Học sinh trong lớp (ThanhVienLop.ID)</td></tr>
+<tr><td class="c">3</td><td>Trang_Thai</td><td>NVARCHAR(10)</td><td>NOT NULL, CHECK (Trang_Thai IN (N&#x27;Có mặt&#x27;, N&#x27;Vắng&#x27;))</td><td>Có mặt / Vắng</td></tr>
+<tr><td class="c">4</td><td>Ngay_Diem_Danh</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Thời điểm điểm danh</td></tr>
+</table>
+
+<p class="cap">Bảng 13: TaiLieu – Tài liệu gia sư tải lên ở menu Tài liệu</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã tài liệu</td></tr>
+<tr><td class="c">2</td><td>Gia_Su_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Gia sư tải lên (TaiKhoan.ID)</td></tr>
+<tr><td class="c">3</td><td>Ten_Tai_Lieu</td><td>NVARCHAR(255)</td><td>NOT NULL</td><td>Tên tệp</td></tr>
+<tr><td class="c">4</td><td>Duong_Dan</td><td>VARCHAR(500)</td><td>NOT NULL</td><td>Đường dẫn lưu tệp</td></tr>
+<tr><td class="c">5</td><td>Kich_Thuoc</td><td>BIGINT</td><td>NOT NULL, CHECK (Kich_Thuoc &gt; 0 AND Kich_Thuoc &lt;= 20971520)</td><td>Dung lượng (byte, tối đa 20 MB)</td></tr>
+<tr><td class="c">6</td><td>Ngay_Tai</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Ngày tải lên</td></tr>
+</table>
+
+<p class="cap">Bảng 14: TaiLieuBuoiHoc – Tài liệu dùng trong buổi học</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>Tai_Lieu_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Tài liệu (TaiLieu.ID)</td></tr>
+<tr><td class="c">2</td><td>Buoi_Hoc_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Buổi học (BuoiHoc.ID)</td></tr>
+<tr><td class="c">3</td><td>Ngay_Gan</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Ngày gắn tài liệu vào buổi</td></tr>
+</table>
+<p class="cap">Bảng 15: NhanXetBuoi – Nhận xét 1 học sinh trong 1 buổi – mỗi học sinh 1 nhận xét / buổi (khóa chính kép); học sinh vắng vẫn nhận xét được, Y_Thuc để trống</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>Buoi_Hoc_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Buổi học (BuoiHoc.ID)</td></tr>
+<tr><td class="c">2</td><td>Thanh_Vien_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Học sinh trong lớp (ThanhVienLop.ID)</td></tr>
+<tr><td class="c">3</td><td>Y_Thuc</td><td>NVARCHAR(20)</td><td>NULL, CHECK (Y_Thuc IN (N&#x27;Tốt&#x27;, N&#x27;Khá&#x27;, N&#x27;Trung bình&#x27;, N&#x27;Chưa tốt&#x27;))</td><td>Tốt / Khá / Trung bình / Chưa tốt (trống khi học sinh vắng)</td></tr>
+<tr><td class="c">4</td><td>Noi_Dung</td><td>NVARCHAR(2000)</td><td>NULL</td><td>Nội dung nhận xét</td></tr>
+<tr><td class="c">5</td><td>Ngay_Nhan_Xet</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Thời điểm nhận xét (sửa thì cập nhật)</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK (Y_Thuc IS NOT NULL OR Noi_Dung IS NOT NULL)</p>
+<p class="cap">Bảng 16: NhanXetGiaiDoan – Nhận xét chung 1 học sinh trong 1 giai đoạn (từ ngày – đến ngày, không trùng nhau)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã nhận xét giai đoạn</td></tr>
+<tr><td class="c">2</td><td>Thanh_Vien_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Học sinh trong lớp (ThanhVienLop.ID)</td></tr>
+<tr><td class="c">3</td><td>Tu_Ngay</td><td>DATE</td><td>NOT NULL</td><td>Từ ngày</td></tr>
+<tr><td class="c">4</td><td>Den_Ngay</td><td>DATE</td><td>NOT NULL</td><td>Đến ngày</td></tr>
+<tr><td class="c">5</td><td>Noi_Dung</td><td>NVARCHAR(2000)</td><td>NOT NULL</td><td>Nội dung nhận xét</td></tr>
+<tr><td class="c">6</td><td>Ngay_Nhan_Xet</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Thời điểm nhận xét (sửa thì cập nhật)</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK (Den_Ngay &gt;= Tu_Ngay)</p>
+<p class="cap">Bảng 17: BaiTap – Bài tập trong kho của gia sư (chưa gắn lớp)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã bài tập</td></tr>
+<tr><td class="c">2</td><td>Gia_Su_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Gia sư soạn (TaiKhoan.ID)</td></tr>
+<tr><td class="c">3</td><td>Ten_Bai_Tap</td><td>NVARCHAR(150)</td><td>NOT NULL</td><td>Tiêu đề</td></tr>
+<tr><td class="c">4</td><td>Mo_Ta</td><td>NVARCHAR(1000)</td><td>NULL</td><td>Mô tả</td></tr>
+<tr><td class="c">5</td><td>Loai_Bai_Tap</td><td>NVARCHAR(20)</td><td>NOT NULL, CHECK (Loai_Bai_Tap IN (N&#x27;Trắc nghiệm&#x27;, N&#x27;Tự luận&#x27;))</td><td>Trắc nghiệm / Tự luận</td></tr>
+<tr><td class="c">6</td><td>Cham_Tu_Dong</td><td>BIT</td><td>NOT NULL, DEFAULT 0</td><td>Tự luận: 1 = chấm tự động theo các đáp án được chấp nhận của câu (DapAn); trắc nghiệm luôn chấm tự động</td></tr>
+<tr><td class="c">7</td><td>Ngay_Tao</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Ngày tạo</td></tr>
+</table>
+
+<p class="cap">Bảng 18: CauHoi – Câu hỏi của bài tập (tối đa 100 câu, tổng điểm các câu = 10)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã câu hỏi</td></tr>
+<tr><td class="c">2</td><td>Bai_Tap_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Bài tập (BaiTap.ID)</td></tr>
+<tr><td class="c">3</td><td>Thu_Tu</td><td>INT</td><td>NOT NULL, CHECK (Thu_Tu BETWEEN 1 AND 100)</td><td>Thứ tự câu (1–100)</td></tr>
+<tr><td class="c">4</td><td>Noi_Dung</td><td>NVARCHAR(MAX)</td><td>NOT NULL</td><td>Nội dung câu hỏi</td></tr>
+<tr><td class="c">5</td><td>Diem</td><td>DECIMAL(4,2)</td><td>NOT NULL, CHECK (Diem &gt; 0 AND Diem &lt;= 10)</td><td>Điểm của câu</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: UNIQUE (Bai_Tap_ID, Thu_Tu)</p>
+<p class="cap">Bảng 19: DapAn – Đáp án của câu hỏi: câu trắc nghiệm là các lựa chọn A–H (2–8, ít nhất 1 đúng); câu tự luận chấm tự động là các đáp án được chấp nhận (1–5, đều La_Dap_An_Dung = 1)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã đáp án</td></tr>
+<tr><td class="c">2</td><td>Cau_Hoi_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Câu hỏi (CauHoi.ID)</td></tr>
+<tr><td class="c">3</td><td>Noi_Dung</td><td>NVARCHAR(500)</td><td>NOT NULL</td><td>Nội dung đáp án</td></tr>
+<tr><td class="c">4</td><td>Thu_Tu</td><td>TINYINT</td><td>NOT NULL, CHECK (Thu_Tu BETWEEN 1 AND 8)</td><td>Thứ tự (1 = A ... 8 = H)</td></tr>
+<tr><td class="c">5</td><td>La_Dap_An_Dung</td><td>BIT</td><td>NOT NULL, DEFAULT 0</td><td>1 = đáp án đúng</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: UNIQUE (Cau_Hoi_ID, Thu_Tu)</p>
+<p class="cap">Bảng 20: GiaoBaiTap – Mỗi lần giao 1 bài tập trong 1 buổi học (giao cho cả lớp)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã lần giao</td></tr>
+<tr><td class="c">2</td><td>Bai_Tap_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Bài tập (BaiTap.ID)</td></tr>
+<tr><td class="c">3</td><td>Buoi_Hoc_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Buổi học được giao (BuoiHoc.ID)</td></tr>
+<tr><td class="c">4</td><td>Han_Nop</td><td>DATETIME2(0)</td><td>NOT NULL</td><td>Hạn nộp</td></tr>
+<tr><td class="c">5</td><td>So_Lan_Lam_Bai</td><td>TINYINT</td><td>NOT NULL, DEFAULT 1, CHECK (So_Lan_Lam_Bai BETWEEN 1 AND 10)</td><td>Trắc nghiệm: số lần được làm (1–10)</td></tr>
+<tr><td class="c">6</td><td>Thoi_Gian_Lam_Bai</td><td>SMALLINT</td><td>NULL, CHECK (Thoi_Gian_Lam_Bai BETWEEN 1 AND 180)</td><td>Thời gian làm bài (phút, 1–180) – trắc nghiệm và tự luận; trống = không giới hạn</td></tr>
+<tr><td class="c">7</td><td>Ngay_Giao</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Ngày giao</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK (Han_Nop &gt; Ngay_Giao)</p>
+<p class="cap">Bảng 21: BaiNop – Bài làm của 1 học sinh cho 1 lần giao (lưu lần làm mới nhất; điểm = tổng CauTraLoi.Diem, không lưu)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã bài nộp</td></tr>
+<tr><td class="c">2</td><td>Giao_Bai_Tap_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Lần giao (GiaoBaiTap.ID)</td></tr>
+<tr><td class="c">3</td><td>Thanh_Vien_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Học sinh trong lớp (ThanhVienLop.ID)</td></tr>
+<tr><td class="c">4</td><td>Lan_Lam</td><td>TINYINT</td><td>NOT NULL, DEFAULT 1, CHECK (Lan_Lam BETWEEN 1 AND 10)</td><td>Số lần đã làm (trắc nghiệm làm lại)</td></tr>
+<tr><td class="c">5</td><td>Thoi_Gian_Bat_Dau</td><td>DATETIME2(0)</td><td>NULL</td><td>Lúc bấm &quot;Bắt đầu làm bài&quot;</td></tr>
+<tr><td class="c">6</td><td>Thoi_Gian_Nop</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Lúc nộp</td></tr>
+<tr><td class="c">7</td><td>Ngay_Sua</td><td>DATETIME2(0)</td><td>NULL</td><td>Lúc sửa bài nộp (tự luận, trước hạn, chưa chấm)</td></tr>
+<tr><td class="c">8</td><td>Nhan_Xet</td><td>NVARCHAR(1000)</td><td>NULL</td><td>Nhận xét của gia sư (tự luận)</td></tr>
+<tr><td class="c">9</td><td>Ngay_Cham</td><td>DATETIME2(0)</td><td>NULL</td><td>Lúc chấm (trống = chờ chấm)</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: UNIQUE (Giao_Bai_Tap_ID, Thanh_Vien_ID)</p>
+<p class="cap">Bảng 22: CauTraLoi – Câu trả lời của bài nộp cho từng câu hỏi (tự luận: chữ + điểm; trắc nghiệm: các đáp án chọn lưu ở DapAnDaChon)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã câu trả lời</td></tr>
+<tr><td class="c">2</td><td>Bai_Nop_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Bài nộp (BaiNop.ID)</td></tr>
+<tr><td class="c">3</td><td>Cau_Hoi_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Câu hỏi (CauHoi.ID)</td></tr>
+<tr><td class="c">4</td><td>Noi_Dung_Tra_Loi</td><td>NVARCHAR(MAX)</td><td>NULL</td><td>Câu trả lời tự luận</td></tr>
+<tr><td class="c">5</td><td>Diem</td><td>DECIMAL(4,2)</td><td>NULL, CHECK (Diem &gt;= 0)</td><td>Điểm đạt được của câu (trống = chưa chấm)</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: UNIQUE (Bai_Nop_ID, Cau_Hoi_ID)</p>
+<p class="cap">Bảng 23: DapAnDaChon – Các đáp án học sinh đã chọn trong 1 câu trả lời trắc nghiệm (câu nhiều đáp án đúng chọn được nhiều)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>Cau_Tra_Loi_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Câu trả lời (CauTraLoi.ID)</td></tr>
+<tr><td class="c">2</td><td>Dap_An_ID</td><td>INT</td><td>PK, FK, NOT NULL</td><td>Đáp án đã chọn (DapAn.ID)</td></tr>
+</table>
+<p class="cap">Bảng 24: ChinhSachHocPhi – Chính sách học phí của lớp: đổi học phí thì thêm chính sách mới; có hiệu lực từ Ngay_Ap_Dung tới trước chính sách kế tiếp</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã chính sách</td></tr>
+<tr><td class="c">2</td><td>Lop_Hoc_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Lớp (LopHoc.ID)</td></tr>
+<tr><td class="c">3</td><td>Hinh_Thuc_Hoc_Phi</td><td>NVARCHAR(20)</td><td>NOT NULL, DEFAULT N&#x27;Theo buổi&#x27;, CHECK (Hinh_Thuc_Hoc_Phi IN (N&#x27;Theo buổi&#x27;, N&#x27;Theo tháng&#x27;, N&#x27;Theo khóa&#x27;))</td><td>Theo buổi / Theo tháng / Theo khóa</td></tr>
+<tr><td class="c">4</td><td>Muc_Hoc_Phi</td><td>DECIMAL(12,0)</td><td>NULL, CHECK (Muc_Hoc_Phi &gt;= 0)</td><td>Mức phí (1 buổi / 1 tháng / cả khóa); trống = chưa thiết lập</td></tr>
+<tr><td class="c">5</td><td>Cach_Tinh_Phi_Vang</td><td>NVARCHAR(30)</td><td>NULL</td><td>Theo buổi: Không tính / Luôn tính / Tính khi vượt N buổi</td></tr>
+<tr><td class="c">6</td><td>So_Buoi_Vang_Tinh_Phi</td><td>TINYINT</td><td>NULL</td><td>N buổi vắng đầu trong kỳ không tính phí</td></tr>
+<tr><td class="c">7</td><td>Ngay_Ap_Dung</td><td>DATE</td><td>NOT NULL</td><td>Ngày bắt đầu áp dụng</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: UNIQUE (Lop_Hoc_ID, Ngay_Ap_Dung); CHECK (Cach_Tinh_Phi_Vang IS NULL OR (Hinh_Thuc_Hoc_Phi = N&#x27;Theo buổi&#x27; AND Cach_Tinh_Phi_Vang IN (N&#x27;Không tính&#x27;, N&#x27;Luôn tính&#x27;, N&#x27;Tính khi vượt N buổi&#x27;))); CHECK ((Cach_Tinh_Phi_Vang = N&#x27;Tính khi vượt N buổi&#x27; AND So_Buoi_Vang_Tinh_Phi IS NOT NULL) OR (ISNULL(Cach_Tinh_Phi_Vang, N&#x27;&#x27;) &lt;&gt; N&#x27;Tính khi vượt N buổi&#x27; AND So_Buoi_Vang_Tinh_Phi IS NULL))</p>
+<p class="cap">Bảng 25: HocPhi – Học phí đã chốt của 1 học sinh trong lớp cho 1 kỳ (tiền gốc tính từ ChinhSachHocPhi + điểm danh; phải thu = gốc + điều chỉnh – không lưu)</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã kỳ học phí</td></tr>
+<tr><td class="c">2</td><td>Thanh_Vien_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Học sinh trong lớp (ThanhVienLop.ID)</td></tr>
+<tr><td class="c">3</td><td>Tu_Ngay</td><td>DATE</td><td>NOT NULL</td><td>Từ ngày</td></tr>
+<tr><td class="c">4</td><td>Den_Ngay</td><td>DATE</td><td>NOT NULL</td><td>Đến ngày</td></tr>
+<tr><td class="c">5</td><td>So_Tien_Dieu_Chinh</td><td>DECIMAL(12,0)</td><td>NOT NULL, DEFAULT 0</td><td>Cộng / trừ (số âm là trừ)</td></tr>
+<tr><td class="c">6</td><td>Ly_Do_Dieu_Chinh</td><td>NVARCHAR(200)</td><td>NULL</td><td>Lý do điều chỉnh</td></tr>
+<tr><td class="c">7</td><td>Trang_Thai_Chot</td><td>NVARCHAR(20)</td><td>NOT NULL, DEFAULT N&#x27;Đã chốt&#x27;, CHECK (Trang_Thai_Chot IN (N&#x27;Đã chốt&#x27;, N&#x27;Đang sửa&#x27;))</td><td>Đã chốt (số tiền khóa, thu tiền được) / Đang sửa (gia sư mở lại để sửa điểm danh, điều chỉnh). Trạng thái thanh toán không lưu – suy ra từ KhoanThu</td></tr>
+<tr><td class="c">8</td><td>Ngay_Chot</td><td>DATETIME2(0)</td><td>NOT NULL, DEFAULT GETDATE()</td><td>Ngày chốt</td></tr>
+<tr><td class="c">9</td><td>Ngay_Cap_Nhat</td><td>DATETIME2(0)</td><td>NULL</td><td>Ngày sửa học phí gần nhất</td></tr>
+</table>
+<p class="note">Ràng buộc bảng: CHECK (Den_Ngay &gt;= Tu_Ngay); CHECK (So_Tien_Dieu_Chinh = 0 OR Ly_Do_Dieu_Chinh IS NOT NULL)</p>
+<p class="cap">Bảng 26: KhoanThu – Mỗi lần đóng tiền cho 1 kỳ học phí</p>
+<table><tr><th style="width:4%">STT</th><th style="width:20%">Tên trường</th><th style="width:16%">Kiểu dữ liệu</th><th style="width:30%">Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="c">1</td><td>ID</td><td>INT</td><td>PK, IDENTITY(1,1), NOT NULL</td><td>Mã khoản thu</td></tr>
+<tr><td class="c">2</td><td>Hoc_Phi_ID</td><td>INT</td><td>FK, NOT NULL</td><td>Kỳ học phí (HocPhi.ID)</td></tr>
+<tr><td class="c">3</td><td>So_Tien_Thu</td><td>DECIMAL(12,0)</td><td>NOT NULL, CHECK (So_Tien_Thu &gt; 0)</td><td>Số tiền thu</td></tr>
+<tr><td class="c">4</td><td>Ngay_Thu</td><td>DATE</td><td>NOT NULL</td><td>Ngày thu</td></tr>
+<tr><td class="c">5</td><td>Hinh_Thuc</td><td>NVARCHAR(20)</td><td>NULL, CHECK (Hinh_Thuc IN (N&#x27;Tiền mặt&#x27;, N&#x27;Chuyển khoản&#x27;))</td><td>Tiền mặt / Chuyển khoản</td></tr>
+<tr><td class="c">6</td><td>Ghi_Chu</td><td>NVARCHAR(200)</td><td>NULL</td><td>Ghi chú</td></tr>
+</table>
+
+</body></html>

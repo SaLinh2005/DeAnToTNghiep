@@ -17,7 +17,7 @@ export default function Modal({ open, title, onClose, children, footer, size = '
 
   if (!open) return null
 
-  const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl' }
+  const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' } // xl: hộp xem tài liệu
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" onClick={onClose}>
@@ -36,7 +36,8 @@ export default function Modal({ open, title, onClose, children, footer, size = '
           </button>
         </div>
         {/* Toàn màn hình: phần nội dung tự cuộn, tiêu đề và nút ở dưới luôn hiện */}
-        <div className={fullScreenMobile ? 'min-h-0 flex-1 overflow-y-auto px-5 py-4' : 'px-5 py-4'}>{children}</div>
+        {/* Không có nội dung (vd hộp Xóa chỉ có tiêu đề + nút) thì bỏ khoảng trống */}
+        {children && <div className={fullScreenMobile ? 'min-h-0 flex-1 overflow-y-auto px-5 py-4' : 'px-5 py-4'}>{children}</div>}
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</div>}
       </div>
     </div>

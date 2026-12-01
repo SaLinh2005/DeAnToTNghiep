@@ -7,7 +7,7 @@
 import { todayISO } from './format'
 import { monthRange, addMonths } from './dates'
 import { listClassSessions } from './sessions'
-import { calcMonthFee } from './fee'
+import { listStudentFees } from './fee'
 import { getSubmission, studentStatus, refDate } from './assignments'
 
 export const MAX_RANGE_MONTHS = 12
@@ -85,7 +85,7 @@ export function scopeMembers(db, scope) {
 // Chỉ tính buổi CHƯA HỦY, ĐÃ ĐIỂM DANH, có ngày trong khoảng. Buổi chưa điểm danh không tính (đếm riêng để ghi chú).
 // ---------------------------------------------------------------------
 function emptyCounts() {
-  return { total: 0, present: 0, excused: 0, unexcused: 0 }
+  return { total: 0, present: 0, absent: 0 }
 }
 
 export function attendanceReport(db, scope) {
@@ -157,7 +157,8 @@ export function attendanceReport(db, scope) {
 }
 
 // ---------------------------------------------------------------------
-// 4. HỌC PHÍ (dùng calcMonthFee của GĐ5f – tháng đã chốt lấy số đã chốt, chưa chốt = tạm tính)
+// 4. HỌC PHÍ (dùng fee.js – kỳ đã chốt lấy số đã chốt, chưa chốt = tạm tính)
+// Lớp theo buổi: mỗi đợt xếp vào tháng của NGÀY CUỐI ĐỢT (đợt đang tạm tính -> tháng này).
 // ---------------------------------------------------------------------
 // Trạng thái gộp nhiều tháng: xét các tháng đã chốt; hasProvisional = có tháng tạm tính
 function combinedStatus(fees) {
@@ -179,10 +180,10 @@ function sumFeeList(fees) {
 export function feeReport(db, scope) {
   const all = [] // [{ classItem, profile, fee }]
   scopeMembers(db, scope).forEach(({ classItem, member, profile }) => {
-    scope.months.forEach((month) => {
-      const fee = calcMonthFee(db, classItem, member, month)
-      if (fee.applicable) all.push({ classItem, profile, fee })
-    })
+    // Mọi hình thức (29/10/2026): mỗi kỳ xếp vào tháng của ngày cuối kỳ
+    listStudentFees(db, classItem, member)
+      .filter((fee) => scope.months.includes(fee.month))
+      .forEach((fee) => all.push({ classItem, profile, fee }))
   })
 
   const totals = sumFeeList(all.map((x) => x.fee))
@@ -222,8 +223,7 @@ export function feeReport(db, scope) {
 
 // ---------------------------------------------------------------------
 // 5. KẾT QUẢ HỌC TẬP (bài ĐÃ GIAO có hạn nộp trong khoảng)
-// - Điểm trung bình: chỉ bài đã chấm CÓ ĐIỂM (flashcard không có điểm nên không tính)
-// - Tỷ lệ hoàn thành flashcard: trung bình tỷ lệ thẻ đã thuộc của các bài flashcard đã nộp
+// - Điểm trung bình: chỉ bài đã chấm CÓ ĐIỂM
 // ---------------------------------------------------------------------
 export const SCORE_BUCKETS = [
   { label: '< 5', test: (x) => x < 5 },
@@ -233,7 +233,7 @@ export const SCORE_BUCKETS = [
 ]
 
 function emptyResult() {
-  return { assigned: 0, submitted: 0, overdue: 0, scores: [], flashcards: [] }
+  return { assigned: 0, submitted: 0, overdue: 0, scores: [] }
 }
 
 function addPair(target, assignment, submission, status) {
@@ -241,9 +241,6 @@ function addPair(target, assignment, submission, status) {
   if (submission) target.submitted += 1
   if (status === 'overdue') target.overdue += 1
   if (submission?.gradedAt && submission.score !== null) target.scores.push(submission.score)
-  if (assignment.type === 'flashcard' && submission) {
-    target.flashcards.push(percent(submission.remembered.length, assignment.content.cards.length))
-  }
 }
 
 function finishResult(x) {
@@ -252,7 +249,6 @@ function finishResult(x) {
     submitted: x.submitted,
     overdue: x.overdue,
     average: average(x.scores),
-    flashcardRate: average(x.flashcards),
   }
 }
 

@@ -1,20 +1,20 @@
 // =====================================================================
 // NHẬN XÉT (GĐ5g – UC13 Đánh giá nhận xét học sinh)
 // - Nhận xét theo buổi: bảng sessionComments (GĐ5c) – mỗi học sinh 1 nhận xét / buổi.
-// - Nhận xét giai đoạn: bảng periodComments
-//   { id, tutorId, classId, studentId, fromDate, toDate, content, strengths, improvements, createdAt, updatedAt }
-//   createdAt / updatedAt: 'YYYY-MM-DDTHH:mm'. KHÔNG có chức năng xóa nhận xét.
+// - NHẬN XÉT GIAI ĐOẠN (20/11/2026 – thay Tổng kết tháng): bảng periodComments
+//   { id, tutorId, classId, studentId, fromDate, toDate ('YYYY-MM-DD'), content, createdAt, updatedAt }
+//   Gia sư nhận xét chung 1 khoảng ngày tự chọn của 1 học sinh ở 1 lớp; các giai đoạn không được trùng ngày nhau.
+//   Nhập ở khung "Nhận xét giai đoạn" dưới bảng nhận xét buổi. KHÔNG có chức năng xóa nhận xét.
+//   (Cũ: Tổng kết tháng – bảng monthComments, dữ liệu cũ chuyển thành giai đoạn trọn tháng: data/storage.js)
 // =====================================================================
 import { formatDate, formatMoney, todayISO } from './format'
 import { formatDateTime, nowLocal } from './dates'
-import {
-  formatSessionTime, findSession, listClassSessions, getSessionNumbers, getComment, getAttendanceMap, ATTITUDES,
-} from './sessions'
-import { refDate, getSubmission, isExpired } from './assignments'
-import { monthRange, formatDayDate } from './dates'
+import { listClassSessions, getSessionNumbers, getComment, getAttendanceMap, ATTITUDES } from './sessions'
+import { getSubmission, isExpired } from './assignments'
+import { monthRange, addDays } from './dates'
+import { policyAt, hasFeeAmount } from './feePolicies'
 
-export const PERIOD_CONTENT_MAX = 2000
-export const PERIOD_NOTE_MAX = 1000 // Điểm mạnh, Cần cải thiện
+export const PERIOD_COMMENT_MAX = 2000
 
 let counter = 0
 function newId(prefix) {
@@ -33,172 +33,139 @@ export function isEdited(comment) {
   return !!comment.updatedAt && comment.updatedAt !== comment.createdAt
 }
 
-// '01/09/2026 – 26/09/2026'
+// ---------------------------------------------------------------------
+// NHẬN XÉT GIAI ĐOẠN (20/11/2026)
+// ---------------------------------------------------------------------
+// Mọi nhận xét giai đoạn của 1 học sinh trong 1 lớp, giai đoạn mới nhất trước
+export function getPeriodComments(db, classId, studentId) {
+  return (db.periodComments || [])
+    .filter((c) => c.classId === classId && c.studentId === studentId)
+    .sort((a, b) => b.fromDate.localeCompare(a.fromDate))
+}
+
+// Các giai đoạn có ngày nằm trong tháng 'YYYY-MM' (học sinh / phụ huynh xem theo tháng)
+export function getPeriodCommentsInMonth(db, classId, studentId, month) {
+  const { from, to } = monthRange(`${month}-01`)
+  return getPeriodComments(db, classId, studentId).filter((c) => c.fromDate <= to && c.toDate >= from)
+}
+
+// '01/09/2026 – 15/10/2026'
 export function periodLabel(comment) {
   return `${formatDate(comment.fromDate)} – ${formatDate(comment.toDate)}`
 }
 
-// ---------------------------------------------------------------------
-// 1. TÓM TẮT GIAI ĐOẠN (tự tính theo khoảng ngày)
-// Kết quả: { present, excused, unexcused, assigned, submitted, average (null nếu chưa có bài chấm điểm) }
-// ---------------------------------------------------------------------
-export function periodSummary(db, classId, studentId, fromDate, toDate) {
-  const result = { present: 0, excused: 0, unexcused: 0, assigned: 0, submitted: 0, average: null }
-  if (!classId || !studentId || !fromDate || !toDate || toDate < fromDate) return result
-
-  // Điểm danh: các buổi (chưa hủy) của lớp trong khoảng ngày
-  const sessionIds = db.sessions
-    .filter((s) => s.classId === classId && s.status !== 'cancelled' && s.date >= fromDate && s.date <= toDate)
-    .map((s) => s.id)
-  db.attendance
-    .filter((a) => a.studentId === studentId && sessionIds.includes(a.sessionId))
-    .forEach((a) => (result[a.status] += 1))
-
-  // Bài tập: bài đã giao cho học sinh, có hạn nộp trong khoảng ngày
-  const assignments = db.assignments.filter(
-    (a) =>
-      a.classId === classId &&
-      a.status === 'assigned' &&
-      a.studentIds.includes(studentId) &&
-      refDate(a).slice(0, 10) >= fromDate &&
-      refDate(a).slice(0, 10) <= toDate
-  )
-  result.assigned = assignments.length
-  const submissions = db.submissions.filter(
-    (s) => s.studentId === studentId && assignments.some((a) => a.id === s.assignmentId)
-  )
-  result.submitted = submissions.length
-  const scores = submissions.filter((s) => s.gradedAt && s.score !== null).map((s) => s.score)
-  if (scores.length > 0) result.average = Math.round((scores.reduce((sum, x) => sum + x, 0) / scores.length) * 10) / 10
-  return result
+// Ngày bắt đầu gợi ý cho giai đoạn mới: ngay sau giai đoạn gần nhất; chưa có -> ngày vào lớp
+export function nextPeriodStart(db, classId, member) {
+  const latest = getPeriodComments(db, classId, member.studentId)[0]
+  if (latest) return addDays(latest.toDate, 1)
+  return member.joinedAt || todayISO()
 }
 
-// ---------------------------------------------------------------------
-// 2. FORM NHẬN XÉT GIAI ĐOẠN
-// ---------------------------------------------------------------------
-export function validatePeriodForm(form) {
+// Kiểm tra form { fromDate, toDate, content }. editingId: giai đoạn đang sửa (bỏ qua khi xét trùng). Trả về object lỗi ({} = hợp lệ)
+export function validatePeriodComment(db, classId, studentId, form, editingId = null) {
   const errors = {}
-  if (!form.classId) errors.classId = 'Vui lòng chọn lớp.'
-  if (!form.studentId) errors.studentId = 'Vui lòng chọn học sinh.'
   if (!form.fromDate) errors.fromDate = 'Vui lòng chọn từ ngày.'
   if (!form.toDate) errors.toDate = 'Vui lòng chọn đến ngày.'
-  else if (form.fromDate && form.toDate < form.fromDate) errors.toDate = 'Đến ngày phải bằng hoặc sau Từ ngày.'
-  if (!form.content.trim()) errors.content = 'Vui lòng nhập nội dung nhận xét.'
+  else if (form.fromDate && form.toDate < form.fromDate) errors.toDate = 'Đến ngày phải sau hoặc bằng từ ngày.'
+  else if (form.toDate > todayISO()) errors.toDate = 'Đến ngày không được sau hôm nay.'
+  if (!form.content.trim()) errors.content = 'Vui lòng nhập nhận xét.'
+  else if (form.content.trim().length > PERIOD_COMMENT_MAX) errors.content = `Nhận xét tối đa ${PERIOD_COMMENT_MAX} ký tự.`
+  if (!errors.fromDate && !errors.toDate) {
+    const overlap = getPeriodComments(db, classId, studentId).find(
+      (c) => c.id !== editingId && c.fromDate <= form.toDate && c.toDate >= form.fromDate
+    )
+    if (overlap) errors.toDate = `Trùng ngày với giai đoạn ${periodLabel(overlap)}.`
+  }
   return errors
 }
 
-// Lưu nhận xét giai đoạn (thêm mới hoặc cập nhật). Trả về { db, comment }
-export function savePeriodComment(db, tutorId, form, existing = null) {
+// Lưu nhận xét giai đoạn (thêm mới hoặc sửa). Trả về db mới.
+export function savePeriodComment(db, tutorId, classId, studentId, form, editingId = null) {
   const now = nowLocal()
-  const fields = {
-    classId: form.classId,
-    studentId: form.studentId,
-    fromDate: form.fromDate,
-    toDate: form.toDate,
-    content: form.content.trim(),
-    strengths: form.strengths.trim() || null,
-    improvements: form.improvements.trim() || null,
+  const data = { fromDate: form.fromDate, toDate: form.toDate, content: form.content.trim() }
+  const list = db.periodComments || []
+  if (editingId) {
+    return { ...db, periodComments: list.map((c) => (c.id === editingId ? { ...c, ...data, updatedAt: now } : c)) }
   }
-  if (existing) {
-    const comment = { ...existing, ...fields, updatedAt: now }
-    return { db: { ...db, periodComments: db.periodComments.map((c) => (c.id === comment.id ? comment : c)) }, comment }
-  }
-  const comment = { id: newId('pc'), tutorId, ...fields, createdAt: now, updatedAt: now }
-  return { db: { ...db, periodComments: [...db.periodComments, comment] }, comment }
+  const comment = { id: newId('pc'), tutorId, classId, studentId, ...data, createdAt: now, updatedAt: now }
+  return { ...db, periodComments: [...list, comment] }
 }
 
-// ---------------------------------------------------------------------
-// 3. DANH SÁCH
-// ---------------------------------------------------------------------
-// Nhận xét giai đoạn của 1 học sinh trong 1 lớp, mới nhất trước (dùng cho học sinh / phụ huynh)
-export function getPeriodComments(db, classId, studentId) {
-  return db.periodComments
-    .filter((c) => c.classId === classId && c.studentId === studentId)
-    .sort((a, b) => b.toDate.localeCompare(a.toDate) || b.createdAt.localeCompare(a.createdAt))
-}
-
-// Mọi nhận xét (theo buổi + giai đoạn) của các lớp gia sư dạy, mới nhất trước.
-// Kết quả: [{ key, kind: 'session' | 'period', comment, classItem, profile, session, sortDate, timeLabel, link }]
-export function listTutorComments(db, tutorId) {
-  const classes = db.classes.filter((c) => c.tutorId === tutorId)
-  const findClass = (id) => classes.find((c) => c.id === id)
-  const findProfile = (id) => db.studentProfiles.find((p) => p.id === id)
-  const rows = []
-
-  db.sessionComments.forEach((comment) => {
-    if (!comment.content) return // chỉ có ý thức / ghi chú, chưa có nhận xét
-    const session = findSession(db, comment.sessionId)
-    const classItem = session && findClass(session.classId)
-    const profile = findProfile(comment.studentId)
-    if (!classItem || !profile) return
-    rows.push({
-      key: `s-${comment.id}`,
-      kind: 'session',
-      comment,
-      classItem,
-      profile,
-      session,
-      sortDate: session.date,
-      timeLabel: formatSessionTime(session),
-      link: `/day-hoc/buoi/${session.id}`,
-    })
+// Dữ liệu cũ: Tổng kết tháng (monthComments) -> giai đoạn trọn tháng đó (gọi khi nạp dữ liệu mẫu)
+export function withPeriodComments(db) {
+  const old = db.monthComments || []
+  const converted = old.map((c) => {
+    const { from, to } = monthRange(`${c.month}-01`)
+    return {
+      id: c.id, tutorId: c.tutorId, classId: c.classId, studentId: c.studentId,
+      fromDate: from, toDate: to, content: c.content, createdAt: c.createdAt, updatedAt: c.updatedAt,
+    }
   })
-
-  db.periodComments.forEach((comment) => {
-    const classItem = findClass(comment.classId)
-    const profile = findProfile(comment.studentId)
-    if (!classItem || !profile) return
-    rows.push({
-      key: `p-${comment.id}`,
-      kind: 'period',
-      comment,
-      classItem,
-      profile,
-      session: null,
-      sortDate: comment.toDate,
-      timeLabel: periodLabel(comment),
-      link: `/day-hoc/nhan-xet/${comment.id}`,
-    })
-  })
-
-  return rows.sort((a, b) => b.sortDate.localeCompare(a.sortDate) || (b.comment.updatedAt || '').localeCompare(a.comment.updatedAt || ''))
+  const rest = { ...db }
+  delete rest.monthComments
+  return { ...rest, periodComments: [...(db.periodComments || []), ...converted] }
 }
 
 // ---------------------------------------------------------------------
 // NHẬT KÝ HỌC TẬP (01/10/2026): bảng theo buổi của 1 học sinh trong 1 lớp, 1 tháng
-// Cột: Buổi (số, giờ, học phí/buổi), Ngày, Nội dung (đã dạy + bài tập gắn buổi), BTVN %, Ý thức, Nhận xét, Ghi chú.
+// Cột: Buổi (số, giờ, học phí/buổi), Ngày, Nội dung (đã dạy + bài tập gắn buổi), BTVN (% đã làm), Điểm, Ý thức, Nhận xét (bỏ Ghi chú – 22/10/2026).
 // ---------------------------------------------------------------------
-const ATTENDANCE_LABELS = { present: 'Có mặt', excused: 'Vắng có phép', unexcused: 'Vắng không phép' }
+const ATTENDANCE_LABELS = { present: 'Có mặt', absent: 'Vắng' }
 
-// % BTVN của 1 học sinh trong 1 buổi, tính từ các bài tập gắn buổi đã giao cho em đó:
-//   bài có điểm -> điểm × 10 %; flashcard -> % thẻ đã thuộc; quá hạn chưa nộp -> 0 %;
-//   chưa tới hạn / chờ chấm -> chưa tính. Kết quả: { percent: số | null, label: '80%' | 'Chưa có' | '-' }
-export function homeworkPercent(db, assignments, studentId) {
-  if (assignments.length === 0) return { percent: null, label: '-' }
-  const values = []
+// BTVN của 1 học sinh trong 1 buổi (30/10/2026 – thay "BTVN %"), tính từ các bài tập gắn buổi đã giao cho em đó:
+//   done: số bài đã làm (đã nộp); doneLabel: phần trăm đã làm "0%" / "50%" / "100%" (14/11/2026); overdue: có bài quá hạn chưa nộp
+//   score: điểm trung bình các bài đã chấm (thang 10); đã nộp chưa chấm -> 'Chờ chấm'; chưa có -> '-'
+// Kết quả: { total, done, overdue, doneLabel, score (số | null), scoreLabel }
+export function homeworkStatus(db, assignments, studentId) {
+  const total = assignments.length
+  if (total === 0) return { total: 0, done: 0, overdue: false, doneLabel: '-', score: null, scoreLabel: '-' }
+  let done = 0
+  let overdue = false
+  const scores = []
   assignments.forEach((a) => {
     const sub = getSubmission(db, a.id, studentId)
-    if (a.type === 'flashcard') {
-      if (sub) values.push((sub.remembered.length / a.content.cards.length) * 100)
-    } else if (sub && sub.score !== null) {
-      values.push(sub.score * 10)
-    } else if (!sub && isExpired(a)) {
-      values.push(0)
+    if (sub) {
+      done += 1
+      if (sub.score !== null && sub.score !== undefined) scores.push(sub.score)
+    } else if (isExpired(a)) {
+      overdue = true
     }
   })
-  if (values.length === 0) return { percent: null, label: 'Chưa có' }
-  const percent = Math.round(values.reduce((sum, x) => sum + x, 0) / values.length)
-  return { percent, label: `${percent}%` }
+  // 14/11/2026: cột BTVN ghi PHẦN TRĂM bài đã làm (vd 2 bài làm 1 -> 50%) thay cho "Đã làm 1/2" / "Chưa làm"
+  const doneLabel = `${Math.round((done / total) * 100)}%`
+  const score = scores.length > 0 ? Math.round((scores.reduce((sum, x) => sum + x, 0) / scores.length) * 10) / 10 : null
+  const scoreLabel = score !== null ? String(score).replace('.', ',') : done > 0 ? 'Chờ chấm' : '-'
+  return { total, done, overdue, doneLabel, score, scoreLabel }
 }
 
 // Các dòng nhật ký của 1 học sinh (member = dòng classMembers) trong tháng 'YYYY-MM'.
 // Bỏ buổi đã hủy và buổi học sinh chưa vào / đã rời lớp.
+// Bảng nhận xét theo KHOẢNG NGÀY tự chọn (20/11/2026 – hộp "Tải nhận xét"): ghép các tháng rồi lọc đúng từ ngày – đến ngày
+export function studentJournalRange(db, classItem, member, fromDate, toDate) {
+  const rows = []
+  let month = fromDate.slice(0, 7)
+  while (month <= toDate.slice(0, 7)) {
+    rows.push(...studentJournal(db, classItem, member, month))
+    month = addDays(monthRange(`${month}-01`).to, 1).slice(0, 7) // sang tháng sau
+  }
+  return rows.filter((r) => r.session.date >= fromDate && r.session.date <= toDate)
+}
+
+// Các nhận xét giai đoạn có ngày nằm trong khoảng từ ngày – đến ngày (cũ trước, mới sau – để in theo thứ tự thời gian)
+export function getPeriodCommentsInRange(db, classId, studentId, fromDate, toDate) {
+  return getPeriodComments(db, classId, studentId)
+    .filter((c) => c.fromDate <= toDate && c.toDate >= fromDate)
+    .reverse()
+}
+
 export function studentJournal(db, classItem, member, month) {
   const { from, to } = monthRange(`${month}-01`)
   const numbers = getSessionNumbers(db, classItem, to)
-  const unitPrice = member.customFee ?? classItem.feeAmount
-  const feeText =
-    classItem.feeType === 'per_session' && unitPrice !== null && unitPrice !== undefined ? formatMoney(unitPrice) : null
+  // Học phí / buổi: theo chính sách học phí có hiệu lực vào ngày của buổi (21/11/2026)
+  const feeTextAt = (date) => {
+    const policy = policyAt(db, classItem, date)
+    return policy.feeType === 'per_session' && hasFeeAmount(policy) ? formatMoney(policy.feeAmount) : null
+  }
   const today = todayISO()
 
   return listClassSessions(db, classItem, from, to)
@@ -213,41 +180,33 @@ export function studentJournal(db, classItem, member, month) {
       return {
         session,
         number: numbers[session.id] || null,
-        feeText,
+        feeText: feeTextAt(session.date),
         started: session.date <= today, // chưa tới ngày học thì chưa nhận xét được (BR-BH-02)
         attendance,
         attendanceLabel: attendance ? ATTENDANCE_LABELS[attendance] : null,
+        absent: attendance === 'absent', // vắng -> không đánh giá ý thức (vẫn nhận xét được)
         content: session.content || '',
         assignments,
-        homework: homeworkPercent(db, assignments, member.studentId),
+        homework: homeworkStatus(db, assignments, member.studentId),
         comment,
         attitudeLabel: comment?.attitude ? ATTITUDES[comment.attitude] : '',
       }
     })
 }
 
-// Bảng nhật ký -> nội dung tệp CSV (mở bằng Excel). Thêm BOM để Excel đọc đúng tiếng Việt.
-export function journalCsv({ profile, classItem, month, rows }) {
-  const cell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`
-  const [year, mm] = month.split('-')
-  const lines = [
-    [`NHẬT KÝ HỌC TẬP – ${profile.fullName} – ${classItem.name} – Tháng ${mm}/${year}`],
-    [],
-    ['STT', 'Ngày', 'Giờ', 'Học phí/buổi', 'Điểm danh', 'Nội dung', 'BTVN', 'BTVN (%)', 'Ý thức', 'Nhận xét', 'Ghi chú'],
-    ...rows.map((r) => [
-      r.number ? `Buổi ${r.number}` : '',
-      formatDayDate(r.session.date),
-      `${r.session.start}-${r.session.end}`,
-      r.feeText || '',
-      r.attendanceLabel || '',
-      r.content,
-      r.assignments.map((a) => a.title).join('; '),
-      r.homework.label,
-      r.attitudeLabel,
-      r.comment?.content || '',
-      r.comment?.note || '',
-    ]),
-  ]
-  const BOM = '\uFEFF'
-  return BOM + lines.map((line) => line.map(cell).join(',')).join('\r\n')
+// Chuyên cần của 1 học sinh trong tháng đang xem (14/11/2026) – tính từ các dòng của studentJournal:
+// số buổi trong tháng, đã học (đã tới ngày), có mặt, vắng, chưa điểm danh, tỷ lệ có mặt (% trên số buổi đã điểm danh; null nếu chưa có)
+export function journalAttendance(rows) {
+  const started = rows.filter((r) => r.started)
+  const present = started.filter((r) => r.attendance === 'present').length
+  const absent = started.filter((r) => r.attendance === 'absent').length
+  const marked = present + absent
+  return {
+    total: rows.length,
+    started: started.length,
+    present,
+    absent,
+    unmarked: started.length - marked,
+    rate: marked > 0 ? Math.round((present / marked) * 1000) / 10 : null,
+  }
 }

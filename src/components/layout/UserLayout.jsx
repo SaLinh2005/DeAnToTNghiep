@@ -10,7 +10,9 @@ export default function UserLayout() {
   const { currentUser } = useAuth()
   const relations = getRelations(db, currentUser.id)
 
-  // Chỉ giữ các nhóm menu mà tài khoản có quan hệ tương ứng
+  // Chỉ giữ các nhóm menu mà tài khoản có quan hệ tương ứng.
+  // 14/11/2026: mọi tài khoản đều là gia sư -> Trang chủ + nhóm "Dạy học" luôn hiện;
+  // "Học tập của tôi" / "Học tập của con" chỉ hiện khi tài khoản đã liên kết hồ sơ học sinh / con.
   const groups = userMenu.filter((g) => g.relation === null || relations[g.relation])
 
   return (

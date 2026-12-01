@@ -1,12 +1,15 @@
 // Xác định các mối quan hệ của 1 tài khoản để hiện menu và kiểm tra quyền.
 // Không có "vai trò cố định": quyền được suy ra từ dữ liệu thật.
-//   tutor   = đã tạo ít nhất 1 lớp
+//   tutor   = MỌI tài khoản người dùng thường (14/11/2026: ai đăng ký cũng là gia sư – menu Dạy học luôn hiện; trước đó: đã tạo ≥ 1 lớp)
 //   student = có hồ sơ học sinh đã liên kết với tài khoản (userId) và đang ở trong ít nhất 1 lớp
 //   parent  = đã xác nhận liên kết với ít nhất 1 học sinh
 export function getRelations(db, userId) {
   if (!userId) return { tutor: false, student: false, parent: false }
 
-  const tutor = db.classes.some((c) => c.tutorId === userId)
+  const user = db.users.find((u) => u.id === userId)
+  // 19/11/2026: tài khoản Admin không dạy / học / làm phụ huynh
+  if (!user || user.isAdmin) return { tutor: false, student: false, parent: false }
+  const tutor = true // mọi tài khoản người dùng thường đều là gia sư
 
   const myProfileIds = db.studentProfiles
     .filter((p) => p.userId === userId)

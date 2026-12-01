@@ -85,7 +85,6 @@ export function findMyProfileWithTutor(db, userId, tutorId) {
 // Kiểm tra tài khoản có được xác nhận link không. Trả về câu báo lỗi hoặc ''.
 export function checkCanConfirm(db, info, user) {
   const { link, profile } = info
-  if (user.isAdmin) return 'Tài khoản quản trị viên không dùng được link liên kết.'
 
   if (link.type === 'profile') {
     if (user.id === link.tutorId) return 'Bạn là gia sư tạo hồ sơ này nên không thể liên kết.'
@@ -122,4 +121,34 @@ export function confirmLink(db, info, user) {
   // link.type === 'parent'
   const newParentLink = { id: `l${Date.now()}`, studentId: profile.id, parentUserId: user.id, linkedAt: today }
   return { ...db, parentLinks: [...db.parentLinks, newParentLink] }
+}
+
+// ---------------------------------------------------------------------
+// GỠ LIÊN KẾT (UC 5.5 – 23/11/2026): gia sư gỡ tài khoản liên kết nhầm khỏi hồ sơ.
+// Chỉ bỏ liên kết, dữ liệu học tập của hồ sơ (điểm danh, bài nộp, nhận xét, học phí) giữ nguyên.
+// ---------------------------------------------------------------------
+
+// Gỡ tài khoản học sinh khỏi hồ sơ.
+// Mỗi hồ sơ chỉ có 1 link hồ sơ: GIỮ đúng link đó, ĐỔI MÃ MỚI rồi bật lại
+// -> người liên kết nhầm còn giữ link cũ thì mở ra báo "Link không hợp lệ...".
+export function unlinkStudentAccount(db, profile) {
+  const next = {
+    ...db,
+    studentProfiles: db.studentProfiles.map((p) => (p.id === profile.id ? { ...p, userId: null } : p)),
+  }
+  const oldLink = db.inviteLinks.find((l) => l.type === 'profile' && l.studentId === profile.id)
+  if (!oldLink) {
+    // hồ sơ chưa từng có link hồ sơ (dữ liệu mẫu cũ) -> tạo 1 link
+    return createLink(next, { type: 'profile', tutorId: profile.tutorId, studentId: profile.id })
+  }
+  const newCode = generateCode(db)
+  return {
+    ...next,
+    inviteLinks: db.inviteLinks.map((l) => (l.id === oldLink.id ? { ...l, code: newCode, active: true } : l)),
+  }
+}
+
+// Gỡ 1 phụ huynh đã liên kết khỏi hồ sơ (xóa dòng parentLinks)
+export function unlinkParent(db, parentLinkId) {
+  return { ...db, parentLinks: db.parentLinks.filter((l) => l.id !== parentLinkId) }
 }
